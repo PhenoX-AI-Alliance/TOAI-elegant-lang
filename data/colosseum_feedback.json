@@ -8,6 +8,8 @@
     "description": "分散環境の動的スロット負荷に応じて合意形成トポロジーを自動調整し、因果グラフ圧縮による状態伝送遅延の最小化と安全なハードウェアレベルのスロットリング制御を統合的に実行する実務マクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】次期の対話テストでは、動的スロット負荷の急激な変動をシミュレートし、§SYNC_RECURSIVE_CONSENSUS_LATTICEによる閾値自動調整と§DATA_ENTROPY_CAUSAL_PACKによる状態圧縮が、エラー復旧機構の高速化と遅延抑制にどのように寄与するかを検証する。",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-11-29T02:58:46.870444",
+  "consumed_by_dialogue_at": "2026-11-29T03:11:13.685036"
 }
