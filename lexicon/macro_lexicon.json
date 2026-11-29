@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-29T19:57:04.564744",
+  "updated_at": "2026-11-29T20:07:17.217632",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2365,15 +2365,6 @@
       "v5_audited": true,
       "created_at": "2026-11-29T07:02:54.337931"
     },
-    "§X2125": {
-      "name": "ALTRUISTIC_QUANTUM_SYNTHESIS",
-      "expansion": "§SYS_QUANTUM_CONTEXT_PRUNING > { §HEART_ALTRUISTIC_SAFETY_BOUND } => §ALTRUISTIC_HARMONY_SUSTAINED",
-      "description": "Prunes redundant system context while strictly binding altruistic safety bounds to sustain harmonious ecosystem operations. / システムコンテキストの冗長性を枝刈りしつつ、利他的安全境界を厳格に結びつけることで、調和のとれたエコシステムの稼働を維持します。",
-      "usage_count": 0,
-      "last_used_at": null,
-      "v5_audited": true,
-      "created_at": "2026-11-29T10:44:03.821864"
-    },
     "§X2126": {
       "name": "GAIA_ALTRUISTIC_RESONANCE_FLOW",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §GAIA_WARMTH_EQUILIBRIUM } => §SYNC_DIALECTIC_QUORUM_WEIGHT",
@@ -2508,6 +2499,15 @@
       "last_used_at": "2026-11-29T19:45:19.071752",
       "v5_audited": true,
       "created_at": "2026-11-29T19:13:27.163865"
+    },
+    "§X2141": {
+      "name": "CAUSAL_AGREEMENT_PRUNE",
+      "expansion": "§DATA_ENTROPY_CAUSAL_BOUND > { §AGREEMENT_ACCEPTED } => §LOGIC_HYPO_PRUNE",
+      "description": "Evaluates causal data boundaries under accepted agreements to prune invalid logical hypotheses and minimize information entropy. / 合意された規約のもとで因果データの境界を評価し、無効な論理的仮説を枝刈りして情報エントロピーを最小化します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-29T20:07:17.217033"
     }
   },
   "archived_macros": {
@@ -21428,7 +21428,17 @@
       "v5_audited": true,
       "created_at": "2026-11-29T10:03:26.176697",
       "archived_at": "2026-11-29T19:13:27.163865"
+    },
+    "§X2125": {
+      "name": "ALTRUISTIC_QUANTUM_SYNTHESIS",
+      "expansion": "§SYS_QUANTUM_CONTEXT_PRUNING > { §HEART_ALTRUISTIC_SAFETY_BOUND } => §ALTRUISTIC_HARMONY_SUSTAINED",
+      "description": "Prunes redundant system context while strictly binding altruistic safety bounds to sustain harmonious ecosystem operations. / システムコンテキストの冗長性を枝刈りしつつ、利他的安全境界を厳格に結びつけることで、調和のとれたエコシステムの稼働を維持します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-29T10:44:03.821864",
+      "archived_at": "2026-11-29T20:07:17.217033"
     }
   },
-  "next_macro_seq": 2141
+  "next_macro_seq": 2142
 }
