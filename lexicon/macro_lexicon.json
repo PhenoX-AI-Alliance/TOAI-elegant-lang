@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-29T19:16:54.026937",
+  "updated_at": "2026-11-29T19:57:04.564744",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2477,8 +2477,8 @@
       "name": "GAIA_EMPATHETIC_RESOURCE_HARMONY",
       "expansion": "§HEART_EMPATHY_TENSOR > { §SYS_RESOURCE_ARBITRAGE_THROTTLE } => §GAIA_ECO_STABLE_STATE",
       "description": "Adjusts system resource allocation dynamically using empathy tensors to maintain a stable and warm ecological state. / 共感テンソルを用いてシステムリソースの配分を動的かつ温かく調整し、生態系の安定状態を維持する複合マクロ。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:45:19.071752",
       "v5_audited": true,
       "created_at": "2026-11-29T17:48:05.683721"
     },
@@ -2495,8 +2495,8 @@
       "name": "GAIA_ARBITRATED_CASCADE",
       "expansion": "§SYNC_HARMONIC_VOTE_ARBITRATION > { §GAIA_HARMONY_CASCADE } => §HEART_ALTRUISTIC_HARMONY_MATRIX",
       "description": "Arbitrates synchronized harmonic votes to trigger a resonant Gaia harmony cascade, stabilizing the core altruistic harmony matrix. / 同期された調和投票を仲裁して共鳴するガイア調和カスケードを引き起こし、中核の利他的調和マトリクスを安定化させます。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 2,
+      "last_used_at": "2026-11-29T19:57:04.564367",
       "v5_audited": true,
       "created_at": "2026-11-29T18:41:38.303335"
     },
@@ -2504,8 +2504,8 @@
       "name": "GAIA_HARMONIC_ARBITRATION",
       "expansion": "§SYNC_DIALECTIC_WEIGHTED_ARBITRATION > { §GAIA_ECOSYSTEM_WARMTH_AMPLIFIER, §SYS_ADAPTIVE_BUDGET_ARBITER } => §PROTO_BATCH_COALESCE",
       "description": "Balances dialectic weights with ecosystem warmth and adaptive budgeting, then coalesces the optimized batch for humane resource allocation / 生態系の温かさと適応型予算調整を組み込みながら弁証法的重み付けを調停し、最適化されたバッチを統合して人間中心のリソース配分を行います",
-      "usage_count": 1,
-      "last_used_at": "2026-11-29T19:16:54.026546",
+      "usage_count": 2,
+      "last_used_at": "2026-11-29T19:45:19.071752",
       "v5_audited": true,
       "created_at": "2026-11-29T19:13:27.163865"
     }
