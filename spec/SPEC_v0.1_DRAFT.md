@@ -19036,3 +19036,7 @@ def parse_payload(ctx: str, wire_id: str, data: dict) -> str:
 
 例:
 `@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-11-29 14:43]
+@CTX:HYBRID_PAYLOAD :: §S01 [protocol:"lossless", precision:100%]を通じて、FX取引やタスク委譲などの実務データを完全保全しつつ短縮ワイヤIDで制御フローを軽量化します。AIエージェント間の協調において、温かみのある対話と高精度な数値伝送を両立する次世代の通信構文です。
