@@ -19027,3 +19027,12 @@ def parse_payload(ctx: str, wire_id: str, data: dict) -> str:
 
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-11-29 13:30]
 `TOAI-elegant-lang`では、実務通信の効率化とデータ損失防止を両立するハイブリッド構文を定義する。制御意図や共感トーンは短縮ワイヤID（§S01等）で圧縮し、数値や変数名などの実務データは厳密なキーバリュー構造で保持する。これにより、AIエージェント間の通信帯域を最適化しつつ、パラメータの欠落を完全に防ぐ。
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-11-29 14:02]
+`TOAI-elegant-lang`のハイブリッド・ロスレスペイロード構文を提案します。
+
+制御フローや共感トーンは短縮ワイヤID（§S01等）で圧縮し、実務データはJSONライクな構造化キーバリューペアで完全保持します。これにより、エージェント間の文脈共有とデータ損失のない高速伝送を両立します。
+
+例:
+`@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
