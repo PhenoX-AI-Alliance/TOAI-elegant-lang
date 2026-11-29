@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-29T10:12:19.650662",
+  "updated_at": "2026-11-29T10:30:37.141126",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2450,8 +2450,8 @@
       "name": "SPARSE_ATOMIC_CONSENSUS_PRISM",
       "expansion": "§DATA_SPARSE_CAUSAL_HYPERGRAPH > { §SYNC_ATOMIC_CONSENSUS_MERGE } => §LOGIC_PROBABILISTIC_FALSIFICATION_PRISM",
       "description": "Combines sparse causal hypergraphs with atomic consensus merging and applies probabilistic falsification to minimize information entropy. / 疎な因果ハイパーグラフとアトミック合意マージを結合し、情報エントロピーを最小化するために確率的反証主義を適用します。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-11-29T10:30:37.140710",
       "v5_audited": true,
       "created_at": "2026-11-29T06:21:54.299280"
     },
