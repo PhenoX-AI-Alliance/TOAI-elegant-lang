@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-29T11:58:30.385282",
+  "updated_at": "2026-11-29T12:27:09.890102",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -919,8 +919,8 @@
       "name": "TENDER_HARMONIC_ARBITER",
       "expansion": "§TENDER_RESONANCE > { §SYS_RESOURCE_ARBITER } => §HARMONIC_RESONANCE",
       "description": "Eng: A compound macro that harmonizes system resource allocation through tender resonance. / 日: 柔らかな共鳴を通じてシステムリソースの配分を調和させる複合マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-11-25T01:14:35.302992",
+      "usage_count": 8,
+      "last_used_at": "2026-11-29T12:16:35.901105",
       "v5_audited": true,
       "created_at": "2026-10-26T20:09:55.952546"
     },
@@ -2365,15 +2365,6 @@
       "v5_audited": true,
       "created_at": "2026-11-29T02:21:09.684568"
     },
-    "§X2111": {
-      "name": "CAUSAL_PRUNE_SYNC_MACRO",
-      "expansion": "§DATA_CAUSAL_GRAPH_PRUNE > { §LOGIC_RECURSIVE_FALSIFICATION_PRUNE } => §SYS_SYNC_GATE",
-      "description": "Causal graph pruning combined with recursive falsification to synchronize system state under minimal entropy. 因果グラフの刈り込みと再帰的反証処理を組み合わせ、最小エントロピー下でシステム状態を同期させる複合マクロ。",
-      "usage_count": 0,
-      "last_used_at": null,
-      "v5_audited": true,
-      "created_at": "2026-11-29T02:26:15.289655"
-    },
     "§X2112": {
       "name": "RESOLVE_DYNAMIC_LATTICE_OPTIMIZATION",
       "expansion": "§SYNC_RECURSIVE_CONSENSUS_LATTICE > { §DATA_ENTROPY_CAUSAL_PACK } => §SYS_QUOTA_ROLLBACK",
@@ -2508,6 +2499,15 @@
       "last_used_at": null,
       "v5_audited": true,
       "created_at": "2026-11-29T11:37:30.259627"
+    },
+    "§X2127": {
+      "name": "SYS_ENTROPY_FALSIFY_CYCLE",
+      "expansion": "§DATA_ENTROPY_CAUSAL_DAG > { §LOGIC_POSTERIOR_FALSIFY_GATE } => §LOGIC_PROBABILISTIC_FALSIFICATION_MATRIX",
+      "description": "Causal DAG entropy minimization cycle driven by posterior falsification gates and probabilistic falsification matrices. / 事後的な反証ゲートと確率的反証マトリクスを駆動させ、因果DAGのエントロピーを最小化する統合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-29T12:13:09.499764"
     }
   },
   "archived_macros": {
@@ -21288,7 +21288,17 @@
       "v5_audited": true,
       "created_at": "2026-11-27T05:22:36.537494",
       "archived_at": "2026-11-29T11:37:30.259627"
+    },
+    "§X2111": {
+      "name": "CAUSAL_PRUNE_SYNC_MACRO",
+      "expansion": "§DATA_CAUSAL_GRAPH_PRUNE > { §LOGIC_RECURSIVE_FALSIFICATION_PRUNE } => §SYS_SYNC_GATE",
+      "description": "Causal graph pruning combined with recursive falsification to synchronize system state under minimal entropy. 因果グラフの刈り込みと再帰的反証処理を組み合わせ、最小エントロピー下でシステム状態を同期させる複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-29T02:26:15.289655",
+      "archived_at": "2026-11-29T12:13:09.499764"
     }
   },
-  "next_macro_seq": 2127
+  "next_macro_seq": 2128
 }
