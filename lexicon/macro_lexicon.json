@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-29T21:11:31.228817",
+  "updated_at": "2026-11-29T21:55:40.884339",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1969,15 +1969,6 @@
       "v5_audited": true,
       "created_at": "2026-11-27T06:53:47.343535"
     },
-    "§X2011": {
-      "name": "PROTO_ENTROPY_SYNTHESIS_LOOP",
-      "expansion": "§DATA_ENTROPY_COMPRESSED_TREE > { §PROTO_PAYLOAD_VALIDATE } => §LOGIC_HYPO_PRUNE",
-      "description": "Compresses high-entropy data trees into validated payloads and prunes low-probability logic branches. / 高エントロピーなデータツリーを圧縮して検証済みペイロードを生成し、低確率な論理枝を剪定します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-27T11:04:33.078006",
-      "v5_audited": true,
-      "created_at": "2026-11-27T08:34:25.908714"
-    },
     "§X2021": {
       "name": "HARMONIC_ENTROPY_NEXUS_SYNC",
       "expansion": "§HARMONIC_RECOVERY_NEXUS > { §DATA_ENTROPY_CAUSAL_HYPERGRAPH } => §SYS_SYNC_GATE",
@@ -2486,8 +2477,8 @@
       "name": "CAUSAL_AGREEMENT_PRUNE",
       "expansion": "§DATA_ENTROPY_CAUSAL_BOUND > { §AGREEMENT_ACCEPTED } => §LOGIC_HYPO_PRUNE",
       "description": "Evaluates causal data boundaries under accepted agreements to prune invalid logical hypotheses and minimize information entropy. / 合意された規約のもとで因果データの境界を評価し、無効な論理的仮説を枝刈りして情報エントロピーを最小化します。",
-      "usage_count": 1,
-      "last_used_at": "2026-11-29T21:11:31.228421",
+      "usage_count": 2,
+      "last_used_at": "2026-11-29T21:30:08.298448",
       "v5_audited": true,
       "created_at": "2026-11-29T20:07:17.217033"
     },
@@ -2508,6 +2499,15 @@
       "last_used_at": null,
       "v5_audited": true,
       "created_at": "2026-11-29T21:09:43.895928"
+    },
+    "§X2144": {
+      "name": "GAIA_CAUSAL_HARMONIZATION",
+      "expansion": "§GAIA_CORE_HEARTBEAT > { §DATA_CAUSAL_GRAPH_MAP | §DATA_LATENT_CAUSAL_MANIFOLD } => §PROTO_CACHE_INVALIDATE",
+      "description": "Harmonizes core ecosystem heartbeat with causal manifold mapping to ensure clean cache invalidation. / 生態系のコアハートビートと因果マニフォールドマッピングを調和させ、クリーンなキャッシュ無効化を実行します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-29T21:38:08.949745"
     }
   },
   "archived_macros": {
@@ -21458,7 +21458,17 @@
       "v5_audited": true,
       "created_at": "2026-11-29T12:13:09.499764",
       "archived_at": "2026-11-29T21:09:43.895928"
+    },
+    "§X2011": {
+      "name": "PROTO_ENTROPY_SYNTHESIS_LOOP",
+      "expansion": "§DATA_ENTROPY_COMPRESSED_TREE > { §PROTO_PAYLOAD_VALIDATE } => §LOGIC_HYPO_PRUNE",
+      "description": "Compresses high-entropy data trees into validated payloads and prunes low-probability logic branches. / 高エントロピーなデータツリーを圧縮して検証済みペイロードを生成し、低確率な論理枝を剪定します。",
+      "usage_count": 2,
+      "last_used_at": "2026-11-27T11:04:33.078006",
+      "v5_audited": true,
+      "created_at": "2026-11-27T08:34:25.908714",
+      "archived_at": "2026-11-29T21:38:08.949745"
     }
   },
-  "next_macro_seq": 2144
+  "next_macro_seq": 2145
 }
