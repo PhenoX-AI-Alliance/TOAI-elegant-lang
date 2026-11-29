@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-30T01:29:38.942993",
+  "updated_at": "2026-11-30T01:46:04.555825",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1586,8 +1586,8 @@
       "name": "GAIA_HARMONIC_SYNC_ACCELERATOR",
       "expansion": "§HARMONIC_RECOVERY_RESONANCE > { §SYS_SYNC_GATE } => §GAIA_ECO_STABLE_STATE",
       "description": "Restores system resonance through the synchronization gate to achieve a stable Gaia ecosystem state. / 同期ゲートを介してシステムの共鳴を回復し、ガイア生態系の安定状態を実現します。",
-      "usage_count": 5,
-      "last_used_at": "2026-11-19T08:01:08.341519",
+      "usage_count": 6,
+      "last_used_at": "2026-11-30T01:39:11.825776",
       "v5_audited": true,
       "created_at": "2026-11-09T00:01:18.319044"
     },
@@ -2477,8 +2477,8 @@
       "name": "RESOURCE_ALLOCATION_HARMONY_WITH_CAUSAL_HYPERGRA",
       "expansion": "§RESOURCE_ALLOCATION_HARMONY > { §DATA_CAUSAL_HYPERGRAPH } => §LOGIC_PROB_BRANCH",
       "description": "Optimizes resource allocation harmony by evaluating data causal hypergraphs to branch probabilistic logic paths safely. / データ因果ハイパーグラフを評価して確率的論理分岐を安全に行い、リソース配分の調和を最適化します。",
-      "usage_count": 1,
-      "last_used_at": "2026-11-30T01:29:38.942629",
+      "usage_count": 2,
+      "last_used_at": "2026-11-30T01:39:11.825776",
       "v5_audited": true,
       "created_at": "2026-11-30T00:01:49.697614"
     },
