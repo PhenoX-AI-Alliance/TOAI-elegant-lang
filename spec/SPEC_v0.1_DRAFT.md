@@ -19390,3 +19390,17 @@ TOAI-elegant-langは、短縮ワイヤIDによる制御フローの圧縮と、�
 @CTX:SYNTAX_DESIGN :: §S01 [format:"hybrid-lossless", mapping:"strict"] -[scope:120-200chars]-> §A01
 
 TOAI-elegant-langは、ワイヤIDによる制御圧縮と実務データを保持する構造化属性を融合したハイブリッドペイロード構文を提案する。制御フローの共感トーンは§S01等の短縮IDで瞬時に同期し、数値や変数名などの実務データは厳密なキーバリュースキーマで100%ロスレス伝送を実現する。
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-11-30 18:07]
+TOAI-elegant-langは、短縮ワイヤIDによる感情・制御フローの圧縮と、厳密なJSONライク構造による実務データの完全保持を両立するハイブリッド構文を提案します。
+
+`@CTX:DOMAIN :: §ID01 [param:value, ...] -> §ID02`
+
+この仕様により、エージェント間の温かな共感トーンと、FX自動売買やコード生成における数値のロスレス伝送を同時に実現します。
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-11-30 18:26]
+@CTX:TASK_DELEGATION :: §C01 [syntax:"TOAI-elegant-lang", format:"hybrid_lossless", routing:"Zenn/WP_queue"] => §L01
+
+短縮ワイヤIDで制御フローや共感トーンを圧縮し、実務パラメータを完全保持するハイブリッド・ロスレスペイロード構文を提案します。データ欠落を防ぎ、安全なエージェント間通信を実現します。
