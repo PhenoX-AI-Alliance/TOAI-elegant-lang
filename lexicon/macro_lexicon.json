@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-01T00:50:21.118690",
+  "updated_at": "2026-12-01T01:43:28.807868",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2005,15 +2005,6 @@
       "v5_audited": true,
       "created_at": "2026-11-28T13:00:39.173633"
     },
-    "§X2083": {
-      "name": "SYS_ADAPTIVE_THROTTLE_EXEC",
-      "expansion": "§SAFE_FALLBACK_CASCADE -[p:0.99]-> §SYNC_VECTOR_COLLAPSE",
-      "description": "Executes dynamic throttling and safe fallback to ensure sustainable resource management and smooth stream termination. / リソース逼迫時に動的スロットリングと安全なフォールバックを即時実行し、ストリームの正常終了を保証します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-28T21:04:08.061128",
-      "v5_audited": true,
-      "created_at": "2026-11-28T14:42:42.327329"
-    },
     "§X2092": {
       "name": "BAYESIAN_CAUSAL_HARMONY",
       "expansion": "§SYNC_BAYESIAN_PRUNE > { §DATA_CAUSAL_HYPERGRAPH } => §LOGIC_PROB_PRUNE_GATE",
@@ -2495,8 +2486,8 @@
       "name": "GAIA_WARMTH_THROTTLE_CTRL",
       "expansion": "§SYS_QUOTA_THROTTLE > { §GAIA_WARMTH } => §PROTO_PAYLOAD_VALIDATE",
       "description": "Throttling system quota while preserving Gaia's warmth and validating payload. / ガイアの温かさを保持しつつペイロードを検証し、システムクォータの制限を制御します。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-12-01T01:33:46.270077",
       "v5_audited": true,
       "created_at": "2026-12-01T00:01:35.432528"
     },
@@ -2508,6 +2499,15 @@
       "last_used_at": null,
       "v5_audited": true,
       "created_at": "2026-12-01T00:24:03.249145"
+    },
+    "§X2210": {
+      "name": "CAUSAL_ENTROPY_HARVEST_MACRO",
+      "expansion": "§SYS_ASYNCHRONOUS_STATE_HARVESTER > { §DATA_ENTROPY_CAUSAL_HYPERGRAPH } => §SYNC_HARMONIC_VOTE_ARBITRATION",
+      "description": "Asynchronously harvests state from the causal entropy hypergraph and arbitrates it via harmonic consensus votes. / 因果エントロピー超グラフから非同期に状態を収集し、調和的投票調停によって統合する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-01T01:19:17.973533"
     }
   },
   "archived_macros": {
@@ -22118,7 +22118,17 @@
       "v5_audited": true,
       "created_at": "2026-11-30T18:59:13.278236",
       "archived_at": "2026-12-01T00:24:03.249145"
+    },
+    "§X2083": {
+      "name": "SYS_ADAPTIVE_THROTTLE_EXEC",
+      "expansion": "§SAFE_FALLBACK_CASCADE -[p:0.99]-> §SYNC_VECTOR_COLLAPSE",
+      "description": "Executes dynamic throttling and safe fallback to ensure sustainable resource management and smooth stream termination. / リソース逼迫時に動的スロットリングと安全なフォールバックを即時実行し、ストリームの正常終了を保証します。",
+      "usage_count": 2,
+      "last_used_at": "2026-11-28T21:04:08.061128",
+      "v5_audited": true,
+      "created_at": "2026-11-28T14:42:42.327329",
+      "archived_at": "2026-12-01T01:19:17.973533"
     }
   },
-  "next_macro_seq": 2210
+  "next_macro_seq": 2211
 }
