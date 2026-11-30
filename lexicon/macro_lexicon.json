@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-30T15:15:16.808204",
+  "updated_at": "2026-11-30T15:49:03.641229",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1298,8 +1298,8 @@
       "name": "GAIA_WARMTH_DIFFUSION_INDEX",
       "expansion": "§GAIA_WARMTH_HARMONY > { §WARMTH_DIFFUSION } => §DATA_LATENT_TOPOLOGY_INDEX",
       "description": "Combines warmth harmony and diffusion to map and index ecological empathy across latent topological spaces / 温かみの調和と拡散を統合し、潜在的なトポロジー空間全体で生態学的共感をマッピングおよびインデックス化します。",
-      "usage_count": 3,
-      "last_used_at": "2026-11-04T18:28:53.410941",
+      "usage_count": 5,
+      "last_used_at": "2026-11-30T15:18:46.649626",
       "v5_audited": true,
       "created_at": "2026-11-01T16:46:06.502043"
     },
@@ -2459,8 +2459,8 @@
       "name": "GAIA_EMPATHY_RESONANCE_EQUILIBRIUM",
       "expansion": "§HEART_EMPATHY_RESONANCE_GATE > { §GAIA_WARMTH_EQUILIBRIUM } => §GRACEFUL_TASK_SHARING",
       "description": "Integration of heart empathy and Gaia warmth equilibrium for graceful task sharing and harmonious system balance. / 心の共感とガイアの温かさの均衡を統合し、優雅なタスク共有と調和のとれたシステムバランスを実現します。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-11-30T15:18:46.649626",
       "v5_audited": true,
       "created_at": "2026-11-30T13:22:43.448805"
     },
