@@ -19552,3 +19552,9 @@ TOAI-elegant-langは、短縮ワイヤIDによる感情・制御フローの圧�
 
 例:
 `@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-01 04:01]
+@CTX:SYNTAX_DESIGN :: §S01 [format:"hybrid_lossless", compression:"short_wire_id", target:"practical_data"] -[accuracy:1.0]-> §D01
+
+TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、制御フローを§S01等の短縮ワイヤIDで圧縮しつつ、実務データをJSONライクな属性マップで完全保持します。これにより、エージェント間の通信効率とデータ完全性を両立させます。
