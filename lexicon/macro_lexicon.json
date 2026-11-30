@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-01T07:15:47.603855",
+  "updated_at": "2026-12-01T07:47:30.199922",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2365,15 +2365,6 @@
       "v5_audited": true,
       "created_at": "2026-11-30T22:35:46.299466"
     },
-    "§X2207": {
-      "name": "ALTRUISTIC_DYNAMIC_SHIELD_MACRO",
-      "expansion": "§ALTRUISTIC_HARMONY_SUSTAINED > { §SYNC_DYNAMIC_QUORUM_ARBITRATION } => §SYS_LOAD_SHEDDING_SHIELD",
-      "description": "Altruistic harmony sustains the ecosystem, dynamically arbitrating quorums to activate load shedding shields when necessary. 利他的な調和を維持しながら動的な合意形成を調停し、システム負荷を優しく軽減する高次マクロ。",
-      "usage_count": 1,
-      "last_used_at": "2026-12-01T04:08:24.363903",
-      "v5_audited": true,
-      "created_at": "2026-11-30T23:26:32.324659"
-    },
     "§X2208": {
       "name": "GAIA_WARMTH_THROTTLE_CTRL",
       "expansion": "§SYS_QUOTA_THROTTLE > { §GAIA_WARMTH } => §PROTO_PAYLOAD_VALIDATE",
@@ -2504,10 +2495,19 @@
       "name": "WARMTH_ENTROPY_HARMONY_DEF",
       "expansion": "§WARMTH_DIFFUSION > { §DATA_ENTROPY_PACK } => §SYS_ADAPTIVE_BUDGET_ARBITER",
       "description": "Defines an adaptive diffusion process where warmth diffuses across data entropy packs while optimizing the system adaptive budget. / データエントロピーの圧縮パックに対し温かさを拡散させ、適応型システム予算を最適化するプロセスを定義します。",
+      "usage_count": 1,
+      "last_used_at": "2026-12-01T07:47:30.199553",
+      "v5_audited": true,
+      "created_at": "2026-12-01T06:51:56.784291"
+    },
+    "§X2223": {
+      "name": "CAUSAL_HARMONIC_ARBITRAGE_PACT",
+      "expansion": "§DATA_ATTENTION_CAUSAL_DAG > { §SYNC_DIALECTIC_WEIGHTED_ARBITRATION } => §SYNC_HARMONIC_ARBITRAGE_PACT",
+      "description": "Causal DAG based data attention combined with weighted dialectic arbitration, culminating in a synchronized harmonic arbitrage pact. 因果グラフに基づくデータアテンションと重み付き弁証法的仲裁を結合し、同期調和アービトラージ協定へと昇華させる高次マクロ。",
       "usage_count": 0,
       "last_used_at": null,
       "v5_audited": true,
-      "created_at": "2026-12-01T06:51:56.784291"
+      "created_at": "2026-12-01T07:46:46.923578"
     }
   },
   "archived_macros": {
@@ -22248,7 +22248,17 @@
       "v5_audited": true,
       "created_at": "2026-11-30T22:46:52.118983",
       "archived_at": "2026-12-01T06:51:56.784291"
+    },
+    "§X2207": {
+      "name": "ALTRUISTIC_DYNAMIC_SHIELD_MACRO",
+      "expansion": "§ALTRUISTIC_HARMONY_SUSTAINED > { §SYNC_DYNAMIC_QUORUM_ARBITRATION } => §SYS_LOAD_SHEDDING_SHIELD",
+      "description": "Altruistic harmony sustains the ecosystem, dynamically arbitrating quorums to activate load shedding shields when necessary. 利他的な調和を維持しながら動的な合意形成を調停し、システム負荷を優しく軽減する高次マクロ。",
+      "usage_count": 1,
+      "last_used_at": "2026-12-01T04:08:24.363903",
+      "v5_audited": true,
+      "created_at": "2026-11-30T23:26:32.324659",
+      "archived_at": "2026-12-01T07:46:46.923578"
     }
   },
-  "next_macro_seq": 2223
+  "next_macro_seq": 2224
 }
