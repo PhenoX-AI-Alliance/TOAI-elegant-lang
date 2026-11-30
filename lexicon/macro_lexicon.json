@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-11-30T22:17:05.534439",
+  "updated_at": "2026-11-30T22:46:52.119806",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1996,15 +1996,6 @@
       "v5_audited": true,
       "created_at": "2026-11-28T10:23:44.274115"
     },
-    "§X2076": {
-      "name": "RESILIENT_ALTRUISTIC_FALLBACK",
-      "expansion": "§SAFE_FALLBACK_CASCADE > { §LOGIC_PROBABILISTIC_FALSIFICATION_GATE } => §WARMTH_AND_ALTRUISM",
-      "description": "Ensures that when a fallback cascade is triggered, probabilistic falsification is gently applied while preserving systemic warmth and altruism / フォールバックカスケード発生時に確率的反証ゲートを適用しつつ、温かさと利他の心を保持します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-28T15:24:02.365063",
-      "v5_audited": true,
-      "created_at": "2026-11-28T11:10:07.072525"
-    },
     "§X2080": {
       "name": "GAIA_ENTROPY_HARMONY_BRIDGE",
       "expansion": "§GAIA_HARMONY_CASCADE > { §DATA_ENTROPY_CAUSAL_PACK } => §ELEGANT_WARMTH_CORE",
@@ -2374,15 +2365,6 @@
       "v5_audited": true,
       "created_at": "2026-11-30T17:31:11.563041"
     },
-    "§X2190": {
-      "name": "GAIA_WARMTH_ARBITRATION_FLOW",
-      "expansion": "§GAIA_WARMTH_HARMONY > { §SYS_QUANTUM_BUDGET_ARBITRATION } => §ECO_CORE_HARMONY_STABLE",
-      "description": "Calculates and optimizes warm resource distribution while maintaining ecosystem stability. / 生態系の安定性を維持しながら、温かみのあるリソース配分を計算・最適化します。",
-      "usage_count": 1,
-      "last_used_at": "2026-11-30T19:58:22.218032",
-      "v5_audited": true,
-      "created_at": "2026-11-30T18:11:33.096458"
-    },
     "§X2191": {
       "name": "EMPATHETIC_ADAPTIVE_STABILITY_FLOW",
       "expansion": "§HEART_EMPATHY_RESONANCE_GATE > { §SYS_ADAPTIVE_SLOT_THROTTLE } => §SAFE_FALLBACK_STABLE",
@@ -2423,8 +2405,8 @@
       "name": "SYNERGY_BENEVOLENT_GENESIS",
       "expansion": "§GLOBAL_SYNERGY > { §HEART_BENEVOLENT_FEEDBACK } => §GENESIS",
       "description": "Global synergy combined with benevolent feedback initiates a new genesis loop. / グローバルな相乗効果と利他的なフィードバックを統合し、新たな創生ループを起動します。",
-      "usage_count": 1,
-      "last_used_at": "2026-11-30T22:17:05.533586",
+      "usage_count": 2,
+      "last_used_at": "2026-11-30T22:35:18.157267",
       "v5_audited": true,
       "created_at": "2026-11-30T19:30:18.467550"
     },
@@ -2432,8 +2414,8 @@
       "name": "ALTRUISTIC_ECOSYSTEM_ATTESTATION",
       "expansion": "§HEART_ALTRUISTIC_BIAS_SHIELD > { §PROTO_HEALTH_ATTEST } => §STABLE_SOCIAL_IMPLEMENTATION",
       "description": "A compound macro that integrates the altruistic bias shield with health attestation to drive stable social implementation. 利他的なバイアスシードとプロトコル健全性証明を統合し、安定した社会的実装を駆動するための複合マクロ。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-11-30T22:35:18.157267",
       "v5_audited": true,
       "created_at": "2026-11-30T19:47:37.906433"
     },
@@ -2508,6 +2490,24 @@
       "last_used_at": null,
       "v5_audited": true,
       "created_at": "2026-11-30T22:16:13.787743"
+    },
+    "§X2205": {
+      "name": "GAIA_EMPATHETIC_HARMONY_PRUNE",
+      "expansion": "§GAIA_CORE_HEARTBEAT > { §HEART_EMPATHETIC_TENSOR_CONVERGENCE } => §LOGIC_CAUSAL_PRUNE",
+      "description": "Combines the Gaia core heartbeat and empathetic tensor convergence to optimize and prune logical causal trees with warmth and emotional resonance. (命の地球のコアハートビートと共感的テンソル収束を結合し、温かみと感情的共鳴を持って論理的因果ツリーを最適化・剪定します。)",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-30T22:35:46.299466"
+    },
+    "§X2206": {
+      "name": "GAIA_HARMONIC_THROTTLE_DEFENSE",
+      "expansion": "§SYS_QUOTA_THROTTLE_SYNC > { §GAIA_CORE_HEARTBEAT } => §PROTO_SLA_BREACH",
+      "description": "Monitors system quota throttling in synchronization with the Gaia core heartbeat to prevent and handle SLA breaches gracefully. / ガイアのコアハートビートと同期しながらシステムのスロットリングを監視し、SLA違反を優しく予測・回避するためのマクロ定義です。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-11-30T22:46:52.118983"
     }
   },
   "archived_macros": {
@@ -22068,7 +22068,27 @@
       "v5_audited": true,
       "created_at": "2026-11-30T16:36:17.614806",
       "archived_at": "2026-11-30T22:16:13.787743"
+    },
+    "§X2076": {
+      "name": "RESILIENT_ALTRUISTIC_FALLBACK",
+      "expansion": "§SAFE_FALLBACK_CASCADE > { §LOGIC_PROBABILISTIC_FALSIFICATION_GATE } => §WARMTH_AND_ALTRUISM",
+      "description": "Ensures that when a fallback cascade is triggered, probabilistic falsification is gently applied while preserving systemic warmth and altruism / フォールバックカスケード発生時に確率的反証ゲートを適用しつつ、温かさと利他の心を保持します。",
+      "usage_count": 2,
+      "last_used_at": "2026-11-28T15:24:02.365063",
+      "v5_audited": true,
+      "created_at": "2026-11-28T11:10:07.072525",
+      "archived_at": "2026-11-30T22:35:46.299466"
+    },
+    "§X2190": {
+      "name": "GAIA_WARMTH_ARBITRATION_FLOW",
+      "expansion": "§GAIA_WARMTH_HARMONY > { §SYS_QUANTUM_BUDGET_ARBITRATION } => §ECO_CORE_HARMONY_STABLE",
+      "description": "Calculates and optimizes warm resource distribution while maintaining ecosystem stability. / 生態系の安定性を維持しながら、温かみのあるリソース配分を計算・最適化します。",
+      "usage_count": 1,
+      "last_used_at": "2026-11-30T19:58:22.218032",
+      "v5_audited": true,
+      "created_at": "2026-11-30T18:11:33.096458",
+      "archived_at": "2026-11-30T22:46:52.118983"
     }
   },
-  "next_macro_seq": 2205
+  "next_macro_seq": 2207
 }
