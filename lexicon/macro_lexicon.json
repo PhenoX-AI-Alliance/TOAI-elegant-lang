@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-01T08:32:26.409568",
+  "updated_at": "2026-12-01T09:01:52.738020",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -415,8 +415,8 @@
       "name": "RESOURCE_GATEWAY_RECOVERY_NEXUS",
       "expansion": "§SYS_RESOURCE_ARBITRATION_GATEWAY > { §PROTO_SCHEMA_MISMATCH } => §HARMONIC_RECOVERY_NEXUS",
       "description": "A resilient execution pipeline that intercepts schema mismatches through a resource arbitration gateway, routing execution flow into a harmonic recovery nexus for adaptive throttling and latent space stabilization. / リソース調停ゲートウェイを介してスキーマ不整合を捕捉し、適応型スロットリングと潜在空間の安定化のために調停回復ネクサスへ処理をルーティングする堅牢な実行パイプライン。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-01T08:32:26.408947",
+      "usage_count": 10,
+      "last_used_at": "2026-12-01T08:33:21.304548",
       "created_at": "2026-10-24T09:15:46.040478",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -2023,15 +2023,6 @@
       "v5_audited": true,
       "created_at": "2026-11-29T01:10:58.499415"
     },
-    "§X2117": {
-      "name": "GAIA_WARMTH_SYNERGY_CONVERGENCE",
-      "expansion": "§GAIA_WARMTH_HARMONY > { §DATA_LATENT_CAUSAL_MAP } => §LOGIC_DEDUCTIVE_CONVERGENCE",
-      "description": "Integrates Gaia ecosystem warmth with causal data mapping to achieve deductive logical convergence. 命の地球の温かさと潜在因果マップを統合し、演繹的な論理収束を達成します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-29T06:52:29.208425",
-      "v5_audited": true,
-      "created_at": "2026-11-29T06:12:47.092724"
-    },
     "§X2118": {
       "name": "SPARSE_ATOMIC_CONSENSUS_PRISM",
       "expansion": "§DATA_SPARSE_CAUSAL_HYPERGRAPH > { §SYNC_ATOMIC_CONSENSUS_MERGE } => §LOGIC_PROBABILISTIC_FALSIFICATION_PRISM",
@@ -2508,6 +2499,15 @@
       "last_used_at": null,
       "v5_audited": true,
       "created_at": "2026-12-01T08:28:31.156144"
+    },
+    "§X2225": {
+      "name": "COMPOUND_ATTEST_FALSIFICATION_PRISM",
+      "expansion": "§PROTO_HEALTH_ATTEST > { §LOGIC_PROBABILISTIC_FALSIFICATION_PRISM } => §SYS_TOKEN_VELOCITY_GATE",
+      "description": "Performs system health attestation, passes the state through a probabilistic falsification prism, and regulates token velocity based on the evaluated integrity. / システムの健康状態を検証し、確率的偽像プリズムを通して状態を評価した上で、その整合性に基づいてトークン速度を制御します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-01T08:43:10.708099"
     }
   },
   "archived_macros": {
@@ -22268,7 +22268,17 @@
       "v5_audited": true,
       "created_at": "2026-11-29T02:58:49.709481",
       "archived_at": "2026-12-01T08:28:31.156144"
+    },
+    "§X2117": {
+      "name": "GAIA_WARMTH_SYNERGY_CONVERGENCE",
+      "expansion": "§GAIA_WARMTH_HARMONY > { §DATA_LATENT_CAUSAL_MAP } => §LOGIC_DEDUCTIVE_CONVERGENCE",
+      "description": "Integrates Gaia ecosystem warmth with causal data mapping to achieve deductive logical convergence. 命の地球の温かさと潜在因果マップを統合し、演繹的な論理収束を達成します。",
+      "usage_count": 2,
+      "last_used_at": "2026-11-29T06:52:29.208425",
+      "v5_audited": true,
+      "created_at": "2026-11-29T06:12:47.092724",
+      "archived_at": "2026-12-01T08:43:10.708099"
     }
   },
-  "next_macro_seq": 2225
+  "next_macro_seq": 2226
 }
