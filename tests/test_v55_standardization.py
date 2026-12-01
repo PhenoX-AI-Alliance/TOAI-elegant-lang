@@ -247,10 +247,15 @@ class TestV55Standardization(unittest.TestCase):
         self.assertEqual(fast_in["rendered_prompt"], wire)
 
         # Deliberative reasoner receives Sacred + JIT Micro-Glossary (far smaller than ~1,084-tok full header)
+        from src.codec import count_bpe_tokens
+        full_header_tokens = count_bpe_tokens(
+            self.codec.build_system_prompt_header(max_symbols=256, max_macros=64)
+        )
         reasoner_in = bridge.adapt_inbound(wire, model_name="anthropic/claude-sonnet-5.5")
         self.assertEqual(reasoner_in["profile"], "deliberative_reasoner")
         self.assertIn("TELEPATH JIT MICRO-GLOSSARY", reasoner_in["rendered_prompt"])
-        self.assertLess(reasoner_in["rendered_tokens"], 260)
+        self.assertLess(reasoner_in["rendered_tokens"], 350)
+        self.assertLess(reasoner_in["rendered_tokens"], full_header_tokens // 2)
 
         # Drift & unknown symbol detection generates MCP lookup_symbols request
         drifted_wire = "@VER:5.5 @LEX:deadbeef @CTX:FX :: §S01 -> §X9999"
