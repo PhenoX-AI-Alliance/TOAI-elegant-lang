@@ -58,6 +58,7 @@ BRACKET = re.compile(r"\[[^\]]*\]")
 CTX = re.compile(r"@CTX:\S+")
 LETTERS = "ABCD"
 VALID_CONDS = ("A", "B", "C", "D", "E")
+SUPPORTED_CONDS = ("A", "B", "C", "D", "E", "F")
 
 
 def clean_wire(w: str) -> str:
@@ -286,6 +287,19 @@ def render(
                 pt = f"{m_ctx.group(0)} :: {pt}"
         return pt, ""
 
+    if cond == "F":
+        # v5.5 Asymmetric Adaptive JIT Mode: Sacred symbols + ultra-compact 1-line JIT Micro-Glossary
+        syms, gl = [], []
+        for s in re.findall(r"§[A-Z][A-Z0-9_]*", dec):
+            if s in codec.definitions and s not in syms:
+                syms.append(s)
+        for s in syms[:6]:
+            item = codec.definitions[s]
+            cat = item.get("category", "")
+            short_en = item.get("definition", "").split(".")[0][:52].strip()
+            gl.append(f"  {s}[{cat}]: {short_en}")
+        return dec, ("GLOSSARY:\n" + "\n".join(gl) + "\n") if gl else ""
+
     raise ValueError(f"Unsupported condition: {cond}")
 
 
@@ -409,7 +423,7 @@ def build(a: argparse.Namespace) -> None:
     scns = sorted({it["scenario"] for it in items})
     out_dir = Path(a.out)
 
-    conds = list(VALID_CONDS) if a.cond == "ALL" else [a.cond]
+    conds = list(VALID_CONDS) if a.cond == "ALL" else (list(SUPPORTED_CONDS) if a.cond == "ALL_V55" else [a.cond])
     for c in conds:
         meta = build_for_condition(
             codec,
@@ -510,7 +524,7 @@ def mcnemar_test(correct_a: List[bool], correct_b: List[bool]) -> Dict[str, Any]
 
 
 def parse_choice_letter(raw_val: Any) -> str:
-    """Strictly parse a single option letter A-D; return 'INVALID' on parse failure."""
+    """Strictly parse a single option letter A-D at start of response; return 'INVALID' on spillover/failure."""
     if raw_val is None:
         return "INVALID"
     s = str(raw_val).strip().upper()
@@ -523,6 +537,30 @@ def parse_choice_letter(raw_val: Any) -> str:
     if s[0] in LETTERS and (len(s) == 1 or not s[1].isalpha()):
         return s[0]
     return "INVALID"
+
+
+def parse_choice_letter_cot_aware(raw_val: Any) -> str:
+    """
+    CoT-Aware Final-Answer Parser (v5.5):
+    Extracts the final standalone option letter (e.g. trailing `**C**` or `Answer: B`) when a
+    deliberative model emits visible Chain-of-Thought spillover before its final choice.
+    """
+    strict = parse_choice_letter(raw_val)
+    if strict != "INVALID" and len(str(raw_val).strip()) < 24:
+        return strict
+    if raw_val is None:
+        return "INVALID"
+    s = str(raw_val).strip()
+    lines = [ln.strip() for ln in s.splitlines() if ln.strip()]
+    if lines:
+        m_last = re.match(
+            r"^(?:(?:FINAL\s+)?ANSWER\s*[:\-]?\s*)?\*{0,2}([ABCD])\*{0,2}\.?$",
+            lines[-1],
+            re.IGNORECASE,
+        )
+        if m_last:
+            return m_last.group(1).upper()
+    return strict
 
 
 def evaluate_answers(
@@ -545,14 +583,17 @@ def evaluate_answers(
     raw_ans_data = json.loads(answers_path.read_text(encoding="utf-8"))
     if isinstance(raw_ans_data, dict) and "answers" in raw_ans_data and isinstance(raw_ans_data["answers"], dict):
         ans_map = raw_ans_data["answers"]
+        raw_resp_map = raw_ans_data.get("raw_responses", {})
     else:
         ans_map = raw_ans_data
+        raw_resp_map = {}
 
     meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.is_file() else {}
     q_meta = meta.get("questions", {})
 
     qids = list(key.keys())
     correct_flags: List[bool] = []
+    cot_correct_flags: List[bool] = []
     chosen_hist: Counter = Counter()
 
     rec_k, rec_n = 0, 0
@@ -563,9 +604,15 @@ def evaluate_answers(
     for qid in qids:
         gold = key[qid]
         pred = parse_choice_letter(ans_map.get(qid, ""))
+        cot_pred = (
+            parse_choice_letter_cot_aware(raw_resp_map.get(qid, ""))
+            if raw_resp_map
+            else pred
+        )
         chosen_hist[pred] += 1
         is_ok = (pred == gold)
         correct_flags.append(is_ok)
+        cot_correct_flags.append(cot_pred == gold)
 
         qm = q_meta.get(qid, {})
         tag = qm.get("tag", "UNKNOWN")
@@ -637,6 +684,8 @@ def evaluate_answers(
         "keep_ctx": keep_ctx,
         "rotate_options": rotate_options,
         "correct": k,
+        "cot_extracted_correct": sum(1 for x in cot_correct_flags if x),
+        "cot_extracted_accuracy": round(sum(1 for x in cot_correct_flags if x) / n, 4) if n else 0.0,
         "total": n,
         "micro_accuracy": round(micro_acc, 4),
         "macro_accuracy": round(macro_acc, 4),
@@ -766,7 +815,11 @@ def call_llm_backend(
         req = urllib.request.Request(
             url,
             method="POST",
-            headers={"content-type": "application/json"},
+            headers={
+                "content-type": "application/json",
+                "ngrok-skip-browser-warning": "true",
+                "user-agent": "TOAI-Telepath-Eval/5.5",
+            },
             data=json.dumps(
                 {
                     "contents": [{"parts": [{"text": full_prompt}]}],
@@ -786,7 +839,11 @@ def call_llm_backend(
         req = urllib.request.Request(
             url,
             method="POST",
-            headers={"content-type": "application/json"},
+            headers={
+                "content-type": "application/json",
+                "ngrok-skip-browser-warning": "true",
+                "user-agent": "TOAI-Telepath-Eval/5.5",
+            },
             data=json.dumps(
                 {
                     "model": model,
@@ -1098,7 +1155,7 @@ def run_single_condition(a: argparse.Namespace, cond: str) -> Dict[str, Any]:
 
 
 def run(a: argparse.Namespace) -> Dict[str, Any]:
-    conds = list(VALID_CONDS) if a.cond == "ALL" else [a.cond]
+    conds = list(VALID_CONDS) if a.cond == "ALL" else (list(SUPPORTED_CONDS) if a.cond == "ALL_V55" else [a.cond])
     results_by_cond: Dict[str, Dict[str, Any]] = {}
     for c in conds:
         results_by_cond[c] = run_single_condition(a, c)
@@ -1106,7 +1163,10 @@ def run(a: argparse.Namespace) -> Dict[str, Any]:
     mcnemar_summary: Dict[str, Dict[str, Any]] = {}
     if len(results_by_cond) >= 2:
         print("\n=== Paired McNemar Tests ===")
-        pairs = [("A", "B"), ("B", "C"), ("B", "D"), ("C", "D"), ("A", "D"), ("A", "E"), ("B", "E"), ("C", "E")]
+        pairs = [
+            ("A", "B"), ("B", "C"), ("B", "F"), ("C", "F"), ("A", "F"),
+            ("B", "D"), ("C", "D"), ("F", "D"), ("A", "D"), ("A", "E"), ("B", "E"), ("C", "E"), ("F", "E"),
+        ]
         for c1, c2 in pairs:
             if c1 in results_by_cond and c2 in results_by_cond:
                 mcn = mcnemar_test(
@@ -1148,7 +1208,7 @@ if __name__ == "__main__":
         description="TOAI-elegant-lang v5.4.4 Receiver-Comprehension Evaluation Harness"
     )
     ap.add_argument("mode", choices=["build", "score", "run"])
-    ap.add_argument("--cond", choices=list(VALID_CONDS) + ["ALL"], required=True)
+    ap.add_argument("--cond", choices=list(SUPPORTED_CONDS) + ["ALL", "ALL_V55"], required=True)
     ap.add_argument("-n", type=int, default=24)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="/tmp/qa")
@@ -1159,7 +1219,7 @@ if __name__ == "__main__":
         help="Use the strictly disjoint N=112 holdout corpus (corpus/holdout_comprehension.jsonl)",
     )
     ap.add_argument("--answers", help="Path to answers JSON file (for score mode)")
-    ap.add_argument("--compare-cond", choices=list(VALID_CONDS), help="Second condition for paired McNemar test")
+    ap.add_argument("--compare-cond", choices=list(SUPPORTED_CONDS), help="Second condition for paired McNemar test")
     ap.add_argument("--compare-answers", help="Second answers JSON file for paired McNemar test")
     ap.add_argument("--report-json", default="", help="Optional JSON path to save full evaluation report")
     ap.add_argument("--model", default="Gemma4-26B-PhenoX:latest")

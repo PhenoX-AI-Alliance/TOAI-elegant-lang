@@ -620,8 +620,231 @@ def run_stdio_server() -> None:
             sys.stdout.flush()
 
 
+def create_streamable_http_server(host: str = "127.0.0.1", port: int = 8765):
+    """
+    Create a zero-dependency ThreadingHTTPServer implementing:
+      1. MCP Streamable HTTP Transport (`POST /mcp`, `DELETE /mcp`) per MCP 2025-03-26 / 2025-11-25:
+         - Returns `202 Accepted` with empty body for JSON-RPC notifications.
+         - Supports both `application/json` and `text/event-stream` (SSE) responses, plus `Mcp-Session-Id`.
+      2. Linux Foundation A2A v1.0 Discovery & Messaging:
+         - `GET /.well-known/agent-card.json` (and `/.well-known/agent.json`)
+         - `POST /a2a` (`SendMessage` / `message/send` JSON-RPC 2.0)
+      3. `GET /health` telemetry endpoint.
+    """
+    import uuid
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from a2a_adapter import A2ATransportAdapter
+    from adaptive_bridge import AsymmetricAdaptiveBridge
+
+    base_url = f"http://{host}:{port}/a2a"
+    a2a = A2ATransportAdapter(agent_id="toai-telepath-http-node", base_url=base_url)
+    bridge = AsymmetricAdaptiveBridge(codec=codec)
+
+    class TelepathProtocolHTTPHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, format: str, *args: Any) -> None:
+            # Keep test/daemon output quiet unless stderr debug is desired
+            return
+
+        def _send_cors_headers(self) -> None:
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id, A2A-Extensions")
+            self.send_header("Access-Control-Expose-Headers", "Mcp-Session-Id")
+
+        def _send_json(self, status: int, payload: Any, extra_headers: Optional[Dict[str, str]] = None) -> None:
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self._send_cors_headers()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            if extra_headers:
+                for hk, hv in extra_headers.items():
+                    self.send_header(hk, hv)
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _send_sse(self, events: List[Dict[str, Any]], session_id: str) -> None:
+            chunks = []
+            for ev in events:
+                chunks.append(f"event: message\ndata: {json.dumps(ev, ensure_ascii=False)}\n\n")
+            body = "".join(chunks).encode("utf-8")
+            self.send_response(200)
+            self._send_cors_headers()
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Mcp-Session-Id", session_id)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_OPTIONS(self) -> None:
+            self.send_response(204)
+            self._send_cors_headers()
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def do_DELETE(self) -> None:
+            if self.path.split("?", 1)[0] == "/mcp":
+                self.send_response(200)
+                self._send_cors_headers()
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            else:
+                self._send_json(404, {"error": "Not found"})
+
+        def do_GET(self) -> None:
+            path = self.path.split("?", 1)[0]
+            if path in ("/.well-known/agent-card.json", "/.well-known/agent.json"):
+                self._send_json(200, a2a.build_agent_card())
+                return
+            if path == "/health":
+                codec.load_lexicon()
+                self._send_json(
+                    200,
+                    {
+                        "status": "ok",
+                        "version": SERVER_INFO["version"],
+                        "mcpProtocolVersion": LATEST_PROTOCOL_VERSION,
+                        "a2aProtocolVersion": "1.0.0",
+                        "lexiconFingerprint": codec.get_lexicon_fingerprint(),
+                        "corePrimitives": len(codec.definitions),
+                        "activeMacros": len(codec.macros),
+                    },
+                )
+                return
+            if path == "/mcp":
+                # Streamable HTTP allows GET /mcp for server-initiated SSE stream or 405 if stateless
+                session_id = self.headers.get("Mcp-Session-Id") or uuid.uuid4().hex
+                body = b": telepath-mcp-stream-ready\n\n"
+                self.send_response(200)
+                self._send_cors_headers()
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Mcp-Session-Id", session_id)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self._send_json(404, {"error": f"Unknown path: {path}"})
+
+        def do_POST(self) -> None:
+            path = self.path.split("?", 1)[0]
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            raw_bytes = self.rfile.read(length) if length > 0 else b""
+
+            try:
+                payload = json.loads(raw_bytes.decode("utf-8"))
+            except Exception as je:
+                self._send_json(
+                    400,
+                    {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {je}"}},
+                )
+                return
+
+            if path == "/mcp":
+                session_id = self.headers.get("Mcp-Session-Id") or uuid.uuid4().hex
+                accept = (self.headers.get("Accept") or "").lower()
+                wants_sse = "text/event-stream" in accept and "application/json" not in accept
+
+                if isinstance(payload, list):
+                    responses = []
+                    for item in payload:
+                        r = handle_jsonrpc_request(item)
+                        if r is not None:
+                            responses.append(r)
+                    if not responses:
+                        self.send_response(202)
+                        self._send_cors_headers()
+                        self.send_header("Mcp-Session-Id", session_id)
+                        self.send_header("Content-Length", "0")
+                        self.end_headers()
+                        return
+                    if wants_sse:
+                        self._send_sse(responses, session_id)
+                    else:
+                        self._send_json(200, responses, {"Mcp-Session-Id": session_id})
+                    return
+
+                resp = handle_jsonrpc_request(payload)
+                if resp is None:
+                    # MCP Streamable HTTP: notifications receive 202 Accepted with empty body
+                    self.send_response(202)
+                    self._send_cors_headers()
+                    self.send_header("Mcp-Session-Id", session_id)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+
+                if wants_sse:
+                    self._send_sse([resp], session_id)
+                else:
+                    self._send_json(200, resp, {"Mcp-Session-Id": session_id})
+                return
+
+            if path == "/a2a":
+                req_id = payload.get("id") if isinstance(payload, dict) else None
+                method = payload.get("method") if isinstance(payload, dict) else ""
+                if method in ("SendMessage", "message/send"):
+                    parsed = a2a.from_a2a_jsonrpc_message(payload)
+                    target_model = str(parsed.get("metadata", {}).get("receiverModel", ""))
+                    adapted = bridge.adapt_inbound(parsed["wire"], model_name=target_model)
+                    task_result = {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "result": {
+                            "id": f"task-{uuid.uuid4().hex[:8]}",
+                            "status": {"state": "completed"},
+                            "artifacts": [
+                                {
+                                    "artifactId": f"art-{uuid.uuid4().hex[:8]}",
+                                    "parts": [
+                                        {"kind": "text", "text": adapted["rendered_prompt"]},
+                                        {
+                                            "kind": "data",
+                                            "data": {
+                                                "profile": adapted["profile"],
+                                                "sacred": adapted["sacred"],
+                                                "parameters": adapted["parameters"],
+                                                "lexiconSync": adapted["lexicon_sync"],
+                                            },
+                                        },
+                                    ],
+                                }
+                            ],
+                        },
+                    }
+                    self._send_json(200, task_result)
+                    return
+                self._send_json(
+                    200,
+                    {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unsupported A2A method: {method}"}},
+                )
+                return
+
+            self._send_json(404, {"error": f"Unknown endpoint: {path}"})
+
+    return ThreadingHTTPServer((host, port), TelepathProtocolHTTPHandler)
+
+
+def run_http_server(host: str = "127.0.0.1", port: int = 8765) -> None:
+    """Run the combined MCP Streamable HTTP + LF A2A v1.0 server."""
+    srv = create_streamable_http_server(host=host, port=port)
+    actual_host, actual_port = srv.server_address[:2]
+    print(f"TOAI-elegant-lang v5.5 Protocol Server listening on http://{actual_host}:{actual_port}")
+    print(f"  - MCP Streamable HTTP : http://{actual_host}:{actual_port}/mcp")
+    print(f"  - A2A AgentCard       : http://{actual_host}:{actual_port}/.well-known/agent-card.json")
+    print(f"  - A2A JSON-RPC        : http://{actual_host}:{actual_port}/a2a")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--test":
+    if "--test" in sys.argv:
         print("MCP initialize:")
         print(json.dumps(handle_jsonrpc_request({
             "jsonrpc": "2.0",
@@ -636,5 +859,14 @@ if __name__ == "__main__":
             "method": "tools/call",
             "params": {"name": "lookup_symbols", "arguments": {"symbols": ["§S01", "§L01"]}},
         }), indent=2, ensure_ascii=False))
+    elif "--http" in sys.argv:
+        import argparse as _ap
+
+        p = _ap.ArgumentParser()
+        p.add_argument("--http", action="store_true")
+        p.add_argument("--host", default="127.0.0.1")
+        p.add_argument("--port", type=int, default=8765)
+        ns = p.parse_args()
+        run_http_server(host=ns.host, port=ns.port)
     else:
         run_stdio_server()

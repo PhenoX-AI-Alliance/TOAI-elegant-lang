@@ -1,0 +1,80 @@
+name: CI & Package Release
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-python-and-schemas:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install build & test tools
+        run: |
+          python -m pip install --upgrade pip pytest build
+          pip install -e .
+      - name: Syntax check (py_compile)
+        run: |
+          python -m py_compile src/*.py tests/*.py benchmarks/*.py
+      - name: Run full test suite & verify holdout disjointness
+        run: |
+          python -m pytest tests/ -v
+          python src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
+      - name: Build wheel & sdist
+        run: |
+          python -m build
+
+  verify-typescript-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify zero-dependency TypeScript SDK round-trip
+        run: |
+          node --experimental-strip-types -e '
+            import fs from "node:fs";
+            import assert from "node:assert";
+            import { ElegantCodec } from "./sdk/typescript/telepath.ts";
+            const core = JSON.parse(fs.readFileSync("./lexicon/core_lexicon.json", "utf8"));
+            const macros = JSON.parse(fs.readFileSync("./lexicon/macro_lexicon.json", "utf8"));
+            const codec = new ElegantCodec(core, macros);
+            const s = "@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\"007\", ack:true, err:null] -> §DATA_CAUSAL_TENSOR_MAP";
+            const w = codec.encode(s);
+            assert.strictEqual(codec.decode(w), s);
+            console.log("TS SDK verified:", w);
+          '
+
+  publish-pypi:
+    needs: [verify-python-and-schemas, verify-typescript-sdk]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build distribution artifacts
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+      - name: Publish to PyPI (when PYPI_API_TOKEN is configured)
+        if: env.TWINE_PASSWORD != ''
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          python -m pip install twine
+          twine upload dist/*

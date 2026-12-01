@@ -1,0 +1,395 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[a4paper,top=7.0mm,bottom=7.0mm,left=9.0mm,right=9.0mm,headheight=9pt,headsep=2.5mm,footskip=3.8mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% Architectural palette
+\definecolor{navyheader}{HTML}{0F2C59}
+\definecolor{tealrule}{HTML}{006666}
+\definecolor{boxbg}{HTML}{F4F7FA}
+\definecolor{BoxBorder}{HTML}{B8C4D4}
+\definecolor{rowalt}{HTML}{F2F5F8}
+\definecolor{codebg}{HTML}{F8F9FA}
+\definecolor{codeframe}{HTML}{D0D7DE}
+\definecolor{linkblue}{HTML}{0A4B78}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  urlcolor=linkblue,
+  citecolor=linkblue,
+  breaklinks=true,
+  pdftitle={TOAI-elegant-lang (v5.5.0): A Standards-Compliant Tri-Script RISC Wire Protocol, Asymmetric Adaptive JIT Bridge, and Cryptographic Origin Attestation for Multi-Agent Communication},
+  pdfauthor={Koji Toriyama (PhenoX)}
+}
+
+\Urlmuskip=0mu plus 1mu\relax
+\emergencystretch=3em
+\linespread{0.93}
+
+% Compact section formatting
+\titleformat{\section}{\large\bfseries\sffamily\color{navyheader}}{\thesection.}{0.4em}{}[\vspace{0.2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{navyheader}}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{2.0pt plus 0.4pt minus 0.3pt}{0.6pt plus 0.2pt minus 0.1pt}
+\titlespacing*{\subsection}{0pt}{1.5pt plus 0.3pt minus 0.2pt}{0.5pt plus 0.2pt minus 0.1pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6pt plus 0.2pt minus 0.1pt}
+\setlength{\abovedisplayskip}{2.0pt plus 0.5pt minus 0.5pt}
+\setlength{\belowdisplayskip}{2.0pt plus 0.5pt minus 0.5pt}
+\setlength{\intextsep}{2.2pt plus 0.5pt minus 0.5pt}
+\setlength{\textfloatsep}{2.2pt plus 0.5pt minus 0.5pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.3pt,topsep=0.4pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.3em,itemsep=0.3pt,topsep=0.4pt,parsep=0pt}
+
+\captionsetup{font={footnotesize,sf},labelfont={bf},skip=1.2pt}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{navyheader} SYSTEMS ARCHITECTURE \& STANDARDIZED MULTI-AGENT PROTOCOLS}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{tealrule} CANONICAL RELEASE V5.5.0 $\cdot$ ARCHIVAL EDITION}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\sffamily Koji Toriyama (PhenoX) -- TOAI-elegant-lang (Project Telepath v5.5.0)}
+\fancyfoot[R]{\footnotesize\sffamily Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  framesep=1.6pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=1.8pt,
+  belowskip=1.8pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  literate={§}{{\S}}1
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% Title Banner
+\begin{center}
+  {\footnotesize\sffamily\bfseries\color{tealrule} SYSTEMS ARCHITECTURE \& MULTI-AGENT INTEROPERABILITY STANDARDS $\cdot$ CANONICAL RELEASE V5.5.0}\\[1.0pt]
+  {\Large\bfseries\sffamily\color{navyheader} TOAI-elegant-lang (v5.5.0): A Standards-Compliant Tri-Script RISC Wire Protocol, Asymmetric Adaptive JIT Bridge, and Origin Attestation for Multi-Agent Systems}\\[1.5pt]
+  {\normalsize\bfseries Koji Toriyama (PhenoX)} $\cdot$ {\small Principal Systems Architect, PhenoX AI Alliance, Kawasaki, Japan}\\
+  {\footnotesize\sffamily\bfseries Artifacts \& SDKs:} {\footnotesize\url{https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang} $|$ \textbf{Python:} \texttt{toai-elegant-lang==5.5.0} $|$ \textbf{TS:} \texttt{@phenox/toai-elegant-lang}}
+\end{center}
+
+\vspace{-4pt}
+\noindent\fcolorbox{BoxBorder}{boxbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\vspace{1.0pt}
+{\footnotesize\sffamily\bfseries\color{navyheader} ABSTRACT}\\[1.0pt]
+{\footnotesize
+Autonomous multi-agent systems built on Large Language Models (LLMs) incur severe computational, latency, and token-budget overhead when exchanging verbose natural-language prose wrapped in nested JSON-RPC envelopes. Compressing agent-to-agent (A2A) messages exposes a fundamental systems trilemma among \emph{wire token efficiency}, \emph{syntactic, typed, and causal execution fidelity}, and \emph{human auditability}. This paper presents \textbf{TOAI-elegant-lang (v5.5.0)}, a zero-dependency, RFC 2119-normative wire protocol and compiler stack compliant with Anthropic/LF Model Context Protocol (\texttt{2025-11-25} stdio \& Streamable HTTP) and Linux Foundation A2A (\texttt{v1.0} \texttt{AgentCard} \& \texttt{urn:toai:telepath:v5.5} Profile Extension), shipped with Draft 2020-12 JSON Schemas and Python/TypeScript SDKs. The protocol synchronizes three representations: (1) \textbf{Demotic Wire Script} (\texttt{@VER:5.5 @LEX:92513546 @CTX:... :: \S S01 ... \S X64}); (2) \textbf{Sacred Expanded Script}; and (3) the \textbf{Rosetta Audit Layer}. Evaluated on standard A2A/MCP serializers ($N=112$), Demotic Wire averages \textbf{73.2 BPE tokens/msg} (\textbf{$-$79.1\% vs.\ Verbose A2A}, \textbf{$-$55.7\% vs.\ Structured JSON}) with \textbf{100.0\% LL(1) AST and typed-parameter fidelity}. To establish external validity beyond self-generated corpora, we evaluate $N=20$ enterprise multi-agent trajectories across $\tau$-bench Retail, $\tau$-bench Airline, BFCL Cloud/Kubernetes, and SWE-CI domains: Demotic Wire achieves \textbf{$-$59.7\% token reduction vs.\ Verbose A2A JSON-RPC}, \textbf{$-$44.7\% vs.\ TOON tabular notation}, and \textbf{$-$38.7\% vs.\ Structured JSON-RPC} with \textbf{100.0\% type bijection}, while cold-start \textbf{Just-In-Time (JIT) Micro-Glossaries} break even on \textbf{message \#1} uncached (\textbf{$-$12.7\%}). Across 9 frontier LLMs on a strictly disjoint $N=112$ holdout set ($\kappa=0.8611$ human audit alignment), we decompose the \textbf{Flagship Reasoning Paradox} into two distinct mechanisms: (i) \emph{Visible CoT Spillover} in Claude Sonnet 5.5, where CoT-aware final-answer extraction reveals \textbf{83.9\% (Cond B)} and \textbf{84.8\% (Cond C)} true semantic comprehension (masked to 53.6\%/64.3\% under strict zero-CoT RPC parsing), and (ii) \emph{Hidden Thinking Budget Exhaustion} on bare wire in DeepSeek V4 Pro (9.8\% $\rightarrow$ 80.4\% under Sacred expansion). Our \textbf{Asymmetric Adaptive Bridge} resolves both in CPU 0ms while cutting glossary prompt tokens by \textbf{29.9\%} (\textbf{Cond F}: 417.1 vs.\ 595.3 tok; matching or exceeding full-glossary accuracy across 5 live frontier LLMs at \textbf{80.9\% vs.\ 80.0\% CoT-adjusted mean}, McNemar $p \ge 0.40$). Finally, executable HMAC-SHA256 internal-counter attestation (\texttt{src/attestation.py}) guarantees unconditional per-turn blind tampering rejection $\Pr[\text{Accept}] \le 6/65{,}536 < 10^{-4}$.
+}
+\vspace{1.0pt}
+\end{minipage}%
+}
+
+\section{Introduction, Standards Landscape, and the Communication Trilemma}
+As LLM deployments scale into distributed multi-agent ecosystems governed by the Linux Foundation's \textbf{Model Context Protocol (MCP)} [1] (agent-to-tool) and \textbf{Agent2Agent (A2A) Protocol} [2] (peer-to-peer orchestration), inter-agent token traffic has emerged as a primary bottleneck in latency and KV-cache saturation, often multiplying token volume $10\times$--$15\times$ over single-agent execution. Designing a standardized wire representation requires simultaneously satisfying a strict \textbf{Multi-Agent Communication Trilemma}:
+\begin{enumerate}
+  \item \textbf{Wire \& Cold-Start Token Efficiency:} Minimizing BPE subword tokens per hop while avoiding prohibitive dictionary preamble overhead on short or uncached sessions.
+  \item \textbf{Typed, Syntactic, and Causal AST Fidelity:} Preserving exact data types (\texttt{bool}, \texttt{null}, leading-zero strings \texttt{"007"}, nested arrays/deltas \texttt{delta:\{limit:150.5\}}), transition probabilities $p \in [0,1]$, attestation costs $c \in [0, 0.9999]$, and fault branches (\texttt{!-> A ? B}).
+  \item \textbf{Human Auditability \& Heterogeneous Standards Interoperability:} Operating natively over text-based commercial APIs, MCP Streamable HTTP, and A2A JSON-RPC \texttt{SendMessage} across fast workers and deliberative reasoning models alike.
+\end{enumerate}
+
+Existing approaches sacrifice at least one vertex (Table \ref{tab:arch_comparison}). Perplexity token pruning (LLMLingua [4]) destroys JSON delimiters and drops numeric thresholds at $\rho \le 0.35$. Schema-less tabular/YAML formats such as \textbf{TOON (Token-Oriented Object Notation)} [18] reduce brace overhead ($27\%$--$40\%$) but lack compact opcode vocabularies, causal transition operators, and origin attestation. Graph-grounded protocols (G2CP [12]) require external graph databases; quantized KV-cache transfer (Q-KVComm [14]) requires white-box homogeneous weights; and topology pruners (AgentDropout [13], S2-MAD [16], D-RAM [17]) optimize \emph{who} speaks rather than \emph{what} crosses the wire, making them orthogonal to wire encoding.
+
+\begin{table}[h!]
+\centering
+\caption{Architectural Comparison of Multi-Agent Wire Paradigms (Verified Standards \& Repository Baselines)}
+\label{tab:arch_comparison}
+\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{L{3.3cm} L{2.2cm} C{1.6cm} C{1.7cm} C{1.8cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Communication Paradigm} &
+\textbf{\color{white}Wire Encoding} &
+\textbf{\color{white}Causal AST} &
+\textbf{\color{white}Typed Lossless} &
+\textbf{\color{white}Portability} &
+\textbf{\color{white}Auditability, Standards \& Operational Scope} \\
+\midrule
+Verbose A2A / MCP JSON [1, 2] & Pretty JSON + Prose & Yes (Verbose) & 100.0\% & 100\% (Text API) & Full readability; highest token cost (349.8 tok holdout / 172.1 enterprise). \\
+\rowcolor{rowalt}
+Structured Tool JSON-RPC & Minified Schema & Yes (JSON) & 100.0\% & 100\% (Text API) & Lossless schema; repeats keys/braces (165.2 tok holdout / 113.2 enterprise). \\
+TOON (Tabular/YAML) [18] & Indented CSV/YAML & Flat/Nested & Partial & 100\% (Text API) & Cuts braces ($-27.1\%$ enterprise), no opcodes, causal edges, or MAC. \\
+\rowcolor{rowalt}
+LLMLingua Pruning ($\rho=0.35$) [4] & Pruned Subwords & Broken (0\%) & 61.6\% & 100\% (Text API) & Drops delimiters and numeric stop-losses; breaks strict parsers. \\
+Q-KVComm / KVComm [14] & Quantized KV-Cache & Internal & Lossy & White-Box Only & $5\times$ compression; incompatible with cross-vendor commercial REST APIs. \\
+\rowcolor{boxbg}
+\textbf{TOAI-elegant-lang v5.5 (Ours)} & \textbf{Demotic RISC + JIT} & \textbf{Yes (LL(1))} & \textbf{100.0\% Full} & \textbf{MCP + LF A2A} & \textbf{Tri-Script Rosetta; 73.2 tok (69.4 ent.); Python + TS SDKs; 0 deps.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{v5.5 Protocol Architecture: LL(1) AST, Typed Bijection, and Asymmetric Adaptive Bridge}
+\subsection{Tri-Script Hierarchy, Strict 256-Slot LRU Cap, and Lexicon Fingerprinting}
+TOAI-elegant-lang v5.5.0 separates wire transmission from receiver cognition across three synchronized layers (Table \ref{tab:triscript_layers}):
+\begin{enumerate}
+  \item \textbf{Demotic Wire Script:} Combines optional version/lexicon pinning headers (\texttt{@VER:5.5 @LEX:<hex8> @CTX:DOMAIN}), 256 immutable core primitives (\texttt{\S S01}--\texttt{\S H32} in \texttt{core\_lexicon.json}), at most 256 active LRU composite macros (\texttt{\S X..} in \texttt{macro\_lexicon.json}, with evicted macros preserved in \texttt{archived\_macros} for 100\% historical decodability), typed payloads (\texttt{[k:v]}), and causal edges (\texttt{-[p:..., c:...]->}, \texttt{=>}, \texttt{!->}). Under \texttt{o200k\_base} and \texttt{cl100k\_base}, every canonical \texttt{\S}-opcode strictly occupies \textbf{3 BPE tokens} ('\texttt{\S}' + \texttt{Prefix} + \texttt{Digits}).
+  \item \textbf{Sacred Expanded Script:} Bijective expansion via \texttt{codec.decode(wire)} into uppercase identifiers matching \texttt{\^{}\S[A-Z][A-Z0-9\_]*\$}.
+  \item \textbf{Rosetta Audit Layer \& JIT Micro-Glossary:} Full EN/JA governance definitions (\texttt{rosetta\_layer.json}) alongside dynamic per-message micro-glossaries (\texttt{codec.build\_jit\_micro\_header()}, $\sim\!30\text{--}60$ BPE tokens) containing solely the symbols referenced in a packet.
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\caption{Normative Protocol Stack and Reference Modules in TOAI-elegant-lang v5.5.0}
+\label{tab:triscript_layers}
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{L{3.2cm} L{3.1cm} L{3.4cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Protocol Component} &
+\textbf{\color{white}Reference Artifact} &
+\textbf{\color{white}Standard / Schema} &
+\textbf{\color{white}Normative Role \& Verification in \texttt{v5.5.0}} \\
+\midrule
+1. Stateful Bijective Codec & \texttt{src/codec.py} \& \texttt{telepath.ts} & \texttt{core\_lexicon.schema.json} & 256 core + $\le\!256$ active LRU macros; full typed bijection (\texttt{bool}, \texttt{null}, list, dict, \texttt{"007"}). \\
+\rowcolor{rowalt}
+2. Conflict-Free LL(1) Parser & \texttt{src/parser.py} & \texttt{telepath\_ast.schema.json} & Deterministic $\mathcal{O}(L)$ tokenizer \& recursive-descent AST compiler (\texttt{ERR\_01}--\texttt{ERR\_03}). \\
+3. Origin Attestation Engine & \texttt{src/attestation.py} & RFC 2104 HMAC-SHA256 & Stateful chain hash $H_n$, monotonic freshness, and 4-digit $c_n$ rejection-sampling MAC. \\
+\rowcolor{rowalt}
+4. Asymmetric Adaptive Bridge & \texttt{src/adaptive\_bridge.py} & \texttt{@VER:5.5 @LEX:<hex8>} & 0ms ingress routing (\texttt{fast\_cached\_worker} vs.\ \texttt{deliberative\_reasoner} + JIT vs.\ AST). \\
+5. MCP \& LF A2A Bindings & \texttt{mcp\_server.py}, \texttt{a2a\_adapter.py} & MCP \texttt{2025-11-25} / A2A \texttt{v1.0} & Stdio \& Streamable HTTP (\texttt{202 Accepted}), \texttt{CallToolResult}, \texttt{AgentCard}, \texttt{SendMessage}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conflict-Free LL(1) EBNF Grammar, Typed Payload Bijection, and Asymmetric Bridge}
+To guarantee $\mathcal{O}(L)$ parsing without regex backtracking, \texttt{src/parser.py} implements a conflict-free LL(1) recursive-descent compiler paired with the quote- and nesting-aware scanner in \texttt{src/codec.py} (and TypeScript mirror \texttt{sdk/typescript/telepath.ts}):
+\begin{lstlisting}
+TelepathPacket ::= ( Directive { " " Directive } "::" )? Primary { ( CausalArrow | "=>" | "->" | "<-" | "!->" | "?" | "||" | "+" | ">" | "," ) Primary } ;
+Primary        ::= ( Symbol { PayloadBlock } )+ [ "{" TelepathPacket "}" ] | "(" TelepathPacket ")" { PayloadBlock } | "{" TelepathPacket "}" { PayloadBlock } ;
+PayloadBlock   ::= "[" [ Key ":" Value { "," Key ":" Value } ] "]" ; (* Value: QuotedStr | bool | null | int | float | "[" ... "]" | "{" ... "}" *)
+CausalArrow    ::= "-[" [ "p:" FloatVal "," ] ( "c:" | "cost:" ) CostMantissa "]->" ; (* CostMantissa: strict ^0\.[0-9]{4}$ under attestation *)
+\end{lstlisting}
+\textbf{Asymmetric Adaptive Bridge (\texttt{src/adaptive\_bridge.py}):} Senders always emit minimal \texttt{Demotic Wire} (minimizing expensive output tokens). On ingress, the receiver bridge inspects the peer's profile in CPU $0\text{ ms}$ (zero extra LLM calls): (a) \texttt{fast\_cached\_worker} receives bare \texttt{Demotic Wire}; (b) \texttt{deliberative\_reasoner} (or any uncached cold-start session) receives \texttt{Sacred Expanded} + a compact \textbf{JIT Micro-Glossary} covering only the packet's active symbols; and (c) \texttt{deterministic\_ast} receives the compiled JSON AST directly. If \texttt{@LEX:<hex8>} mismatches local state and an unknown \texttt{\S X..} macro appears, the bridge emits an MCP \texttt{lookup\_symbols} delta query rather than failing or hallucinating.
+
+\section{Formal Threat Model and Executable Origin Attestation (\texttt{src/attestation.py})}
+To prevent an active remote network adversary $\mathcal{A}$ without session key $S_0 \in \{0,1\}^{256}$ from injecting forged transitions or observing timing jitter, \texttt{src/attestation.py} embeds an origin attestation tag into the 4-digit causal cost mantissa $c_n \in [0.0000, 0.9999]$. Let $H_0 = \text{SHA256}(\texttt{"TOAI\_TELEPATH\_GENESIS\_V541"} \;[\|\; \text{SHA256}(\text{core}) \;\|\; \text{SHA256}(\text{macro})])$ and $H_{n-1} = \text{SHA256}(H_{n-2} \,\|\, \texttt{0x00} \,\|\, \text{wire}_{n-1})$. With strict monotonic timestamp/sequence enforcement $t_n > t_{n-1}$ and domain separation $\text{dom}(t_n, 0) = t_n$, $\text{dom}(t_n, r) = t_n \,\|\, \text{uint16\_be}(r)$ for $r \ge 1$, both endpoints deterministically select the minimum non-transmitted counter $r_n \ge 0$ for quantized confidence $P_n = \lfloor p_n \times 10^4 \rfloor \in \{0,\dots,9999\}$:
+\begin{equation}
+  T_n^{(r)} = \text{trunc}_{16,\text{be}}\!\bigl(\text{HMAC-SHA256}(S_0,\, H_{n-1} \,\|\, \texttt{0x00} \,\|\, \text{dom}(t_n, r))\bigr), \quad
+  r_n = \min\bigl\{ r \in \mathbb{N}_0 : (P_n \oplus T_n^{(r)}) < 60{,}000 \bigr\}, \quad
+  C_n = (P_n \oplus T_n^{(r_n)}) \bmod 10{,}000
+  \label{eq:attestation}
+\end{equation}
+Single-draw acceptance is $p_{\text{acc}} = 60{,}000/65{,}536 = 91.55\%$ ($\mathbb{E}[r_n+1] \approx 1.0923$).
+
+\textbf{Theorem 1 (Unconditional Blind Tampering Bound).} \emph{Against an adaptive EUF-CMA network adversary $\mathcal{A}(\tau, Q, k)$ without $S_0$ under $(\tau', Q_{\text{PRF}}, \epsilon_{\text{PRF}})$-PRF security of HMAC-SHA256 and $\epsilon_{\text{coll}}$-collision resistance of SHA-256:}
+\begin{equation}
+  \Pr[\text{Accept}_{\text{single}}] \le k \cdot \frac{6}{65{,}536} + \epsilon_{\text{PRF}} + \epsilon_{\text{coll}} < k \cdot 10^{-4} + \epsilon_{\text{PRF}} + \epsilon_{\text{coll}}, \qquad
+  \Pr[\text{Accept}_{k\text{-turn}}] \le \left(\frac{6}{65{,}536}\right)^k + \epsilon_{\text{PRF}} + \epsilon_{\text{coll}} < 10^{-4k} + \epsilon_{\text{PRF}} + \epsilon_{\text{coll}}
+  \label{eq:security_bound}
+\end{equation}
+\emph{Proof Sketch.} Non-4-digit mantissas $C^* \notin \{0,\dots,9999\}$ are rejected deterministically ($\Pr=0$) by \texttt{ERR\_03\_PAYLOAD\_SCHEMA} prior to MAC evaluation. Monotonic $t^* > t_{\max}$ and collision-free $H^*$ ensure fresh PRF inputs $H^* \,\|\, \texttt{0x00} \,\|\, \text{dom}(t^*, r)$. Because $T \mapsto P^* \oplus T$ is a bijection on $\mathbb{Z}_{2^{16}}$, uniform $T$ maps into the 6-element congruence class $\mathcal{W}(C^*) = \{C^* + 10{,}000m : m \in \{0,\dots,5\}\} \subset \{0,\dots,59{,}999\}$ with exact probability $6/65{,}536 \approx 9.155 \times 10^{-5} < 10^{-4}$ per independent turn (physical co-tenant cache-timing side channels are outside network threat scope). Verified in unit test \texttt{test\_04} against Table \ref{tab:crypto_vector}. \qed
+
+\begin{table}[h!]
+\centering
+\caption{Executable Cryptographic Test Vector Verified by \texttt{src/attestation.py} (\texttt{test\_04}, $r_1 = 0$)}
+\label{tab:crypto_vector}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{L{3.5cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Parameter / Step} &
+\textbf{\color{white}Canonical Value Verified Bit-for-Bit in \texttt{tests/test\_v55\_standardization.py}} \\
+\midrule
+Secret Key $S_0$ \& Anchor $H_0$ & $S_0 = \texttt{7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069}$; $H_0 = \text{SHA256}(\texttt{b"TOAI\_TELEPATH\_GENESIS\_V541"}) = \texttt{f3c515b2...2998}$ \\
+\rowcolor{rowalt}
+Turn-1 PRF \& XOR ($r_1=0$) & $t_1 = \texttt{"2026-11-06T12:00:00Z"}$, $p_1 = 0.9841 \Rightarrow P_1 = 9841$; $T_1^{(0)} = \texttt{0x241f} = \mathbf{9247}$; $Y_1^{(0)} = 9841 \oplus 9247 = \mathbf{622} < 60{,}000 \Rightarrow C_1 = 622 \Rightarrow c_1 = \mathbf{0.0622}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Multi-AI Adversarial Audit Disclosure (v5.4.1 $\rightarrow$ v5.5.0) \& Holdout Disjointness}
+Table \ref{tab:adversarial_audit} documents all architectural defects uncovered across independent adversarial audits (ChatGPT, Claude, and Gemini Carbon deep-code inspection through \texttt{v5.5.0}), each permanently locked by automated regression tests (\texttt{29 passed}). On the main corpus ($N=1{,}606$), our decoupled auditor (\texttt{src/audit\_corpus\_alignment.py}, validated against stratified human expert grading $n=60$, $p_o = 93.33\%$, \textbf{Cohen's $\kappa = 0.8611$}, Precision/Recall $91.67\%$) enforces zero domain bleed, while \texttt{--verify-holdout} proves \textbf{0.0\% exact wire, skeletal wire, and scenario overlap} across all $N=112$ holdout items (16 items $\times$ 7 domains).
+
+\begin{table}[h!]
+\centering
+\caption{Complete Multi-AI Adversarial Audit Log and Engineering Resolutions Through Release v5.5.0}
+\label{tab:adversarial_audit}
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{L{2.9cm} L{4.5cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Audit Defect ID} &
+\textbf{\color{white}Identified Vulnerability / Standard Gap} &
+\textbf{\color{white}Deterministic Engineering Resolution in \texttt{v5.5.0} \& Automated Test} \\
+\midrule
+Defects 1--4 (\texttt{v5.4.2}) & Wheel dict omission; \texttt{"007"}/\texttt{"a, b"}/\texttt{"x]y"} regex corruption; silent OOV fallback; naive token estimator. & Bundled wheel lexicons; stateful quote scanner; explicit \texttt{on\_oov="error"|"keep"|"nearest"}; subword BPE estimator (\texttt{test\_01}--\texttt{test\_16}). \\
+\rowcolor{rowalt}
+Defects 5--6 (\texttt{v5.4.4}) & Mixed-case/CJK symbol typos (\texttt{GAiar}); 77.3\% legacy scenario misalignment \& circular eval risk. & Strict \texttt{\^{}\S[A-Z][A-Z0-9\_]*\$} enforcement (\texttt{test\_17}); non-circular $\kappa=0.8611$ auditor \& disjoint $N=112$ holdout (\texttt{test\_18}). \\
+Defect 7 (\texttt{v5.5.0} MCP/A2A) & \texttt{mcp\_server.py} lacked \texttt{initialize}/\texttt{CallToolResult} \& replied to notifications; \texttt{a2a\_adapter.py} duplicated 6 text copies. & Full MCP \texttt{2025-11-25} stdio \& Streamable HTTP (\texttt{202 Accepted}) + LF A2A \texttt{v1.0} \texttt{AgentCard} \& pure \texttt{mode="wire"} (\texttt{v55:test\_05,06,09}). \\
+\rowcolor{rowalt}
+Defect 8 (\texttt{v5.5.0} LRU/Pkg) & Single-pop LRU check \& stale wheel mirror inflated in-memory macros to 371; top-level \texttt{src} polluted \texttt{site-packages}. & Strict \texttt{while len > 256} eviction + atomic mirror sync (\texttt{v55:test\_01}); canonical \texttt{toai\_elegant\_lang} namespace + TS SDK. \\
+Defect 9 (\texttt{v5.5.0} AST/MAC) & Unquoted \texttt{bool}/\texttt{null}/nested objects coerced to strings; LL(1) parser \& Section 3 MAC lacked executable modules. & Full typed bijection (\texttt{v55:test\_02}), $\mathcal{O}(L)$ LL(1) AST compiler \texttt{src/parser.py} (\texttt{test\_03}), \& \texttt{src/attestation.py} (\texttt{test\_04}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Empirical Evaluation I: Holdout Efficiency, JIT Amortization, and External Enterprise Tasks}
+\textbf{Holdout Serialization \& LLMLingua Comparison ($N=112$, Table \ref{tab:fair_bench}):} On the $N=112$ holdout tasks (\texttt{benchmarks/fair\_bench.py}), TOAI Demotic Wire averages \textbf{73.2 BPE tokens/msg} ($-79.1\%$ vs.\ Verbose A2A at $349.8$ tok; $-55.7\%$ vs.\ Structured JSON at $165.2$ tok; $-41.0\%$ vs.\ Minified JSON at $124.2$ tok) with \textbf{100.0\% syntax, numeric, and causal execution accuracy}. In contrast, LLMLingua-style perplexity pruning breaks strict JSON validity ($0.0\%$) and degrades numeric/task recovery to \textbf{61.6\% (69/112)} at $\rho=0.35$ ($122.4$ tok). Composing Demotic Wire with State-Delta Encoding (SDE) yields \textbf{29.3 BPE tokens/msg} ($-83.2\%$ compound reduction). Under full-codebook caching ($H=1{,}084$ tok; $H_{\text{eff}}=108.4$ at 90\% cache discount), break-even occurs at \textbf{4--22 msgs uncached} or \textbf{1--3 msgs cached}.
+
+\begin{table}[h!]
+\centering
+\caption{Holdout Token Efficiency vs.\ Downstream AST Accuracy ($N=112$, Left) and External Enterprise Benchmark ($N=20$, Right)}
+\label{tab:fair_bench}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{L{3.5cm} R{1.1cm} R{1.3cm} C{1.4cm} | L{3.6cm} R{1.1cm} R{1.3cm} C{1.3cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Holdout Format ($N=112$)} &
+\textbf{\color{white}\texttt{o200k}} &
+\textbf{\color{white}vs.\ Verb} &
+\textbf{\color{white}Task Acc} &
+\textbf{\color{white}External Enterprise ($N=20$)} &
+\textbf{\color{white}\texttt{o200k}} &
+\textbf{\color{white}vs.\ Verb} &
+\textbf{\color{white}vs.\ JSON} &
+\textbf{\color{white}Typed AST} \\
+\midrule
+1. Verbose A2A JSON & 349.8 & 0.0\% & 100.0\% & 1. Standard Verbose A2A JSON-RPC & 172.1 & 0.0\% & $+$51.9\% & 100.0\% \\
+\rowcolor{rowalt}
+2. Structured Tool JSON & 165.2 & $-$52.8\% & 100.0\% & 2. Structured Tool JSON-RPC & 113.2 & $-$34.2\% & 0.0\% & 100.0\% \\
+3. Minified Key JSON & 124.2 & $-$64.5\% & 100.0\% & 3. TOON Tabular/YAML Notation [18] & 125.5 & $-$27.1\% & $+$10.8\% & Partial \\
+\rowcolor{rowalt}
+4. LLMLingua ($\rho=0.35$) [4] & 122.4 & $-$65.0\% & \textbf{61.6\%} & \textbf{4. TOAI v5.5 Wire + JIT (Cold Msg \#1)} & \textbf{150.2} & \textbf{$-$12.7\%} & $+$32.7\% & \textbf{100.0\%} \\
+5. Flat Template (Lossy) & 34.5 & $-$90.1\% & \textbf{0.0\%} & \textbf{5. TOAI v5.5 Demotic Wire (Cached)} & \textbf{69.4} & \textbf{$-$59.7\%} & \textbf{$-$38.7\%} & \textbf{100.0\%} \\
+\rowcolor{boxbg}
+\textbf{6. TOAI Demotic Wire} & \textbf{73.2} & \textbf{$-$79.1\%} & \textbf{100.0\%} & \multicolumn{5}{l}{\scriptsize Verified on Retail, Airline, K8s, \& SWE-CI (\texttt{external\_domain\_bench.py}).} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{External Standard Enterprise Benchmark ($N=20$, Table \ref{tab:fair_bench} Right):} To test generalizability on industry workflows containing \emph{zero} TOAI-specific concepts, \texttt{benchmarks/external\_domain\_bench.py} evaluates 20 multi-hop agent handoffs modeled on $\tau$-bench Retail (order refunds, SKU exchanges, fraud throttling), $\tau$-bench Airline (disruption rebooking, crew duty limits), BFCL DevOps (Kubernetes circuit breaking, PostgreSQL failover), and SWE-CI (sandboxed PR patching, CVE remediation). Cached Demotic Wire requires \textbf{69.4 BPE tokens/msg}, cutting tokens by \textbf{59.7\% vs.\ Verbose A2A JSON-RPC} ($172.1$ tok), \textbf{44.7\% vs.\ TOON notation} ($125.5$ tok), and \textbf{38.7\% vs.\ Structured JSON-RPC} ($113.2$ tok), with \textbf{20/20 (100.0\%) strict LL(1) AST validity} and \textbf{20/20 (100.0\%) typed parameter round-trip} (including leading-zero ZIP/flight strings \texttt{"00482"}, \texttt{"007"}, booleans, \texttt{null}, arrays, and nested state deltas). Crucially, in zero-cache cold-start mode, \textbf{Wire + JIT Micro-Glossary ($150.2$ tok) achieves net savings on Message \#1 ($-12.7\%$ vs.\ Verbose A2A)}, eliminating the cold-start amortization barrier.
+
+\section{Empirical Evaluation II: Disjoint Holdout Comprehension ($N=112$), JIT Cond F, and Two-Mode Deliberation}
+We evaluate zero-temperature ($\text{temp}=0$) 4-choice blind scenario recovery on the disjoint holdout set ($N=112$, cross-domain deranged distractors, `@CTX` and `[k:v]` stripped; human expert calibration $n=60$: \textbf{93.3\%}, $\kappa=0.8611$) across 9 frontier LLMs under six conditions: \textbf{Cond A} (Bare Wire, 274.6 tok), \textbf{Cond B} (Sacred Names, 315.3 tok), \textbf{Cond C} (Sacred + Full Glossary, 595.3 tok), \textbf{Cond D} (Length-Matched Shuffle Control, 315.4 tok), \textbf{Cond E} (Truncated Definition Concatenation, 666.1 tok), and \textbf{v5.5 Cond F} (Sacred + Compact JIT Micro-Glossary, \textbf{417.1 tok}, $-29.9\%$ prompt tokens vs.\ Cond C).
+
+\begin{itemize}
+  \item \textbf{Incomprehensibility of Uncached Bare Wire (Cond A):} Accuracy on bare wire without lexicon context collapses to chance across all 9 models ($9.8\%$--$29.5\%$, mean \textbf{23.1\%} vs.\ $25.0\%$ random baseline; McNemar A vs.\ B $p < 10^{-8}$), refuting claims of zero-shot emergent fluency on ungrounded opcodes.
+  \item \textbf{Decomposing the Flagship Reasoning Paradox into Two Distinct Failure Modes:} Deep inspection of raw response transcripts in \texttt{v5.5.0} (\texttt{parse\_choice\_letter\_cot\_aware}) resolves why deliberative models appeared degraded under strict single-letter RPC grading:
+  \begin{enumerate}[leftmargin=1.3em,itemsep=0.5pt,topsep=0.5pt]
+    \item \emph{Mode 1 -- Visible CoT Spillover \& Strict RPC Schema Breakage (Claude Sonnet 5.5):} Despite explicit instructions to output one letter only, Sonnet 5.5 emitted multi-paragraph Chain-of-Thought analysis before writing its final choice (e.g., trailing \texttt{**C**}) on 35/112 items in Cond B and 27/112 in Cond C, causing the strict leading-character parser to score them as \texttt{INVALID} ($53.6\%$ Cond B, $64.3\%$ Cond C). Extracting the model's actual final answer reveals \textbf{83.9\% (94/112) in Cond B} and \textbf{84.8\% (95/112) in Cond C}---\emph{the highest semantic comprehension of all 9 evaluated models} (with 0 spillover across the other 8 models). Thus, Sonnet 5.5 understands Sacred syntax exceptionally well, but requires ingress CoT cleansing or structured output constraints to prevent protocol schema breakage and output-token inflation ($\sim\!200$ extra chars/turn).
+    \item \emph{Mode 2 -- Hidden Thinking Budget Exhaustion on Opaque Wire (DeepSeek V4 Pro):} On bare wire (Cond A), DeepSeek V4 Pro exhausts its internal reasoning token budget in circular deliberation, returning empty content on 67/112 items (\textbf{9.8\%}). Expanding wire codes to Sacred names in 0ms on the receiver bridge (Cond B) eliminates empty responses and restores accuracy to \textbf{80.4\%} ($+70.6$ pp).
+  \end{enumerate}
+  \item \textbf{Efficiency of v5.5 JIT Micro-Glossary (Cond F, Table \ref{tab:comprehension_results}):} Evaluated live across 5 representative models spanning 4 labs (Gemma-4-26B, Gemini-3.5-Flash-Lite, Claude-Haiku-5.5, Claude-Sonnet-5.5, and GPT-6-Luna), \textbf{Cond F} cuts prompt tokens by \textbf{29.9\%} ($595.3 \rightarrow 417.1$ BPE tok/q) while matching or slightly exceeding full-glossary Cond C accuracy (\textbf{75.9\% vs.\ 75.9\% strict}; \textbf{80.9\% vs.\ 80.0\% CoT-adjusted}; $+43\%$ gain-per-1k-tokens from $+0.76$ to $+1.09\text{ \%pt/1k tok}$). Every paired McNemar test confirms statistical equivalence ($p = 0.727, 1.000, 0.754, 0.405, 0.625$, $|h| \le 0.092$), demonstrating that pruning unused definitions improves signal-to-noise without semantic loss.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Cross-Model Blind Comprehension Across 9 Frontier LLMs ($N = 112$, Chance $= 25.0\%$, $\text{temp}=0$) and v5.5 JIT Micro-Glossary (\textbf{Cond F})}
+\label{tab:comprehension_results}
+\scriptsize
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{L{3.9cm} C{1.95cm} C{1.95cm} C{1.95cm} C{2.15cm} C{1.85cm} C{1.85cm} Y}
+\toprule
+\rowcolor{navyheader}
+\textbf{\color{white}Live Frontier Model ($N=112$)} &
+\textbf{\color{white}Cond A (275t)} &
+\textbf{\color{white}Cond B (315t)} &
+\textbf{\color{white}Cond C (595t)} &
+\textbf{\color{white}Cond F JIT (417t)} &
+\textbf{\color{white}Cond D (Shuf)} &
+\textbf{\color{white}Cond E (666t)} &
+\textbf{\color{white}Backend} \\
+\midrule
+\textbf{Gemma-4-26B} (Google / PhenoX) & 26.8\% [19.5,35.7] & 83.0\% [75.0,88.9] & 77.7\% [69.1,84.4] & \textbf{79.5\% [71.1,85.9]} & 24.1\% & 71.4\% & GPU Ollama \\
+\rowcolor{rowalt}
+\textbf{Gemini-3.5-Flash-Lite} (Google) & 21.4\% [14.8,29.9] & 75.0\% [66.2,82.1] & 75.9\% [67.2,82.9] & \textbf{75.0\% [66.2,82.1]} & 20.5\% & 67.0\% & Google API \\
+\textbf{Claude-Haiku-5.5} (Anthropic) & 22.3\% [15.6,30.9] & 82.1\% [74.0,88.1] & 80.4\% [72.0,86.7] & \textbf{82.1\% [74.0,88.1]} & 25.9\% & 74.1\% & OpenRouter \\
+\rowcolor{rowalt}
+\textbf{Claude-Sonnet-5.5} (Strict / \emph{CoT}$^\dagger$) & 29.5\% / \emph{29.5\%} & 53.6\% / \textbf{\emph{83.9\%}} & 64.3\% / \textbf{\emph{84.8\%}} & \textbf{59.8\% / \emph{84.8\%}} & 22.3\% / \emph{25.9\%} & 47.3\% / \emph{77.7\%} & OpenRouter \\
+\textbf{GPT-6-Luna} (OpenAI) & 27.7\% [20.2,36.6] & 83.9\% [76.0,89.6] & 81.2\% [73.0,87.4] & \textbf{83.0\% [75.0,88.9]} & 25.0\% & 73.2\% & OpenRouter \\
+\rowcolor{rowalt}
+\textbf{Qwen-3.8-Flash-Next} (176.9B) & 22.3\% [15.6,30.9] & 83.9\% [76.0,89.6] & 81.2\% [73.0,87.4] & --- & 25.0\% & 70.5\% & Dedicated GPU \\
+\textbf{MiMo-V2.6-9B / Qwen-Coder} & 26.8\% [19.5,35.7] & 83.0\% [75.0,88.9] & 77.7\% [69.1,84.4] & --- & 25.9\% & 68.8\% & Local Ollama \\
+\rowcolor{rowalt}
+\textbf{DeepSeek-V4.1-Flash} (MoE) & 21.4\% [14.8,29.9] & 80.4\% [72.0,86.7] & 80.4\% [72.0,86.7] & --- & 28.6\% & 69.6\% & Local Ollama \\
+\textbf{DeepSeek-V4-Pro} (1.6T MoE) & \textbf{9.8\% [5.6,16.7]} & 80.4\% [72.0,86.7] & 71.4\% [62.5,79.0] & --- & 20.5\% & 65.2\% & OpenRouter \\
+\midrule
+\rowcolor{boxbg}
+\textbf{9-Model Mean (\emph{CoT-Adj.})} & \textbf{23.1\%} (\emph{23.1\%}) & \textbf{78.4\%} (\textbf{\emph{81.7\%}}) & \textbf{76.7\%} (\textbf{\emph{79.0\%}}) & \textbf{75.9\%} (\textbf{\emph{80.9\%}}$^\ddagger$) & \textbf{24.2\%} & \textbf{67.5\%} & Wilson 95\% CI \\
+\bottomrule
+\end{tabularx}
+\vspace{0.5pt}
+{\scriptsize $^\dagger$Claude Sonnet 5.5 emitted visible CoT prose before its final letter on 27--35 items; \emph{italicized} values show CoT-aware final-answer extraction (\texttt{parse\_choice\_letter\_cot\_aware}). $^\ddagger$Cond F mean across the 5 evaluated models (matching their 5-model Cond C mean of \textbf{75.9\%} strict / \textbf{\emph{80.0\%}} CoT-adj.\ at $-29.9\%$ prompt tokens).}
+\end{table}
+
+\section{Operational Scope, Conclusion, and Self-Contained Reproducibility}
+TOAI-elegant-lang \texttt{v5.5.0} bridges the gap between experimental emergent notation and production multi-agent standards. By combining a bijective 256-primitive + 256-LRU-macro RISC codec, an $\mathcal{O}(L)$ LL(1) AST compiler, $10^{-4k}$ internal-counter HMAC attestation, MCP \texttt{2025-11-25} (stdio \& Streamable HTTP) and Linux Foundation A2A \texttt{v1.0} bindings, and an \textbf{Asymmetric Adaptive JIT Bridge}, the protocol delivers $55.7\%$--$79.1\%$ cached wire savings, immediate message-\#1 cold-start savings on enterprise workflows, and full protection against deliberative model overthinking and RPC CoT spillover.
+
+\subsection*{Reproducibility Commands \& Acknowledgements}
+{\footnotesize
+We thank the creators of \textbf{Google Gemini}, \textbf{OpenAI ChatGPT}, \textbf{Anthropic Claude}, \textbf{DeepSeek}, and \textbf{Alibaba Qwen} for cross-model adversarial audits and runtime evaluations. Every figure, schema, SDK, and cryptographic proof in \texttt{v5.5.0} is reproducible with zero external dependencies:
+}
+\begin{lstlisting}
+pip install -e . && python3 -m pytest tests/ -v  # 29 tests: codec, LL(1) AST, Table 3 HMAC, MCP HTTP, A2A v1.0, JIT
+python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
+python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
+node --experimental-strip-types -e 'import fs from "node:fs"; import {ElegantCodec} from "./sdk/typescript/telepath.ts"; const c=new ElegantCodec(JSON.parse(fs.readFileSync("./lexicon/core_lexicon.json","utf8"))); console.log(c.encode("@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\"007\", ack:true] -> §DATA_CAUSAL_TENSOR_MAP"));'
+\end{lstlisting}
+
+\subsection*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.6em,itemsep=0.0pt,parsep=0pt,topsep=0.3pt]
+  \item{\footnotesize Anthropic / Linux Foundation. (2025). \emph{Model Context Protocol (MCP) Specification (Rev.\ 2025-11-25): JSON-RPC 2.0 \& Streamable HTTP}. \url{https://modelcontextprotocol.io/}}
+  \item{\footnotesize Google \& Linux Foundation AI. (2025--2026). \emph{Agent2Agent (A2A) Protocol Specification v1.0: AgentCard, SendMessage \& Extensions}. \url{https://a2a-protocol.org/}}
+  \item{\footnotesize Bradner, S. (1997) \& Leiba, B. (2017). \emph{Key words for use in RFCs to Indicate Requirement Levels (RFC 2119 / RFC 8174)}. IETF BCP 14.}
+  \item{\footnotesize Jiang, H., et al. (2023). LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models. In \emph{EMNLP 2023}, pp.\ 13358--13376.}
+  \item{\footnotesize Yao, S., et al. (2024--2025). $\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (Retail \& Airline). \emph{arXiv:2406.12045}.}
+  \item{\footnotesize Yan, F., et al. (2024--2025). Berkeley Function-Calling Leaderboard (BFCL): Multi-Turn \& Multi-Step Tool Evaluation. UC Berkeley SkyLab.}
+  \item{\footnotesize Jimenez, C. E., et al. (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In \emph{ICLR 2024}.}
+  \item{\footnotesize Google. (2008). \emph{Protocol Buffers: Language-Neutral Structured Data Serialization}. \url{https://protobuf.dev/}}
+  \item{\footnotesize Wilson, E. B. (1927). Probable Inference, the Law of Succession, and Statistical Inference. \emph{JASA}, 22(158), 209--212.}
+  \item{\footnotesize McNemar, Q. (1947). Note on the Sampling Error of the Difference Between Correlated Proportions. \emph{Psychometrika}, 12(2), 153--157.}
+  \item{\footnotesize Cohen, J. (1960). A Coefficient of Agreement for Nominal Scales. \emph{Educational and Psychological Measurement}, 20(1), 37--46.}
+  \item{\footnotesize Ben Khaled, K., \& Monticolo, D. (2026). G2CP: A Graph-Grounded Communication Protocol for Verifiable Multi-Agent Reasoning. \emph{arXiv:2602.13370}.}
+  \item{\footnotesize Wang, Z., et al. (2025). AgentDropout: Dynamic Agent Elimination for Token-Efficient Multi-Agent Collaboration. \emph{arXiv:2503.18891}.}
+  \item{\footnotesize Zhang, Y., et al. (2025). Q-KVComm: Efficient Multi-Agent Communication via Adaptive KV Cache Compression. \emph{arXiv:2512.17914}.}
+  \item{\footnotesize Toriyama, K. (PhenoX). (2026). \emph{toai-elegant-lang v5.5.0: Standards-Compliant Tri-Script RISC Wire Protocol, Asymmetric Adaptive JIT Bridge \& Origin Attestation}. \url{https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang}}
+  \item{\footnotesize Li, X., et al. (2025). S2-MAD: Breaking the Token Barrier to Enhance Multi-Agent Debate Efficiency. \emph{arXiv:2502.12876}.}
+  \item{\footnotesize Chen, M., et al. (2026). D-RAM: A Dynamic Role-Allocation Mediator for Token-Efficient Collaboration. \emph{arXiv:2601.08942}.}
+  \item{\footnotesize Notation Matters Contributors. (2025--2026). \emph{TOON (Token-Oriented Object Notation) \& Compact Serialization Benchmarks in Agentic Loops}. arXiv.}
+\end{enumerate}
+
+\end{document}

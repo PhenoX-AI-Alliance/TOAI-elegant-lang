@@ -1,0 +1,54 @@
+{
+  "n_tasks": 20,
+  "domains": [
+    "RETAIL",
+    "AIRLINE",
+    "DEVOPS_K8S",
+    "SWE_CI"
+  ],
+  "ast_valid_pct": 100.0,
+  "lossless_roundtrip_pct": 100.0,
+  "typed_fidelity_pct": 100.0,
+  "summary": [
+    {
+      "key": "verbose_jsonrpc",
+      "label": "1. Standard Verbose A2A JSON-RPC",
+      "avg_chars": 532.3,
+      "avg_o200k_tokens": 172.1,
+      "reduction_vs_verbose_pct": 0.0,
+      "reduction_vs_structured_pct": -51.9
+    },
+    {
+      "key": "structured_jsonrpc",
+      "label": "2. Structured Tool JSON-RPC",
+      "avg_chars": 347.9,
+      "avg_o200k_tokens": 113.2,
+      "reduction_vs_verbose_pct": 34.2,
+      "reduction_vs_structured_pct": 0.0
+    },
+    {
+      "key": "toon_notation",
+      "label": "3. TOON-Style Tabular/YAML",
+      "avg_chars": 296.6,
+      "avg_o200k_tokens": 125.5,
+      "reduction_vs_verbose_pct": 27.1,
+      "reduction_vs_structured_pct": -10.8
+    },
+    {
+      "key": "toai_wire_jit",
+      "label": "4. TOAI v5.5 Wire + JIT (Cold-Start)",
+      "avg_chars": 442.1,
+      "avg_o200k_tokens": 150.2,
+      "reduction_vs_verbose_pct": 12.7,
+      "reduction_vs_structured_pct": -32.7
+    },
+    {
+      "key": "toai_wire",
+      "label": "5. TOAI v5.5 Demotic Wire (Cached)",
+      "avg_chars": 155.7,
+      "avg_o200k_tokens": 69.4,
+      "reduction_vs_verbose_pct": 59.7,
+      "reduction_vs_structured_pct": 38.7
+    }
+  ]
+}

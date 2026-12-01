@@ -202,6 +202,11 @@ def main():
     )
     p_adapt.add_argument("--lang", choices=["en", "ja"], default="en", help="Glossary language")
 
+    # 9. serve (v5.5 Streamable HTTP MCP + A2A Server)
+    p_serve = subparsers.add_parser("serve", help="Start combined MCP Streamable HTTP + Linux Foundation A2A v1.0 server")
+    p_serve.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    p_serve.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
+
     args = parser.parse_args()
 
     if args.command == "inspect":
@@ -230,6 +235,9 @@ def main():
         bridge = AsymmetricAdaptiveBridge()
         res = bridge.adapt_inbound(args.statement, receiver_profile=args.profile, model_name=args.model, lang=args.lang)
         print(res["rendered_prompt"])
+    elif args.command == "serve":
+        from mcp_server import run_http_server
+        run_http_server(host=args.host, port=args.port)
     else:
         parser.print_help()
 

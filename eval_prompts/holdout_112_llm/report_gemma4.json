@@ -521,6 +521,113 @@
       "total_prompt_bpe_tokens": 74603,
       "mean_prompt_bpe_tokens": 666.1,
       "gain_over_chance_per_1k_tokens": 0.62
+    },
+    "F": {
+      "condition": "F",
+      "keep_ctx": false,
+      "rotate_options": false,
+      "correct": 89,
+      "cot_extracted_correct": 89,
+      "cot_extracted_accuracy": 0.7946,
+      "total": 112,
+      "micro_accuracy": 0.7946,
+      "macro_accuracy": 0.7946,
+      "wilson_95_ci": [
+        0.7107,
+        0.8591
+      ],
+      "recovery_subset": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.8064,
+          1.0
+        ]
+      },
+      "non_recovery_subset": {
+        "correct": 73,
+        "total": 96,
+        "accuracy": 0.7604,
+        "wilson_95_ci": [
+          0.6661,
+          0.8347
+        ]
+      },
+      "by_domain_tag": {
+        "タスク交渉": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "仮説検証": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1.0
+        },
+        "実務・FX自動売買": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "実務・コード生成委譲": {
+          "correct": 3,
+          "total": 8,
+          "accuracy": 0.375
+        },
+        "構文解析・検証": {
+          "correct": 5,
+          "total": 8,
+          "accuracy": 0.625
+        },
+        "潜在空間同期": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "生命調和": {
+          "correct": 15,
+          "total": 16,
+          "accuracy": 0.9375
+        },
+        "緊急タスク交渉": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "金融・リスク管理": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "障害復旧": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "障害復旧・自律協調": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "高次伝達": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        }
+      },
+      "option_histogram": {
+        "A": 33,
+        "B": 34,
+        "C": 23,
+        "D": 22,
+        "INVALID": 0
+      },
+      "total_prompt_bpe_tokens": 46710,
+      "mean_prompt_bpe_tokens": 417.05,
+      "gain_over_chance_per_1k_tokens": 1.17,
+      "cot_aware_correct": 89,
+      "cot_aware_accuracy": 0.7946
     }
   },
   "mcnemar_paired_tests": {
@@ -625,6 +732,21 @@
       "p_value_exact": 0.06543,
       "odds_ratio_c_over_b": 0.22,
       "cohens_h": -0.1437,
+      "significant_p05": false,
+      "significant_p001": false
+    }
+  },
+  "mcnemar_tests": {
+    "C_vs_F": {
+      "n": 112,
+      "n11_both_correct": 84,
+      "b_only_first_correct": 3,
+      "c_only_second_correct": 5,
+      "n00_both_wrong": 20,
+      "chi2_cc": 0.125,
+      "p_value_exact": 0.72656,
+      "odds_ratio_c_over_b": 1.67,
+      "cohens_h": 0.0435,
       "significant_p05": false,
       "significant_p001": false
     }

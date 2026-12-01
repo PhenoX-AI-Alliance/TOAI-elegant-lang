@@ -268,6 +268,92 @@ class TestV55Standardization(unittest.TestCase):
             obj = json.loads(p.read_text(encoding="utf-8"))
             self.assertIn("2020-12", obj.get("$schema", ""))
 
+    def test_09_streamable_http_mcp_and_a2a_server(self):
+        """Streamable HTTP MCP (/mcp JSON + SSE + 202 Notification) and LF A2A (/.well-known/agent-card.json + /a2a)."""
+        import threading
+        import urllib.request
+
+        srv = mcp_server.create_streamable_http_server("127.0.0.1", 0)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            # A2A AgentCard
+            card = json.loads(
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/agent-card.json", timeout=5).read()
+            )
+            self.assertEqual(card["protocolVersion"], "1.0.0")
+
+            # MCP initialize over HTTP POST
+            req_init = urllib.request.Request(
+                f"http://127.0.0.1:{port}/mcp",
+                method="POST",
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+                data=json.dumps({
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {"protocolVersion": "2025-11-25"},
+                }).encode("utf-8"),
+            )
+            with urllib.request.urlopen(req_init, timeout=5) as r1:
+                sid = r1.headers.get("Mcp-Session-Id")
+                self.assertTrue(bool(sid))
+                self.assertEqual(r1.status, 200)
+
+            # MCP Notification -> 202 Accepted with empty body
+            req_notif = urllib.request.Request(
+                f"http://127.0.0.1:{port}/mcp",
+                method="POST",
+                headers={"Content-Type": "application/json", "Mcp-Session-Id": sid},
+                data=json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}).encode("utf-8"),
+            )
+            with urllib.request.urlopen(req_notif, timeout=5) as r2:
+                self.assertEqual(r2.status, 202)
+                self.assertEqual(r2.read(), b"")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_10_external_enterprise_benchmark_100pct_fidelity(self):
+        """External non-TOAI benchmark (Retail, Airline, K8s, SWE-CI) achieves 100% AST & typed fidelity."""
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from benchmarks.external_domain_bench import build_external_benchmark_suite
+
+        suite = build_external_benchmark_suite(self.codec)
+        self.assertEqual(len(suite), 20)
+        for item in suite:
+            w = item["formats"]["toai_wire"]
+            ok, _ = validate_telepath_packet(w, strict_cost_mantissa=True)
+            self.assertTrue(ok, f"External benchmark task {item['id']} failed strict LL(1) AST validation: {w}")
+            self.assertEqual(self.codec.decode(w, expand_macros=False), item["sacred"])
+
+    def test_11_cond_f_jit_and_cot_aware_parser(self):
+        """Cond F builds lighter prompts than Cond C, and CoT-aware parser recovers final choice after spillover."""
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        import tempfile
+        from benchmarks.eval_comprehension import (
+            build_for_condition,
+            load_items,
+            parse_choice_letter,
+            parse_choice_letter_cot_aware,
+            select_stratified_items,
+        )
+
+        spillover = "Step 1: Analyze manifold...\nOption C fits best.\n\n**C**"
+        self.assertEqual(parse_choice_letter(spillover), "INVALID")
+        self.assertEqual(parse_choice_letter_cot_aware(spillover), "C")
+
+        items = load_items(self.codec, corpus_path=REPO_ROOT / "corpus" / "holdout_comprehension.jsonl")
+        chosen = select_stratified_items(items, 8, seed=7)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out = Path(tmpdir)
+            meta_c = build_for_condition(self.codec, items, chosen, "C", 7, out)
+            meta_f = build_for_condition(self.codec, items, chosen, "F", 7, out)
+            self.assertLess(meta_f["mean_prompt_bpe_tokens"], meta_c["mean_prompt_bpe_tokens"])
+
 
 if __name__ == "__main__":
     unittest.main()

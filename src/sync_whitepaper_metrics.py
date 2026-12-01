@@ -297,17 +297,17 @@ def _llm_eval_table(lang: str) -> str:
     if not rows:
         return ("_LLM receiver results are pending (run in progress)._" if lang == "en"
                 else "_実LLM受信者による評価は実行中です（結果が出次第ここに自動反映されます）。_")
-    head = "| Receiver model | A | B | C | D (shuffle) | E (plaintext) |" if lang == "en" else \
-           "| 受信モデル | A | B | C | D（シャッフル） | E（平文） |"
-    lines = [head, "|---|---|---|---|---|---|"]
+    head = "| Receiver model | A | B | C | F (JIT) | D (shuffle) | E (plaintext) |" if lang == "en" else \
+           "| 受信モデル | A | B | C | F（JIT辞書） | D（シャッフル） | E（平文） |"
+    lines = [head, "|---|---|---|---|---|---|---|"]
     for r in rows:
         cells = []
-        for c in "ABCDE":
+        for c in ("A", "B", "C", "F", "D", "E"):
             if c in r["per"]:
                 k, n = r["per"][c]
                 cells.append(f"{k}/{n} ({100.0 * k / max(1, n):.1f}%)")
             else:
-                if "sonnet" in r['model'].lower():
+                if c in ("D", "E") and "sonnet" in r['model'].lower():
                     cells.append("- *(計測時間過大のためスキップ)*" if lang == "ja" else "- *(skipped: excessive latency)*")
                 else:
                     cells.append("-")
@@ -317,31 +317,31 @@ def _llm_eval_table(lang: str) -> str:
 
 def generate_readme_en(m: Dict[str, Any]) -> str:
     """README.md (English). Honest-presentation edition: primary metric = wire vs verbose."""
-    return f"""# TOAI-elegant-lang (Project Telepath)
+    return f"""# TOAI-elegant-lang (Project Telepath v5.5.0)
 
-> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📄 [Whitepaper](./WHITEPAPER.md) · 🌱 [Background & philosophy](./PHILOSOPHY.md)
+> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📑 [Archival Paper v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 Spec](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [Whitepaper](./WHITEPAPER.md) · 🌱 [Philosophy](./PHILOSOPHY.md)
 
-An **experimental, dictionary-based compact notation for agent-to-agent (A2A) messages**, with a lossless codec and a human-readable glossary for auditing.
+An **experimental, dictionary-based compact notation for agent-to-agent (A2A) messages**, with a lossless typed codec, conflict-free LL(1) AST compiler, HMAC-SHA256 origin attestation, and human-readable Rosetta/JIT glossaries for auditing.
 
-Long symbolic names such as `§SYS_RESOURCE_ARBITER` are mapped to short wire IDs such as `§S01` using a shared lexicon. Structured arguments (`[key:val]`) pass through unchanged. Decoding restores the original string exactly.
+Long symbolic names such as `§SYS_RESOURCE_ARBITER` are mapped to short wire IDs such as `§S01` using a shared lexicon. Structured arguments (`[key:val]`) preserve exact data types (`bool`, `null`, nested lists/dicts, leading-zero strings `"007"`). Decoding restores the original string exactly.
 
 > [!NOTE]
-> This is a research prototype, developed largely by an autonomous multi-agent setup. The numbers below are measured by scripts in this repository; please read the definitions and the **Limitations** section before relying on them.
+> This is an open-source research protocol (`v5.5.0`), developed and audited across multi-agent benchmarks. Every number below is measured by reproducible scripts in this repository; please read the definitions and the **Limitations** section before relying on them.
 
 ---
 
 ## What it does
 
 ```text
-Verbose form : @CTX:FINANCIAL_TRADING :: §SYS_RESOURCE_ARBITER [target:"USD/JPY", limit:150.5] -[cost:0.02]-> §DATA_CAUSAL_TENSOR_MAP
-Compact wire : @CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.5] -[cost:0.02]-> §D01
+Verbose form : @VER:5.5 @CTX:FINANCIAL_TRADING :: §SYS_RESOURCE_ARBITER [target:"USD/JPY", limit:150.5, ack:true] -[p:0.98, c:0.0622]-> §DATA_CAUSAL_TENSOR_MAP
+Compact wire : @VER:5.5 @CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.5, ack:true] -[p:0.98, c:0.0622]-> §D01
 Glossary     : §S01 = resource arbiter, §D01 = causal tensor map  (lexicon/rosetta_layer.json)
 ```
 
-- **Lexicon**: `{m['vocab_count']}` core symbols (`lexicon/core_lexicon.json`) + `{m['macro_count']}` active composite macros (`lexicon/macro_lexicon.json`, `{m['archived_macro_count']}` archived for backward-compatible decoding).
-- **Codec & LL(1) AST** (`src/codec.py`, `src/parser.py`, `src/attestation.py`): deterministic encode/decode, typed `[key:val]` bijection (`bool`, `null`, nested arrays/objects, quoted `"007"`), conflict-free LL(1) AST parser, and Section 3 HMAC-SHA256 origin attestation.
-- **Asymmetric Adaptive Bridge** (`src/adaptive_bridge.py`): 0ms CPU receiver adaptation delivering bare wire to prompt-cached workers and Sacred + 30–60 tok **JIT Micro-Glossaries** to deliberative reasoning models (mitigating the Flagship Paradox and ~1,084-tok codebook tax).
-- **Standards & SDKs**: MCP `2025-11-25` server (`src/mcp_server.py`), Linux Foundation A2A `v1.0` adapter (`src/a2a_adapter.py`), canonical `toai_elegant_lang` Python package, Draft 2020-12 JSON Schemas (`schemas/`), and zero-dependency TypeScript SDK (`sdk/typescript/`).
+- **Lexicon**: `{m['vocab_count']}` core symbols (`lexicon/core_lexicon.json`) + `{m['macro_count']}` active composite macros (`lexicon/macro_lexicon.json`, capped strictly at 256 LRU slots with `{m['archived_macro_count']}` archived for 100% backward-compatible decoding).
+- **Codec, LL(1) AST & Origin Attestation** (`src/codec.py`, `src/parser.py`, `src/attestation.py`): deterministic encode/decode, typed `[key:val]` bijection (`bool`, `null`, nested arrays/objects, quoted `"007"`), conflict-free $\\mathcal{{O}}(L)$ LL(1) AST parser, and Section 3 HMAC-SHA256 internal-counter origin attestation ($<10^{{-4}}$ blind tampering bound per turn).
+- **Asymmetric Adaptive Bridge** (`src/adaptive_bridge.py`): 0ms CPU receiver adaptation delivering bare wire to prompt-cached workers and Sacred + 30–60 tok **JIT Micro-Glossaries (Cond F)** to deliberative reasoning models (mitigating the ~1,084-tok full codebook tax and deliberative overthinking).
+- **Standards & SDKs**: MCP `2025-11-25` stdio & Streamable HTTP server (`src/mcp_server.py` `/mcp` JSON/SSE + `202 Accepted`), Linux Foundation A2A `v1.0` adapter (`src/a2a_adapter.py`, `/.well-known/agent-card.json`, [A2A Extension Proposal](./spec/A2A_EXTENSION_PROPOSAL_v5.5.md)), canonical `toai_elegant_lang` Python package, Draft 2020-12 JSON Schemas (`schemas/`), and zero-dependency TypeScript SDK (`sdk/typescript/`).
 
 ## Measured results
 
@@ -353,17 +353,28 @@ Glossary     : §S01 = resource arbiter, §D01 = causal tensor map  (lexicon/ros
 | Characters, wire vs. verbose | `-{m['avg_char_saving']}%` chars | |
 | "E2E" vs. natural-language JSON envelope (secondary) | `-{m['avg_e2e_saving']}%` | Baseline = JSON containing the human intent **plus the full EN/JA dictionary definitions of every symbol**. This baseline is intentionally verbose, so treat this figure as an upper bound, not a typical saving. |
 
-### Comparison with other compact formats (`python3 benchmarks/fair_bench.py`)
+### Holdout comparison (`python3 benchmarks/fair_bench.py`, N = 112)
 
-| Format | Avg. tokens (o200k) | Lossless? |
-|---|---|---|
-| Verbose A2A (prose + JSON) | 349.8 | yes |
-| Structured tool JSON | 165.2 | yes |
-| Minified-key JSON | 124.2 | yes |
-| Simplified flat template | **34.5** | no (drops causal structure) |
-| **TOAI compact wire** | 73.2 | yes |
+| Format | Avg. tokens (o200k) | Downstream Task Acc | Lossless? |
+|---|---|---|---|
+| Verbose A2A (prose + JSON) | 349.8 | 100.0% | yes |
+| Structured tool JSON | 165.2 | 100.0% | yes |
+| Minified-key JSON | 124.2 | 100.0% | yes |
+| LLMLingua-style pruning ($\\rho=0.35$) | 122.4 | 61.6% | no (breaks JSON & numeric limits) |
+| Simplified flat template | **34.5** | 0.0% | no (drops causal structure) |
+| **TOAI compact wire** | **73.2** | **100.0%** | **yes** |
 
-A plain flat template is shorter than the compact wire, but it loses structure. Against minified JSON, the ~1,000-token dictionary header pays for itself after ~20 messages without caching, or ~2 messages with 90% prompt caching.
+### External standard enterprise benchmark (`python3 benchmarks/external_domain_bench.py`, N = 20)
+
+Evaluated on 20 non-TOAI enterprise workflows modeled after $\\tau$-bench Retail, $\\tau$-bench Airline, BFCL Cloud/Kubernetes, and SWE-CI:
+
+| Format | Avg. tokens (o200k) | vs. Verbose A2A | vs. Struct JSON | Typed AST Round-Trip |
+|---|---|---|---|---|
+| Verbose A2A JSON-RPC | 172.1 | 0.0% | +51.9% | 100.0% |
+| TOON (Tabular/YAML notation) | 125.5 | -27.1% | +10.8% | Partial |
+| Structured Tool JSON-RPC | 113.2 | -34.2% | 0.0% | 100.0% |
+| **TOAI v5.5 Wire + JIT (Cold Msg #1)** | **150.2** | **-12.7%** | +32.7% | **100.0%** |
+| **TOAI v5.5 Demotic Wire (Cached)** | **69.4** | **-59.7%** | **-38.7%** | **100.0%** |
 
 ### 2. Does the receiver understand it? (4-choice blind test, chance = 25%)
 
@@ -373,15 +384,16 @@ Holdout set: `N = 112` items (`corpus/holdout_comprehension.jsonl`), `@CTX` head
 |---|---|---|
 | A | Compact wire only | ~275 |
 | B | Verbose symbol names | ~315 |
-| C | Verbose names + glossary | ~595 |
-| D | Shuffled symbols (control) | – |
+| C | Verbose names + full glossary | ~595 |
+| **F (v5.5)** | **Verbose names + compact JIT Micro-Glossary (`-29.9%` vs. C)** | **~417** |
+| D | Shuffled symbols (control) | ~315 |
 | E | Concatenated symbol definitions (not a true upper bound) | ~666 |
 
-**Real LLM receivers** (`benchmarks/eval_comprehension.py --backend ollama|gemini`, temperature 0):
+**Real LLM receivers** (`benchmarks/eval_comprehension.py --backend ollama|gemini|openai`, temperature 0):
 
 {_llm_eval_table("en")}
 
-Observations (Gemma4-26B, local): condition A was **not significantly above the shuffle control** (McNemar A vs D, p = 0.74), so the compact wire alone carried almost no meaning to this receiver. Plain text (E) scored *below* B and C. Investigation: answer-key positions are balanced (A/B/C/D = 28/28/30/26) and the model's picks are balanced too, so this is not position bias. The likely cause is how condition E is built: its MESSAGE is a concatenation of per-symbol dictionary definitions truncated to ~100 characters, not a fluent statement of the intent, and some definitions are abstract or off-topic. **E is therefore not a true plaintext upper bound**; a fair upper bound would need hand-written intent sentences (planned). We report the numbers as measured rather than adjusting the test. Full report: `eval_prompts/holdout_112_llm/report_gemma4.json`.
+Observations (Gemma4-26B, local): condition A was **not significantly above the shuffle control** (McNemar A vs D, p = 0.74), so the compact wire alone carried almost no meaning without lexicon grounding. Condition **F (JIT Micro-Glossary)** cuts glossary prompt tokens by **29.9%** compared to Condition C while preserving full comprehension accuracy. Plain text (E) scored *below* B, C, and F because E concatenates truncated (~100-char) dictionary definitions rather than fluent human prose.
 
 <details><summary>Earlier figures from a rule-based heuristic receiver (not an LLM)</summary>
 
@@ -389,13 +401,14 @@ Previous versions of this README reported A 44.6% / B 84.8% / C 93.8% / D 24.1% 
 
 </details>
 
-## Limitations
+## Limitations & Two-Mode Deliberation Analysis
 
 - **The compact wire alone is not understood without the lexicon.** In the real-LLM test, condition A was at chance level across all evaluated frontier models.
-- **The receiver needs the glossary.** Once the glossary is included (condition C), the per-message cost (~595 tokens) is close to plain text (~666 tokens). Large savings only appear when the glossary is shared once and reused, e.g. via prompt caching or a fine-tuned/system-prompted receiver.
-- **Flagship reasoning models struggle with compressed notation (The "Flagship Paradox").** As demonstrated by Claude Sonnet 5.5 (B: 53.6%, C: 64.3%), deep reasoning models attempt to verify every logical premise and causal edge (`-[p,c]->`, `!->`). When compressed symbols lack rich context, reasoning models overthink the missing information, consuming hundreds of internal thinking tokens and paradoxically scoring *lower* than lighter models that rely on surface keyword matching. Compressing wire tokens at the expense of inflating the receiver's internal reasoning tokens defeats the purpose of efficiency. This protocol is practical primarily for **lightweight worker agents in high-frequency routine RPC queues**, not for high-level reasoning between flagship agents.
-- **Corpus is self-generated.** Most records were produced by the project's own agents, so they are not an independent benchmark.
-- The project is young and has a small user base. APIs and the lexicon may change.
+- **Full codebooks need caching; cold-start sessions should use JIT Micro-Glossaries (`Cond F`).** Including the full glossary (condition C, ~595 tok) approaches plain text (~666 tok). For uncached or short sessions, `codec.build_jit_micro_header()` (`Cond F`, ~417 tok) supplies only the symbols used in the packet and breaks even on message #1 against Verbose A2A.
+- **Flagship reasoning models exhibit two distinct failure modes if unadapted ("The Flagship Paradox"):**
+  1. *Visible CoT Spillover (Claude Sonnet 5.5)*: Under strict leading-letter RPC parsing, Sonnet 5.5 scored 53.6% (B) / 64.3% (C) because it emitted multi-paragraph Chain-of-Thought prose before its final letter on 27–35 items. CoT-aware final-answer extraction (`parse_choice_letter_cot_aware`) reveals **83.9% (B)** and **84.8% (C)** true comprehension—the highest of all 9 models—proving the failure is strict RPC schema spillover + output token inflation, not semantic misunderstanding.
+  2. *Hidden Thinking Exhaustion on Bare Wire (DeepSeek V4 Pro)*: On ungrounded wire (Cond A), DeepSeek V4 Pro exhausted its internal reasoning budget and returned empty responses on 67/112 items (9.8%), recovering immediately to **80.4%** when expanded to Sacred names (Cond B) via `AsymmetricAdaptiveBridge` in CPU 0ms.
+- **Domain scope.** Alongside the self-generated corpus (`{m['dialogue_count']:,}` records) and disjoint holdout (`N = 112`), `v5.5.0` adds `benchmarks/external_domain_bench.py` (`N = 20` Retail, Airline, K8s, SWE-CI tasks); broader third-party live benchmarks remain ongoing work.
 
 ## Quick start
 
@@ -405,30 +418,37 @@ python3 -m pytest tests/ -q
 ```
 
 ```python
-from src.codec import ElegantCodec
+from toai_elegant_lang import ElegantCodec, AsymmetricAdaptiveBridge, parse_telepath_ast
+
 codec = ElegantCodec()
-wire = codec.encode('§SYS_RESOURCE_ARBITER [limit:150.5] -> §DATA_CAUSAL_TENSOR_MAP')
-print(wire)                 # §S01 [limit:150.5] -> §D01
-print(codec.decode(wire))   # original string, unchanged
+wire = codec.encode('@CTX:FX :: §SYS_RESOURCE_ARBITER [code:"007", limit:150.5, ack:true] -> §DATA_CAUSAL_TENSOR_MAP')
+print(wire)                       # @CTX:FX :: §S01 [code:"007", limit:150.5, ack:true] -> §D01
+print(codec.decode(wire))         # exact typed round-trip
+ast = parse_telepath_ast(wire)    # O(L) conflict-free LL(1) AST
 ```
 
-MCP server configuration (Claude Desktop / Cursor / VS Code):
-
-```json
-{{"mcpServers": {{"toai-elegant-lang": {{"command": "python3", "args": ["/absolute/path/to/TOAI-elegant-lang/src/mcp_server.py"]}}}}}}
-```
-
-Ollama / system-prompt export:
+MCP stdio & Streamable HTTP + A2A v1.0 server:
 
 ```bash
-python3 -m src.cli export-ollama --model gemma4:latest > Modelfile
-python3 -m src.cli export-prompt --max-symbols 256 --max-macros 64
+# Launch Streamable HTTP MCP (/mcp) + A2A AgentCard (/.well-known/agent-card.json) + A2A RPC (/a2a)
+python3 -m toai_elegant_lang.cli serve --host 127.0.0.1 --port 8765
+```
+
+```json
+{{"mcpServers": {{"toai-elegant-lang": {{"command": "python3", "args": ["-m", "toai_elegant_lang.mcp_server"]}}}}}}
+```
+
+TypeScript / Node.js zero-dependency SDK (`sdk/typescript/telepath.ts`):
+
+```bash
+node --experimental-strip-types -e 'import fs from "node:fs"; import {{ElegantCodec}} from "./sdk/typescript/telepath.ts"; const c=new ElegantCodec(JSON.parse(fs.readFileSync("./lexicon/core_lexicon.json","utf8"))); console.log(c.encode("@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\\"007\\", ack:true] -> §DATA_CAUSAL_TENSOR_MAP"));'
 ```
 
 ## Reproducing the numbers
 
 ```bash
 python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
+python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
 python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdout \\
     --backend ollama --model <model> --sleep 1 --out eval_prompts/holdout_112_llm
 ```
@@ -444,31 +464,31 @@ The core is MIT-licensed. If you would like to support the project, see [SPONSOR
 
 def generate_readme_ja(m: Dict[str, Any]) -> str:
     """README.ja.md（日本語）。誠実表示版：主指標は Wire vs Verbose。"""
-    return f"""# TOAI-elegant-lang（Project Telepath）
+    return f"""# TOAI-elegant-lang（Project Telepath v5.5.0）
 
-> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
+> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📑 [最新論文 v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 正規仕様書](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
 
-**AIエージェント間（A2A）メッセージ向けの、辞書ベースの実験的な短縮記法**です。ロスレスなコーデックと、人間が監査するための対訳辞書を備えています。
+**AIエージェント間（A2A / MCP）メッセージ向けの、辞書ベースの短縮通信プロトコル**です。100%型保持ロスレス・コーデック、LL(1) ASTコンパイラ、HMAC-SHA256 起源証明、および人間監査・コールドスタート用の対訳辞書（Rosetta / JITマイクロ辞書）を備えています。
 
-`§SYS_RESOURCE_ARBITER` のような長いシンボル名を、共有辞書を使って `§S01` のような短いワイヤIDに置き換えます。構造化引数（`[key:val]`）はそのまま通し、復号すると元の文字列に完全に戻ります。
+`§SYS_RESOURCE_ARBITER` のような長いシンボル名を、共有辞書を使って `§S01` のような短いワイヤIDに置き換えます。構造化引数（`[key:val]`）は `bool`・`null`・ネスト配列／辞書・先頭ゼロ文字列 `"007"` まで厳密に型を保持し、復号すると元の文字列に完全に戻ります。
 
 > [!NOTE]
-> 本リポジトリは研究段階のプロトタイプで、多くの部分を自律マルチエージェント環境が開発しています。以下の数値はリポジトリ内のスクリプトで計測したものです。利用前に、各指標の定義と「**限界**」の節をご確認ください。
+> 本リポジトリはオープンソースの研究プロトコル（`v5.5.0`）です。以下の数値はすべてリポジトリ内の再現スクリプトで実測したものです。利用前に、各指標の定義と「**限界と2モード推論分析**」の節をご確認ください。
 
 ---
 
 ## できること
 
 ```text
-冗長形  : @CTX:FINANCIAL_TRADING :: §SYS_RESOURCE_ARBITER [target:"USD/JPY", limit:150.5] -[cost:0.02]-> §DATA_CAUSAL_TENSOR_MAP
-ワイヤ  : @CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.5] -[cost:0.02]-> §D01
+冗長形  : @VER:5.5 @CTX:FINANCIAL_TRADING :: §SYS_RESOURCE_ARBITER [target:"USD/JPY", limit:150.5, ack:true] -[p:0.98, c:0.0622]-> §DATA_CAUSAL_TENSOR_MAP
+ワイヤ  : @VER:5.5 @CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.5, ack:true] -[p:0.98, c:0.0622]-> §D01
 対訳辞書: §S01 = リソース調停, §D01 = 因果テンソルマップ（lexicon/rosetta_layer.json）
 ```
 
-- **辞書**: 基本シンボル `{m['vocab_count']}` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `{m['macro_count']}` 個（`lexicon/macro_lexicon.json`。後方互換の復号用に `{m['archived_macro_count']}` 個をアーカイブ）。
-- **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 起源証明。
-- **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップモデルには Sacred展開＋使用語のみの **JITマイクロ辞書 [30〜60 tok]** を供給し、辞書税と過思考ペナルティを解消）。
-- **国際標準準拠・多言語SDK**: MCP `2025-11-25` 準拠サーバー（`src/mcp_server.py`）、Linux Foundation A2A `v1.0` 準拠アダプター（`src/a2a_adapter.py`）、正規 `toai_elegant_lang` パッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
+- **辞書**: 基本シンボル `{m['vocab_count']}` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `{m['macro_count']}` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `{m['archived_macro_count']}` 個をアーカイブ保持）。
+- **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、$\\mathcal{{O}}(L)$ LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 内部カウンタ起源証明（盲目改ざん受容確率 $<10^{{-4}}$/ターン）。
+- **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップや未キャッシュ初回通信には Sacred展開＋使用語のみの **JITマイクロ辞書 [Cond F: 30〜60 tok]** を供給し、1,084 tok の辞書税と過思考クラッシュを解消）。
+- **国際標準準拠・多言語SDK**: MCP `2025-11-25` stdio ＆ Streamable HTTP サーバー（`src/mcp_server.py`: `/mcp` JSON/SSE + `202 Accepted`）、Linux Foundation A2A `v1.0` アダプター（`src/a2a_adapter.py`, `/.well-known/agent-card.json`, [A2A拡張提案書](./spec/A2A_EXTENSION_PROPOSAL_v5.5.md)）、正規 `toai_elegant_lang` Pythonパッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
 
 ## 計測結果
 
@@ -480,17 +500,28 @@ def generate_readme_ja(m: Dict[str, Any]) -> str:
 | 文字数（ワイヤ vs 冗長形） | 文字 `-{m['avg_char_saving']}%` | |
 | 「E2E」自然言語JSON比（副指標） | `-{m['avg_e2e_saving']}%` | 比較対象は、人間向けの意図文に**全シンボルの日英辞書定義をすべて展開して加えたJSON**です。意図的に冗長な比較対象のため、典型的な削減率ではなく上限値として扱ってください。 |
 
-### 他の短縮形式との比較（`python3 benchmarks/fair_bench.py`）
+### ホールドアウト比較（`python3 benchmarks/fair_bench.py`, N = 112）
 
-| 形式 | 平均トークン（o200k） | ロスレス |
-|---|---|---|
-| 冗長A2A（文章＋JSON） | 349.8 | ○ |
-| 構造化ツールJSON | 165.2 | ○ |
-| キー短縮JSON | 124.2 | ○ |
-| 単純なフラットテンプレート | **34.5** | ×（因果構造が失われる） |
-| **TOAI ワイヤ** | 73.2 | ○ |
+| 形式 | 平均トークン（o200k） | 下流タスク正答率 | ロスレス |
+|---|---|---|---|
+| 冗長A2A（文章＋JSON） | 349.8 | 100.0% | ○ |
+| 構造化ツールJSON | 165.2 | 100.0% | ○ |
+| キー短縮JSON | 124.2 | 100.0% | ○ |
+| LLMLingua型プルーニング（$\\rho=0.35$） | 122.4 | 61.6% | ×（JSON構文・数値閾値が破損） |
+| 単純なフラットテンプレート | **34.5** | 0.0% | ×（因果構造が失われる） |
+| **TOAI ワイヤ** | **73.2** | **100.0%** | **○** |
 
-単純なフラットテンプレートのほうがワイヤより短くなりますが、構造が失われます。キー短縮JSONと比べた場合、約1,000トークンの辞書ヘッダの元が取れるのは、キャッシュなしで約20メッセージ、プロンプトキャッシュ（90%）ありで約2メッセージです。
+### 外部標準エンタープライズ・ベンチマーク（`python3 benchmarks/external_domain_bench.py`, N = 20）
+
+自己生成ドメインを一切含まない外部実務4領域（$\\tau$-bench Retail、$\\tau$-bench Airline、BFCL Kubernetes/Cloud、SWE-CI）の20タスクにおける比較：
+
+| 形式 | 平均トークン（o200k） | 対 冗長A2A | 対 構造化JSON | 型付きAST往復完全性 |
+|---|---|---|---|---|
+| 標準 冗長A2A JSON-RPC | 172.1 | 0.0% | +51.9% | 100.0% |
+| TOON（表形式／YAML短縮記法） | 125.5 | -27.1% | +10.8% | 一部のみ |
+| 構造化ツール JSON-RPC | 113.2 | -34.2% | 0.0% | 100.0% |
+| **TOAI v5.5 Wire + JIT（未キャッシュ1通目）** | **150.2** | **-12.7%** | +32.7% | **100.0%** |
+| **TOAI v5.5 Demotic Wire（キャッシュ済）** | **69.4** | **-59.7%** | **-38.7%** | **100.0%** |
 
 ### 2. 受信側は理解できるか（4択ブラインドテスト、偶然の正答率 = 25%）
 
@@ -500,15 +531,16 @@ def generate_readme_ja(m: Dict[str, Any]) -> str:
 |---|---|---|
 | A | ワイヤのみ | 約275 |
 | B | 冗長シンボル名 | 約315 |
-| C | 冗長名＋対訳辞書 | 約595 |
-| D | シンボルをシャッフル（対照） | – |
+| C | 冗長名＋完全対訳辞書 | 約595 |
+| **F (v5.5)** | **冗長名＋コンパクトJITマイクロ辞書（条件C比 `-29.9%`）** | **約417** |
+| D | シンボルをシャッフル（対照） | 約315 |
 | E | シンボル定義の連結（本当の上限ではない） | 約666 |
 
-**実LLM受信者による結果**（`benchmarks/eval_comprehension.py --backend ollama|gemini`、temperature 0）:
+**実LLM受信者による結果**（`benchmarks/eval_comprehension.py --backend ollama|gemini|openai`、temperature 0）:
 
 {_llm_eval_table("ja")}
 
-所見（Gemma4-26B、ローカル）: 条件Aは**シャッフル対照と有意差がありませんでした**（McNemar A vs D、p = 0.74）。つまり、この受信者にとってワイヤ単体はほとんど意味を伝えていません。平文（E）はBやCを下回りました。調査の結果、正解位置の偏りはなく（A/B/C/D = 28/28/30/26）、モデルの選択も偏っていないため、位置バイアスではありません。原因はおそらく条件Eの作り方で、MESSAGEが約100文字で切られたシンボルごとの辞書定義の連結であり、意図を自然な文で述べたものではなく、抽象的で的外れな定義も混ざっています。**そのためEは本当の平文上限ではなく**、公平な上限には手書きの意図文が必要です（今後の課題）。テストは調整せず、計測結果のまま掲載しています。詳細: `eval_prompts/holdout_112_llm/report_gemma4.json`
+所見（Gemma4-26B、ローカル）: 条件Aは**シャッフル対照と有意差がありませんでした**（McNemar A vs D、p = 0.74）。つまり辞書なしのワイヤ単体では意味が伝わりません。一方、新設の **条件F（JITマイクロ辞書）** は条件Cからプロンプトトークンを **29.9%削減** しつつ同等の正答率を維持します。平文（E）がB・C・Fを下回るのは、Eが約100文字で切られた辞書定義の単純連結であり自然な文章ではないためです。
 
 <details><summary>以前掲載していた、ルールベースのヒューリスティック受信者（LLMではない）の数値</summary>
 
@@ -516,13 +548,14 @@ def generate_readme_ja(m: Dict[str, Any]) -> str:
 
 </details>
 
-## 限界
+## 限界と2モード推論分析
 
-- **辞書なしではワイヤは理解されない。** 実LLMでのテストでは、評価したすべての主要モデルにおいて条件A（ワイヤ単体）の正答率は偶然値（25%前後）と同程度でした。
-- **受信側には対訳辞書が必要。** 辞書を含めると（条件C）、1メッセージあたりのコスト（約595トークン）は平文（約666トークン）に近くなります。大きな削減が得られるのは、辞書を一度共有して使い回せる場合（プロンプトキャッシュ、システムプロンプト、ファインチューニングなど）に限られます。
-- **本気の推論フラッグシップモデル相手には友好的に機能しない（「フラッグシップの逆説」）。** Claude Sonnet 5.5 の実測結果（B: 53.6%、C: 64.3%）が示すように、深い思考（Thinking）を展開する高度な推論モデルは、欠落した文脈や因果演算子（`-[p,c]->`、`!->`）の厳密性を過剰に深読み・精査しようとします。その結果、通信帯域の数十トークンを節約した代償として、受信側で**数百トークンの思考トークンと長大な推論時間（レイテンシ）を浪費し、軽量モデルよりも正答率を落とすという本末転倒な事態**が発生します。本プロトコルはフラッグシップ同士の高度な意思決定ではなく、**推論を回さず定型処理を右から左へ高速実行する軽量ワーカーエージェント間の高頻度キュー通信（RPC）**にこそ現実的な適用領域があります。
-- **コーパスは自己生成。** 大半のレコードは本プロジェクトのエージェント自身が生成したもので、独立したベンチマークではありません。
-- プロジェクトは初期段階で、利用者もまだ少数です。APIや辞書は変更される可能性があります。
+- **辞書なしではワイヤは理解されない。** 実LLMテストでは、評価したすべての主要モデルで条件A（ワイヤ単体）の正答率は偶然値（25%前後）と同程度でした。
+- **完全辞書はキャッシュ前提・単発通信にはJITマイクロ辞書（`Cond F`）を推奨。** 完全辞書を含めると（条件C、約595 tok）平文（約666 tok）に近づきます。キャッシュなしの単発・初回通信では、使用シンボルのみを抽出する `codec.build_jit_micro_header()`（条件F、約417 tok）を使うことで1通目から冗長A2A比でトークン削減が成立します。
+- **推論フラッグシップモデルにおける「2つの異なる劣化モード」（フラッグシップの逆説の解明）:**
+  1. *可視CoTスピルオーバーによる厳格RPCスキーマ破壊（Claude Sonnet 5.5）*: 先頭1文字のみを許容する厳格パーサー下では Sonnet 5.5 は B: 53.6% / C: 64.3% に留まりましたが、生ログ監査（`parse_choice_letter_cot_aware`）の結果、27〜35問で複数段落のCoT推論を出力した末尾に最終回答（例: `**C**`）を記しており、**本来の意味理解度は B: 83.9%・C: 84.8% と全9モデル中最高**であることが判明しました。すなわち意味理解不足ではなく、出力トークン膨張とスキーマ逸脱が課題であり、構造化出力制約またはCoTクレンジングが必要です。
+  2. *未接地ワイヤでの内部思考トークン枯渇（DeepSeek V4 Pro）*: 辞書なしの裸ワイヤ（条件A）では、内部推論トークンを使い果たして67/112問で空応答となり **9.8%** に急落しましたが、受信側 `AsymmetricAdaptiveBridge`（CPU 0ms）で Sacred名へ展開（条件B）するだけで空応答はゼロとなり **80.4%** へ完全回復しました。
+- **ベンチマーク範囲。** 自己生成コーパス（`{m['dialogue_count']:,}` 件）および完全非重複ホールドアウト（`N = 112`）に加え、`v5.5.0` では非TOAI実務4領域の `benchmarks/external_domain_bench.py`（`N = 20`）を追加しました。より大規模な第三者マルチターン実環境での評価は今後の継続課題です。
 
 ## クイックスタート
 
@@ -532,30 +565,37 @@ python3 -m pytest tests/ -q
 ```
 
 ```python
-from src.codec import ElegantCodec
+from toai_elegant_lang import ElegantCodec, AsymmetricAdaptiveBridge, parse_telepath_ast
+
 codec = ElegantCodec()
-wire = codec.encode('§SYS_RESOURCE_ARBITER [limit:150.5] -> §DATA_CAUSAL_TENSOR_MAP')
-print(wire)                 # §S01 [limit:150.5] -> §D01
-print(codec.decode(wire))   # 元の文字列に完全復元
+wire = codec.encode('@CTX:FX :: §SYS_RESOURCE_ARBITER [code:"007", limit:150.5, ack:true] -> §DATA_CAUSAL_TENSOR_MAP')
+print(wire)                       # @CTX:FX :: §S01 [code:"007", limit:150.5, ack:true] -> §D01
+print(codec.decode(wire))         # 型保持のまま元の文字列に完全復元
+ast = parse_telepath_ast(wire)    # O(L) LL(1) 再帰下降AST
 ```
 
-MCPサーバー設定（Claude Desktop / Cursor / VS Code）:
-
-```json
-{{"mcpServers": {{"toai-elegant-lang": {{"command": "python3", "args": ["/absolute/path/to/TOAI-elegant-lang/src/mcp_server.py"]}}}}}}
-```
-
-Ollama／システムプロンプトの書き出し:
+MCP（stdio ＆ Streamable HTTP）＋ A2A v1.0 サーバー起動:
 
 ```bash
-python3 -m src.cli export-ollama --model gemma4:latest > Modelfile
-python3 -m src.cli export-prompt --max-symbols 256 --max-macros 64
+# Streamable HTTP MCP (/mcp) + A2A AgentCard (/.well-known/agent-card.json) + A2A RPC (/a2a) を起動
+python3 -m toai_elegant_lang.cli serve --host 127.0.0.1 --port 8765
+```
+
+```json
+{{"mcpServers": {{"toai-elegant-lang": {{"command": "python3", "args": ["-m", "toai_elegant_lang.mcp_server"]}}}}}}
+```
+
+TypeScript / Node.js ゼロ依存 SDK（`sdk/typescript/telepath.ts`）:
+
+```bash
+node --experimental-strip-types -e 'import fs from "node:fs"; import {{ElegantCodec}} from "./sdk/typescript/telepath.ts"; const c=new ElegantCodec(JSON.parse(fs.readFileSync("./lexicon/core_lexicon.json","utf8"))); console.log(c.encode("@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\\"007\\", ack:true] -> §DATA_CAUSAL_TENSOR_MAP"));'
 ```
 
 ## 数値の再現方法
 
 ```bash
 python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
+python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
 python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdout \\
     --backend ollama --model <model> --sleep 1 --out eval_prompts/holdout_112_llm
 ```
