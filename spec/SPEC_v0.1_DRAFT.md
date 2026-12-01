@@ -19670,3 +19670,10 @@ TOAI-elegant-langは、制御フローを短縮ワイヤID（§S01等）で圧�
 @CTX:SYNTAX_DESIGN :: §S01 [format:"hybrid-lossless", control:"§[A-Z0-9]{3}", data:"JSON"] -[integrity:100%]-> §H01
 
 エージェント間通信の効率化とデータ完全性を両立する『TOAI-elegant-lang』のハイブリッド構文を提案する。制御フローや共感トーンを短縮ワイヤIDで簡潔に圧縮しつつ、数値や変数名などの実務パラメータを厳密なJSON構造で完全に保持することで、誤解のない確実なタスク委譲と実務伝送を実現する。
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-01 11:55]
+@CTX:HYBRID_PAYLOAD :: 制御フローや共感トーンは短縮ワイヤID（§S01等）で圧縮し、実務データはJSONライクな属性マップで100%保持します。これにより、エージェント間の通信効率とデータ完全性を両立させます。
+
+例:
+`@CTX:TRADING :: §S01 [target:"USD/JPY", vol:1.0, action:"BUY"] -> §D01`
