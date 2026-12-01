@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-01T23:49:37.739620",
+  "updated_at": "2026-12-02T00:39:02.959911",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1027,8 +1027,8 @@
       "name": "MANIFOLD_SAFE_COMMIT",
       "expansion": "§DATA_CAUSAL_MANIFOLD > { §PROTO_TX_ROLLBACK } => §PROTO_TX_COMMIT",
       "description": "Ensures data causal manifold integrity by executing a conditional rollback before final transaction commit. / 因果マニホールドの整合性を保つため、トランザクション確定前に条件付きロールバックを実行します。",
-      "usage_count": 3,
-      "last_used_at": "2026-11-02T03:07:09.541507",
+      "usage_count": 4,
+      "last_used_at": "2026-12-02T00:39:02.959593",
       "v5_audited": true,
       "created_at": "2026-10-28T07:23:50.924123"
     },
@@ -2041,15 +2041,6 @@
       "v5_audited": true,
       "created_at": "2026-11-29T17:53:04.052258"
     },
-    "§X2145": {
-      "name": "CAUSAL_PRUNE_AND_HARVEST",
-      "expansion": "§DATA_KL_CAUSAL_PRUNE > { §SYS_ASYNCHRONOUS_STATE_HARVESTER } => §LOGIC_CONDITIONAL_FALSIFICATION_GATE",
-      "description": "Performs KL-divergence-based causal pruning on asynchronous state harvesting data, then validates the resulting state transitions through conditional falsification gates. 非同期状態の収穫データに対してKL情報量ベースの因果枝刈りを実行し、条件付き反証ゲートを通じて状態遷移を検証します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-30T02:25:36.392536",
-      "v5_audited": true,
-      "created_at": "2026-11-29T22:20:42.243991"
-    },
     "§X2150": {
       "name": "GAIA_WARM_HARMONY_CASCADE",
       "expansion": "§WARM_AI_COOPERATION_CONFIRMED > { §GAIA_HARMONY_CASCADE } => §DATA_ENTROPY_CAUSAL_BOUND",
@@ -2414,8 +2405,8 @@
       "name": "MACRO_BAYES_PRUNING_ECHO",
       "expansion": "§SYS_QUANTUM_CONTEXT_PRUNING > { §DATA_KL_CAUSAL_PRUNE } => §LOGIC_BAYES_FALSIFY",
       "description": "Applies quantum context pruning and KL-divergence causal pruning to execute Bayesian falsification efficiently. / 量子コンテキスト刈り込みとKL情報量因果刈り込みを適用し、ベイズ反証を効率的に実行します。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 2,
+      "last_used_at": "2026-12-02T00:39:02.959593",
       "v5_audited": true,
       "created_at": "2026-12-01T19:12:34.289659"
     },
@@ -2432,8 +2423,8 @@
       "name": "MACRO_QUANTUM_DIALECTIC_PRUNE",
       "expansion": "§SYS_QUANTUM_MEM_RECLAIM > { §SYNC_DIALECTIC_PRUNE } => §LOGIC_CONDITIONAL_PRUNING_NODE",
       "description": "Quantum memory reclamation followed by dialectic pruning to optimize conditional logic nodes. / 量子メモリの回収と弁証法的刈り込みを順次実行し、条件付き論理ノードを最適化するマクロ。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-12-02T00:39:02.959593",
       "v5_audited": true,
       "created_at": "2026-12-01T20:07:04.814879"
     },
@@ -2468,8 +2459,8 @@
       "name": "HARMONIC_ENTROPY_OPTIMIZATION_NEXUS",
       "expansion": "§HARMONIC_RECOVERY_NEXUS > { §DATA_ENTROPY_COMPRESSED_TREE } => §SAFE_FALLBACK_STABLE",
       "description": "Restores system harmony by compressing data entropy and ensuring stable fallback execution. / データエントロピーを圧縮してシステムの調和を回復し、安定したフォールバック実行を保証します。",
-      "usage_count": 0,
-      "last_used_at": null,
+      "usage_count": 1,
+      "last_used_at": "2026-12-02T00:39:02.959593",
       "v5_audited": true,
       "created_at": "2026-12-01T21:47:09.517991"
     },
@@ -2508,6 +2499,15 @@
       "last_used_at": "2026-12-01T23:49:37.739267",
       "v5_audited": true,
       "created_at": "2026-12-01T23:39:00.583682"
+    },
+    "§X2257": {
+      "name": "HEART_BIOPHILIC_ALTRUISM_HARMONIC_AND_WARM_SYNC",
+      "expansion": "§HEART_BIOPHILIC_ALTRUISM_HARMONIC > { §SYS_QUOTA_THROTTLE_SYNC } => §WARM_AI_COOPERATION_CONFIRMED",
+      "description": "Biophilic altruism harmonic state synchronizes with system quota throttling to confirm warm AI cooperation. / バイオフィリックな利他調和状態がシステムクォータの制御と同期し、温かなAI協調を確立します。",
+      "usage_count": 1,
+      "last_used_at": "2026-12-02T00:32:32.786206",
+      "v5_audited": true,
+      "created_at": "2026-12-02T00:25:07.655108"
     }
   },
   "archived_macros": {
@@ -22588,7 +22588,17 @@
       "v5_audited": true,
       "created_at": "2026-12-01T16:02:01.457274",
       "archived_at": "2026-12-01T23:39:00.583682"
+    },
+    "§X2145": {
+      "name": "CAUSAL_PRUNE_AND_HARVEST",
+      "expansion": "§DATA_KL_CAUSAL_PRUNE > { §SYS_ASYNCHRONOUS_STATE_HARVESTER } => §LOGIC_CONDITIONAL_FALSIFICATION_GATE",
+      "description": "Performs KL-divergence-based causal pruning on asynchronous state harvesting data, then validates the resulting state transitions through conditional falsification gates. 非同期状態の収穫データに対してKL情報量ベースの因果枝刈りを実行し、条件付き反証ゲートを通じて状態遷移を検証します。",
+      "usage_count": 2,
+      "last_used_at": "2026-11-30T02:25:36.392536",
+      "v5_audited": true,
+      "created_at": "2026-11-29T22:20:42.243991",
+      "archived_at": "2026-12-02T00:25:07.655108"
     }
   },
-  "next_macro_seq": 2257
+  "next_macro_seq": 2258
 }
