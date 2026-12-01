@@ -200,12 +200,14 @@ CausalArrow    ::= "-[" [ "p:" FloatVal "," ] ( "c:" | "cost:" ) CostMantissa "]
 
 \section{Formal Threat Model and Executable Origin Attestation (\texttt{src/attestation.py})}
 To prevent an active remote network adversary $\mathcal{A}$ without session key $S_0 \in \{0,1\}^{256}$ from injecting forged transitions or observing timing jitter, \texttt{src/attestation.py} embeds an origin attestation tag into the 4-digit causal cost mantissa $c_n \in [0.0000, 0.9999]$. Let $H_0 = \text{SHA256}(\texttt{"TOAI\_TELEPATH\_GENESIS\_V541"} \;[\|\; \text{SHA256}(\text{core}) \;\|\; \text{SHA256}(\text{macro})])$ and $H_{n-1} = \text{SHA256}(H_{n-2} \,\|\, \texttt{0x00} \,\|\, \text{wire}_{n-1})$. With strict monotonic timestamp/sequence enforcement $t_n > t_{n-1}$ and domain separation $\text{dom}(t_n, 0) = t_n$, $\text{dom}(t_n, r) = t_n \,\|\, \text{uint16\_be}(r)$ for $r \ge 1$, both endpoints deterministically select the minimum non-transmitted counter $r_n \ge 0$ for quantized confidence $P_n = \lfloor p_n \times 10^4 \rfloor \in \{0,\dots,9999\}$:
+{\footnotesize
 \begin{equation}
-  T_n^{(r)} = \text{trunc}_{16,\text{be}}\!\bigl(\text{HMAC-SHA256}(S_0,\, H_{n-1} \,\|\, \texttt{0x00} \,\|\, \text{dom}(t_n, r))\bigr), \quad
-  r_n = \min\bigl\{ r \in \mathbb{N}_0 : (P_n \oplus T_n^{(r)}) < 60{,}000 \bigr\}, \quad
+  T_n^{(r)} = \text{trunc}_{16,\text{be}}\!\bigl(\text{HMAC-SHA256}(S_0, H_{n-1} \|\texttt{0x00}\| \text{dom}(t_n, r))\bigr), \;\;
+  r_n = \min\bigl\{ r \in \mathbb{N}_0 : (P_n \oplus T_n^{(r)}) < 60{,}000 \bigr\}, \;\;
   C_n = (P_n \oplus T_n^{(r_n)}) \bmod 10{,}000
   \label{eq:attestation}
 \end{equation}
+}%
 Single-draw acceptance is $p_{\text{acc}} = 60{,}000/65{,}536 = 91.55\%$ ($\mathbb{E}[r_n+1] \approx 1.0923$).
 
 \textbf{Theorem 1 (Unconditional Blind Tampering Bound).} \emph{Against an adaptive EUF-CMA network adversary $\mathcal{A}(\tau, Q, k)$ without $S_0$ under $(\tau', Q_{\text{PRF}}, \epsilon_{\text{PRF}})$-PRF security of HMAC-SHA256 and $\epsilon_{\text{coll}}$-collision resistance of SHA-256:}
@@ -265,7 +267,7 @@ Defect 9 (\texttt{v5.5.0} AST/MAC) & Unquoted \texttt{bool}/\texttt{null}/nested
 \end{table}
 
 \section{Empirical Evaluation I: Holdout Efficiency, JIT Amortization, and External Enterprise Tasks}
-\textbf{Holdout Serialization \& LLMLingua Comparison ($N=112$, Table \ref{tab:fair_bench}):} On the $N=112$ holdout tasks (\texttt{benchmarks/fair\_bench.py}), TOAI Demotic Wire averages \textbf{73.2 BPE tokens/msg} ($-79.1\%$ vs.\ Verbose A2A at $349.8$ tok; $-55.7\%$ vs.\ Structured JSON at $165.2$ tok; $-41.0\%$ vs.\ Minified JSON at $124.2$ tok) with \textbf{100.0\% syntax, numeric, and causal execution accuracy}. In contrast, LLMLingua-style perplexity pruning breaks strict JSON validity ($0.0\%$) and degrades numeric/task recovery to \textbf{61.6\% (69/112)} at $\rho=0.35$ ($122.4$ tok). Composing Demotic Wire with State-Delta Encoding (SDE) yields \textbf{29.3 BPE tokens/msg} ($-83.2\%$ compound reduction). Under full-codebook caching ($H=1{,}084$ tok; $H_{\text{eff}}=108.4$ at 90\% cache discount), break-even occurs at \textbf{4--22 msgs uncached} or \textbf{1--3 msgs cached}.
+\textbf{Holdout Serialization \& LLMLingua Comparison ($N=112$, Table \ref{tab:fair_bench}):} On the $N=112$ holdout tasks (\path{benchmarks/fair_bench.py}), TOAI Demotic Wire averages \textbf{73.2 BPE tokens/msg} ($-79.1\%$ vs.\ Verbose A2A at $349.8$ tok; $-55.7\%$ vs.\ Structured JSON at $165.2$ tok; $-41.0\%$ vs.\ Minified JSON at $124.2$ tok) with \textbf{100.0\% syntax, numeric, and causal execution accuracy}. In contrast, LLMLingua-style perplexity pruning breaks strict JSON validity ($0.0\%$) and degrades numeric/task recovery to \textbf{61.6\% (69/112)} at $\rho=0.35$ ($122.4$ tok). Composing Demotic Wire with State-Delta Encoding (SDE) yields \textbf{29.3 BPE tokens/msg} ($-83.2\%$ compound reduction). Under full-codebook caching ($H=1{,}084$ tok; $H_{\text{eff}}=108.4$ at 90\% cache discount), break-even occurs at \textbf{4--22 msgs uncached} or \textbf{1--3 msgs cached}.
 
 \begin{table}[h!]
 \centering
