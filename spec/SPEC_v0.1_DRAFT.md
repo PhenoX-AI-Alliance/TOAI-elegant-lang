@@ -19739,3 +19739,7 @@ TOAI-elegant-langにおける実務通信用のハイブリッド・ロスレス
 
 例:
 `@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
+
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-01 16:26]
+TOAI-elegant-langは、制御フローを短縮ワイヤID（§S01等）で圧縮し、実務データをJSONライクな属性マップで完全保持するハイブリッド構文を採用する。 `@CTX:DOMAIN :: §ID01 [key:value, ...] => §ID02` の形式により、AIエージェント間の通信帯域を最適化しつつ、数値や変数名の欠落を100%防止する。
