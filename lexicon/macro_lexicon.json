@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-01T12:02:33.237857",
+  "updated_at": "2026-12-01T12:09:11.071638",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1703,8 +1703,8 @@
       "name": "COMPOUND_ATTEST_TX_COMMIT",
       "expansion": "§PROTO_HEALTH_ATTEST > { §SYS_VELOCITY_ARBITER } => §PROTO_TX_COMMIT",
       "description": "Performs system velocity arbitration under verified health attestation conditions, then executes transaction commitment. / 健全性アテスト検証下でのシステム速度調停を実施し、その後トランザクションをコミットする。",
-      "usage_count": 9,
-      "last_used_at": "2026-11-26T17:35:30.121804",
+      "usage_count": 10,
+      "last_used_at": "2026-12-01T12:08:45.946056",
       "v5_audited": true,
       "created_at": "2026-11-15T09:00:55.888948"
     },
