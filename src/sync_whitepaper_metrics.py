@@ -45,6 +45,53 @@ WHITEPAPER_JA_PATHS = [
 EVOLUTION_LOG_PATH = REPO_DIR / "docs" / "EVOLUTION_LOG.md"
 
 
+def sync_lexicon_package_mirrors() -> None:
+    """Ensure <=256 active macro cap and mirror lexicon/*.json into src/lexicon/*.json."""
+    pkg_lex_dir = REPO_DIR / "src" / "lexicon"
+    pkg_lex_dir.mkdir(parents=True, exist_ok=True)
+
+    if MACRO_FILE.is_file():
+        try:
+            m_data = json.loads(MACRO_FILE.read_text(encoding="utf-8"))
+            macros = m_data.setdefault("macros", {})
+            archived = m_data.setdefault("archived_macros", {})
+            changed = False
+            for aid in list(archived.keys()):
+                if aid in macros:
+                    macros.pop(aid, None)
+                    changed = True
+            now_iso = datetime.datetime.now().isoformat()
+            while len(macros) > 256:
+                all_keys = list(macros.keys())
+                evict_pool = [k for k in all_keys if isinstance(macros.get(k), dict) and not macros[k].get("pinned")]
+                if not evict_pool:
+                    break
+                evict_pool.sort(key=lambda k: (
+                    int(macros[k].get("usage_count", 0)),
+                    str(macros[k].get("last_used_at") or macros[k].get("created_at") or "")
+                ))
+                ev_id = evict_pool[0]
+                ev_item = macros.pop(ev_id)
+                ev_item["archived_at"] = now_iso
+                archived[ev_id] = ev_item
+                changed = True
+            if changed:
+                m_data["updated_at"] = now_iso
+                MACRO_FILE.write_text(json.dumps(m_data, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+
+    for src_f in (LEXICON_FILE, MACRO_FILE, ROSETTA_FILE):
+        if src_f.is_file():
+            dst_f = pkg_lex_dir / src_f.name
+            try:
+                raw = src_f.read_bytes()
+                if not dst_f.is_file() or dst_f.read_bytes() != raw:
+                    dst_f.write_bytes(raw)
+            except Exception:
+                pass
+
+
 def collect_telepath_metrics() -> Dict[str, Any]:
     """実稼働ファイル群からProject Telepathの最新統計値を決定論的に集計する（API消費ゼロ）"""
     vocab_count = 256
@@ -292,8 +339,9 @@ Glossary     : §S01 = resource arbiter, §D01 = causal tensor map  (lexicon/ros
 ```
 
 - **Lexicon**: `{m['vocab_count']}` core symbols (`lexicon/core_lexicon.json`) + `{m['macro_count']}` active composite macros (`lexicon/macro_lexicon.json`, `{m['archived_macro_count']}` archived for backward-compatible decoding).
-- **Codec** (`src/codec.py`): deterministic encode/decode, quote-aware `[key:val]` extraction, round-trip tested (`tests/test_codec.py`).
-- **Integrations**: CLI, MCP server (`src/mcp_server.py`), A2A adapter (`src/a2a_adapter.py`), Ollama Modelfile / system-prompt export.
+- **Codec & LL(1) AST** (`src/codec.py`, `src/parser.py`, `src/attestation.py`): deterministic encode/decode, typed `[key:val]` bijection (`bool`, `null`, nested arrays/objects, quoted `"007"`), conflict-free LL(1) AST parser, and Section 3 HMAC-SHA256 origin attestation.
+- **Asymmetric Adaptive Bridge** (`src/adaptive_bridge.py`): 0ms CPU receiver adaptation delivering bare wire to prompt-cached workers and Sacred + 30–60 tok **JIT Micro-Glossaries** to deliberative reasoning models (mitigating the Flagship Paradox and ~1,084-tok codebook tax).
+- **Standards & SDKs**: MCP `2025-11-25` server (`src/mcp_server.py`), Linux Foundation A2A `v1.0` adapter (`src/a2a_adapter.py`), canonical `toai_elegant_lang` Python package, Draft 2020-12 JSON Schemas (`schemas/`), and zero-dependency TypeScript SDK (`sdk/typescript/`).
 
 ## Measured results
 
@@ -418,8 +466,9 @@ def generate_readme_ja(m: Dict[str, Any]) -> str:
 ```
 
 - **辞書**: 基本シンボル `{m['vocab_count']}` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `{m['macro_count']}` 個（`lexicon/macro_lexicon.json`。後方互換の復号用に `{m['archived_macro_count']}` 個をアーカイブ）。
-- **コーデック**（`src/codec.py`）: 決定論的なエンコード／デコード、引用符を考慮した `[key:val]` 抽出、往復テスト済み（`tests/test_codec.py`）。
-- **連携**: CLI、MCPサーバー（`src/mcp_server.py`）、A2Aアダプター（`src/a2a_adapter.py`）、Ollama Modelfile／システムプロンプトの書き出し。
+- **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 起源証明。
+- **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップモデルには Sacred展開＋使用語のみの **JITマイクロ辞書 [30〜60 tok]** を供給し、辞書税と過思考ペナルティを解消）。
+- **国際標準準拠・多言語SDK**: MCP `2025-11-25` 準拠サーバー（`src/mcp_server.py`）、Linux Foundation A2A `v1.0` 準拠アダプター（`src/a2a_adapter.py`）、正規 `toai_elegant_lang` パッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
 
 ## 計測結果
 
@@ -1066,6 +1115,9 @@ def sync_all_telepath_docs() -> Dict[str, Any]:
     WHITEPAPER.md (純英語), WHITEPAPER.ja.md (純日本語),
     および docs/EVOLUTION_LOG.md (隔離・重複クレンジング済み生ログ) を一括同期・更新する。
     """
+    # Always enforce 256-slot macro cap & src/lexicon mirror parity first
+    sync_lexicon_package_mirrors()
+
     # Publish Hold Gate: 手動編集中（.publish_hold 存在時）は自動再生成を行わない
     if (REPO_DIR / ".publish_hold").exists():
         print("[sync_whitepaper_metrics] .publish_hold 検出のため README/WHITEPAPER の再生成を保留しました")

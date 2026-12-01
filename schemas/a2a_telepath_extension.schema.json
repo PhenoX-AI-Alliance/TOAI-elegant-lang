@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phenox-ai-alliance.github.io/specs/telepath/v5.5/a2a_telepath_extension.schema.json",
+  "title": "Linux Foundation A2A Telepath Extension Packet Schema (urn:toai:telepath:v5.5)",
+  "type": "object",
+  "required": ["a2aVersion", "extension", "mode", "header"],
+  "properties": {
+    "a2aVersion": { "type": "string" },
+    "extension": { "const": "urn:toai:telepath:v5.5" },
+    "mode": { "enum": ["wire", "sacred_jit", "rosetta_audit"] },
+    "header": {
+      "type": "object",
+      "required": ["sender", "recipient", "timestamp", "lexiconFingerprint"],
+      "properties": {
+        "sender": { "type": "string" },
+        "recipient": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "contextAnchor": { "type": "string" },
+        "lexiconFingerprint": { "type": "string", "pattern": "^[0-9a-f]{8}$" }
+      }
+    },
+    "wire": { "type": "string" },
+    "sacred": { "type": "string" },
+    "jitGlossary": { "type": "string" },
+    "payload": { "type": "object" },
+    "rosettaLayer": { "type": "object" }
+  }
+}

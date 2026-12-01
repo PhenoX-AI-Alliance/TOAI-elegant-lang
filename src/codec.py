@@ -6,6 +6,7 @@ TOAI-elegant-lang Two-Layer BPE Codec & Tokenizer Optimizer (v5.4.4)
 - Real BPE Tokenizer support (`tiktoken` o200k_base / cl100k_base) with deterministic fallback
 """
 
+import hashlib
 import json
 import os
 import re
@@ -71,11 +72,11 @@ def resolve_lexicon_path(explicit_path: Optional[Union[str, Path]] = None) -> Pa
             raise FileNotFoundError(f"Lexicon file from TOAI_LEXICON_PATH not found: {p}")
         return p
 
-    if PACKAGE_LEXICON_FILE.is_file():
-        return PACKAGE_LEXICON_FILE
-
     if REPO_LEXICON_FILE.is_file():
         return REPO_LEXICON_FILE
+
+    if PACKAGE_LEXICON_FILE.is_file():
+        return PACKAGE_LEXICON_FILE
 
     raise FileNotFoundError(
         "Could not locate core_lexicon.json in TOAI_LEXICON_PATH, package directory, or repository root."
@@ -169,7 +170,7 @@ class ElegantCodec:
         if len(self.definitions) == 0 or len(self.verbose_to_compact) == 0:
             raise RuntimeError(f"Lexicon is empty or contains no valid symbols: {self.lexicon_path}")
 
-        # Load macros from package path and/or repository root path
+        # Load macros from the single authoritative source (explicit -> env -> repo -> package)
         macro_candidates: List[Path] = []
         if self._explicit_macro_path is not None:
             macro_candidates.append(Path(self._explicit_macro_path))
@@ -177,17 +178,21 @@ class ElegantCodec:
             env_macro = os.environ.get("TOAI_MACRO_LEXICON_PATH", "").strip()
             if env_macro:
                 macro_candidates.append(Path(env_macro))
-            if PACKAGE_MACRO_FILE.is_file():
-                macro_candidates.append(PACKAGE_MACRO_FILE)
-            if REPO_MACRO_FILE.is_file() and REPO_MACRO_FILE not in macro_candidates:
+            if REPO_MACRO_FILE.is_file():
                 macro_candidates.append(REPO_MACRO_FILE)
+            if PACKAGE_MACRO_FILE.is_file() and PACKAGE_MACRO_FILE not in macro_candidates:
+                macro_candidates.append(PACKAGE_MACRO_FILE)
 
         for mp in macro_candidates:
             if mp.is_file():
                 try:
                     m_data = json.loads(mp.read_text(encoding="utf-8"))
-                    self.macros.update(m_data.get("macros", {}))
-                    self.archived_macros.update(m_data.get("archived_macros", {}))
+                    self.macros = dict(m_data.get("macros", {}))
+                    self.archived_macros = dict(m_data.get("archived_macros", {}))
+                    for aid in list(self.archived_macros.keys()):
+                        self.macros.pop(aid, None)
+                    self.macro_path = mp
+                    break
                 except Exception:
                     pass
 
@@ -593,18 +598,79 @@ class ElegantCodec:
         return "".join(out)
 
     @classmethod
+    def _is_single_quoted_literal(cls, raw_val: str) -> bool:
+        if len(raw_val) < 2 or raw_val[0] not in ('"', "'") or raw_val[-1] != raw_val[0]:
+            return False
+        quote = raw_val[0]
+        escape = False
+        for i in range(1, len(raw_val) - 1):
+            ch = raw_val[i]
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == quote:
+                return False
+        return not escape
+
+    @classmethod
+    def _parse_value(cls, raw_val: str) -> Any:
+        raw_val = raw_val.strip()
+        if cls._is_single_quoted_literal(raw_val):
+            return cls._unescape_quoted_string(raw_val)
+
+        if raw_val in ("true", "True"):
+            return True
+        if raw_val in ("false", "False"):
+            return False
+        if raw_val in ("null", "None"):
+            return None
+
+        if raw_val.startswith("[") and raw_val.endswith("]"):
+            inner = raw_val[1:-1].strip()
+            if not inner:
+                return []
+            return [cls._parse_value(elem) for elem in cls._split_top_level_comma(inner)]
+
+        if raw_val.startswith("{") and raw_val.endswith("}"):
+            inner = raw_val[1:-1].strip()
+            if not inner:
+                return {}
+            nested_dict: Dict[str, Any] = {}
+            for seg in cls._split_top_level_comma(inner):
+                kv = cls._parse_kv_item(seg)
+                if kv is not None:
+                    nested_dict[kv[0]] = kv[1]
+            return nested_dict
+
+        if re.fullmatch(r"[+-]?[0-9]+", raw_val):
+            try:
+                return int(raw_val)
+            except ValueError:
+                return raw_val
+        if re.fullmatch(r"[+-]?(?:[0-9]+\.[0-9]*|\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?", raw_val):
+            try:
+                return float(raw_val)
+            except ValueError:
+                return raw_val
+        return raw_val
+
+    @classmethod
     def _parse_kv_item(cls, item: str) -> Optional[Tuple[str, Any]]:
         """
-        Parse a single `key:value` entry with quote awareness:
-        - Quoted values (`"007"`, `"a, b"`, `"x]y"`) are ALWAYS preserved as `str`.
+        Parse a single `key:value` entry with quote and nested-type awareness:
+        - Quoted values (`"007"`, `"a, b"`, `"x]y"`, `"true"`) are ALWAYS preserved as `str`.
+        - Unquoted `true`/`false` -> `bool`, `null`/`None` -> `None`.
+        - Unquoted `[...]` -> `list`, `{...}` -> `dict`.
         - Unquoted numeric literals (`007`, `42`, `150.5`) are converted to `int` or `float`.
         """
         if not item:
             return None
 
-        # Find first ':' outside quotes
+        # Find first ':' outside quotes and nested brackets/braces
         in_quote: Optional[str] = None
         escape = False
+        nested = 0
         colon_idx = -1
         for i, ch in enumerate(item):
             if escape:
@@ -617,7 +683,12 @@ class ElegantCodec:
             else:
                 if ch in ('"', "'"):
                     in_quote = ch
-                elif ch == ":":
+                elif ch in ("[", "{", "("):
+                    nested += 1
+                elif ch in ("]", "}", ")"):
+                    if nested > 0:
+                        nested -= 1
+                elif ch == ":" and nested == 0:
                     colon_idx = i
                     break
 
@@ -625,24 +696,13 @@ class ElegantCodec:
             return None
 
         raw_key = item[:colon_idx].strip()
-        if len(raw_key) >= 2 and raw_key[0] == raw_key[-1] and raw_key[0] in ('"', "'"):
+        if cls._is_single_quoted_literal(raw_key):
             key = cls._unescape_quoted_string(raw_key)
         else:
             key = raw_key
 
         raw_val = item[colon_idx + 1:].strip()
-        if len(raw_val) >= 2 and raw_val[0] == raw_val[-1] and raw_val[0] in ('"', "'"):
-            # Explicitly quoted string -> never convert to int/float
-            return key, cls._unescape_quoted_string(raw_val)
-
-        # Unquoted value -> try numeric conversion
-        try:
-            if "." in raw_val or "e" in raw_val or "E" in raw_val:
-                return key, float(raw_val)
-            else:
-                return key, int(raw_val)
-        except ValueError:
-            return key, raw_val
+        return key, cls._parse_value(raw_val)
 
     def extract_payloads(self, text: str) -> List[Dict[str, Any]]:
         """
@@ -664,19 +724,97 @@ class ElegantCodec:
                 payloads.append(kv_dict)
         return payloads
 
-    @staticmethod
-    def format_payload(payload: Dict[str, Any]) -> str:
-        """Serialize a payload dictionary back into `[k:v, ...]` with proper string quoting & escaping."""
-        parts: List[str] = []
-        for k, v in payload.items():
-            if isinstance(v, str):
-                escaped = v.replace("\\", "\\\\").replace('"', '\\"')
-                parts.append(f'{k}:"{escaped}"')
-            elif isinstance(v, bool):
-                parts.append(f"{k}:{'true' if v else 'false'}")
-            else:
-                parts.append(f"{k}:{v}")
+    @classmethod
+    def _format_value(cls, v: Any) -> str:
+        if isinstance(v, bool):
+            return "true" if v else "false"
+        if v is None:
+            return "null"
+        if isinstance(v, (int, float)):
+            return str(v)
+        if isinstance(v, list):
+            return "[" + ", ".join(cls._format_value(item) for item in v) + "]"
+        if isinstance(v, dict):
+            return "{" + ", ".join(f"{k}:{cls._format_value(val)}" for k, val in v.items()) + "}"
+        s = str(v)
+        escaped = s.replace("\\", "\\\\").replace('"', '\\"')
+        return f'"{escaped}"'
+
+    @classmethod
+    def format_payload(cls, payload: Dict[str, Any]) -> str:
+        """Serialize a payload dictionary back into `[k:v, ...]` preserving types cleanly."""
+        parts: List[str] = [f"{k}:{cls._format_value(v)}" for k, v in payload.items()]
         return "[" + ", ".join(parts) + "]"
+
+    def get_lexicon_fingerprint(self) -> str:
+        """Return deterministic 8-char SHA-256 fingerprint over active core + macro lexicons."""
+        if not self.definitions:
+            self.load_lexicon()
+        canonical_core = sorted(
+            (sym, item.get("compact_id", ""))
+            for sym, item in self.definitions.items()
+        )
+        canonical_macros = sorted(
+            (mid, m.get("expansion", ""))
+            for mid, m in self.macros.items()
+        )
+        blob = json.dumps({"core": canonical_core, "macros": canonical_macros}, ensure_ascii=False, separators=(",", ":"))
+        return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:8]
+
+    def build_jit_micro_header(
+        self,
+        statements: Union[str, List[str]],
+        include_macros: bool = True,
+        lang: str = "en",
+    ) -> str:
+        """
+        Generate a minimal Just-In-Time (JIT) Micro-Glossary covering only the § symbols
+        referenced in `statements` (plus core primitives inside any referenced macros).
+        Eliminates the ~1,084-token full dictionary header tax for one-shot/short sessions.
+        """
+        if not self.definitions:
+            self.load_lexicon()
+        stmts = [statements] if isinstance(statements, str) else list(statements)
+        seen_ordered: List[str] = []
+        seen_set = set()
+        for st in stmts:
+            unquoted = self._transform_outside_quotes(st, lambda s: s)
+            for tok in re.findall(r"§[A-Za-z0-9_]+", unquoted):
+                if tok not in seen_set:
+                    seen_set.add(tok)
+                    seen_ordered.append(tok)
+
+        lines = [f"// TELEPATH JIT MICRO-GLOSSARY (LEX:{self.get_lexicon_fingerprint()})"]
+        emitted_prims = set()
+
+        def _append_prim(cid: str, v_sym: str) -> None:
+            if cid in emitted_prims:
+                return
+            emitted_prims.add(cid)
+            item = self.definitions.get(v_sym, {})
+            if lang == "ja":
+                desc = item.get("japanese", "").split("。")[0][:36]
+            else:
+                desc = item.get("definition", "").split(".")[0][:48]
+            lines.append(f"{cid}:{v_sym}|{desc}")
+
+        for tok in seen_ordered:
+            if tok in self.compact_to_verbose:
+                _append_prim(tok, self.compact_to_verbose[tok])
+            elif tok in self.verbose_to_compact:
+                cid = self.verbose_to_compact[tok]
+                _append_prim(cid, self.compact_to_verbose.get(cid, tok))
+            elif include_macros and (tok in self.all_macros or tok in self.macro_name_to_id):
+                mid = tok if tok in self.all_macros else self.macro_name_to_id[tok]
+                m_item = self.all_macros[mid]
+                exp = m_item.get("expansion", "")
+                exp_compact = self.encode(exp, on_oov="keep") if exp else ""
+                lines.append(f"{mid}:{m_item.get('name', '')}=>{exp_compact}")
+                for sub_tok in re.findall(r"§[A-Za-z0-9_]+", str(exp_compact)):
+                    if sub_tok in self.compact_to_verbose:
+                        _append_prim(sub_tok, self.compact_to_verbose[sub_tok])
+
+        return "\n".join(lines)
 
     def benchmark_compression(
         self,

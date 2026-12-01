@@ -1,2 +1,0 @@
-# Telepath Specification
-Integrity verified.

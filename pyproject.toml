@@ -1,18 +1,18 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "toai-elegant-lang"
-version = "5.4.5"
-description = "Project Telepath: High-Density Tri-Script Rosetta A2A & MCP Wire Protocol for Autonomous AI Agents"
+version = "5.5.0"
+description = "Project Telepath: Zero-Dependency Tri-Script Rosetta A2A & MCP Wire Protocol with LL(1) AST, Origin Attestation, and Asymmetric Adaptive Bridge"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT (Open Core Edition)"}
+license = "MIT"
 authors = [
     {name = "PhenoX AI Alliance & Hinotori 10-Agent Autonomous Guild"}
 ]
-keywords = ["ai", "a2a", "mcp", "llm", "bpe", "token-compression", "multi-agent", "rosetta"]
+keywords = ["ai", "a2a", "mcp", "llm", "bpe", "token-compression", "multi-agent", "rosetta", "wire-protocol"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -23,14 +23,17 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-toai-telepath = "src.cli:main"
-toai-mcp-server = "src.mcp_server:run_stdio_server"
+toai-telepath = "toai_elegant_lang.cli:main"
+toai-mcp-server = "toai_elegant_lang.mcp_server:run_stdio_server"
 
 [tool.setuptools]
-packages = ["src", "src.lexicon"]
+packages = ["toai_elegant_lang", "toai_elegant_lang.lexicon"]
 include-package-data = true
 
+[tool.setuptools.package-dir]
+toai_elegant_lang = "src"
+"toai_elegant_lang.lexicon" = "src/lexicon"
+
 [tool.setuptools.package-data]
-"*" = ["*.json", "lexicon/*.json"]
-"src" = ["*.json", "lexicon/*.json"]
-"src.lexicon" = ["*.json"]
+"toai_elegant_lang" = ["*.json", "lexicon/*.json"]
+"toai_elegant_lang.lexicon" = ["*.json"]

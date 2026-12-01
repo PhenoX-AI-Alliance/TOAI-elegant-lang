@@ -180,6 +180,28 @@ def main():
     p_ollama.add_argument("--model", default="gemma4:latest", help="Base Ollama model name (default: gemma4:latest)")
     p_ollama.add_argument("--max-macros", type=int, default=64, help="Max compound macros to embed (default: 64)")
 
+    # 6. jit-header (v5.5)
+    p_jit = subparsers.add_parser("jit-header", help="Generate 30-60 tok JIT Micro-Glossary for a statement")
+    p_jit.add_argument("statement", help="Demotic Wire or Sacred Verbose statement")
+    p_jit.add_argument("--lang", choices=["en", "ja"], default="en", help="Glossary language (default: en)")
+
+    # 7. parse (v5.5)
+    p_parse = subparsers.add_parser("parse", help="Validate and compile statement to LL(1) AST JSON")
+    p_parse.add_argument("statement", help="Telepath statement")
+    p_parse.add_argument("--strict-cost", action="store_true", help="Enforce 4-digit cost_mantissa 0.xxxx")
+
+    # 8. adapt (v5.5)
+    p_adapt = subparsers.add_parser("adapt", help="Adapt incoming Demotic Wire for target receiver profile/model")
+    p_adapt.add_argument("statement", help="Demotic Wire packet")
+    p_adapt.add_argument("--model", default="", help="Receiver model ID (e.g. claude-sonnet-5.5)")
+    p_adapt.add_argument(
+        "--profile",
+        choices=["auto", "fast_cached_worker", "deliberative_reasoner", "deterministic_ast"],
+        default="auto",
+        help="Receiver delivery profile (default: auto)",
+    )
+    p_adapt.add_argument("--lang", choices=["en", "ja"], default="en", help="Glossary language")
+
     args = parser.parse_args()
 
     if args.command == "inspect":
@@ -194,6 +216,20 @@ def main():
         print(get_cacheable_system_header(max_symbols=args.max_symbols, include_active_macros=True, max_macros=args.max_macros))
     elif args.command == "export-ollama":
         print(generate_ollama_modelfile(base_model=args.model, max_macros=args.max_macros))
+    elif args.command == "jit-header":
+        codec = ElegantCodec()
+        print(codec.build_jit_micro_header(args.statement, lang=args.lang))
+    elif args.command == "parse":
+        from parser import validate_telepath_packet
+        ok, res = validate_telepath_packet(args.statement, strict_cost_mantissa=args.strict_cost)
+        print(json.dumps({"valid": ok, "result": res}, indent=2, ensure_ascii=False))
+        if not ok:
+            sys.exit(1)
+    elif args.command == "adapt":
+        from adaptive_bridge import AsymmetricAdaptiveBridge
+        bridge = AsymmetricAdaptiveBridge()
+        res = bridge.adapt_inbound(args.statement, receiver_profile=args.profile, model_name=args.model, lang=args.lang)
+        print(res["rendered_prompt"])
     else:
         parser.print_help()
 

@@ -19,13 +19,14 @@
 対訳辞書: §S01 = リソース調停, §D01 = 因果テンソルマップ（lexicon/rosetta_layer.json）
 ```
 
-- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `266` 個（`lexicon/macro_lexicon.json`。後方互換の復号用に `1995` 個をアーカイブ）。
-- **コーデック**（`src/codec.py`）: 決定論的なエンコード／デコード、引用符を考慮した `[key:val]` 抽出、往復テスト済み（`tests/test_codec.py`）。
-- **連携**: CLI、MCPサーバー（`src/mcp_server.py`）、A2Aアダプター（`src/a2a_adapter.py`）、Ollama Modelfile／システムプロンプトの書き出し。
+- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。後方互換の復号用に `2008` 個をアーカイブ）。
+- **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 起源証明。
+- **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップモデルには Sacred展開＋使用語のみの **JITマイクロ辞書 [30〜60 tok]** を供給し、辞書税と過思考ペナルティを解消）。
+- **国際標準準拠・多言語SDK**: MCP `2025-11-25` 準拠サーバー（`src/mcp_server.py`）、Linux Foundation A2A `v1.0` 準拠アダプター（`src/a2a_adapter.py`）、正規 `toai_elegant_lang` パッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
 
 ## 計測結果
 
-### 1. トークン削減（o200k_base トークナイザー、コーパス `3,750` 件）
+### 1. トークン削減（o200k_base トークナイザー、コーパス `3,753` 件）
 
 | 比較 | 平均削減率 | 意味 |
 |---|---|---|
@@ -128,4 +129,4 @@ python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdou
 コアはMITライセンスです。プロジェクトを支援していただける場合は [SPONSORS.md](./SPONSORS.md) をご覧ください。
 
 ---
-*数値は `sync_whitepaper_metrics.py` により 2026-12-02 02:53 JST に自動生成されました。*
+*数値は `sync_whitepaper_metrics.py` により 2026-12-02 03:58 JST に自動生成されました。*

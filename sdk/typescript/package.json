@@ -1,0 +1,10 @@
+{
+  "name": "@phenox/toai-elegant-lang",
+  "version": "5.5.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for TOAI-elegant-lang (Project Telepath v5.5) A2A & MCP Wire Protocol",
+  "type": "module",
+  "main": "./telepath.ts",
+  "types": "./telepath.ts",
+  "license": "MIT",
+  "keywords": ["a2a", "mcp", "telepath", "llm", "wire-protocol", "token-compression"]
+}
