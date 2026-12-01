@@ -247,10 +247,9 @@ class TestV55Standardization(unittest.TestCase):
         self.assertEqual(fast_in["rendered_prompt"], wire)
 
         # Deliberative reasoner receives Sacred + JIT Micro-Glossary (far smaller than ~1,084-tok full header)
+        from src.cli import generate_ollama_modelfile
         from src.codec import count_bpe_tokens
-        full_header_tokens = count_bpe_tokens(
-            self.codec.build_system_prompt_header(max_symbols=256, max_macros=64)
-        )
+        full_header_tokens = count_bpe_tokens(generate_ollama_modelfile())["tokens"]
         reasoner_in = bridge.adapt_inbound(wire, model_name="anthropic/claude-sonnet-5.5")
         self.assertEqual(reasoner_in["profile"], "deliberative_reasoner")
         self.assertIn("TELEPATH JIT MICRO-GLOSSARY", reasoner_in["rendered_prompt"])
