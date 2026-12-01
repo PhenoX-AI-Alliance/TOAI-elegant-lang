@@ -8,6 +8,8 @@
     "description": "ノードの健全性事前検証と情報エントロピー圧縮木を用いた動的再試行・代替ノード選定の統合プロトコル"
   },
   "proposed_scenario": "【コロシアム発・実務検証】高負荷環境下における通信遅延およびリソース枯渇をシミュレートし、PROTO_HEALTH_RETRY_FALLBACKマクロを用いたエラー復旧と代替ノード選定の応答速度を検証する",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-02T02:45:53.442001",
+  "consumed_by_dialogue_at": "2026-12-02T02:51:36.727607"
 }
