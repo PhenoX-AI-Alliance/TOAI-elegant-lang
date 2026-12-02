@@ -234,3 +234,8 @@ TOAI-elegant-langの新構文を提案します。制御フローは§S01等の�
 
 例:
 `@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-02 15:57]
+@CTX:SYNTAX_DESIGN :: §S01 [format:"hybrid-lossless", control:"§[A-Z][0-9]{2}", data:"JSON-strict"] -[reliability:1.0]-> §U01
+
+TOAI-elegant-langは、短縮ワイヤIDによる制御フローの圧縮と、JSON形式による実務データの完全保持を両立するハイブリッド構文を提案します。感情・意図・フローはIDで簡潔に伝達し、数値や変数名などの実務パラメータは100%ロスレスで伝送します。
