@@ -204,3 +204,8 @@ payload = {
     "data": {"target": "USD/JPY", "limit": 150.50, "action": "BUY"},
 }
 ```
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-02 13:04]
+@CTX:TASK_DELEGATION :: §S01 [protocol:"TOAI-elegant", lossless:true, data_retention:1.0] -[efficiency:0.99]-> §H01
+
+『TOAI-elegant-lang』のハイブリッド・ロスレスペイロード構文を提案します。制御フローは短縮ワイヤID（§S01等）で抽象化し、実務パラメータは厳密なキーバリュー構造で囲むことで、エージェント間通信のコンテキストと数値を100%保持したまま高速伝送を実現します。
