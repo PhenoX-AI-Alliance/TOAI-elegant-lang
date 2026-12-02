@@ -9,5 +9,6 @@
   },
   "proposed_scenario": "【コロシアム発・実務検証】大規模分散ネットワーク環境下において複数ノードが同時に通信断絶を起こした際、BAYESIAN_RESILIENT_SYNC_RETRYマクロが作動し、因果グラフの枝刈りとバッチ統合による自動復旧とリトライが遅延なく実行されるかの検証",
   "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_dialogue": true,
+  "consumed_by_dialogue_at": "2026-12-02T14:50:06.427361"
 }
