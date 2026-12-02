@@ -158,3 +158,7 @@ TOAI-elegant-langの新構文は、制御トーンを§S01等のワイヤIDで�
 `@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01`
 
 これにより、共感トーンと高速制御を維持しながら、数値や変数名を100%ロスレス伝送する。
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-02 08:56]
+@CTX:SYNTAX_DESIGN :: §S01 [format:"Hybrid-Lossless", control:"§IDs", data:"JSON/Key-Value"] -[integrity:100%]-> §D01
+『TOAI-elegant-lang』の通信構文は、短縮ワイヤIDによる制御フローの圧縮と、実務パラメータの完全なKey-Value伝送を両立するハイブリッドペイロードを採用する。これにより、エージェント間の実務データ損失を完全に防止する。
