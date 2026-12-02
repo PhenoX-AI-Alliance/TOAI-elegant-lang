@@ -8,7 +8,8 @@
     "description": "分散ノード間の通信断絶時に因果グラフの枝刈りと微小リクエストのバッチ統合を同時に行い、最小エントロピーのデータ構造で状態同期とリトライを効率化する複合マクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】大規模分散ネットワーク環境下において複数ノードが同時に通信断絶を起こした際、BAYESIAN_RESILIENT_SYNC_RETRYマクロが作動し、因果グラフの枝刈りとバッチ統合による自動復旧とリトライが遅延なく実行されるかの検証",
-  "consumed_by_macro": false,
+  "consumed_by_macro": true,
   "consumed_by_dialogue": true,
-  "consumed_by_dialogue_at": "2026-12-02T14:50:06.427361"
+  "consumed_by_dialogue_at": "2026-12-02T14:50:06.427361",
+  "consumed_by_macro_at": "2026-12-02T15:12:18.770541"
 }
