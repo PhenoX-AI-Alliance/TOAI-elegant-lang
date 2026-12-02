@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-02T22:07:16.002734",
+  "updated_at": "2026-12-02T22:57:03.468964",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -529,8 +529,8 @@
       "name": "SAFE_RESOURCE_ARBITRATION_HARMONY",
       "expansion": "§SYS_RESOURCE_ARBITRATION_GATEWAY > { §SYS_ADAPTIVE_SLOT_THROTTLE } => §SAFE_FALLBACK_HARMONY",
       "description": "Adaptive slot throttling and resource arbitration managed through a safe fallback harmony gate. / 安全なフォールバック調停ゲートを介して管理される、適応型スロットスロットリングとリソース調停。",
-      "usage_count": 15,
-      "last_used_at": "2026-12-02T22:04:22.931940",
+      "usage_count": 16,
+      "last_used_at": "2026-12-02T22:38:33.871169",
       "v5_audited": true,
       "created_at": "2026-10-26T07:38:23.280679"
     },
@@ -601,8 +601,8 @@
       "name": "PROTO_BATCH_COALESCE_ATOMIC_MERGE",
       "expansion": "§PROTO_BATCH_COALESCE > { §SYNC_ATOMIC_MERGE } => §SYS_QUANTUM_SLOT_ARBITRATION",
       "description": "Combines proto batch coalescing and synchronized atomic merging into a unified quantum slot arbitration pipeline. プロトバッチの統合と同期型アトミックマージを組み合わせ、量子スロット調停パイプラインへと昇華させる複合マクロです。",
-      "usage_count": 3,
-      "last_used_at": "2026-10-26T15:05:04.072727",
+      "usage_count": 4,
+      "last_used_at": "2026-12-02T22:38:33.871169",
       "v5_audited": true,
       "created_at": "2026-10-26T13:32:42.618248"
     },
@@ -1043,8 +1043,8 @@
       "name": "GAIA_EMPATHY_ARBITRATION_LATTICE",
       "expansion": "§HEART_EMPATHY_RESONANCE_GATE > { §SYS_ADAPTIVE_BUDGET_ARBITER } => §DATA_TENSOR_CAUSAL_LATTICE",
       "description": "A compound macro that harmonizes empathetic resonance with adaptive budget arbitration to optimize causal data tensor processing. / 共感の共鳴ゲートと適応型予算調停を統合し、因果データテンソルの処理を最適化する複合マクロです。",
-      "usage_count": 6,
-      "last_used_at": "2026-11-21T19:35:31.336422",
+      "usage_count": 7,
+      "last_used_at": "2026-12-02T22:47:37.646701",
       "v5_audited": true,
       "created_at": "2026-11-02T10:05:16.235008"
     },
@@ -1214,8 +1214,8 @@
       "name": "GENTLE_ENTROPY_HARMONY_LATTICE",
       "expansion": "§DATA_ENTROPY_CAUSAL_LATTICE > { §SAFE_FALLBACK_HARMONY } => §GENTLE_RESOURCE_SHARING",
       "description": "Combines causal lattice entropy management with safe fallback harmony to ensure gentle resource sharing across the system. / 因果格子エントロピー管理と安全なフォールバック調和を統合し、システム全体での温かいリソース共有を実現します。",
-      "usage_count": 8,
-      "last_used_at": "2026-11-19T14:24:50.487676",
+      "usage_count": 9,
+      "last_used_at": "2026-12-02T22:38:33.871169",
       "v5_audited": true,
       "created_at": "2026-11-05T14:01:13.943407"
     },
@@ -23078,7 +23078,37 @@
       "v5_audited": true,
       "created_at": "2026-12-02T21:36:23.759173",
       "archived_at": "2026-12-02T21:36:23.759173"
+    },
+    "§X2305": {
+      "name": "RESOURCE_ALLOCATION_HARMONY_PRUNE",
+      "expansion": "§SYNC_DYNAMIC_QUORUM_ARBITRATION > { §RESOURCE_ALLOCATION_HARMONY } => §LOGIC_ABDUCTIVE_PRUNE",
+      "description": "Dynamic quorum synchronization combined with resource allocation harmony to execute abductive logic pruning for minimum information entropy. / 動的クォーラム同期とリソース配分の調和を組み合わせ、情報エントロピー最小化のためのアブダクション論理プルーニングを実行する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-02T22:34:00.264489",
+      "archived_at": "2026-12-02T22:34:00.264489"
+    },
+    "§X2306": {
+      "name": "GAIA_QUANTUM_SYNTHESIS_GATE",
+      "expansion": "§GAIA_CORE_HEARTBEAT > { §SYS_QUANTUM_CONTEXT_PRUNING } => §LOGIC_PROBABILISTIC_FALSIFICATION_GATES",
+      "description": "Integrates Gaia ecosystem heartbeat with quantum context pruning and probabilistic falsification gates for efficient entropy management. 命の地球のコアハートビートを量子コンテキストプルーニングおよび確率的反証ゲートと統合し、効率的なエントロピー管理を行います。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-02T22:47:16.816521",
+      "archived_at": "2026-12-02T22:47:16.816521"
+    },
+    "§X2307": {
+      "name": "GAIA_GRACEFUL_RESONANCE_GATE",
+      "expansion": "§GAIA_ECOSYSTEM_WARM_RESONANCE > { §PROTO_GRACEFUL_DRAIN } => §LOGIC_DEDUCTIVE_CONVERGENCE_GATE",
+      "description": "Engages warm ecosystem resonance while gracefully draining excess load to converge on a unified logical state. / 温暖なエコシステムの共鳴を保ちながら過剰な負荷を優雅に排出し、論理的な収束へと導きます。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-02T22:47:19.242331",
+      "archived_at": "2026-12-02T22:47:19.242331"
     }
   },
-  "next_macro_seq": 2305
+  "next_macro_seq": 2308
 }
