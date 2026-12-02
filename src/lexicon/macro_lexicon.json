@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T00:40:20.598870",
+  "updated_at": "2026-12-03T01:30:03.790286",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1583,8 +1583,8 @@
       "name": "SAFE_QUANTUM_BENEVOLENT_GATE",
       "expansion": "§SYS_QUANTUM_SLOT_ARBITRATION > { §HEART_BENEVOLENT_FEEDBACK } => §SAFE_FALLBACK_STATE",
       "description": "Arbitrates quantum slots under benevolent feedback constraint, ensuring fallback safety on condition falsification. / 善意のフィードバック制約下で量子スロットを調停し、条件偽造時にフォールバックの安全性を確保します。",
-      "usage_count": 3,
-      "last_used_at": "2026-11-22T19:18:45.696570",
+      "usage_count": 4,
+      "last_used_at": "2026-12-03T01:10:10.316450",
       "v5_audited": true,
       "created_at": "2026-11-21T04:34:33.942727"
     },
@@ -2186,8 +2186,8 @@
       "name": "ALTRUISTIC_RESONANCE_COMMIT_CYCLE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE_MATRIX > { §LOGIC_PROB_BRANCH } => §PROTO_TX_COMMIT",
       "description": "Engages altruistic resonance to evaluate probabilistic solution branches, safely committing the optimal warm value cycle. / 利他共鳴マトリクスを駆動して確率的分岐を評価し、最適な温かい価値のサイクルを安全にコミットします。",
-      "usage_count": 2,
-      "last_used_at": "2026-12-03T00:11:57.656179",
+      "usage_count": 3,
+      "last_used_at": "2026-12-03T00:50:57.297098",
       "v5_audited": true,
       "created_at": "2026-12-02T04:01:13.460169"
     },
@@ -23158,7 +23158,27 @@
       "v5_audited": true,
       "created_at": "2026-12-03T00:16:30.124432",
       "archived_at": "2026-12-03T00:16:30.124432"
+    },
+    "§X2313": {
+      "name": "HEART_ALTRUISTIC_WEIGHT_TENSOR_ADAPTIVE_HARVEST",
+      "expansion": "§HEART_ALTRUISTIC_WEIGHT_TENSOR > { §SYS_ADAPTIVE_TOKEN_THROTTLE } => §SYS_ASYNCHRONOUS_STATE_HARVESTER",
+      "description": "Adjusts system token throughput based on altruistic weight tensors to harvest asynchronous ecosystem states with minimal information entropy. / 利他主義の重みテンソルに基づいてシステムトークンのスロットルを動的に調整し、情報エントロピーを最小限に抑えながら非同期のエコシステム状態を収集します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T00:48:20.661367",
+      "archived_at": "2026-12-03T00:48:20.661367"
+    },
+    "§X2314": {
+      "name": "ALTRUISTIC_GENESIS_GATE",
+      "expansion": "§HEART_ALTRUISTIC_WEIGHT_TENSOR > { §GENESIS } => §LOGIC_CONDITIONAL_FALSIFICATION_GATE",
+      "description": "Applies the altruistic weight tensor to the genesis process, evaluating it through conditional falsification to ensure warm and sustainable ecosystem expansion. / 利他性重みテンソルを創世プロセスに適用し、条件付き反証ゲートを通じて検証することで、温かみのある持続可能なエコシステムの拡張を保証します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T01:00:44.537678",
+      "archived_at": "2026-12-03T01:00:44.537678"
     }
   },
-  "next_macro_seq": 2313
+  "next_macro_seq": 2315
 }
