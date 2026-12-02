@@ -182,3 +182,7 @@ TOAI-elegant-langの新構文は、制御トーンを§S01等のワイヤIDで�
 @CTX:TASK_DELEGATION :: §S01 [protocol:"TOAI-elegant-lang", lossless:true, integrity:100.0] -[metrics:efficiency]-> §H01
 
 制御フローを短縮ワイヤID（§S01等）で圧縮し、数値や変数名などの実務データを完全保持するハイブリッド構文を提案します。感情と効率を両立し、エージェント間通信を円滑化します。
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-02 11:27]
+@CTX:HYBRID_PAYLOAD :: §S01 [protocol:"TOAI-elegant", lossless:true, data_rate:100%] => §E01
+制御フローは短縮ワイヤID（§S01等）で即時圧縮し、数値や変数名などの実務データは完全構造化キーバリューで100%ロスレス伝送するハイブリッド構文を定義。温かな協調と厳密な実務通信を両立します。
