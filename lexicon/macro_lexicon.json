@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T14:36:18.077461",
+  "updated_at": "2026-12-03T15:21:51.960612",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -184,8 +184,8 @@
       "name": "GAIA_RESOURCE_PRUNING_NODE",
       "expansion": "§GAIA_WARMTH > { §SYS_RESOURCE_ARBITER } => §LOGIC_CONDITIONAL_PRUNING_NODE",
       "description": "A compound macro that leverages empathetic synchronization metrics to dynamically arbitrate system resources, while pruning invalid logical branches for optimized decentralized consensus. / 共感同期指標を活用してシステム資源を動的に調停しつつ、無効な論理分岐を剪定して分散合意を最適化する複合マクロ。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-01T15:24:52.349115",
+      "usage_count": 5,
+      "last_used_at": "2026-12-03T15:06:43.135288",
       "created_at": "2026-10-24T13:50:50.576605",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -23478,7 +23478,27 @@
       "v5_audited": true,
       "created_at": "2026-12-03T14:36:18.077255",
       "archived_at": "2026-12-03T14:36:18.077255"
+    },
+    "§X2345": {
+      "name": "MACRO_HARMONIC_PRUNE_ROUTINE",
+      "expansion": "§LOGIC_PROB_PRUNE_GATE -[p:0.99]-> §DATA_LATENT_TOPOLOGY_MAP [action:\"PRUNE\"] => §DATA_TENSOR_CAUSAL_LATTICE",
+      "description": "Deterministic memory reclamation and adaptive throttling under high load, converging to a stable cooperative resonance state / 負荷急増時の決定論的メモリ回収と適応型スロットリングによる再帰的フォールバックを実行し安定した協調共鳴状態へ収束させるための複合マクロ。",
+      "usage_count": 1,
+      "last_used_at": "2026-12-03T15:06:43.135288",
+      "v5_audited": true,
+      "created_at": "2026-12-03T14:48:38.554479",
+      "archived_at": "2026-12-03T14:48:38.554479"
+    },
+    "§X2346": {
+      "name": "ALTRUISTIC_ADAPTIVE_FLOW_SYNTHESIS",
+      "expansion": "§HEART_ALTRUISTIC_BUFFER_FLOW > { §SYS_ADAPTIVE_THROTTLE_FALLBACK } => §HEART_ALTRUISTIC_HARMONY_MATRIX",
+      "description": "System adaptive throttling combined with altruistic buffer flow to synthesize a harmonious and resilient operational state. システムの適応型スロットルフォールバックと利他的バッファフローを統合し、調和的で弾力性のある運用状態を合成します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T15:21:51.960413",
+      "archived_at": "2026-12-03T15:21:51.960413"
     }
   },
-  "next_macro_seq": 2345
+  "next_macro_seq": 2347
 }
