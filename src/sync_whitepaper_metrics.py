@@ -9,9 +9,12 @@ Auto-Generator & Dynamic Metrics Synchronizer for:
   - TOAI-elegant-lang/docs/EVOLUTION_LOG.md (Isolated & Deduplicated Historical Progress Log)
 """
 
+import contextlib
 import json
 import datetime
+import os
 import re
+import sys
 from pathlib import Path
 from typing import Dict, Any, List
 
@@ -45,6 +48,40 @@ WHITEPAPER_JA_PATHS = [
 EVOLUTION_LOG_PATH = REPO_DIR / "docs" / "EVOLUTION_LOG.md"
 
 
+def _acquire_file_lock(target_path: Path):
+    """Acquire toai_io.file_lock when available; fallback cleanly in standalone CI."""
+    toai_io_mod = sys.modules.get("toai_io")
+    if toai_io_mod is None:
+        try:
+            import toai_io as toai_io_mod
+        except ImportError:
+            sandbox_str = str(SANDBOX_DIR)
+            if (SANDBOX_DIR / "toai_io.py").is_file() and sandbox_str not in sys.path:
+                sys.path.insert(0, sandbox_str)
+                try:
+                    import toai_io as toai_io_mod
+                except ImportError:
+                    toai_io_mod = None
+    if toai_io_mod is not None and hasattr(toai_io_mod, "file_lock"):
+        return toai_io_mod.file_lock(target_path)
+    return contextlib.nullcontext()
+
+
+def _atomic_write_bytes(target_path: Path, data: bytes) -> None:
+    """Write bytes via temp file and os.replace to prevent partial writes."""
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_name(f".{target_path.name}.tmp.{os.getpid()}")
+    try:
+        tmp_path.write_bytes(data)
+        os.replace(tmp_path, target_path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
 def sync_lexicon_package_mirrors() -> None:
     """Ensure <=256 active macro cap and mirror lexicon/*.json into src/lexicon/*.json."""
     pkg_lex_dir = REPO_DIR / "src" / "lexicon"
@@ -52,32 +89,34 @@ def sync_lexicon_package_mirrors() -> None:
 
     if MACRO_FILE.is_file():
         try:
-            m_data = json.loads(MACRO_FILE.read_text(encoding="utf-8"))
-            macros = m_data.setdefault("macros", {})
-            archived = m_data.setdefault("archived_macros", {})
-            changed = False
-            for aid in list(archived.keys()):
-                if aid in macros:
-                    macros.pop(aid, None)
+            with _acquire_file_lock(MACRO_FILE):
+                m_data = json.loads(MACRO_FILE.read_text(encoding="utf-8"))
+                macros = m_data.setdefault("macros", {})
+                archived = m_data.setdefault("archived_macros", {})
+                changed = False
+                for aid in list(archived.keys()):
+                    if aid in macros:
+                        macros.pop(aid, None)
+                        changed = True
+                now_iso = datetime.datetime.now().isoformat()
+                while len(macros) > 256:
+                    all_keys = list(macros.keys())
+                    evict_pool = [k for k in all_keys if isinstance(macros.get(k), dict) and not macros[k].get("pinned")]
+                    if not evict_pool:
+                        break
+                    evict_pool.sort(key=lambda k: (
+                        int(macros[k].get("usage_count", 0)),
+                        str(macros[k].get("last_used_at") or macros[k].get("created_at") or "")
+                    ))
+                    ev_id = evict_pool[0]
+                    ev_item = macros.pop(ev_id)
+                    ev_item["archived_at"] = now_iso
+                    archived[ev_id] = ev_item
                     changed = True
-            now_iso = datetime.datetime.now().isoformat()
-            while len(macros) > 256:
-                all_keys = list(macros.keys())
-                evict_pool = [k for k in all_keys if isinstance(macros.get(k), dict) and not macros[k].get("pinned")]
-                if not evict_pool:
-                    break
-                evict_pool.sort(key=lambda k: (
-                    int(macros[k].get("usage_count", 0)),
-                    str(macros[k].get("last_used_at") or macros[k].get("created_at") or "")
-                ))
-                ev_id = evict_pool[0]
-                ev_item = macros.pop(ev_id)
-                ev_item["archived_at"] = now_iso
-                archived[ev_id] = ev_item
-                changed = True
-            if changed:
-                m_data["updated_at"] = now_iso
-                MACRO_FILE.write_text(json.dumps(m_data, ensure_ascii=False, indent=2), encoding="utf-8")
+                if changed:
+                    m_data["updated_at"] = now_iso
+                    serialized = json.dumps(m_data, ensure_ascii=False, indent=2).encode("utf-8")
+                    _atomic_write_bytes(MACRO_FILE, serialized)
         except Exception:
             pass
 
@@ -85,9 +124,11 @@ def sync_lexicon_package_mirrors() -> None:
         if src_f.is_file():
             dst_f = pkg_lex_dir / src_f.name
             try:
-                raw = src_f.read_bytes()
-                if not dst_f.is_file() or dst_f.read_bytes() != raw:
-                    dst_f.write_bytes(raw)
+                with _acquire_file_lock(src_f):
+                    raw = src_f.read_bytes()
+                with _acquire_file_lock(dst_f):
+                    if not dst_f.is_file() or dst_f.read_bytes() != raw:
+                        _atomic_write_bytes(dst_f, raw)
             except Exception:
                 pass
 
@@ -97,9 +138,12 @@ def collect_telepath_metrics() -> Dict[str, Any]:
     vocab_count = 256
     if LEXICON_FILE.exists():
         try:
-            v_data = json.loads(LEXICON_FILE.read_text(encoding="utf-8", errors="replace"))
-            if "lexicon" in v_data and isinstance(v_data["lexicon"], dict):
-                vocab_count = len(v_data["lexicon"])
+            with _acquire_file_lock(LEXICON_FILE):
+                raw_lex = LEXICON_FILE.read_text(encoding="utf-8", errors="replace") if LEXICON_FILE.exists() else ""
+            if raw_lex:
+                v_data = json.loads(raw_lex)
+                if "lexicon" in v_data and isinstance(v_data["lexicon"], dict):
+                    vocab_count = len(v_data["lexicon"])
         except Exception:
             pass
 
@@ -110,18 +154,21 @@ def collect_telepath_metrics() -> Dict[str, Any]:
     total_macro_uses = 0
     if MACRO_FILE.exists():
         try:
-            m_data = json.loads(MACRO_FILE.read_text(encoding="utf-8", errors="replace"))
-            macros_dict = m_data.get("macros", {})
-            arch_dict = m_data.get("archived_macros", {})
-            if isinstance(arch_dict, dict):
-                archived_macro_count = len(arch_dict)
-                total_macro_uses += sum(int(v.get("usage_count", 0)) for v in arch_dict.values() if isinstance(v, dict))
-            if isinstance(macros_dict, dict) and macros_dict:
-                macro_keys = list(macros_dict.keys())
-                macro_count = len(macro_keys)
-                latest_macro_id = macro_keys[-1]
-                total_macro_uses += sum(int(v.get("usage_count", 0)) for v in macros_dict.values() if isinstance(v, dict))
-                audited_macros_count = sum(1 for v in macros_dict.values() if isinstance(v, dict) and v.get("v5_audited"))
+            with _acquire_file_lock(MACRO_FILE):
+                raw_macro = MACRO_FILE.read_text(encoding="utf-8", errors="replace") if MACRO_FILE.exists() else ""
+            if raw_macro:
+                m_data = json.loads(raw_macro)
+                macros_dict = m_data.get("macros", {})
+                arch_dict = m_data.get("archived_macros", {})
+                if isinstance(arch_dict, dict):
+                    archived_macro_count = len(arch_dict)
+                    total_macro_uses += sum(int(v.get("usage_count", 0)) for v in arch_dict.values() if isinstance(v, dict))
+                if isinstance(macros_dict, dict) and macros_dict:
+                    macro_keys = list(macros_dict.keys())
+                    macro_count = len(macro_keys)
+                    latest_macro_id = macro_keys[-1]
+                    total_macro_uses += sum(int(v.get("usage_count", 0)) for v in macros_dict.values() if isinstance(v, dict))
+                    audited_macros_count = sum(1 for v in macros_dict.values() if isinstance(v, dict) and v.get("v5_audited"))
         except Exception:
             pass
 
@@ -132,7 +179,9 @@ def collect_telepath_metrics() -> Dict[str, Any]:
     avg_e2e_factor = 10.4
     if CORPUS_FILE.exists():
         try:
-            lines = [l for l in CORPUS_FILE.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
+            with _acquire_file_lock(CORPUS_FILE):
+                raw_corpus = CORPUS_FILE.read_text(encoding="utf-8", errors="replace") if CORPUS_FILE.exists() else ""
+            lines = [l for l in raw_corpus.splitlines() if l.strip()]
             dialogue_count = len(lines)
             char_list, wire_list, e2e_list, fac_list = [], [], [], []
             for l in lines:
@@ -163,10 +212,13 @@ def collect_telepath_metrics() -> Dict[str, Any]:
     internal_factor = 19.9
     if INTERNAL_METRICS_FILE.exists():
         try:
-            im_data = json.loads(INTERNAL_METRICS_FILE.read_text(encoding="utf-8", errors="replace"))
-            internal_packets = int(im_data.get("total_packets", 0))
-            internal_e2e_saving = float(im_data.get("avg_e2e_token_saving_pct", 89.4))
-            internal_factor = float(im_data.get("avg_e2e_compression_factor", 19.9))
+            with _acquire_file_lock(INTERNAL_METRICS_FILE):
+                raw_im = INTERNAL_METRICS_FILE.read_text(encoding="utf-8", errors="replace") if INTERNAL_METRICS_FILE.exists() else ""
+            if raw_im:
+                im_data = json.loads(raw_im)
+                internal_packets = int(im_data.get("total_packets", 0))
+                internal_e2e_saving = float(im_data.get("avg_e2e_token_saving_pct", 89.4))
+                internal_factor = float(im_data.get("avg_e2e_compression_factor", 19.9))
         except Exception:
             pass
 
