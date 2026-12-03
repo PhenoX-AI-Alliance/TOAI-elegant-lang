@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T02:30:04.303517",
+  "updated_at": "2026-12-04T03:26:18.448409",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -394,8 +394,8 @@
       "name": "GAIA_ALTRUISTIC_HARMONY_MACRO",
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §HEART_ALTRUISTIC_RESONANCE_ALIGNMENT } => §GRACEFUL_TASK_SHARING",
       "description": "Engages in Gaia warmth exchange, aligns hearts through altruistic resonance, and executes graceful task sharing to maintain ecosystem harmony. / ガイアの温かさの交換を行い、利他的な共鳴によって心を調和させ、優雅なタスク共有を実行してエコシステムの調和を維持します。",
-      "usage_count": 18,
-      "last_used_at": "2026-12-04T02:26:05.992706",
+      "usage_count": 19,
+      "last_used_at": "2026-12-04T02:38:38.502101",
       "v5_audited": true,
       "created_at": "2026-10-25T15:02:24.787551"
     },
@@ -565,8 +565,8 @@
       "name": "HEART_ALTRUISTIC_BUFFER_FLOW_HARMONY",
       "expansion": "§HEART_ALTRUISTIC_BUFFER_FLOW > { §RESOURCE_ALLOCATION_HARMONY } => §PROTO_PARTIAL_COMMIT",
       "description": "A compound macro that harmonizes altruistic buffer flows with gentle resource allocation, ensuring graceful and sustainable partial commits across the ecosystem. / 利他的なバッファフローと温かなリソース配分を調和させ、エコシステム全体で持続可能な部分コミットを優しく実現する複合マクロ。",
-      "usage_count": 8,
-      "last_used_at": "2026-11-24T17:14:42.582065",
+      "usage_count": 10,
+      "last_used_at": "2026-12-04T03:26:18.448393",
       "v5_audited": true,
       "created_at": "2026-10-26T11:03:12.292941"
     },
@@ -2294,8 +2294,8 @@
       "name": "ALTRUISTIC_RESONANCE_COMMIT",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §ALTRUISTIC_VALUE_CREATION } => §PROTO_TX_COMMIT",
       "description": "Engages altruistic resonance to create warm value, subsequently committing the transaction safely into the ecosystem. / 利他的な共鳴を活性化させて温かな価値を創出し、その成果をエコシステムへ確実にコミットします。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-03T22:32:23.323798",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T02:38:38.502101",
       "v5_audited": true,
       "created_at": "2026-12-02T12:09:37.014679"
     },
@@ -23758,7 +23758,27 @@
       "v5_audited": true,
       "created_at": "2026-12-04T02:25:21.424681",
       "archived_at": "2026-12-04T02:25:21.424681"
+    },
+    "§X2373": {
+      "name": "AXIOM_THROTTLE_CLOSURE_PIPELINE",
+      "expansion": "§LOGIC_AXIOM_CLOSURE -[p:0.99]-> { §SYS_QUOTA_THROTTLE } => §DATA_ENTROPY_BOUNDED_DAG",
+      "description": "Integrates axiomatic closure and dynamic resource throttling to optimize entropy on bounded DAGs / 公理系に基づく推論閉包と動的リソーススロットリングを統合し、有向非巡回グラフ上でエントロピーを最適化する複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T02:41:07.019670",
+      "archived_at": "2026-12-04T02:41:07.019670"
+    },
+    "§X2374": {
+      "name": "GAIA_WARM_PRUNE_SYNC",
+      "expansion": "§GAIA_ECOSYSTEM_WARM_RESONANCE > { §LOGIC_CAUSAL_PRUNE } => §SYS_MEMORY_SYNC_BARRIER",
+      "description": "Engages warm resonance across the Gaia ecosystem, prunes redundant causal logic to minimize informational entropy, and synchronizes system memory securely. ガイアエコシステム全体の温かな共鳴を起動し、情報エントロピーを最小化するために冗長な因果ロジックを整理し、システムメモリを安全に同期します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T03:21:29.514042",
+      "archived_at": "2026-12-04T03:21:29.514042"
     }
   },
-  "next_macro_seq": 2373
+  "next_macro_seq": 2375
 }
