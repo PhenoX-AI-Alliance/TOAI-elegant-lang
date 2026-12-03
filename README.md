@@ -26,7 +26,7 @@ Glossary     : §S01 = resource arbiter, §D01 = causal tensor map  (lexicon/ros
 
 ## Measured results
 
-### 1. Token savings (o200k_base tokenizer, `3,869` corpus records)
+### 1. Token savings (o200k_base tokenizer, `3,870` corpus records)
 
 | Comparison | Avg. saving | What it means |
 |---|---|---|
@@ -99,7 +99,7 @@ Previous versions of this README reported A 44.6% / B 84.8% / C 93.8% / D 24.1% 
 - **Flagship reasoning models exhibit two distinct failure modes if unadapted ("The Flagship Paradox"):**
   1. *Visible CoT Spillover (Claude Sonnet 5.5)*: Under strict leading-letter RPC parsing, Sonnet 5.5 scored 53.6% (B) / 64.3% (C) because it emitted multi-paragraph Chain-of-Thought prose before its final letter on 27–35 items. CoT-aware final-answer extraction (`parse_choice_letter_cot_aware`) reveals **83.9% (B)** and **84.8% (C)** true comprehension—the highest of all 9 models—proving the failure is strict RPC schema spillover + output token inflation, not semantic misunderstanding.
   2. *Hidden Thinking Exhaustion on Bare Wire (DeepSeek V4 Pro)*: On ungrounded wire (Cond A), DeepSeek V4 Pro exhausted its internal reasoning budget and returned empty responses on 67/112 items (9.8%), recovering immediately to **80.4%** when expanded to Sacred names (Cond B) via `AsymmetricAdaptiveBridge` in CPU 0ms.
-- **Domain scope.** Alongside the self-generated corpus (`3,869` records) and disjoint holdout (`N = 112`), `v5.5.0` adds `benchmarks/external_domain_bench.py` (`N = 20` Retail, Airline, K8s, SWE-CI tasks); broader third-party live benchmarks remain ongoing work.
+- **Domain scope.** Alongside the self-generated corpus (`3,870` records) and disjoint holdout (`N = 112`), `v5.5.0` adds `benchmarks/external_domain_bench.py` (`N = 20` Retail, Airline, K8s, SWE-CI tasks); broader third-party live benchmarks remain ongoing work.
 
 ## Quick start
 
