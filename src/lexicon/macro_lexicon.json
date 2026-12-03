@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T12:59:14.859140",
+  "updated_at": "2026-12-03T13:28:37.841584",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -162,8 +162,8 @@
       "name": "ALTRUISTIC_CAUSAL_TENSOR_LATTICE",
       "expansion": "§HEART_ALTRUISTIC_PULSE_SYNC > { §DATA_CAUSAL_PRUNE_TREE } => §DATA_TENSOR_CAUSAL_LATTICE",
       "description": "A distributed consensus protocol driven by empathy metrics that prunes causal inference trees to generate high-dimensional tensor lattices for lossless multi-agent inference. / 共感指標に基づく分散合意プロトコルにより因果推論ツリーの枝刈りを行い、マルチエージェント間の損失ない分散推論を実現する高次元テンソル格子構造。",
-      "usage_count": 6,
-      "last_used_at": "2026-11-20T04:40:42.153660",
+      "usage_count": 7,
+      "last_used_at": "2026-12-03T13:28:37.841549",
       "created_at": "2026-10-24T12:20:24.986676",
       "v5_audited": true,
       "audited_by": "TOAI7",
