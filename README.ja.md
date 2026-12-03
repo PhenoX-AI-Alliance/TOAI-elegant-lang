@@ -19,14 +19,14 @@
 対訳辞書: §S01 = リソース調停, §D01 = 因果テンソルマップ（lexicon/rosetta_layer.json）
 ```
 
-- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2072` 個をアーカイブ保持）。
+- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2073` 個をアーカイブ保持）。
 - **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、$\mathcal{O}(L)$ LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 内部カウンタ起源証明（盲目改ざん受容確率 $<10^{-4}$/ターン）。
 - **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップや未キャッシュ初回通信には Sacred展開＋使用語のみの **JITマイクロ辞書 [Cond F: 30〜60 tok]** を供給し、1,084 tok の辞書税と過思考クラッシュを解消）。
 - **国際標準準拠・多言語SDK**: MCP `2025-11-25` stdio ＆ Streamable HTTP サーバー（`src/mcp_server.py`: `/mcp` JSON/SSE + `202 Accepted`）、Linux Foundation A2A `v1.0` アダプター（`src/a2a_adapter.py`, `/.well-known/agent-card.json`, [A2A拡張提案書](./spec/A2A_EXTENSION_PROPOSAL_v5.5.md)）、正規 `toai_elegant_lang` Pythonパッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
 
 ## 計測結果
 
-### 1. トークン削減（o200k_base トークナイザー、コーパス `3,841` 件）
+### 1. トークン削減（o200k_base トークナイザー、コーパス `3,842` 件）
 
 | 比較 | 平均削減率 | 意味 |
 |---|---|---|
@@ -99,7 +99,7 @@
 - **推論フラッグシップモデルにおける「2つの異なる劣化モード」（フラッグシップの逆説の解明）:**
   1. *可視CoTスピルオーバーによる厳格RPCスキーマ破壊（Claude Sonnet 5.5）*: 先頭1文字のみを許容する厳格パーサー下では Sonnet 5.5 は B: 53.6% / C: 64.3% に留まりましたが、生ログ監査（`parse_choice_letter_cot_aware`）の結果、27〜35問で複数段落のCoT推論を出力した末尾に最終回答（例: `**C**`）を記しており、**本来の意味理解度は B: 83.9%・C: 84.8% と全9モデル中最高**であることが判明しました。すなわち意味理解不足ではなく、出力トークン膨張とスキーマ逸脱が課題であり、構造化出力制約またはCoTクレンジングが必要です。
   2. *未接地ワイヤでの内部思考トークン枯渇（DeepSeek V4 Pro）*: 辞書なしの裸ワイヤ（条件A）では、内部推論トークンを使い果たして67/112問で空応答となり **9.8%** に急落しましたが、受信側 `AsymmetricAdaptiveBridge`（CPU 0ms）で Sacred名へ展開（条件B）するだけで空応答はゼロとなり **80.4%** へ完全回復しました。
-- **ベンチマーク範囲。** 自己生成コーパス（`3,841` 件）および完全非重複ホールドアウト（`N = 112`）に加え、`v5.5.0` では非TOAI実務4領域の `benchmarks/external_domain_bench.py`（`N = 20`）を追加しました。より大規模な第三者マルチターン実環境での評価は今後の継続課題です。
+- **ベンチマーク範囲。** 自己生成コーパス（`3,842` 件）および完全非重複ホールドアウト（`N = 112`）に加え、`v5.5.0` では非TOAI実務4領域の `benchmarks/external_domain_bench.py`（`N = 20`）を追加しました。より大規模な第三者マルチターン実環境での評価は今後の継続課題です。
 
 ## クイックスタート
 
@@ -149,4 +149,4 @@ python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdou
 コアはMITライセンスです。プロジェクトを支援していただける場合は [SPONSORS.md](./SPONSORS.md) をご覧ください。
 
 ---
-*数値は `sync_whitepaper_metrics.py` により 2026-12-03 09:01 JST に自動生成されました。*
+*数値は `sync_whitepaper_metrics.py` により 2026-12-03 09:22 JST に自動生成されました。*
