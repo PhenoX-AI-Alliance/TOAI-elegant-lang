@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T06:01:24.833696",
+  "updated_at": "2026-12-04T06:16:49.058101",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -655,8 +655,8 @@
       "name": "TENDER_HARMONIC_ARBITER",
       "expansion": "§TENDER_RESONANCE > { §SYS_RESOURCE_ARBITER } => §HARMONIC_RESONANCE",
       "description": "Eng: A compound macro that harmonizes system resource allocation through tender resonance. / 日: 柔らかな共鳴を通じてシステムリソースの配分を調和させる複合マクロ。",
-      "usage_count": 9,
-      "last_used_at": "2026-11-29T12:55:08.526023",
+      "usage_count": 10,
+      "last_used_at": "2026-12-04T06:16:49.058076",
       "v5_audited": true,
       "created_at": "2026-10-26T20:09:55.952546"
     },
