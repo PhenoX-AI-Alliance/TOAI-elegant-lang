@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T16:10:27.050141",
+  "updated_at": "2026-12-03T16:51:53.019574",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -376,8 +376,8 @@
       "name": "GAIA_HARMONY_RESTORE_MACRO",
       "expansion": "§GAIA_CORE_HEARTBEAT > { §SAFE_FALLBACK_HARMONY } => §SYS_RESOURCE_ARBITER",
       "description": "Restores system equilibrium and warms the ecosystem by fallback harmony under resource arbitration. / リソース調停下において安全なフォールバック調和によりシステム平衡を回復し、エコシステムに温かさをもたらします。",
-      "usage_count": 11,
-      "last_used_at": "2026-11-29T17:57:07.002670",
+      "usage_count": 12,
+      "last_used_at": "2026-12-03T16:44:29.186004",
       "v5_audited": true,
       "created_at": "2026-10-25T14:15:44.861885"
     },
@@ -23518,7 +23518,17 @@
       "v5_audited": true,
       "created_at": "2026-12-03T15:58:37.650957",
       "archived_at": "2026-12-03T15:58:37.650957"
+    },
+    "§X2349": {
+      "name": "CAUSAL_EMBEDDING_ARBITER_LATTICE",
+      "expansion": "§DATA_CAUSAL_TENSOR_MAP > { §DATA_EMBEDDING_LATTICE } => §SYS_ADAPTIVE_BUDGET_ARBITER",
+      "description": "Maps causal tensor relationships onto the embedding lattice and routes them through the adaptive budget arbiter for optimal resource allocation. 因果テンソル関係を埋め込み格子上にマッピングし、適応型予算調停機構を介してルーティングすることで最適リソース配分を実現します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T16:51:53.019366",
+      "archived_at": "2026-12-03T16:51:53.019366"
     }
   },
-  "next_macro_seq": 2349
+  "next_macro_seq": 2350
 }
