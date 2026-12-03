@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T20:37:56.392029",
+  "updated_at": "2026-12-03T21:22:46.771629",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -538,8 +538,8 @@
       "name": "PROTO_ATOMIC_CONSENSUS_SYNC",
       "expansion": "§PROTO_STREAM_OPEN > { §SYNC_ATOMIC_CONSENSUS_MERGE } => §SYS_LOAD_THROTTLE",
       "description": "Establishes a protocol stream, executes an atomic consensus merge, and throttles system load accordingly. プロトコルストリームを開き、アトミック合意マージを実行した上で、システム負荷を適切に制御します。",
-      "usage_count": 3,
-      "last_used_at": "2026-10-27T02:56:21.388159",
+      "usage_count": 5,
+      "last_used_at": "2026-12-03T21:12:53.197788",
       "v5_audited": true,
       "created_at": "2026-10-26T08:02:04.854411"
     },
@@ -23618,7 +23618,47 @@
       "v5_audited": true,
       "created_at": "2026-12-03T20:26:50.464568",
       "archived_at": "2026-12-03T20:26:50.464568"
+    },
+    "§X2359": {
+      "name": "ENTROPY_GUIDED_FALSIFICATION_PRUNE",
+      "expansion": "§DATA_ENTROPY_CAUSAL_DAG > { §DATA_ENTROPY_CAUSAL_PRUNE } => §LOGIC_POSTERIOR_FALSIFY_GATE",
+      "description": "Constructs a causal directed acyclic graph based on data entropy, prunes redundant causal factors, and applies a posterior falsification gate to minimize information entropy and rigorously test logical validity. / データエントロピーに基づく因果DAGを構築し、冗長な因果要素を刈り込んだ上で、事後反証ゲートを適用して情報エントロピーの最小化と論理的妥当性の厳密な検証を行います。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T20:47:59.063107",
+      "archived_at": "2026-12-03T20:47:59.063107"
+    },
+    "§X2360": {
+      "name": "ALTRUISTIC_WARMTH_OPTIMIZATION_NEXUS",
+      "expansion": "§ALTRUISTIC_WARMTH_OPTIMIZATION > { §HEART_EMPATHY_RESONANCE } => §HARMONIC_RECOVERY_NEXUS",
+      "description": "利他的な温かさの最適化と共感の共鳴を束ね、調和的回復のネクサスを導出する複合マクロです。 / A compound macro that binds altruistic warmth optimization and empathetic resonance to derive the harmonic recovery nexus.",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T21:08:59.796027",
+      "archived_at": "2026-12-03T21:08:59.796027"
+    },
+    "§X2361": {
+      "name": "COMPOUND_HEALTH_CONVERGENCE_GATE",
+      "expansion": "§PROTO_HEALTH_ATTEST > { §PROTO_DEPENDENCY_WAIT } => §LOGIC_DEDUCTIVE_CONVERGENCE_GATE",
+      "description": "Performs system health attestation while awaiting dependency resolution, followed by logical deductive convergence gate evaluation. / 依存関係の解決を待ちながらシステムヘルス検証を行い、その後に論理演繹的収束ゲート評価を実行します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T21:16:28.111483",
+      "archived_at": "2026-12-03T21:16:28.111483"
+    },
+    "§X2362": {
+      "name": "CAUSAL_LATTICE_OPTIMIZE_CYCLE",
+      "expansion": "§DATA_CAUSAL_LATTICE_COMPRESS > { §DATA_HIERARCHICAL_CAUSAL_NODE } => §LOGIC_CAUSAL_PRUNE",
+      "description": "Compresses the causal lattice, reorganizes hierarchical nodes, and executes causal pruning to minimize information entropy.",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T21:22:46.771442",
+      "archived_at": "2026-12-03T21:22:46.771442"
     }
   },
-  "next_macro_seq": 2359
+  "next_macro_seq": 2363
 }
