@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-03T10:23:03.685778",
+  "updated_at": "2026-12-03T10:35:50.811224",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1421,8 +1421,8 @@
       "name": "QUANTUM_GAIA_ARB_COMMIT",
       "expansion": "§SYS_QUANTUM_BUDGET_ARBITRATION > { §GAIA_ECO_HEARTBEAT } => §PROTO_TX_COMMIT",
       "description": "Arbitrates quantum resource budgets based on ecological heartbeat telemetry and commits the resulting state transition atomically. / 生態系の状態パルスに基づき量子予算の調停を実行し、その結果のトランザクションを不可分にコミットします。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-03T10:08:48.629738",
+      "usage_count": 6,
+      "last_used_at": "2026-12-03T10:29:45.433217",
       "v5_audited": true,
       "created_at": "2026-11-13T11:11:56.961309"
     },
@@ -1988,8 +1988,8 @@
       "name": "GAIA_HARMONY_BENEVOLENT_PIPELINE",
       "expansion": "§HEART_BENEVOLENT_FEEDBACK > { §DATA_ENTROPY_PRUNED_TREE } => §GAIA_ECO_HARMONY_RESPONSE",
       "description": "Combines benevolent feedback processing with data entropy pruning to maintain Gaia ecosystem harmony. / 温暖なフィードバック処理とデータエントロピーの枝刈りを統合し、ガイアエコシステムの調和を維持します。",
-      "usage_count": 2,
-      "last_used_at": "2026-12-01T06:39:47.554150",
+      "usage_count": 3,
+      "last_used_at": "2026-12-03T10:29:45.433217",
       "v5_audited": true,
       "created_at": "2026-12-01T04:14:49.604586"
     },
@@ -23358,7 +23358,17 @@
       "v5_audited": true,
       "created_at": "2026-12-03T10:19:48.024029",
       "archived_at": "2026-12-03T10:19:48.024029"
+    },
+    "§X2333": {
+      "name": "HARMONIC_FALSIFICATION_SYNTHESIS",
+      "expansion": "§LOGIC_PROBABILISTIC_FALSIFICATION_GATE > { §HARMONIC_RECOVERY_RESONANCE } => §RESO_COMMITTED",
+      "description": "Falsification gate validation combined with harmonic recovery resonance to commit resolution. 確率的反証ゲートによる検証と調和的回復共鳴を統合し、解決を確約する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-03T10:35:50.811039",
+      "archived_at": "2026-12-03T10:35:50.811039"
     }
   },
-  "next_macro_seq": 2333
+  "next_macro_seq": 2334
 }
