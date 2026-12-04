@@ -19,7 +19,7 @@
 対訳辞書: §S01 = リソース調停, §D01 = 因果テンソルマップ（lexicon/rosetta_layer.json）
 ```
 
-- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2131` 個をアーカイブ保持）。
+- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2132` 個をアーカイブ保持）。
 - **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、$\mathcal{O}(L)$ LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 内部カウンタ起源証明（盲目改ざん受容確率 $<10^{-4}$/ターン）。
 - **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップや未キャッシュ初回通信には Sacred展開＋使用語のみの **JITマイクロ辞書 [Cond F: 30〜60 tok]** を供給し、1,084 tok の辞書税と過思考クラッシュを解消）。
 - **国際標準準拠・多言語SDK**: MCP `2025-11-25` stdio ＆ Streamable HTTP サーバー（`src/mcp_server.py`: `/mcp` JSON/SSE + `202 Accepted`）、Linux Foundation A2A `v1.0` アダプター（`src/a2a_adapter.py`, `/.well-known/agent-card.json`, [A2A拡張提案書](./spec/A2A_EXTENSION_PROPOSAL_v5.5.md)）、正規 `toai_elegant_lang` Pythonパッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
@@ -149,4 +149,4 @@ python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdou
 コアはMITライセンスです。プロジェクトを支援していただける場合は [SPONSORS.md](./SPONSORS.md) をご覧ください。
 
 ---
-*数値は `sync_whitepaper_metrics.py` により 2026-12-04 09:48 JST に自動生成されました。*
+*数値は `sync_whitepaper_metrics.py` により 2026-12-04 09:50 JST に自動生成されました。*
