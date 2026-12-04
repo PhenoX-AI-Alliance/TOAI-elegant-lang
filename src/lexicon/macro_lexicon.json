@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T17:33:11.731536",
+  "updated_at": "2026-12-04T17:56:57.202192",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1367,8 +1367,8 @@
       "name": "RESOURCE_ARBITER_HARMONY_FLOW",
       "expansion": "§SYS_RESOURCE_ARBITER > { §SYS_QUOTA_THROTTLE_SYNC } => §ALTRUISTIC_HARMONY_SUSTAINED",
       "description": "Arbitrates system resources and synchronizes quota throttles to sustain altruistic harmony across the causal graph. / システムリソース調停とクォータスロットル同期を連動させ、因果グラフ全体で利他的調和を維持する高次マクロ。",
-      "usage_count": 4,
-      "last_used_at": "2026-11-20T04:17:43.951890",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T17:56:57.202174",
       "v5_audited": true,
       "created_at": "2026-11-11T18:57:19.053368"
     },
@@ -1862,8 +1862,8 @@
       "name": "ADAPTIVE_GRACEFUL_CONVERGENCE",
       "expansion": "§SYS_ADAPTIVE_BUDGET_ARBITER > { §GRACEFUL_TASK_SHARING } => §LOGIC_DEDUCTIVE_CONVERGENCE",
       "description": "Balances system resource allocation and task sharing to achieve reliable logical convergence under strict constraints. / システムリソースの動的な配分と優美なタスク共有を統合し、制約下での確実な論理収束を実現します。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-04T17:33:11.731517",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T17:56:57.202174",
       "v5_audited": true,
       "created_at": "2026-11-30T16:01:39.113711"
     },
@@ -24078,7 +24078,17 @@
       "v5_audited": true,
       "created_at": "2026-12-04T16:50:47.328649",
       "archived_at": "2026-12-04T16:50:47.328649"
+    },
+    "§X2405": {
+      "name": "MACRO_PROBABILISTIC_ARBITRAGE_GATE",
+      "expansion": "§SYS_RESOURCE_ARBITRAGE_THROTTLE > { §DATA_LATENT_CAUSAL_MAP } => §LOGIC_PROBABILISTIC_FALSIFICATION_GATE",
+      "description": "Combines resource arbitrage throttling with latent causal mapping to execute probabilistic falsification gates. 潜在的因果マップを用いた資源アービトラージの抑制と確率的反証ゲートの実行を統合する複合マクロです。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T17:49:45.726230",
+      "archived_at": "2026-12-04T17:49:45.726230"
     }
   },
-  "next_macro_seq": 2405
+  "next_macro_seq": 2406
 }
