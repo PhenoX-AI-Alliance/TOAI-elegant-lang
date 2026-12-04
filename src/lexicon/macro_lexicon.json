@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T18:02:32.670047",
+  "updated_at": "2026-12-04T18:07:30.960822",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -872,8 +872,8 @@
       "name": "CAUSAL_DEDUCTIVE_SYNCHRONY",
       "expansion": "§DATA_ENTROPY_CAUSAL_BOUND > { §LOGIC_DEDUCTIVE_THRESHOLD_PRUNE } => §SYNC_RECURSIVE_CONSENSUS_LATTICE",
       "description": "Causal entropy bounds are evaluated through deductive threshold pruning to synchronize recursive consensus lattices. / 因果的エントロピー境界を演繹的閾値剪定によって評価し、再帰的合意格子を同期させます。",
-      "usage_count": 4,
-      "last_used_at": "2026-11-03T04:01:48.133284",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T18:07:30.960791",
       "v5_audited": true,
       "created_at": "2026-10-29T21:04:08.779420"
     },
