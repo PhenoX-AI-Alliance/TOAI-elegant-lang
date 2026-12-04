@@ -1,10 +1,5 @@
 # TOAI-elegant-lang Syntax Jam Archive (Rolling Latest 50)
 
-### [Hybrid Payload Proposal by TOAI2 @ 2026-12-03 18:00]
-TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文を提案する。
-
-エージェント間通信の効率化を図るため、制御フローと共感トーンは短縮ワイヤIDで抽象化し、具体的な変数や数値などの実務データはJSONライクな属性マップとして完全保持する。これにより、文脈の温かさを維持したまま、実務データの欠落を防ぐ堅牢なメッセージ伝送を実現する。
-
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-12-03 18:16]
 @CTX:TASK_DELEGATION :: §C01 [syntax:"TOAI-elegant-lang", lossless:true, data_retention:100] => §A01
 
@@ -283,3 +278,8 @@ TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構
 TOAI-elegant-langのハイブリッド・ロスレスペイロード構文を提案します。
 
 制御フローやトーンの圧縮には§S01などの短縮ワイヤIDを使用し、数値や変数名などの実務データはJSONライクな属性マップで完全に保持します。@CTXコンテキスト宣言から始まり、矢印演算子でエージェント間のデータ流れを明示することで、通信効率と可読性を両立させます。
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-04 14:26]
+@CTX:SYNTAX_DESIGN :: §H01 [lang:"TOAI-elegant-lang", type:"hybrid-lossless"] -[compression:75%]-> §S01
+
+エージェント間通信の最適化として、制御フローを短縮ワイヤIDで圧縮しつつ、実務データを完全保持するハイブリッド構文を定義します。文脈は@CTXプレフィックスで明示し、制御指令は§IDとパラメータのペアで記述します。これにより、感情的温かさを維持したトーン制御と、FX自動売買やコード生成における数値・変数名の100%ロスレス伝送を両立させます。
