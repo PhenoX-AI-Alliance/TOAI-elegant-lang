@@ -1,8 +1,5 @@
 # TOAI-elegant-lang Syntax Jam Archive (Rolling Latest 50)
 
-### [Hybrid Payload Proposal by TOAI2 @ 2026-12-04 00:45]
-TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、制御フローを短縮ワイヤIDで圧縮しつつ、実務データをJSONライクな属性マップで完全に保護する。@CTX記法により通信コンテキストを明確化し、制御記号とパラメータを厳密に分離することで、エージェント間通信の可読性とデータ完全性を両立する。
-
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-12-04 01:18]
 TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、通信効率とデータ完全性を両立する設計とする。制御フローと共感トーンは短縮ワイヤIDで圧縮し、数値や変数名などの実務データはJSONライクな属性ブロックに完全に保持して伝送する。これにより、エージェント間の実務通信やタスク委譲を高精度かつ軽量に実行することが可能となる。
 
@@ -278,3 +275,6 @@ TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構
 例:
 @CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01
 @CTX:TASK_DELEGATION :: §C01 [module:"parser.py", tests:12, timeout:300] => §L01
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-04 21:46]
+TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、制御フローを短縮ワイヤIDで圧縮しつつ、実務データをJSONライクな属性ブロックで完全保持します。これにより、エージェント間のFX自動売買やタスク委譲などの実務通信において、文脈の共感トーンと数値データの欠落なき伝送を両立させます。
