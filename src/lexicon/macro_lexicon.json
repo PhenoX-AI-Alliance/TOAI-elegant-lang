@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T16:49:09.413049",
+  "updated_at": "2026-12-04T16:50:47.328858",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -24068,7 +24068,17 @@
       "v5_audited": true,
       "created_at": "2026-12-04T16:14:15.214866",
       "archived_at": "2026-12-04T16:14:15.214866"
+    },
+    "§X2404": {
+      "name": "CAUSAL_SAFE_ARBITRATION",
+      "expansion": "§DATA_ATTENTION_CAUSAL_DAG > { §SYNC_DIALECTIC_WEIGHTED_ARBITRATION } => §SAFE_FALLBACK_CASCADE",
+      "description": "Causal DAG structural insights are weighted and arbitrated through dialectic synchronization, triggering a safe fallback cascade upon instability. / 因果DAG構造の洞察を弁証法的同調によって重み付け・調停し、不安定化の際には安全なフォールバックカスケードを起動します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T16:50:47.328649",
+      "archived_at": "2026-12-04T16:50:47.328649"
     }
   },
-  "next_macro_seq": 2404
+  "next_macro_seq": 2405
 }
