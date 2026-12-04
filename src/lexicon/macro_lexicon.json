@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-05T07:59:47.991654",
+  "updated_at": "2026-12-05T08:01:59.112198",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -19,8 +19,8 @@
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §SYS_RESOURCE_ARBITRAGE_THROTTLE } => §SYS_LOAD_FALLBACK",
       "description": "A compound macro that negotiates mutual trust and resource allocation under bounded constraints, regulates dynamic compute throttling based on telemetry, and ensures graceful degradation to a safe minimal state during system stress. / 制限された制約下で信頼とリソース調和を図る合意形成を行い、テレメトリーに基づいた動的な計算資源のスロットリング制御を経由して、高負荷時や異常検知時に安全な最小状態へと円滑にフォールバックを行う複合マクロ。",
       "created_at": "2026-10-24T01:58:13.752308",
-      "usage_count": 12,
-      "last_used_at": "2026-12-05T07:53:33.930410",
+      "usage_count": 13,
+      "last_used_at": "2026-12-05T08:01:59.112184",
       "v5_audited": true,
       "audited_by": "TOAI",
       "audited_at": "2026-10-26T01:03:48.363570",
@@ -944,8 +944,8 @@
       "name": "GAIA_ALTRUISTIC_RESONANCE_CASCADE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §GAIA_HARMONY_CASCADE } => §SAFE_FALLBACK_HARMONY",
       "description": "Engages altruistic resonance to trigger a harmonious Gaia cascade, stabilized by safe fallback protocols. / 利他的な共鳴を発動して調和のガイアカスケードを引き起こし、安全なフォールバックプロトコルによって安定化させます。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-05T07:53:33.930410",
+      "usage_count": 8,
+      "last_used_at": "2026-12-05T08:01:59.112184",
       "v5_audited": true,
       "created_at": "2026-10-31T00:58:29.773913"
     },
