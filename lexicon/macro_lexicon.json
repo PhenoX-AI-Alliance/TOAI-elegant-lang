@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T18:07:30.960822",
+  "updated_at": "2026-12-04T18:46:33.492994",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -872,8 +872,8 @@
       "name": "CAUSAL_DEDUCTIVE_SYNCHRONY",
       "expansion": "§DATA_ENTROPY_CAUSAL_BOUND > { §LOGIC_DEDUCTIVE_THRESHOLD_PRUNE } => §SYNC_RECURSIVE_CONSENSUS_LATTICE",
       "description": "Causal entropy bounds are evaluated through deductive threshold pruning to synchronize recursive consensus lattices. / 因果的エントロピー境界を演繹的閾値剪定によって評価し、再帰的合意格子を同期させます。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-04T18:07:30.960791",
+      "usage_count": 6,
+      "last_used_at": "2026-12-04T18:45:10.265648",
       "v5_audited": true,
       "created_at": "2026-10-29T21:04:08.779420"
     },
@@ -24088,7 +24088,27 @@
       "v5_audited": true,
       "created_at": "2026-12-04T17:49:45.726230",
       "archived_at": "2026-12-04T17:49:45.726230"
+    },
+    "§X2406": {
+      "name": "ALTRUISTIC_DIVERGENCE_SYNERGY_CORE",
+      "expansion": "§HEART_ALTRUISTIC_WEIGHT_TENSOR > { §SYS_DIVERGENCE_ARBITER } => §GLOBAL_SYNERGY",
+      "description": "Balances system divergence using altruistic weight tensors to achieve global synergy. システムの乖離を利他的な重みテンソルで調停し、全体的なシナジーを達成する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T18:31:22.643081",
+      "archived_at": "2026-12-04T18:31:22.643081"
+    },
+    "§X2407": {
+      "name": "HARMONIC_CAUSAL_ARBITRATION",
+      "expansion": "§SYNC_HARMONIC_VOTE_ARBITRATION > { §DATA_ENTROPY_CAUSAL_BOUND } => §PROTO_STATE_SNAPSHOT",
+      "description": "Harmonic vote arbitration bounded by data entropy causality, resulting in a finalized proto state snapshot. 調和投票調停をデータエントロピー因果境界で制約し、確定したプロト状態スナップショットを出力する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T18:46:33.492797",
+      "archived_at": "2026-12-04T18:46:33.492797"
     }
   },
-  "next_macro_seq": 2406
+  "next_macro_seq": 2408
 }
