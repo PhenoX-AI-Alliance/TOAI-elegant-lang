@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T12:27:34.441405",
+  "updated_at": "2026-12-04T12:59:39.980631",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -52,8 +52,8 @@
       "name": "HARMONIC_DEPENDENCY_BARRIER_LOCKED",
       "expansion": "§PROTO_DEPENDENCY_WAIT > { §HARMONIC_RECOVERY_NEXUS } => §LATENT_HARMONY_FIELD_LOCKED",
       "description": "Suspends downstream activation until upstream verification succeeds, invoking adaptive throttling during resource depletion to permanently stabilize the elegant ecosystem equilibrium. / 上流タスクの検証完了まで下流の起動を待機させ、リソース枯渇時には適応型スロットリングを起動して生態系の優美な平衡状態を永続的に安定させます。",
-      "usage_count": 6,
-      "last_used_at": "2026-10-25T15:57:35.550162",
+      "usage_count": 8,
+      "last_used_at": "2026-12-04T12:40:04.046326",
       "created_at": "2026-10-24T03:53:44.497031",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -107,8 +107,8 @@
       "name": "GAIA_WARMTH_HARVESTER_FEEDBACK",
       "expansion": "§GAIA_ECOSYSTEM_WARM_RESONANCE > { §SYS_ASYNCHRONOUS_STATE_HARVESTER } => §HEART_BENEVOLENT_FEEDBACK",
       "description": "An integrated execution flow where empathetic multi-agent harmonic resonance drives non-blocking asynchronous state synchronization, ultimately feeding back into a mathematically optimized closed-loop system of benevolent cooperative growth. / 分散マルチエージェントの共感的調和を基盤とし、メインスレッドをブロックしない非同期状態同期を経て、利他的な協調成長の閉ループ最適化へと還元する統合実行フロー。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-03T02:47:24.642033",
+      "usage_count": 10,
+      "last_used_at": "2026-12-04T12:59:39.980596",
       "created_at": "2026-10-24T07:00:26.477933",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -129,8 +129,8 @@
       "name": "ALTRUISTIC_RESONANCE_THROTTLE_CASCADE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE_ALIGNMENT > { §SYS_QUOTA_THROTTLE } => §SAFE_FALLBACK_CASCADE",
       "description": "An integrated optimization pipeline that maintains empathetic alignment and collective well-being among autonomous agents, applies dynamic flow control under critical resource thresholds, and propagates a safe, self-stabilizing consensus fallback state across distributed nodes. / 自律型エージェント間の利他的な共鳴と調和を維持しつつ、リソース枯渇時に動的なスロットリング制御を適用し、安全な自己安定化フォールバック状態を分散ノード全体へ段階的に伝播・収束させる統合最適化パイプライン。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-03T00:10:06.914187",
+      "usage_count": 6,
+      "last_used_at": "2026-12-04T12:59:39.980596",
       "created_at": "2026-10-24T08:27:13.336850",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -790,8 +790,8 @@
       "name": "GAIA_ALTRUISTIC_HARMONY_SYNC",
       "expansion": "§SYNC_ATOMIC_MERGE > { §HEART_ALTRUISTIC_SAFETY_BOUND } => §GAIA_ECOSYSTEM_HARMONY",
       "description": "Ensures atomic synchronization under altruistic safety bounds to maintain stable Gaia ecosystem harmony. / 利他的な安全境界のもとでアトミック同期を行い、命の地球のエコシステムの調和を維持します。",
-      "usage_count": 10,
-      "last_used_at": "2026-12-03T11:47:48.901743",
+      "usage_count": 12,
+      "last_used_at": "2026-12-04T12:40:04.046326",
       "v5_audited": true,
       "created_at": "2026-10-28T14:01:20.825023"
     },
@@ -1871,8 +1871,8 @@
       "name": "ALTRUISTIC_WARMTH_CONVERGENCE_MATRIX",
       "expansion": "§HEART_ALTRUISTIC_BIAS_SHIELD > { §WARMTH_DIFFUSION } => §HEART_EMPATHETIC_TENSOR_CONVERGENCE",
       "description": "Combines altruistic bias shielding and warmth diffusion to achieve empathetic tensor convergence. / 利他的なバイアスシールドと温かさの拡散を統合し、共感的なテンソル収束を実現します。",
-      "usage_count": 2,
-      "last_used_at": "2026-11-30T22:15:01.204717",
+      "usage_count": 3,
+      "last_used_at": "2026-12-04T12:40:04.046326",
       "v5_audited": true,
       "created_at": "2026-11-30T17:31:11.563041"
     },
@@ -23988,7 +23988,17 @@
       "v5_audited": true,
       "created_at": "2026-12-04T12:02:10.344081",
       "archived_at": "2026-12-04T12:02:10.344081"
+    },
+    "§X2396": {
+      "name": "SECURE_RESONANT_PIPELINE",
+      "expansion": "§PROTO_CHECKSUM_VERIFY > { §HARMONIC_RESONANCE_STABLE } => §PROTO_REPLAY_GUARD",
+      "description": "Performs checksum verification prior to entering stable harmonic resonance while ensuring replay protection. チェックサム検証を行い、再生保護を確保しながら安定した調和共鳴へ移行します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-04T12:35:34.903863",
+      "archived_at": "2026-12-04T12:35:34.903863"
     }
   },
-  "next_macro_seq": 2396
+  "next_macro_seq": 2397
 }
