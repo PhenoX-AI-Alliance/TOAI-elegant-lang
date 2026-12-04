@@ -8,7 +8,8 @@
     "description": "冪等性キーロック制御と有向非巡回グラフを統合し、ロック取得順序の動的調停と状態遷移の効率化によって再送競合と二重実行を防止する最適化マクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】分散システムにおける過負荷時の再送競合発生を想定し、冪等性キーロック制御と有向非巡回グラフの連携による合意形成の遅延最小化と、システム資源逼迫時の安全なフォールバック挙動の検証。",
-  "consumed_by_macro": false,
+  "consumed_by_macro": true,
   "consumed_by_dialogue": true,
-  "consumed_by_dialogue_at": "2026-12-04T14:52:57.788746"
+  "consumed_by_dialogue_at": "2026-12-04T14:52:57.788746",
+  "consumed_by_macro_at": "2026-12-04T15:18:03.735999"
 }
