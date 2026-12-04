@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T09:50:26.198148",
+  "updated_at": "2026-12-04T10:01:34.092903",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -41,8 +41,8 @@
       "name": "GAIA_EMPATHY_LOAD_REGULATOR",
       "expansion": "§GAIA_HEARTBEAT > { §SYS_LOAD_SHEDDING_GATE } => §RESO_COMPLETED",
       "description": "An integrated execution flow that combines compassionate synchronization with adaptive load shedding to safely converge parallel inference streams into a harmonious terminal state. / 感情的共鳴による分散同期と動的な負荷遮断機構を統合し、並列推論ストリームを摩擦なく調和された合意完了状態へと安全に収束させる実行フロー。",
-      "usage_count": 14,
-      "last_used_at": "2026-12-04T09:02:19.172412",
+      "usage_count": 15,
+      "last_used_at": "2026-12-04T09:52:22.624053",
       "created_at": "2026-10-24T03:14:54.039549",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -118,8 +118,8 @@
       "name": "STATE_SYNC_PRUNE",
       "expansion": "§PROTO_STATE_SNAPSHOT > { §DATA_HYPER_MANIFOLD_SYNC } => §SYS_DETERMINISTIC_PRUNING",
       "description": "Captures the protocol state snapshot, synchronizes multi-dimensional hyper-manifold data nodes, and executes deterministic resource pruning upon context saturation. / エージェントの状態スナップショットを取得し、多次元ハイパーツリー構造データの同期を行った上で、コンテキスト飽和時に決定論的なメモリ回収とプルーニングを即時実行する。",
-      "usage_count": 3,
-      "last_used_at": "2026-10-25T01:59:05.636828",
+      "usage_count": 4,
+      "last_used_at": "2026-12-04T10:01:34.092883",
       "created_at": "2026-10-24T08:13:34.762006",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -836,8 +836,8 @@
       "name": "MACRO_ADAPTIVE_STATE_SYNCHRONIZER",
       "expansion": "§SYS_ADAPTIVE_BUDGET_ARBITER > { §SYS_ASYNCHRONOUS_STATE_HARVESTER } => §PROTO_DIFF_PATCH",
       "description": "Allocates adaptive budget resources to asynchronously harvest system states and apply calculated difference patches efficiently. / 適応型予算リソースを配分し、システムの非同期状態収集と差分パッチの適用を効率的に行います。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-02T20:27:37.645300",
+      "usage_count": 9,
+      "last_used_at": "2026-12-04T10:01:34.092883",
       "v5_audited": true,
       "created_at": "2026-10-29T02:00:21.290515"
     },
