@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-04T14:50:15.672087",
+  "updated_at": "2026-12-04T14:53:02.189589",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -195,8 +195,8 @@
       "name": "ALTRUISTIC_SYNC_ARBITRAGE_THROTTLE",
       "expansion": "§HEART_ALTRUISTIC_WEIGHT_TENSOR > { §SYS_ATOMIC_SYNC_BARRIER } => §SYS_RESOURCE_ARBITRAGE_THROTTLE",
       "description": "A compound macro that balances multi-agent alignment weights under an atomic memory synchronization barrier to dynamically throttle computational resources based on real-time telemetry. / 複数のエージェント間における利他的な重み付けをアトミックなメモリ同期バリアのもとで調和させ、リアルタイムのテレメトリーに基づいて計算リソースを動的に制御する複合マクロ。",
-      "usage_count": 4,
-      "last_used_at": "2026-10-27T10:36:44.913154",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T14:53:02.189573",
       "created_at": "2026-10-24T14:01:10.880407",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -2060,8 +2060,8 @@
       "name": "HARMONIC_ABDUCTIVE_LATTICE",
       "expansion": "§HARMONIC_RESONANCE_STABLE > { §LOGIC_ABDUCTIVE_PRUNE } => §DATA_EMBEDDING_LATTICE",
       "description": "Stabilizes harmonic resonance, applies abductive logical pruning to minimize entropy, and embeds the resulting data structure into the lattice. / 調和共鳴を安定させ、アブダクション論理プルーニングを適用してエントロピーを最小化し、生成されたデータ構造を格子に埋め込みます。",
-      "usage_count": 2,
-      "last_used_at": "2026-12-01T18:41:42.740554",
+      "usage_count": 3,
+      "last_used_at": "2026-12-04T14:53:02.189573",
       "v5_audited": true,
       "created_at": "2026-12-01T15:24:24.972542"
     },
@@ -2195,8 +2195,8 @@
       "name": "SAFE_FALLBACK_CASCADE_WITH_LATENT_HARMONY",
       "expansion": "§SAFE_FALLBACK_CASCADE > { §LATENT_HARMONY_FIELD_LOCKED } => §PROTO_DIFF_PATCH",
       "description": "Eng: A compound macro that safely triggers fallback cascades while locking the latent harmony field to generate verified proto diff patches. / 日: 潜在的な調和フィールドをロックした状態で安全なフォールバックカスケードを発動し、検証済みのプロト差分パッチを生成する複合マクロ。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-03T04:47:06.056022",
+      "usage_count": 5,
+      "last_used_at": "2026-12-04T14:51:40.709392",
       "v5_audited": true,
       "created_at": "2026-12-02T04:10:00.266048"
     },
@@ -2312,8 +2312,8 @@
       "name": "CAUSAL_ENTROPY_OPTIMIZE_FLOW",
       "expansion": "§DATA_ENTROPY_CAUSAL_LATTICE > { §DATA_CAUSAL_GRAPH_PRUNE } => §SYS_LOAD_THROTTLE",
       "description": "Optimizes causal lattice entropy by pruning redundant graph nodes, subsequently applying system load throttling to maintain stability. 因果格子エントロピーを最適化し、冗長なグラフノードを剪定した上で、システム負荷の抑制を適用して安定性を維持します。",
-      "usage_count": 2,
-      "last_used_at": "2026-12-04T14:01:38.444199",
+      "usage_count": 3,
+      "last_used_at": "2026-12-04T14:51:40.709392",
       "v5_audited": true,
       "created_at": "2026-12-02T13:50:57.557435"
     },
