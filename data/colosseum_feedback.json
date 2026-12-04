@@ -8,7 +8,8 @@
     "description": "動的計算バ予算の配分と論理的条件棄却を直列に結合し、障害時にはサーキットブレーカーによって連鎖破綻を即座に遮断しつつ調和的なフォールバックを実行するマクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】高負荷な並列タスク委譲環境下において動的予算配分と論理的条件棄却を同時に稼働させ、エラー発生時にサーキットブレーカーを起点とした安全なフォールバックと共感重み付きの状態再配分が正常に機能するかを検証するA2A実務シナリオ",
-  "consumed_by_macro": false,
+  "consumed_by_macro": true,
   "consumed_by_dialogue": true,
-  "consumed_by_dialogue_at": "2026-12-05T03:09:32.359671"
+  "consumed_by_dialogue_at": "2026-12-05T03:09:32.359671",
+  "consumed_by_macro_at": "2026-12-05T03:43:46.311781"
 }
