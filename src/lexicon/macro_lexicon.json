@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T05:58:57.710811",
+  "updated_at": "2026-12-06T06:03:09.018921",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -24778,7 +24778,17 @@
       "v5_audited": true,
       "created_at": "2026-12-06T05:31:14.613587",
       "archived_at": "2026-12-06T05:31:14.613587"
+    },
+    "§X2475": {
+      "name": "DIALECTIC_PRUNE_ARBITRATION",
+      "expansion": "§DATA_CAUSAL_GRAPH_PRUNE > { §LOGIC_EMPIRICAL_REJECT } => §SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
+      "description": "Prunes causal graph noise, rejects empirical invalidities, and executes weighted dialectic arbitration. 因果グラフのノイズを枝刈りし、経験的妥当性のない要素を排除した上で、重み付き弁証法的調停を実行する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T06:03:09.018695",
+      "archived_at": "2026-12-06T06:03:09.018695"
     }
   },
-  "next_macro_seq": 2475
+  "next_macro_seq": 2476
 }
