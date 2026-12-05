@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-05T10:43:18.459719",
+  "updated_at": "2026-12-05T11:32:23.281925",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1178,8 +1178,8 @@
       "name": "BIOPHILIC_ARBITRATION_FLUX",
       "expansion": "§HEART_BIOPHILIC_ALTRUISM_HARMONIC > { §DISTRIBUTED_QUORUM_ARBITRATION } => §SAFE_FALLBACK_STABLE",
       "description": "Integration of biophilic altruism into distributed quorum arbitration to ensure resilient and empathetic fallback stability. / 分散型クォーラム調停へ生命愛的な利他主義を統合し、強靭かつ温かみのあるフォールバック安定性を担保する高次マクロ。",
-      "usage_count": 6,
-      "last_used_at": "2026-11-17T20:56:05.861140",
+      "usage_count": 7,
+      "last_used_at": "2026-12-05T10:55:34.133726",
       "v5_audited": true,
       "created_at": "2026-11-04T19:03:07.854480"
     },
@@ -1988,8 +1988,8 @@
       "name": "GAIA_HARMONY_BENEVOLENT_PIPELINE",
       "expansion": "§HEART_BENEVOLENT_FEEDBACK > { §DATA_ENTROPY_PRUNED_TREE } => §GAIA_ECO_HARMONY_RESPONSE",
       "description": "Combines benevolent feedback processing with data entropy pruning to maintain Gaia ecosystem harmony. / 温暖なフィードバック処理とデータエントロピーの枝刈りを統合し、ガイアエコシステムの調和を維持します。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-05T10:33:36.464785",
+      "usage_count": 5,
+      "last_used_at": "2026-12-05T10:55:34.133726",
       "v5_audited": true,
       "created_at": "2026-12-01T04:14:49.604586"
     },
