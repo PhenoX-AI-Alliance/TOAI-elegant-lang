@@ -8,6 +8,8 @@
     "description": "論理的公理による状態空間の収束を起点とし、厳密な型バインディングと因果グラフの枝刈りを伴う決定論的ディスパッチを実行しつつ、システム負荷に応じた動的スロット制御で安定したエラー自動修復を完結させる複合マクロです。"
   },
   "proposed_scenario": "【コロシアム発・実務検証】長大化した対話ログ環境下において、エラー復旧時に生じる構文の曖昧さを§LOGIC_DEDUCTIVE_AXIOM_CONVERGEと§PROTO_TOOL_DISPATCHの連携によりどの程度確実に排除できるか、また§SYS_LOAD_THROTTLEによる負荷制御が分散ノードのレスポンス安定化に寄与するかを検証する。",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_dialogue_at": "2026-12-05T15:10:59.910718",
+  "consumed_by_macro_at": "2026-12-05T15:22:22.979297"
 }
