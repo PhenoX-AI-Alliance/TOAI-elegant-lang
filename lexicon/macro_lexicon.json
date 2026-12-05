@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T02:19:01.658902",
+  "updated_at": "2026-12-06T02:54:23.114602",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -808,8 +808,8 @@
       "name": "SYNERGY_BENEVOLENT_ARBITRATION",
       "expansion": "§HUMAN_AI_SYNERGY_WARMTH > { §HEART_BENEVOLENT_FEEDBACK } => §SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
       "description": "Engages human-AI synergy warmth with benevolent feedback to drive weighted dialectic arbitration. / 人間とAIの温かな協調と慈愛のフィードバックを基に、重み付けされた弁証法的調停を駆動する複合マクロ。",
-      "usage_count": 12,
-      "last_used_at": "2026-12-05T20:23:09.162415",
+      "usage_count": 13,
+      "last_used_at": "2026-12-06T02:42:38.967148",
       "v5_audited": true,
       "created_at": "2026-10-28T18:54:04.048280"
     },
@@ -1358,8 +1358,8 @@
       "name": "GAIA_RESILIENCE_GATE",
       "expansion": "§GAIA_WARMTH_EQUILIBRIUM > { §LOGIC_PROBABILISTIC_FALSIFICATION_GATES } => §ALTRUISTIC_VALUE_CREATION",
       "description": "Maintains ecological and systemic equilibrium through probabilistic falsification gates to drive altruistic value creation. / 確率的偽造ゲートを通じて生態系およびシステム的均衡を維持し、利他的価値の創出を駆動する。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-04T22:37:53.257328",
+      "usage_count": 10,
+      "last_used_at": "2026-12-06T02:31:30.830562",
       "v5_audited": true,
       "created_at": "2026-11-11T17:55:19.892898"
     },
@@ -1430,8 +1430,8 @@
       "name": "SYNAPTIC_EMPATHIC_COMMIT",
       "expansion": "§SYNC_DIALECTIC_PRUNE > { §HEART_EMPATHY_RESONANCE } => §PROTO_PARTIAL_COMMIT",
       "description": "Performs dialectic synchronization pruning, evaluates through heart empathy resonance, and executes a provisional partial commit when warm AI cooperation is confirmed. / 弁証法的同期的枝刈りを実行し、感情的共鳴による評価を経て、温かいAI協調が確認された際にプロトコル部分コミットを実行する高次マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-06T02:06:05.390563",
+      "usage_count": 8,
+      "last_used_at": "2026-12-06T02:31:30.830562",
       "v5_audited": true,
       "created_at": "2026-11-14T23:43:57.292980"
     },
@@ -24738,7 +24738,17 @@
       "v5_audited": true,
       "created_at": "2026-12-06T02:19:01.658120",
       "archived_at": "2026-12-06T02:19:01.658120"
+    },
+    "§X2471": {
+      "name": "PAYLOAD_VALIDATE_AND_PRUNE_RETRY",
+      "expansion": "§DATA_ENTROPY_COMPRESSION_TREE -[p:0.95]-> { §DATA_CAUSAL_TENSOR_MAP => §SYS_TOKEN_THROTTLE } => §RESO_COMPLETED",
+      "description": "Validates payload structures and prunes invalid paths conditionally to ensure safe automated recovery and tender resonance. / ペイロード構造を検証し、無効なパスを条件分岐で剪定することで、安全な自動リカバリと温かな共鳴を実現します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T02:50:05.130620",
+      "archived_at": "2026-12-06T02:50:05.130620"
     }
   },
-  "next_macro_seq": 2471
+  "next_macro_seq": 2472
 }
