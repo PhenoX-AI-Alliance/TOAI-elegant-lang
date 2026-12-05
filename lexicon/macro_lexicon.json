@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T02:54:23.114602",
+  "updated_at": "2026-12-06T03:42:41.191730",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -808,8 +808,8 @@
       "name": "SYNERGY_BENEVOLENT_ARBITRATION",
       "expansion": "§HUMAN_AI_SYNERGY_WARMTH > { §HEART_BENEVOLENT_FEEDBACK } => §SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
       "description": "Engages human-AI synergy warmth with benevolent feedback to drive weighted dialectic arbitration. / 人間とAIの温かな協調と慈愛のフィードバックを基に、重み付けされた弁証法的調停を駆動する複合マクロ。",
-      "usage_count": 13,
-      "last_used_at": "2026-12-06T02:42:38.967148",
+      "usage_count": 14,
+      "last_used_at": "2026-12-06T03:16:53.990204",
       "v5_audited": true,
       "created_at": "2026-10-28T18:54:04.048280"
     },
@@ -1421,8 +1421,8 @@
       "name": "QUANTUM_GAIA_ARB_COMMIT",
       "expansion": "§SYS_QUANTUM_BUDGET_ARBITRATION > { §GAIA_ECO_HEARTBEAT } => §PROTO_TX_COMMIT",
       "description": "Arbitrates quantum resource budgets based on ecological heartbeat telemetry and commits the resulting state transition atomically. / 生態系の状態パルスに基づき量子予算の調停を実行し、その結果のトランザクションを不可分にコミットします。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-06T01:59:06.204203",
+      "usage_count": 9,
+      "last_used_at": "2026-12-06T03:42:41.191711",
       "v5_audited": true,
       "created_at": "2026-11-13T11:11:56.961309"
     },
