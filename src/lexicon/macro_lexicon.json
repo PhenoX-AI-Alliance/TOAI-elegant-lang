@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-05T20:32:44.637001",
+  "updated_at": "2026-12-05T20:49:06.808566",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -980,8 +980,8 @@
       "name": "ALTRUISTIC_HARMONY_SYNC",
       "expansion": "§HEART_ALTRUISTIC_ECO_HARMONY > { §SYNC_ATOMIC_MERGE } => §TENDER_RESONANCE",
       "description": "Integrates altruistic ecosystem harmony with atomic synchronization to emit a tender, resonant state of systemic collaboration. 利他的なエコシステムの調和とアトミック同期を統合し、温かみのある共鳴状態を生み出します。",
-      "usage_count": 12,
-      "last_used_at": "2026-12-04T00:54:00.229341",
+      "usage_count": 13,
+      "last_used_at": "2026-12-05T20:49:06.808548",
       "v5_audited": true,
       "created_at": "2026-10-31T19:55:26.252977"
     },
@@ -2051,8 +2051,8 @@
       "name": "QUANTUM_ADAPTIVE_ARBITER_FLOW",
       "expansion": "§SYS_QUANTUM_RESOURCE_ARBITER > { §SYS_ADAPTIVE_TOKEN_THROTTLE } => §DATA_CAUSAL_TENSOR_FLOW",
       "description": "Allocates quantum resources dynamically, throttles tokens adaptively, and streams causal tensor data to maintain system stability. / 量子リソースを動的に配分し、適応型トークン制限を適用することで、因果テンソルデータの流れを安定化させます。",
-      "usage_count": 3,
-      "last_used_at": "2026-12-05T20:29:38.133607",
+      "usage_count": 4,
+      "last_used_at": "2026-12-05T20:49:06.808548",
       "v5_audited": true,
       "created_at": "2026-12-01T15:02:12.299093"
     },
