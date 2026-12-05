@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-05T23:25:15.841473",
+  "updated_at": "2026-12-05T23:35:24.911985",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2258,8 +2258,8 @@
       "name": "HEART_ALTRUISTIC_RESONANCE_LATTICE_WITH_GATE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE_LATTICE > { §SYS_TOKEN_VELOCITY_GATE } => §SUSTAINABLE_ALTRUISTIC_VALUE",
       "description": "Combines altruistic resonance with velocity control to generate sustainable altruistic value. 利他的な共鳴と速度制御を統合し、持続可能な利他的価値を生成する高次マクロ。",
-      "usage_count": 1,
-      "last_used_at": "2026-12-02T11:01:23.343911",
+      "usage_count": 2,
+      "last_used_at": "2026-12-05T23:32:10.272108",
       "v5_audited": true,
       "created_at": "2026-12-02T09:48:35.282437"
     },
