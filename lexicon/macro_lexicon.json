@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-05T19:35:13.899871",
+  "updated_at": "2026-12-05T20:00:54.660737",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -403,8 +403,8 @@
       "name": "GAIA_ENTROPY_SYNC_MACRO",
       "expansion": "§GAIA_CORE_HEARTBEAT > { §DATA_ENTROPY_CAUSAL_PRUNE } => §SYS_QUOTA_THROTTLE_SYNC",
       "description": "Executes causal entropy pruning under the Gaia core heartbeat, synchronizing system quota throttles to maintain systemic harmony. / 命の地球のコアハートビートのもとで因果エントロピーの枝刈りを実行し、システムクォータのスロットルを同期して全体の調和を保ちます。",
-      "usage_count": 10,
-      "last_used_at": "2026-12-05T19:27:32.177516",
+      "usage_count": 11,
+      "last_used_at": "2026-12-05T20:00:54.660721",
       "v5_audited": true,
       "created_at": "2026-10-25T18:40:44.148435"
     },
@@ -1448,8 +1448,8 @@
       "name": "HARMONIC_CAUSAL_SYNTHESIS",
       "expansion": "§HARMONIC_RECOVERY_NEXUS > { §LOGIC_CAUSAL_BRANCH } => §AGREEMENT_ACCEPTED",
       "description": "Synthesizes harmonic recovery with causal branching to achieve a verified agreement state. / 調和的回復と因果分岐を統合し、検証済みの合意状態を達成します。",
-      "usage_count": 10,
-      "last_used_at": "2026-12-05T17:23:43.625859",
+      "usage_count": 11,
+      "last_used_at": "2026-12-05T20:00:54.660721",
       "v5_audited": true,
       "created_at": "2026-11-15T15:00:53.105584"
     },
