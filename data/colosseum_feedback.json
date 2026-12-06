@@ -8,6 +8,8 @@
     "description": "因果依存構造を用いた超軽量な文脈共有と、確率的しきい値に基づく仮説の枝刈りを統合し、トークン生成速度と精度を動的に制御する負荷分散マクロ。"
   },
   "proposed_scenario": "【コロシアム発・実務検証】高負荷シミュレーション環境下において、因果依存構造による文脈共有と枝刈りプリミティブを同時適用し、トークンオーバーフローを防ぎつつ決定論的な出力保証が維持されるかを検証する。",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_dialogue_at": "2026-12-07T03:06:14.323667",
+  "consumed_by_macro_at": "2026-12-07T03:33:28.438533"
 }
