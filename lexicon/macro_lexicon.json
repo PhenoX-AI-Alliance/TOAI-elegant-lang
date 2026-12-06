@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T21:56:51.565553",
+  "updated_at": "2026-12-06T22:43:42.968039",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2285,8 +2285,8 @@
       "name": "ALTRUISTIC_GAIA_RESONANCE_PIPELINE",
       "expansion": "§GAIA_WARMTH > { §HEART_EMPATHY_RESONANCE } => §ALTRUISTIC_WARMTH_OPTIMIZATION",
       "description": "Combines Gaia warmth with heart empathy resonance to optimize altruistic warmth across the ecosystem. / ガイアの温かみと共鳴を統合し、エコシステム全体で利他的な温かさを最適化します。",
-      "usage_count": 3,
-      "last_used_at": "2026-12-06T11:54:27.373090",
+      "usage_count": 4,
+      "last_used_at": "2026-12-06T22:43:42.968017",
       "v5_audited": true,
       "created_at": "2026-12-02T11:01:08.434657"
     },
@@ -25068,7 +25068,27 @@
       "v5_audited": true,
       "created_at": "2026-12-06T21:28:56.323914",
       "archived_at": "2026-12-06T21:28:56.323914"
+    },
+    "§X2504": {
+      "name": "RESOURCE_ADAPTIVE_HARMONY_GATE",
+      "expansion": "§SYS_RESOURCE_ARBITRAGE_THROTTLE > { §LOGIC_PROB_BRANCH } => §SAFE_FALLBACK_HARMONY",
+      "description": "Dynamic resource arbitration throttles logical probability branching while ensuring safe fallback harmony. リソース調停のスロットル制御を適用しながら論理分岐を行い、安全なフォールバック調停へと導く複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T22:10:38.998968",
+      "archived_at": "2026-12-06T22:10:38.998968"
+    },
+    "§X2505": {
+      "name": "RESOURCE_BAYESIAN_HARMONY",
+      "expansion": "§SYNC_BAYESIAN_PRUNE > { §RESOURCE_ALLOCATION_HARMONY } => §NEXUS_SYNC",
+      "description": "Applies Bayesian pruning to resource allocation parameters to achieve harmonic synchronization across the network. ネットワーク全体の調和的同期を実現するために、資源配分パラメータに対してベイズ枝刈りを適用します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T22:16:50.387264",
+      "archived_at": "2026-12-06T22:16:50.387264"
     }
   },
-  "next_macro_seq": 2504
+  "next_macro_seq": 2506
 }
