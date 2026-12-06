@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T19:15:22.400240",
+  "updated_at": "2026-12-06T19:34:37.979978",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1061,8 +1061,8 @@
       "name": "COMPOUND_HARMONIC_COMMIT_VECTOR",
       "expansion": "§SYNC_HARMONIC_ARBITRAGE_PACT > { §WARMTH_AND_ALTRUISM } => §PROTO_TX_COMMIT",
       "description": "Combines harmonic synchronization with warmth and altruism to execute a validated protocol transaction. / 調和的同期と温かさ・利他性を統合し、検証済みのプロトコルトランザクションを実行します。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-06T19:02:49.903704",
+      "usage_count": 9,
+      "last_used_at": "2026-12-06T19:21:06.562866",
       "v5_audited": true,
       "created_at": "2026-11-02T15:43:31.360755"
     },
@@ -25028,7 +25028,17 @@
       "v5_audited": true,
       "created_at": "2026-12-06T19:15:22.400015",
       "archived_at": "2026-12-06T19:15:22.400015"
+    },
+    "§X2500": {
+      "name": "HARMONIC_CAUSAL_ARBITRATION",
+      "expansion": "§SYNC_HARMONIC_VOTE_ARBITRATION > { §LOGIC_CAUSAL_BRANCH } => §LOGIC_POSTERIOR_PRUNE",
+      "description": "Harmonic vote arbitration followed by causal branching and posterior logic pruning to minimize information entropy and resolve distributed system conflicts. 分散システムにおける競合解決のため、調和投票調停を行い、因果分岐を経て事後論理枝刈りを実行する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T19:34:37.979547",
+      "archived_at": "2026-12-06T19:34:37.979547"
     }
   },
-  "next_macro_seq": 2500
+  "next_macro_seq": 2501
 }
