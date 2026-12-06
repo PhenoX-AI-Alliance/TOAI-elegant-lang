@@ -9,6 +9,7 @@
   },
   "proposed_scenario": "【コロシアム発・実務検証】高負荷時における§SYS_RESOURCE_ARBITRAGE_THROTTLEの動的スロットリング閾値と遅延テレメトリー連動の精度を検証し、A2Aタスク委譲におけるスループットの最大化と安定稼働を評価する対話テスト。",
   "consumed_by_macro": true,
-  "consumed_by_dialogue": false,
-  "consumed_by_macro_at": "2026-12-06T14:47:08.657957"
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-06T14:47:08.657957",
+  "consumed_by_dialogue_at": "2026-12-06T15:02:57.457997"
 }
