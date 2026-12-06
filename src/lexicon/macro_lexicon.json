@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-06T14:40:05.408808",
+  "updated_at": "2026-12-06T14:47:15.866939",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1151,8 +1151,8 @@
       "name": "PROTO_ENTROPY_SYNCHRONIZED_ARBITRATION",
       "expansion": "§PROTO_ERROR_ESCALATE > { §DATA_ENTROPY_CAUSAL_PRUNE } => §DISTRIBUTED_QUORUM_ARBITRATION",
       "description": "Escalates protocol errors while pruning causal data entropy, subsequently executing distributed quorum arbitration. / プロトコルエラーのエスカレーションと因果データエントロピーの剪定を行い、その後に分散クォーラム調停を実行します。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-06T14:09:54.966738",
+      "usage_count": 9,
+      "last_used_at": "2026-12-06T14:47:15.866921",
       "v5_audited": true,
       "created_at": "2026-11-04T09:49:11.889714"
     },
@@ -24898,7 +24898,27 @@
       "v5_audited": true,
       "created_at": "2026-12-06T14:13:31.611289",
       "archived_at": "2026-12-06T14:13:31.611289"
+    },
+    "§X2487": {
+      "name": "SYS_RESOURCE_ARBITRAGE_OPTIMIZE",
+      "expansion": "§GAIA_WARMTH_HARMONY > { §DATA_TENSOR_CAUSAL_LATTICE } => §HEART_ALTRUISTIC_HARMONY_MATRIX",
+      "description": "Dynamic resource allocation and information entropy compression based on token density and telemetry to optimize system throughput while maintaining altruistic equilibrium. トークン密度とテレメトリーに基づく動的なリソース配分と情報エントロピー圧縮を統合し、利他的な調和を保ちながらシステムスループットを最適化します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T14:47:11.785392",
+      "archived_at": "2026-12-06T14:47:11.785392"
+    },
+    "§X2488": {
+      "name": "DATA_ENTROPY_ABDUCTIVE_SYNCHRONIZER",
+      "expansion": "§DATA_ENTROPY_COMPRESSION_TREE > { §LOGIC_ABDUCTIVE_BAYES_PRUNE } => §SYNC_ATOMIC_MERGE",
+      "description": "Performs Bayesian abductive pruning on the compressed entropy tree and atomically synchronizes the resulting refined state. 圧縮されたエントロピー木に対してベイズ abductive プルーニングを実行し、得られた洗練された状態をアトミックに同期させます。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-06T14:47:14.537398",
+      "archived_at": "2026-12-06T14:47:14.537398"
     }
   },
-  "next_macro_seq": 2487
+  "next_macro_seq": 2489
 }
