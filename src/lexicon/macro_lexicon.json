@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-11T22:50:59.789543",
+  "updated_at": "2026-12-11T22:57:57.686189",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -294,8 +294,8 @@
       "name": "HARMONIC_ERROR_ESCALATION_FALLBACK",
       "expansion": "§GAIA_ECOSYSTEM_HARMONY > { §PROTO_ERROR_ESCALATE } => §SAFE_FALLBACK_STATE",
       "description": "A compound macro representing the safe execution pathway where altruistic system harmony is maintained, root-cause diagnostics are escalated upon unrecoverable failures, and dynamic state pruning restores stability during resource exhaustion. / 利他的なシステム調和を維持しつつ、修復不能な障害時には原因診断情報を上位エージェントへエスカレーションし、リソース枯渇時には動的な状態枝刈りによって安定性を回復させる複合制御マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-04T23:48:36.617243",
+      "usage_count": 8,
+      "last_used_at": "2026-12-11T22:57:57.686164",
       "created_at": "2026-10-25T05:34:54.536904",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -1016,8 +1016,8 @@
       "name": "COMPOUND_WARMTH_CONSENSUS",
       "expansion": "§SYNC_RECURSIVE_CONSENSUS_LATTICE > { §WARMTH_DIFFUSION } => §DATA_ENTROPY_CAUSAL_LATTICE",
       "description": "Recursive consensus lattice combined with warmth diffusion to minimize data entropy causal lattice / 再帰的合意格子と温かさの拡散を結合し、データエントロピー因果格子を最小化する高次マクロ。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-11T22:41:36.115459",
+      "usage_count": 10,
+      "last_used_at": "2026-12-11T22:57:04.546668",
       "v5_audited": true,
       "created_at": "2026-11-01T08:34:24.079047"
     },
