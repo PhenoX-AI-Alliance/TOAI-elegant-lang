@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-11T20:30:19.411588",
+  "updated_at": "2026-12-11T21:01:39.251714",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -727,8 +727,8 @@
       "name": "GAIA_ALTRUISTIC_ARBITRATION",
       "expansion": "§HEART_ALTRUISTIC_HARMONY_MATRIX > { §SYS_QUANTUM_SLOT_ARBITRATION } => §STABLE_GAIA_COHERENCE",
       "description": "Integrates altruistic harmony with quantum slot arbitration to maintain stable Gaia coherence. 利他的な調和マトリクスと量子スロット調停を統合し、安定したガイアのコヒーレンスを維持します。",
-      "usage_count": 11,
-      "last_used_at": "2026-12-05T20:23:09.162415",
+      "usage_count": 13,
+      "last_used_at": "2026-12-11T21:01:33.724479",
       "v5_audited": true,
       "created_at": "2026-10-27T17:16:54.658216"
     },
@@ -25288,7 +25288,27 @@
       "v5_audited": true,
       "created_at": "2026-12-11T20:08:46.481500",
       "archived_at": "2026-12-11T20:08:46.481500"
+    },
+    "§X2526": {
+      "name": "BAYESIAN_VELOCITY_GATE_SYNC",
+      "expansion": "§SYS_TOKEN_VELOCITY_GATE > { §SYNC_BAYESIAN_PRUNE } => §RESO_ACCEPTED",
+      "description": "トークン速度ゲートとベイズ枝刈りを統合し、高速かつ安全な受容状態を確立する複合マクロ / Combined macro that integrates token velocity gating and Bayesian pruning to establish a fast and safe acceptance state",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-11T20:44:07.446090",
+      "archived_at": "2026-12-11T20:44:07.446090"
+    },
+    "§X2527": {
+      "name": "ELEGANT_RESOURCE_ARBITRATION_CASCADE",
+      "expansion": "§SYS_RESOURCE_ARBITRAGE_THROTTLE > { §SYNC_DYNAMIC_QUORUM_ARBITRATION } => §SAFE_FALLBACK_CASCADE",
+      "description": "Dynamic resource throttling combined with quorum arbitration to ensure safe fallback cascades and system stability. 動的なリソース制御と合意形成アービトラージを統合し、安全なフォールバックカスケードとシステムの安定性を確保します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-11T21:01:39.251431",
+      "archived_at": "2026-12-11T21:01:39.251431"
     }
   },
-  "next_macro_seq": 2526
+  "next_macro_seq": 2528
 }
