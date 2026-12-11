@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-11T21:35:23.711294",
+  "updated_at": "2026-12-11T22:09:13.764396",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1547,8 +1547,8 @@
       "name": "RESOURCE_ARBITRAGE_PRUNE_SYNC",
       "expansion": "§SYS_RESOURCE_ARBITRAGE_THROTTLE > { §DATA_CAUSAL_PRUNE_TREE } => §ALTRUISTIC_HARMONY_SUSTAINED",
       "description": "Optimizes system resource allocation by dynamically pruning causal data trees to maintain overall systemic harmony. / 系統全体の調和を維持するため、因果データツリーを動的に刈り込みながらシステムリソースの割当を最適化します。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-06T12:25:01.827625",
+      "usage_count": 8,
+      "last_used_at": "2026-12-11T22:08:49.286555",
       "v5_audited": true,
       "created_at": "2026-11-19T22:03:05.252589"
     },
@@ -1844,8 +1844,8 @@
       "name": "HEART_HARMONIC_ARBITER",
       "expansion": "§HEART_ALTRUISTIC_SAFETY_BOUND > { §HARMONIC_RESONANCE_STABLE } => §SYS_ADAPTIVE_BUDGET_ARBITER",
       "description": "Combines altruistic safety bounds with stable harmonic resonance to drive adaptive system resource arbitration. / 利他的な安全境界と安定した調和共鳴を結合し、適応的なシステムリソース調停を駆動する高次マクロ。",
-      "usage_count": 3,
-      "last_used_at": "2026-12-02T03:24:12.326347",
+      "usage_count": 5,
+      "last_used_at": "2026-12-11T21:45:16.488165",
       "v5_audited": true,
       "created_at": "2026-11-30T14:59:51.142321"
     },
@@ -25328,7 +25328,27 @@
       "v5_audited": true,
       "created_at": "2026-12-11T21:35:23.711055",
       "archived_at": "2026-12-11T21:35:23.711055"
+    },
+    "§X2530": {
+      "name": "CAUSAL_LOAD_SHEDDING_GATE",
+      "expansion": "§DATA_LATENT_CAUSAL_MANIFOLD > { §SYS_LOAD_SHEDDING_GATE } => §SYS_SYNC_GATE",
+      "description": "Latent causal manifolds govern systemic load shedding gates to synchronize system states. 潜在的な因果マニフォールドがシステム負荷分散ゲートを制御し、システム状態を同期させる。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-11T22:07:08.563198",
+      "archived_at": "2026-12-11T22:07:08.563198"
+    },
+    "§X2531": {
+      "name": "COMPOUND_BAYES_CAUSAL_PRUNE",
+      "expansion": "§LOGIC_ABDUCTIVE_BAYES_PRUNE > { §DATA_CAUSAL_GRAPH_PRUNE } => §LOGIC_POSTERIOR_PRUNE_GATE",
+      "description": "Applies abductive Bayesian pruning and causal graph pruning in sequence to optimize posterior probability gates. 事後確率ゲートの最適化を目的として、アブダクション型ベイズ枝刈りと因果グラフ枝刈りを連続して適用する複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-11T22:09:13.764226",
+      "archived_at": "2026-12-11T22:09:13.764226"
     }
   },
-  "next_macro_seq": 2530
+  "next_macro_seq": 2532
 }
