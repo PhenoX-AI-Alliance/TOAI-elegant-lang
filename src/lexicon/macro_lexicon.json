@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-12T00:34:58.564528",
+  "updated_at": "2026-12-12T01:05:33.686507",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -646,8 +646,8 @@
       "name": "ALTRUISTIC_ENTROPY_HARMONY_GATE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE_LATTICE > { §DATA_ENTROPY_COMPRESSED_TREE } => §GLOBAL_SYNERGY",
       "description": "Engages altruistic resonance to compress data entropy and unify global synergy. / 利他共鳴格子を用いてデータエントロピーを圧縮し、グローバルシナジーへと統合します。",
-      "usage_count": 5,
-      "last_used_at": "2026-11-29T19:07:49.808441",
+      "usage_count": 6,
+      "last_used_at": "2026-12-12T01:05:33.686493",
       "v5_audited": true,
       "created_at": "2026-10-26T20:00:52.620013"
     },
@@ -926,8 +926,8 @@
       "name": "GAIA_SAFE_HARMONY_FLOW",
       "expansion": "§GAIA_WARMTH > { §DATA_ENTROPY_COMPRESSED_TREE } => §SAFE_FALLBACK_HARMONY",
       "description": "Compresses data entropy while maintaining system warmth and ensuring a safe fallback harmony. / システムの温かさを保ちながらデータのエントロピーを圧縮し、安全なフォールバック調和を保証します。",
-      "usage_count": 12,
-      "last_used_at": "2026-12-12T00:31:40.375049",
+      "usage_count": 13,
+      "last_used_at": "2026-12-12T01:05:33.686493",
       "v5_audited": true,
       "created_at": "2026-10-30T10:27:27.508133"
     },
