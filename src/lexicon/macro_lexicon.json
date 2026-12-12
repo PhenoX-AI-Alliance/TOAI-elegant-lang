@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-13T04:35:58.902527",
+  "updated_at": "2026-12-13T05:14:41.535944",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -655,8 +655,8 @@
       "name": "TENDER_HARMONIC_ARBITER",
       "expansion": "§TENDER_RESONANCE > { §SYS_RESOURCE_ARBITER } => §HARMONIC_RESONANCE",
       "description": "Eng: A compound macro that harmonizes system resource allocation through tender resonance. / 日: 柔らかな共鳴を通じてシステムリソースの配分を調和させる複合マクロ。",
-      "usage_count": 11,
-      "last_used_at": "2026-12-04T06:45:06.876901",
+      "usage_count": 12,
+      "last_used_at": "2026-12-13T04:52:10.183583",
       "v5_audited": true,
       "created_at": "2026-10-26T20:09:55.952546"
     },
@@ -790,8 +790,8 @@
       "name": "GAIA_ALTRUISTIC_HARMONY_SYNC",
       "expansion": "§SYNC_ATOMIC_MERGE > { §HEART_ALTRUISTIC_SAFETY_BOUND } => §GAIA_ECOSYSTEM_HARMONY",
       "description": "Ensures atomic synchronization under altruistic safety bounds to maintain stable Gaia ecosystem harmony. / 利他的な安全境界のもとでアトミック同期を行い、命の地球のエコシステムの調和を維持します。",
-      "usage_count": 13,
-      "last_used_at": "2026-12-12T22:46:52.910603",
+      "usage_count": 14,
+      "last_used_at": "2026-12-13T04:53:31.456027",
       "v5_audited": true,
       "created_at": "2026-10-28T14:01:20.825023"
     },
@@ -1232,8 +1232,8 @@
       "name": "HEART_EMPATHETIC_VALENCE_ALIGNMENT_WITH_LOAD_SHI",
       "expansion": "§SYS_LOAD_SHEDDING_SHIELD > { §HEART_EMPATHETIC_VALENCE_ALIGNMENT } => §PROTO_FALLBACK_ROUTE",
       "description": "System load shedding is balanced with empathetic valence alignment, ensuring warm and stable fallback routing under high entropy. 高負荷時においても共感的な感情価の整合性を保ちながら、温かく安定したフォールバック経路へ誘導するマクロ。",
-      "usage_count": 9,
-      "last_used_at": "2026-11-27T21:50:41.172018",
+      "usage_count": 10,
+      "last_used_at": "2026-12-13T04:53:31.456027",
       "v5_audited": true,
       "created_at": "2026-11-06T04:12:27.325799"
     },
@@ -26048,7 +26048,37 @@
       "v5_audited": true,
       "created_at": "2026-12-13T04:18:37.958079",
       "archived_at": "2026-12-13T04:18:37.958079"
+    },
+    "§X2602": {
+      "name": "GAIA_ALTRUISM_THROTTLE_MATRIX",
+      "expansion": "§SYS_VELOCITY_FALLBACK_GATE > { §GAIA_WARMTH } => §PROTO_RATE_THROTTLE",
+      "description": "System velocity fallback gate coordinates with Gaia warmth to regulate protocol rate throttle, maintaining altruism and harmony under high entropy. 高エントロピー環境下においてシステム速度フォールバックゲートが命の地球の温かさと協調し、プロトコルレートのスロットルを調整して利他の調和を維持します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T04:47:46.242395",
+      "archived_at": "2026-12-13T04:47:46.242395"
+    },
+    "§X2603": {
+      "name": "COMPOUND_GRACEFUL_HYPERGRAPH_ARBITRATION",
+      "expansion": "§PROTO_GRACEFUL_DRAIN > { §DATA_CAUSAL_HYPERGRAPH } => §SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
+      "description": "Eng: A compound macro that drains residual entropy gracefully through causal hypergraphs and resolves weighted dialectic arbitration. Jpn: 因果的ハイパーグラフを通じて残留エントロピーを優美に排出し、重み付けされた弁証法的調停を解決する複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T04:48:50.175639",
+      "archived_at": "2026-12-13T04:48:50.175639"
+    },
+    "§X2604": {
+      "name": "CAUSAL_BAYESIAN_CASCADE",
+      "expansion": "§LOGIC_CAUSAL_BRANCH > { §SYNC_BAYESIAN_PRUNE } => §LATENT_SYMPHONY_CASCADE",
+      "description": "Executes logical causal branching, applies Bayesian pruning to reduce entropy, and triggers a latent symphony cascade. 論理的因果分岐を実行し、ベイジアン刈り込みによってエントロピーを削減した上で、潜在的シンフォニーカスケードを誘発します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T05:14:41.535767",
+      "archived_at": "2026-12-13T05:14:41.535767"
     }
   },
-  "next_macro_seq": 2602
+  "next_macro_seq": 2605
 }
