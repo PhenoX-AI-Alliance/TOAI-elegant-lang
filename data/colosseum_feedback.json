@@ -9,6 +9,7 @@
   },
   "proposed_scenario": "【コロシアム発・実務検証】次期の対話テストでは、動的エントロピー閾値制御下にある§SYS_RESOURCE_ARBITRATION_GATEWAYと§SYS_MEMORY_SYNC_BARRIERの連携動作において、高負荷な並列タスク実行時のメモリ競合状態とスレッド優先度再分配のレイテンシを実測・検証する。",
   "consumed_by_macro": true,
-  "consumed_by_dialogue": false,
-  "consumed_by_macro_at": "2026-12-12T14:41:11.254095"
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-12T14:41:11.254095",
+  "consumed_by_dialogue_at": "2026-12-12T15:31:51.066771"
 }
