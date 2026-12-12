@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-12T16:32:59.510613",
+  "updated_at": "2026-12-12T17:09:18.072799",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -85,8 +85,8 @@
       "name": "HARMONIC_SYNC_PRUNE",
       "expansion": "§HEART_ALTRUISTIC_ECO_HARMONY > { §SYS_ATOMIC_SYNC_BARRIER } => §LOGIC_EMPIRICAL_PRUNE",
       "description": "An optimized macro that weighs systemic altruism and well-being, enforces atomic memory state consistency across parallel workers, and prunes invalid causal branches before deductive convergence. / システム全体の利他性と温かな調和を評価し、並列ワーカー間のアトミックなメモリ整合性を確保した上で、演繹的収束の前に無効な因果分岐を効率的に枝刈りする複合マクロ。",
-      "usage_count": 3,
-      "last_used_at": "2026-10-25T00:09:04.522611",
+      "usage_count": 5,
+      "last_used_at": "2026-12-12T17:07:56.848721",
       "created_at": "2026-10-24T06:10:20.318755",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -25778,7 +25778,17 @@
       "v5_audited": true,
       "created_at": "2026-12-12T16:10:51.334839",
       "archived_at": "2026-12-12T16:10:51.334839"
+    },
+    "§X2575": {
+      "name": "COMPOUND_WARMTH_DIFFUSION_LATTICE",
+      "expansion": "§WARMTH_DIFFUSION > { §DATA_EMBEDDING_LATTICE } => §RESO_COMMITTED",
+      "description": "Engages warmth diffusion over the data embedding lattice to reach a committed resonance state. データ埋め込みラティス上で温かさの拡散を活性化し、確約された共鳴状態へと到達させる高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-12T17:01:51.817716",
+      "archived_at": "2026-12-12T17:01:51.817716"
     }
   },
-  "next_macro_seq": 2575
+  "next_macro_seq": 2576
 }
