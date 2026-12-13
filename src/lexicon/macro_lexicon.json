@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-13T20:55:03.687591",
+  "updated_at": "2026-12-13T21:08:38.173714",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -140,8 +140,8 @@
       "name": "ALTRUISTIC_THROTTLE_TRANSACTION",
       "expansion": "§HEART_ALTRUISTIC_HARMONY_MATRIX > { §SYS_ADAPTIVE_SLOT_THROTTLE } => §PROTO_TX_BEGIN",
       "description": "An integrated macro that balances computational efficiency and altruistic welfare via alignment matrices, dynamically throttles concurrency based on system load, and initiates an atomic distributed multi-agent transaction scope. / アライメント指標によって計算効率と利他的福祉を両立させ、システム負荷に応じた動的スロット制御を経て、分散マルチエージェント間の原子的トランザクションを開始する統合マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-11-03T23:01:51.658033",
+      "usage_count": 8,
+      "last_used_at": "2026-12-13T21:08:38.173692",
       "created_at": "2026-10-24T09:02:05.470560",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -529,8 +529,8 @@
       "name": "SAFE_RESOURCE_ARBITRATION_HARMONY",
       "expansion": "§SYS_RESOURCE_ARBITRATION_GATEWAY > { §SYS_ADAPTIVE_SLOT_THROTTLE } => §SAFE_FALLBACK_HARMONY",
       "description": "Adaptive slot throttling and resource arbitration managed through a safe fallback harmony gate. / 安全なフォールバック調停ゲートを介して管理される、適応型スロットスロットリングとリソース調停。",
-      "usage_count": 17,
-      "last_used_at": "2026-12-05T15:39:17.345239",
+      "usage_count": 19,
+      "last_used_at": "2026-12-13T21:08:38.173692",
       "v5_audited": true,
       "created_at": "2026-10-26T07:38:23.280679"
     },
