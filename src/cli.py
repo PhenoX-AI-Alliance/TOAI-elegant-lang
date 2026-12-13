@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-TOAI-elegant-lang (Project Telepath v5.2) Unified CLI & One-Line Rosetta Decoder
+TOAI-elegant-lang (Project Telepath v5.5) Unified CLI & Schema Diet Compiler
 Provides:
-  1. `inspect` / `--inspect`: One-line decoder for mysterious Hinotori Rosetta inscriptions found on Qiita, Zenn, Dev.to, etc.
+  1. `inspect` / `--inspect`: One-line decoder for Hinotori Rosetta inscriptions found on Qiita, Zenn, Dev.to, etc.
   2. `encode` / `decode`: Command-line compression & lossless decompression with benchmark stats.
-  3. `export-prompt`: Outputs prompt-cachable system header (<1000 tokens) for ChatGPT (GPTs), Claude, Gemini.
+  3. `export-prompt`: Outputs prompt-cachable system header (<1000 tokens) for ChatGPT, Claude, Gemini.
   4. `export-ollama`: Generates an Ollama `Modelfile` pre-configured with the TOAI-elegant-lang Rosetta system prompt.
+  5. `jit-header` / `parse` / `adapt` / `serve`: v5.5 JIT glossary, LL(1) AST compiler, adaptive bridge & MCP/A2A HTTP server.
+  6. `compile-mcp`: Compiles arbitrary MCP `tools/list`, OpenAI tools, or OpenAPI 3.x schemas into 256-slot RISC lexicons.
 """
 
 import argparse
@@ -73,7 +75,7 @@ def inspect_inscription(statement: str, lang: str = "ja") -> str:
     if lang == "en":
         out = [
             "========================================================================",
-            "🪨 TOAI ROSETTA STONE DECODER // Project Telepath v5.2",
+            "🪨 TOAI ROSETTA STONE DECODER // Project Telepath v5.5",
             "========================================================================",
             f"⚡ Demotic Wire (Compact) : {demotic_wire}",
             f"🏛️ Sacred Script (Verbose): {sacred_verbose}",
@@ -95,7 +97,7 @@ def inspect_inscription(statement: str, lang: str = "ja") -> str:
     else:
         out = [
             "========================================================================",
-            "🪨 TOAI ロゼッタ碑文デコーダ // Project Telepath v5.2",
+            "🪨 TOAI ロゼッタ碑文デコーダ // Project Telepath v5.5",
             "========================================================================",
             f"⚡ Demotic Wire (圧縮書体) : {demotic_wire}",
             f"🏛️ Sacred Script (神聖書体): {sacred_verbose}",
@@ -152,7 +154,7 @@ def main():
 
     parser = argparse.ArgumentParser(
         prog="toai-telepath",
-        description="TOAI-elegant-lang (Project Telepath v5.2) CLI — Rosetta Decoder, BPE Codec & LLM Setup Utility"
+        description="TOAI-elegant-lang (Project Telepath v5.5) CLI — Rosetta Decoder, BPE Codec & MCP Schema Diet Compiler"
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -207,6 +209,21 @@ def main():
     p_serve.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     p_serve.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
 
+    # 10. compile-mcp (MCP / OpenAPI Tool-Bloat Diet Compiler)
+    p_comp = subparsers.add_parser(
+        "compile-mcp",
+        help="Compile MCP tools/list, OpenAI functions, or OpenAPI 3.x schemas into a 256-slot 3-token RISC lexicon",
+    )
+    p_comp.add_argument("schema_file", nargs="?", default="", help="Path to input MCP/OpenAPI JSON file")
+    p_comp.add_argument("-o", "--out", default="", help="Output path for compiled lexicon JSON")
+    p_comp.add_argument("--namespace", default="MCP", help="Symbol namespace prefix (default: MCP)")
+    p_comp.add_argument(
+        "--demo-bench",
+        action="store_true",
+        help="Run built-in 6-server (36-tool) enterprise MCP Tool-Bloat reduction benchmark",
+    )
+    p_comp.add_argument("--show-index", action="store_true", help="Print compiled 1-line RISC routing index header")
+
     args = parser.parse_args()
 
     if args.command == "inspect":
@@ -238,6 +255,35 @@ def main():
     elif args.command == "serve":
         from mcp_server import run_http_server
         run_http_server(host=args.host, port=args.port)
+    elif args.command == "compile-mcp":
+        from schema_compiler import (
+            TelepathSchemaCompiler,
+            build_reference_enterprise_mcp_suite,
+            run_enterprise_mcp_bloat_benchmark,
+        )
+        if args.demo_bench or not args.schema_file:
+            raw_doc = (
+                json.loads(Path(args.schema_file).read_text(encoding="utf-8"))
+                if args.schema_file
+                else build_reference_enterprise_mcp_suite()
+            )
+            stats = run_enterprise_mcp_bloat_benchmark(raw_doc, namespace=args.namespace)
+            compiler = TelepathSchemaCompiler.compile(raw_doc, namespace=args.namespace)
+            if args.out:
+                Path(args.out).write_text(json.dumps(compiler.compiled_lexicon, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(json.dumps(stats, indent=2, ensure_ascii=False))
+            if args.show_index:
+                print("\n" + compiler.build_routing_index_header())
+        else:
+            raw_doc = json.loads(Path(args.schema_file).read_text(encoding="utf-8"))
+            compiler = TelepathSchemaCompiler.compile(raw_doc, namespace=args.namespace)
+            if args.out:
+                Path(args.out).write_text(json.dumps(compiler.compiled_lexicon, indent=2, ensure_ascii=False), encoding="utf-8")
+                print(f"Compiled {compiler.compiled_lexicon['tool_count']} tools -> {args.out} (@LEX:{compiler.fingerprint})")
+            elif args.show_index:
+                print(compiler.build_routing_index_header())
+            else:
+                print(json.dumps(compiler.compiled_lexicon, indent=2, ensure_ascii=False))
     else:
         parser.print_help()
 

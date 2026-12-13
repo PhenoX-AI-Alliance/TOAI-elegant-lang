@@ -209,6 +209,20 @@ def handle_list_tools() -> Dict[str, Any]:
                     "required": ["wire_packet"],
                 },
             },
+            {
+                "name": "compile_mcp_tools",
+                "description": "Compile an arbitrary MCP tools/list, OpenAI functions, or OpenAPI 3.x JSON schema into a 256-slot 3-BPE-token RISC lexicon and measure Tool-Bloat token savings.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "schema_json": {
+                            "type": "string",
+                            "description": "JSON string of MCP tools/list, OpenAI functions, or OpenAPI 3.x (omit to run built-in 36-tool enterprise benchmark)",
+                        },
+                        "namespace": {"type": "string", "description": "Symbol namespace prefix (default: MCP)"},
+                    },
+                },
+            },
         ]
     }
 
@@ -342,6 +356,24 @@ def handle_call_tool(name: str, args: Optional[Dict[str, Any]]) -> Dict[str, Any
             model_name=str(args.get("model_name", "")),
             lang=str(args.get("lang", "en")),
         )
+
+    elif name == "compile_mcp_tools":
+        from schema_compiler import (
+            TelepathSchemaCompiler,
+            build_reference_enterprise_mcp_suite,
+            run_enterprise_mcp_bloat_benchmark,
+        )
+
+        raw_str = str(args.get("schema_json", "")).strip()
+        ns = str(args.get("namespace", "MCP") or "MCP")
+        doc = json.loads(raw_str) if raw_str else build_reference_enterprise_mcp_suite()
+        comp = TelepathSchemaCompiler.compile(doc, namespace=ns)
+        bench = run_enterprise_mcp_bloat_benchmark(doc, namespace=ns)
+        return {
+            "benchmark": bench,
+            "routing_index_header": comp.build_routing_index_header(),
+            "lexicon_fingerprint": comp.fingerprint,
+        }
 
     return {"error": f"Unknown tool: {name}"}
 

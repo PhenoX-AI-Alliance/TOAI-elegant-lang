@@ -1,0 +1,239 @@
+{
+  "suite": "TOAI-elegant-lang Step 3-A Rate-Distortion, Binary Paradox & MCP Compiler Suite",
+  "optimal_K_cached": 256,
+  "k_phase_transition": [
+    {
+      "K": 16,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 26.25,
+      "oov_fallback_penalty_tok_per_msg": 13.807,
+      "codebook_header_bpe_tokens": 62,
+      "vllm_16tok_blocks": 4,
+      "fits_1024_cache_chunk": true,
+      "amortized_cost_J_cached": 24.917,
+      "amortized_cost_J_uncached_N20": 27.707
+    },
+    {
+      "K": 32,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 36.62,
+      "oov_fallback_penalty_tok_per_msg": 11.866,
+      "codebook_header_bpe_tokens": 123,
+      "vllm_16tok_blocks": 8,
+      "fits_1024_cache_chunk": true,
+      "amortized_cost_J_cached": 23.281,
+      "amortized_cost_J_uncached_N20": 28.816
+    },
+    {
+      "K": 64,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 53.22,
+      "oov_fallback_penalty_tok_per_msg": 8.757,
+      "codebook_header_bpe_tokens": 246,
+      "vllm_16tok_blocks": 16,
+      "fits_1024_cache_chunk": true,
+      "amortized_cost_J_cached": 20.787,
+      "amortized_cost_J_uncached_N20": 31.857
+    },
+    {
+      "K": 128,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 77.28,
+      "oov_fallback_penalty_tok_per_msg": 4.254,
+      "codebook_header_bpe_tokens": 493,
+      "vllm_16tok_blocks": 31,
+      "fits_1024_cache_chunk": true,
+      "amortized_cost_J_cached": 17.519,
+      "amortized_cost_J_uncached_N20": 39.704
+    },
+    {
+      "K": 256,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 100.0,
+      "oov_fallback_penalty_tok_per_msg": 0.0,
+      "codebook_header_bpe_tokens": 986,
+      "vllm_16tok_blocks": 62,
+      "fits_1024_cache_chunk": true,
+      "amortized_cost_J_cached": 15.73,
+      "amortized_cost_J_uncached_N20": 60.1
+    },
+    {
+      "K": 512,
+      "mean_opcode_bpe_tokens": 3.0,
+      "pct_3token_atomic": 100.0,
+      "primitive_coverage_pct": 100.0,
+      "oov_fallback_penalty_tok_per_msg": 0.0,
+      "codebook_header_bpe_tokens": 1971,
+      "vllm_16tok_blocks": 124,
+      "fits_1024_cache_chunk": false,
+      "amortized_cost_J_cached": 21.005,
+      "amortized_cost_J_uncached_N20": 109.7
+    },
+    {
+      "K": 1024,
+      "mean_opcode_bpe_tokens": 3.023,
+      "pct_3token_atomic": 97.66,
+      "primitive_coverage_pct": 100.0,
+      "oov_fallback_penalty_tok_per_msg": 0.0,
+      "codebook_header_bpe_tokens": 3942,
+      "vllm_16tok_blocks": 247,
+      "fits_1024_cache_chunk": false,
+      "amortized_cost_J_cached": 31.294,
+      "amortized_cost_J_uncached_N20": 208.684
+    },
+    {
+      "K": 2048,
+      "mean_opcode_bpe_tokens": 3.512,
+      "pct_3token_atomic": 48.83,
+      "primitive_coverage_pct": 100.0,
+      "oov_fallback_penalty_tok_per_msg": 0.0,
+      "codebook_header_bpe_tokens": 7885,
+      "vllm_16tok_blocks": 493,
+      "fits_1024_cache_chunk": false,
+      "amortized_cost_J_cached": 53.117,
+      "amortized_cost_J_uncached_N20": 407.942
+    },
+    {
+      "K": 4096,
+      "mean_opcode_bpe_tokens": 3.756,
+      "pct_3token_atomic": 24.41,
+      "primitive_coverage_pct": 100.0,
+      "oov_fallback_penalty_tok_per_msg": 0.0,
+      "codebook_header_bpe_tokens": 15770,
+      "vllm_16tok_blocks": 986,
+      "fits_1024_cache_chunk": false,
+      "amortized_cost_J_cached": 93.771,
+      "amortized_cost_J_uncached_N20": 803.421
+    }
+  ],
+  "binary_base64_paradox": {
+    "n_tasks": 20,
+    "formats": [
+      {
+        "format": "Structured JSON-RPC (Minified)",
+        "avg_raw_bytes": 347.9,
+        "avg_o200k_tokens": 113.2,
+        "direct_llm_readability": "Yes (100% Text)",
+        "human_auditability": "Yes"
+      },
+      {
+        "format": "Protobuf-TLV Binary + Base64 (Text API)",
+        "avg_raw_bytes": 138.8,
+        "avg_b64_bytes": 232.2,
+        "avg_o200k_tokens": 134.7,
+        "direct_llm_readability": "0.0% (Opaque Base64 Shattering)",
+        "human_auditability": "No (Requires Binary Schema)"
+      },
+      {
+        "format": "zlib-Compressed JSON + Base64 (Text API)",
+        "avg_raw_bytes": 240.2,
+        "avg_o200k_tokens": 233.3,
+        "direct_llm_readability": "0.0% (Opaque Entropy Stream)",
+        "human_auditability": "No"
+      },
+      {
+        "format": "TOAI-elegant-lang v5.5 Demotic Wire",
+        "avg_raw_bytes": 158.8,
+        "avg_o200k_tokens": 69.4,
+        "direct_llm_readability": "Yes (81.7% Sacred / 100% AST)",
+        "human_auditability": "Yes (1:1 Rosetta Bijection)"
+      }
+    ],
+    "telepath_saving_vs_protobuf_b64_pct": 48.48,
+    "telepath_saving_vs_zlib_b64_pct": 70.26
+  },
+  "multihop_cascade_curve": [
+    {
+      "hops_T": 1,
+      "llmlingua_rho050_survival_pct": 97.32,
+      "llmlingua_rho035_survival_pct": 61.61,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -4.04
+    },
+    {
+      "hops_T": 2,
+      "llmlingua_rho050_survival_pct": 94.71,
+      "llmlingua_rho035_survival_pct": 37.95,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -8.08
+    },
+    {
+      "hops_T": 3,
+      "llmlingua_rho050_survival_pct": 92.18,
+      "llmlingua_rho035_survival_pct": 23.38,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -12.11
+    },
+    {
+      "hops_T": 4,
+      "llmlingua_rho050_survival_pct": 89.71,
+      "llmlingua_rho035_survival_pct": 14.41,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -16.15
+    },
+    {
+      "hops_T": 5,
+      "llmlingua_rho050_survival_pct": 87.31,
+      "llmlingua_rho035_survival_pct": 8.87,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -20.19
+    },
+    {
+      "hops_T": 6,
+      "llmlingua_rho050_survival_pct": 84.97,
+      "llmlingua_rho035_survival_pct": 5.47,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -24.23
+    },
+    {
+      "hops_T": 7,
+      "llmlingua_rho050_survival_pct": 82.69,
+      "llmlingua_rho035_survival_pct": 3.37,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -28.27
+    },
+    {
+      "hops_T": 8,
+      "llmlingua_rho050_survival_pct": 80.48,
+      "llmlingua_rho035_survival_pct": 2.08,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -32.31
+    },
+    {
+      "hops_T": 9,
+      "llmlingua_rho050_survival_pct": 78.32,
+      "llmlingua_rho035_survival_pct": 1.28,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -36.34
+    },
+    {
+      "hops_T": 10,
+      "llmlingua_rho050_survival_pct": 76.22,
+      "llmlingua_rho035_survival_pct": 0.79,
+      "telepath_v55_typed_ast_survival_pct": 100.0,
+      "telepath_k_turn_forgery_bound_log10": -40.38
+    }
+  ],
+  "enterprise_mcp_diet_compiler": {
+    "tool_count": 36,
+    "lexicon_fingerprint": "3a0e50ee",
+    "raw_mcp_pretty_tokens": 14116,
+    "raw_mcp_minified_tokens": 9647,
+    "telepath_routing_index_tokens": 1874,
+    "telepath_active_3tool_jit_tokens": 186,
+    "index_saving_vs_pretty_pct": 86.72,
+    "index_saving_vs_minified_pct": 80.57,
+    "jit_saving_vs_pretty_pct": 98.68,
+    "jit_saving_vs_minified_pct": 98.07,
+    "avg_jsonrpc_call_tokens": 107.4,
+    "avg_telepath_wire_call_tokens": 55.0,
+    "call_saving_pct": 48.79,
+    "typed_roundtrip_passed": 36,
+    "typed_roundtrip_accuracy_pct": 100.0
+  }
+}

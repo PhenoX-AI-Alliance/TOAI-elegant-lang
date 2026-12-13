@@ -389,7 +389,7 @@ def generate_readme_en(m: Dict[str, Any]) -> str:
     """README.md (English). Honest-presentation edition: primary metric = wire vs verbose."""
     return f"""# TOAI-elegant-lang (Project Telepath v5.5.0)
 
-> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📑 [Archival Paper v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 Spec](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [Whitepaper](./WHITEPAPER.md) · 🌱 [Philosophy](./PHILOSOPHY.md)
+> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 🎮 [Live Web Playground](./docs/playground/index.html) · 📑 [Archival Paper v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 Spec](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [Whitepaper](./WHITEPAPER.md) · 🌱 [Philosophy](./PHILOSOPHY.md)
 
 An **experimental, dictionary-based compact notation for agent-to-agent (A2A) messages**, with a lossless typed codec, conflict-free LL(1) AST compiler, HMAC-SHA256 origin attestation, and human-readable Rosetta/JIT glossaries for auditing.
 
@@ -502,6 +502,9 @@ MCP stdio & Streamable HTTP + A2A v1.0 server:
 ```bash
 # Launch Streamable HTTP MCP (/mcp) + A2A AgentCard (/.well-known/agent-card.json) + A2A RPC (/a2a)
 python3 -m toai_elegant_lang.cli serve --host 127.0.0.1 --port 8765
+
+# Compile arbitrary MCP tools/list or OpenAPI schemas into a 256-slot RISC lexicon (-86.7% to -98.7% tool-schema tokens)
+python3 -m toai_elegant_lang.cli compile-mcp --demo-bench --show-index
 ```
 
 ```json
@@ -519,6 +522,7 @@ node --experimental-strip-types -e 'import fs from "node:fs"; import {{ElegantCo
 ```bash
 python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
 python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
+python3 benchmarks/rate_distortion_phase_bench.py
 python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdout \\
     --backend ollama --model <model> --sleep 1 --out eval_prompts/holdout_112_llm
 ```
@@ -536,7 +540,7 @@ def generate_readme_ja(m: Dict[str, Any]) -> str:
     """README.ja.md（日本語）。誠実表示版：主指標は Wire vs Verbose。"""
     return f"""# TOAI-elegant-lang（Project Telepath v5.5.0）
 
-> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📑 [最新論文 v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 正規仕様書](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
+> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 🎮 [Live Web Playground](./docs/playground/index.html) · 📑 [最新論文 v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 正規仕様書](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
 
 **AIエージェント間（A2A / MCP）メッセージ向けの、辞書ベースの短縮通信プロトコル**です。100%型保持ロスレス・コーデック、LL(1) ASTコンパイラ、HMAC-SHA256 起源証明、および人間監査・コールドスタート用の対訳辞書（Rosetta / JITマイクロ辞書）を備えています。
 
@@ -649,6 +653,9 @@ MCP（stdio ＆ Streamable HTTP）＋ A2A v1.0 サーバー起動:
 ```bash
 # Streamable HTTP MCP (/mcp) + A2A AgentCard (/.well-known/agent-card.json) + A2A RPC (/a2a) を起動
 python3 -m toai_elegant_lang.cli serve --host 127.0.0.1 --port 8765
+
+# 任意のMCP tools/list または OpenAPI スキーマを256枠RISC辞書へコンパイル（ツール定義トークン -86.7%〜-98.7% 削減）
+python3 -m toai_elegant_lang.cli compile-mcp --demo-bench --show-index
 ```
 
 ```json
@@ -666,6 +673,7 @@ node --experimental-strip-types -e 'import fs from "node:fs"; import {{ElegantCo
 ```bash
 python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
 python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
+python3 benchmarks/rate_distortion_phase_bench.py
 python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdout \\
     --backend ollama --model <model> --sleep 1 --out eval_prompts/holdout_112_llm
 ```

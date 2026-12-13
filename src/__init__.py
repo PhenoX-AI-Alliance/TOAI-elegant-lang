@@ -46,6 +46,12 @@ from a2a_adapter import (  # noqa: E402
     TELEPATH_MIME_TYPE,
     build_standard_agent_card,
 )
+from schema_compiler import (  # noqa: E402
+    TelepathSchemaCompiler,
+    build_reference_enterprise_mcp_suite,
+    normalize_input_schemas,
+    run_enterprise_mcp_bloat_benchmark,
+)
 
 __version__ = "5.5.0"
 
@@ -73,4 +79,8 @@ __all__ = [
     "TELEPATH_EXTENSION_URI",
     "TELEPATH_MIME_TYPE",
     "build_standard_agent_card",
+    "TelepathSchemaCompiler",
+    "normalize_input_schemas",
+    "build_reference_enterprise_mcp_suite",
+    "run_enterprise_mcp_bloat_benchmark",
 ]

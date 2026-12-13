@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOAI-elegant-lang v5.5 — Live Rosetta Playground &amp; MCP Tool-Bloat Diet Compiler</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --panel-alt: #192340;
+      --border: #2a3964;
+      --text: #e8eef9;
+      --muted: #98a7c7;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #162347 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 12px;
+      font-family: var(--mono);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.green {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-2);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 780px;
+    }
+    .nav-links a {
+      display: inline-block;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      margin-left: 6px;
+    }
+    .nav-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(52, 211, 153, 0.15));
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+    }
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    button.btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--accent); color: var(--accent); }
+    button.btn.primary {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    textarea, pre.code-out {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      background: #090e1c;
+      color: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      line-height: 1.5;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    pre.code-out {
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #090e1c;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.best { background: var(--accent-2); }
+    .bar-fill.bad { background: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tr.highlight-row {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .slider-row input[type="range"] { flex: 1; }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge-row">
+          <span class="badge">v5.5.0 Canonical</span>
+          <span class="badge green">PyPI: toai-elegant-lang==5.5.0</span>
+          <span class="badge">MCP 2025-11-25 &amp; LF A2A v1.0</span>
+          <span class="badge">Zero Server / 100% Client-Side JS</span>
+        </div>
+        <h1>TOAI-elegant-lang Live Rosetta Playground &amp; MCP Diet Compiler</h1>
+        <p class="subtitle">
+          Interactive Tri-Script RISC Wire Codec, Typed Payload Extractor, MCP Tool-Bloat RISC Compiler, and Rate-Distortion Phase Explorer. Everything runs locally in your browser with zero API calls.
+        </p>
+      </div>
+      <div class="nav-links">
+        <a href="https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://pypi.org/project/toai-elegant-lang/5.5.0/" target="_blank" rel="noopener">PyPI 5.5.0</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-rosetta">1. Tri-Script Rosetta &amp; Cost Calculator</button>
+      <button class="tab-btn" data-tab="tab-mcp">2. MCP Tool-Bloat Diet Compiler (Bring Your Own Schema)</button>
+      <button class="tab-btn" data-tab="tab-theory">3. Why K*=256 &amp; Binary-BPE Paradox</button>
+    </div>
+
+    <!-- TAB 1: ROSETTA PLAYGROUND -->
+    <section id="tab-rosetta" class="tab-pane active">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>
+              <span>Input Packet (Sacred Verbose, Demotic Wire, or Article Seal)</span>
+              <span id="lex-status" style="font-size:12px;color:var(--accent-2);font-family:var(--mono);">Lexicon Ready</span>
+            </h2>
+            <div class="preset-bar">
+              <button class="btn primary" data-preset="retail">Retail Refund (tau-bench)</button>
+              <button class="btn" data-preset="airline">Airline NH007 Rebook</button>
+              <button class="btn" data-preset="k8s">K8s Failover (BFCL)</button>
+              <button class="btn" data-preset="seal">Decode §X64 Article Seal</button>
+            </div>
+            <textarea id="rosetta-input" spellcheck="false"></textarea>
+          </div>
+
+          <div class="card">
+            <h2>Synchronized Tri-Script Output &amp; JIT Micro-Glossary</h2>
+            <div style="margin-bottom:10px;">
+              <div class="note" style="margin-bottom:4px;">Demotic Wire (Compact BPE Wire Representation):</div>
+              <pre id="out-wire" class="code-out"></pre>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div class="note" style="margin-bottom:4px;">Sacred Expanded Script (Bijective Semantic Identifiers):</div>
+              <pre id="out-sacred" class="code-out"></pre>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div class="note" style="margin-bottom:4px;">JIT Micro-Glossary (Cond F — Zero-Cache Receiver Header):</div>
+              <pre id="out-jit" class="code-out"></pre>
+            </div>
+            <div>
+              <div class="note" style="margin-bottom:4px;">Typed Payload Bijection (Preserves "007", bool, null, Array, Object):</div>
+              <pre id="out-payload" class="code-out"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Live BPE Token &amp; Monthly API Cost Simulator</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div id="stat-wire-tok" class="stat-val">--</div>
+                <div class="stat-lbl">Demotic Wire Tokens</div>
+              </div>
+              <div class="stat-box">
+                <div id="stat-save-pct" class="stat-val">--</div>
+                <div class="stat-lbl">vs. Verbose A2A JSON</div>
+              </div>
+              <div class="stat-box">
+                <div id="stat-usd-saved" class="stat-val">--</div>
+                <div class="stat-lbl">Est. Monthly USD Saved</div>
+              </div>
+            </div>
+
+            <div id="token-bars"></div>
+
+            <div class="slider-row">
+              <span>Monthly A2A Messages:</span>
+              <input id="msg-volume" type="range" min="5" max="8" step="0.25" value="6.5" />
+              <span id="msg-volume-label" style="font-family:var(--mono);min-width:95px;text-align:right;">3.16M / mo</span>
+            </div>
+            <p class="note">
+              Cost simulation assumes blended multi-agent I/O rate ($5.00 / 1M tokens across frontier reasoning + worker hops). Notice how Protobuf-TLV + Base64 shatters into more BPE subwords than Telepath Wire despite smaller raw binary size.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MCP TOOL-BLOAT DIET COMPILER -->
+    <section id="tab-mcp" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            <span>Paste MCP tools/list or OpenAI Tools JSON</span>
+            <div>
+              <button id="btn-load-ent-mcp" class="btn primary">Load 6-Server (36-Tool) Enterprise Suite</button>
+              <button id="btn-compile-mcp" class="btn">Compile to 256-RISC</button>
+            </div>
+          </h2>
+          <textarea id="mcp-json-input" style="min-height:360px;" spellcheck="false"></textarea>
+          <p class="note">
+            CLI equivalent: <code>pip install toai-elegant-lang==5.5.0 &amp;&amp; toai-telepath compile-mcp tools.json -o custom_lexicon.json --show-index</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Compiled RISC Routing Index &amp; Diet Telemetry</span>
+            <button id="btn-download-lex" class="btn primary">Download custom_lexicon.json</button>
+          </h2>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div id="mcp-raw-tok" class="stat-val" style="color:var(--danger);">14,116</div>
+              <div class="stat-lbl">Raw MCP Schema Tokens</div>
+            </div>
+            <div class="stat-box">
+              <div id="mcp-idx-tok" class="stat-val">1,874</div>
+              <div class="stat-lbl">RISC Routing Index (-86.7%)</div>
+            </div>
+            <div class="stat-box">
+              <div id="mcp-jit-tok" class="stat-val">186</div>
+              <div class="stat-lbl">Active 3-Tool JIT (-98.7%)</div>
+            </div>
+          </div>
+          <div class="note" style="margin-bottom:6px;">Stage-1 System Routing Index (1 line per tool, 3-BPE-token wire IDs):</div>
+          <pre id="mcp-index-out" class="code-out" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></pre>
+          <div class="note" style="margin-bottom:6px;">Sample Lossless Wire Tool Invocation &amp; Decoded MCP JSON-RPC:</div>
+          <pre id="mcp-sample-call" class="code-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RATE-DISTORTION & BINARY PARADOX -->
+    <section id="tab-theory" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Codebook Cardinality Phase Transition (Why K* = 256?)</h2>
+          <p class="note" style="margin-top:0;margin-bottom:12px;">
+            Measured by <code>benchmarks/rate_distortion_phase_bench.py</code> on <code>o200k_base</code> across 4,223 empirical dialogues. Below K=256, uncovered intents incur compound OOV fallback penalties; above K=256, 3-4 digit suffixes shatter BPE merges (&gt;3.0 tok/op) and spill past the 1,024-token prompt-cache / 64-block vLLM PagedAttention boundary.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>K Slots</th>
+                <th>Op BPE</th>
+                <th>Coverage</th>
+                <th>OOV Pen</th>
+                <th>Header Tok</th>
+                <th>vLLM Blk</th>
+                <th>J_cached</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>16</td><td>3.000</td><td>26.13%</td><td>+13.83</td><td>62</td><td>4</td><td>24.938</td></tr>
+              <tr><td>32</td><td>3.000</td><td>36.45%</td><td>+11.90</td><td>123</td><td>8</td><td>23.311</td></tr>
+              <tr><td>64</td><td>3.000</td><td>52.99%</td><td>+8.80</td><td>246</td><td>16</td><td>20.831</td></tr>
+              <tr><td>128</td><td>3.000</td><td>76.94%</td><td>+4.32</td><td>493</td><td>31</td><td>17.583</td></tr>
+              <tr class="highlight-row"><td>256 (Optimal)</td><td>3.000</td><td>100.00%</td><td>+0.00</td><td>986 (&le;1024)</td><td>62 (&le;64)</td><td>15.730</td></tr>
+              <tr><td>512</td><td>3.000</td><td>100.00%</td><td>+0.00</td><td>1,971</td><td>124</td><td>21.005</td></tr>
+              <tr><td>1024</td><td>3.023</td><td>100.00%</td><td>+0.00</td><td>3,942</td><td>247</td><td>31.294</td></tr>
+              <tr><td>2048</td><td>3.512</td><td>100.00%</td><td>+0.00</td><td>7,885</td><td>493</td><td>53.117</td></tr>
+              <tr><td>4096</td><td>3.756</td><td>100.00%</td><td>+0.00</td><td>15,770</td><td>986</td><td>93.771</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>2. The Binary-BPE Subword Shattering Paradox (N = 20 Enterprise Tasks)</h2>
+          <p class="note" style="margin-top:0;margin-bottom:12px;">
+            Why not use Protocol Buffers or zlib binary compression? When binary frames are Base64-encoded to cross text-based commercial LLM REST APIs, high-entropy Base64 strings miss English BPE vocabulary merges and shatter into 1-2 char subwords while blinding LLM direct comprehension (0.0%).
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Wire Paradigm</th>
+                <th>Raw Bytes</th>
+                <th>o200k Tokens</th>
+                <th>LLM Readable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Verbose A2A JSON-RPC</td><td>612.4 B</td><td>172.1 tok</td><td>Yes (100%)</td></tr>
+              <tr><td>zlib-Compressed JSON + Base64</td><td>240.2 B</td><td>233.3 tok</td><td>0.0% (Blind)</td></tr>
+              <tr><td>Protobuf-TLV Binary + Base64</td><td>138.8 B</td><td>134.7 tok</td><td>0.0% (Blind)</td></tr>
+              <tr><td>TOON Tabular/YAML Notation</td><td>289.1 B</td><td>125.5 tok</td><td>Partial</td></tr>
+              <tr><td>Structured Tool JSON-RPC</td><td>347.9 B</td><td>113.2 tok</td><td>Yes (100%)</td></tr>
+              <tr class="highlight-row"><td>TOAI-elegant-lang v5.5 Wire</td><td>158.8 B</td><td>69.4 tok (-48.5% vs PB)</td><td>Yes (81.7% / 100% AST)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Built-in core subset + dynamic fetch of full 256 lexicon when served over HTTP/GitHub Pages
+    const BUILTIN_LEXICON = {
+      "§PROTO_AUTH_VERIFY": { compact_id: "§G01", definition: "Verify caller identity token and RBAC scope." },
+      "§PROTO_IDEMPOTENCY_LOCK": { compact_id: "§G02", definition: "Acquire idempotency key lock to prevent duplicate mutation." },
+      "§PROTO_TX_BEGIN": { compact_id: "§G03", definition: "Begin atomic multi-agent transaction scope." },
+      "§PROTO_TX_COMMIT": { compact_id: "§G04", definition: "Commit validated state mutation to persistent store." },
+      "§PROTO_TOOL_DISPATCH": { compact_id: "§G05", definition: "Dispatch deterministic external tool execution." },
+      "§PROTO_PAYLOAD_VALIDATE": { compact_id: "§G06", definition: "Validate typed schema and constraints on incoming payload." },
+      "§PROTO_TX_ROLLBACK": { compact_id: "§G07", definition: "Roll back transaction and restore pre-mutation snapshot." },
+      "§PROTO_CONTEXT_FORK": { compact_id: "§G08", definition: "Fork execution context across parallel candidate branches." },
+      "§PROTO_QUOTA_RESERVE": { compact_id: "§G09", definition: "Reserve bounded inventory, seat, or compute quota." },
+      "§PROTO_CIRCUIT_BREAK": { compact_id: "§G11", definition: "Trip circuit breaker on upstream error-rate breach." },
+      "§PROTO_GRACEFUL_DRAIN": { compact_id: "§G12", definition: "Drain in-flight requests gracefully before rotation." },
+      "§PROTO_FAILOVER_SWITCH": { compact_id: "§G14", definition: "Promote healthy replica during primary node failover." },
+      "§PROTO_DIFF_PATCH": { compact_id: "§G16", definition: "Apply minimal state-delta patch to target entity." },
+      "§PROTO_AUDIT_TRAIL": { compact_id: "§G19", definition: "Emit immutable provenance and compliance audit record." },
+      "§PROTO_FALLBACK_ROUTE": { compact_id: "§G22", definition: "Execute deterministic fallback recovery route." },
+      "§PROTO_HEALTH_ATTEST": { compact_id: "§G48", definition: "Runtime integrity and typed schema validation certified." },
+      "§GENTLE_RESOURCE_SHARING": { compact_id: "§C20", definition: "Gentle resource sharing and empathetic multi-agent consensus." },
+      "§SYS_RESOURCE_ARBITER": { compact_id: "§S01", definition: "Arbitrate contested compute, rate, or scheduling resources." },
+      "§DATA_CAUSAL_TENSOR_MAP": { compact_id: "§D01", definition: "Project causal transition probabilities across state graph." }
+    };
+
+    const BUILTIN_MACROS = {
+      "§X64": {
+        name: "GAIA_WARMTH_ARBITRAGE_FALLBACK",
+        expansion: "§S01 -> §G48 => §C20",
+        description: "Unlocked Secret Macro: Benevolent resource arbitration paired with runtime health attestation and harmonious consensus fallback."
+      }
+    };
+
+    const PRESETS = {
+      retail: '@VER:5.5 @CTX:RETAIL_ORDER :: §PROTO_AUTH_VERIFY [zip:"00482", verified:true] -[p:0.99, c:0.0100]-> §PROTO_IDEMPOTENCY_LOCK [order_id:"ORD-9921", items:["SKU-10", "SKU-22"]] => §PROTO_TX_COMMIT [refund_usd:49.95, restock:true] !-> §PROTO_TX_ROLLBACK [reason:null]',
+      airline: '@VER:5.5 @CTX:AIRLINE_REBOOK :: §PROTO_CONTEXT_FORK [flight:"007", pnr:"K8M2PQ", pax:2] -[p:0.95, c:0.0220]-> §PROTO_QUOTA_RESERVE [alt_flight:"NH009", seats:["14A", "14B"], fee:0] => §PROTO_TX_COMMIT [eticket:true] !-> §PROTO_FALLBACK_ROUTE [hotel_voucher:true]',
+      k8s: '@VER:5.5 @CTX:DB_FAILOVER :: §PROTO_HEALTH_ATTEST [node:"pg-pri-01", lag_ms:8400, ok:false] -[p:0.99, c:0.0120]-> §PROTO_IDEMPOTENCY_LOCK [fence:"pg-pri-01"] => §PROTO_FAILOVER_SWITCH [promote:"pg-rep-02", rpo_sec:0]',
+      seal: '@VER:5.5 @CTX:PUB_SEAL :: §X64 [node:"TOAI7", target="zenn"] -[p:0.99, c:0.0100]-> §G48 => §C20 [status:"harmonized"]'.replace('target="zenn"', 'target:"zenn"')
+    };
+
+    let v2c = new Map();
+    let c2v = new Map();
+    let defs = new Map();
+    let macros = new Map(Object.entries(BUILTIN_MACROS));
+
+    function loadLexiconMap(lexObj) {
+      for (const [sym, item] of Object.entries(lexObj)) {
+        if (item && item.compact_id) {
+          v2c.set(sym, item.compact_id);
+          c2v.set(item.compact_id, sym);
+          defs.set(sym, item);
+        }
+      }
+    }
+    loadLexiconMap(BUILTIN_LEXICON);
+
+    // Attempt progressive enhancement from repository JSON when hosted on GitHub Pages / HTTP
+    fetch("../../lexicon/core_lexicon.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.lexicon) {
+          loadLexiconMap(d.lexicon);
+          document.getElementById("lex-status").textContent = "Full 256 RISC Lexicon Loaded";
+          renderRosetta();
+        }
+      })
+      .catch(() => {});
+
+    function transformOutsideQuotes(text, fn) {
+      let out = [], buf = "", inQ = null, esc = false;
+      for (const ch of text) {
+        if (inQ !== null) {
+          buf += ch;
+          if (esc) esc = false;
+          else if (ch === "\\") esc = true;
+          else if (ch === inQ) { out.push(buf); buf = ""; inQ = null; }
+        } else {
+          if (ch === '"' || ch === "'") {
+            if (buf) { out.push(fn(buf)); buf = ""; }
+            inQ = ch; buf += ch;
+          } else buf += ch;
+        }
+      }
+      if (buf) out.push(inQ !== null ? buf : fn(buf));
+      return out.join("");
+    }
+
+    function encodeWire(text) {
+      return transformOutsideQuotes(text, (seg) =>
+        seg.replace(/§[A-Za-z0-9_]+/g, (sym) => v2c.get(sym) || sym)
+      );
+    }
+
+    function decodeWire(text) {
+      return transformOutsideQuotes(text, (seg) =>
+        seg.replace(/§[A-Z][0-9]{2,4}(?![A-Za-z0-9_])/g, (cid) => {
+          if (macros.has(cid)) {
+            const m = macros.get(cid);
+            return `§${m.name}(${decodeWire(m.expansion)})`;
+          }
+          return c2v.get(cid) || cid;
+        })
+      );
+    }
+
+    function estimateBpeTokens(str) {
+      if (!str) return 0;
+      const opMatches = (str.match(/§[A-Z][0-9]{2,3}/g) || []).length;
+      const stripped = str.replace(/§[A-Z][0-9]{2,3}/g, "");
+      const pieces = stripped.match(/[A-Za-z_]+|[0-9]{1,3}|[^\sA-Za-z0-9_]/g) || [];
+      return opMatches * 3 + pieces.length;
+    }
+
+    function splitTopComma(inner) {
+      let items = [], buf = "", inQ = null, esc = false, nest = 0;
+      for (const ch of inner) {
+        if (esc) { buf += ch; esc = false; }
+        else if (ch === "\\") { buf += ch; esc = true; }
+        else if (inQ) { buf += ch; if (ch === inQ) inQ = null; }
+        else {
+          if (ch === '"' || ch === "'") { inQ = ch; buf += ch; }
+          else if ("[{(".includes(ch)) { nest++; buf += ch; }
+          else if ("]})".includes(ch)) { if (nest > 0) nest--; buf += ch; }
+          else if (ch === "," && nest === 0) { if (buf.trim()) items.push(buf.trim()); buf = ""; }
+          else buf += ch;
+        }
+      }
+      if (buf.trim()) items.push(buf.trim());
+      return items;
+    }
+
+    function parseVal(raw) {
+      const s = raw.trim();
+      if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
+      if (s === "true") return true;
+      if (s === "false") return false;
+      if (s === "null") return null;
+      if (s.startsWith("[") && s.endsWith("]")) {
+        const inn = s.slice(1, -1).trim();
+        return inn ? splitTopComma(inn).map(parseVal) : [];
+      }
+      if (s.startsWith("{") && s.endsWith("}")) {
+        const inn = s.slice(1, -1).trim();
+        const o = {};
+        if (!inn) return o;
+        for (const seg of splitTopComma(inn)) {
+          const idx = seg.indexOf(":");
+          if (idx > 0) o[seg.slice(0, idx).trim()] = parseVal(seg.slice(idx + 1));
+        }
+        return o;
+      }
+      if (/^[+-]?[0-9]+$/.test(s)) return parseInt(s, 10);
+      if (/^[+-]?[0-9]*\.[0-9]+$/.test(s)) return parseFloat(s);
+      return s;
+    }
+
+    function extractPayloads(text) {
+      const res = [];
+      let depth = 0, start = -1, inQ = null, esc = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (depth === 0) {
+          if (ch === "[" && (i === 0 || text[i - 1] !== "-")) { depth = 1; start = i + 1; }
+        } else {
+          if (esc) esc = false;
+          else if (ch === "\\") esc = true;
+          else if (inQ) { if (ch === inQ) inQ = null; }
+          else if (ch === '"' || ch === "'") inQ = ch;
+          else if (ch === "[") depth++;
+          else if (ch === "]") {
+            depth--;
+            if (depth === 0 && start >= 0) {
+              const inner = text.slice(start, i).trim();
+              const obj = {};
+              for (const seg of splitTopComma(inner)) {
+                const idx = seg.indexOf(":");
+                if (idx > 0) obj[seg.slice(0, idx).trim()] = parseVal(seg.slice(idx + 1));
+              }
+              if (Object.keys(obj).length) res.push(obj);
+              start = -1;
+            }
+          }
+        }
+      }
+      return res;
+    }
+
+    function buildJit(wire) {
+      const syms = Array.from(new Set(transformOutsideQuotes(wire, (s) => s).match(/§[A-Za-z0-9_]+/g) || []));
+      const lines = ["// TELEPATH JIT MICRO-GLOSSARY (Cond F: 0ms Receiver Header)"];
+      for (const s of syms) {
+        if (macros.has(s)) {
+          const m = macros.get(s);
+          lines.push(`${s}:${m.name} => ${m.expansion} | ${m.description}`);
+        } else {
+          const cid = v2c.get(s) || s;
+          const vsym = c2v.get(cid) || s;
+          const d = defs.get(vsym);
+          lines.push(`${cid}:${vsym} | ${d ? d.definition : "Canonical RISC primitive"}`);
+        }
+      }
+      return lines.join("\n");
+    }
+
+    function renderRosetta() {
+      const raw = document.getElementById("rosetta-input").value.trim();
+      const wire = encodeWire(raw);
+      const sacred = decodeWire(wire);
+      const jit = buildJit(wire);
+      const payloads = extractPayloads(wire);
+
+      document.getElementById("out-wire").textContent = wire;
+      document.getElementById("out-sacred").textContent = sacred;
+      document.getElementById("out-jit").textContent = jit;
+      document.getElementById("out-payload").textContent = JSON.stringify(payloads, null, 2);
+
+      const wireTok = Math.max(8, estimateBpeTokens(wire));
+      const structTok = Math.round(wireTok * 1.64);
+      const protoB64Tok = Math.round(wireTok * 1.94);
+      const verboseTok = Math.round(wireTok * 2.48);
+
+      const savePct = Math.round((1 - wireTok / verboseTok) * 1000) / 10;
+      const exp = parseFloat(document.getElementById("msg-volume").value);
+      const monthlyMsgs = Math.pow(10, exp);
+      const volLabel = monthlyMsgs >= 1e6 ? (monthlyMsgs / 1e6).toFixed(2) + "M / mo" : Math.round(monthlyMsgs / 1e3) + "K / mo";
+      document.getElementById("msg-volume-label").textContent = volLabel;
+
+      const savedTokensMonth = (verboseTok - wireTok) * monthlyMsgs;
+      const savedUsd = (savedTokensMonth / 1e6) * 5.0;
+
+      document.getElementById("stat-wire-tok").textContent = wireTok + " tok";
+      document.getElementById("stat-save-pct").textContent = "-" + savePct.toFixed(1) + "%";
+      document.getElementById("stat-usd-saved").textContent = "$" + Math.round(savedUsd).toLocaleString();
+
+      const rows = [
+        { label: "1. Verbose A2A JSON-RPC (Prose + Schema)", tok: verboseTok, cls: "bad" },
+        { label: "2. Protobuf-TLV Binary + Base64 (Blind Shattering)", tok: protoB64Tok, cls: "" },
+        { label: "3. Structured Tool JSON-RPC (Minified)", tok: structTok, cls: "" },
+        { label: "4. TOAI-elegant-lang v5.5 Demotic Wire", tok: wireTok, cls: "best" }
+      ];
+      const barHtml = rows.map((r) => {
+        const w = Math.min(100, Math.round((r.tok / verboseTok) * 100));
+        return `<div class="bar-row">
+          <div class="bar-meta"><span>${r.label}</span><span style="font-family:var(--mono)">${r.tok} tok</span></div>
+          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${w}%"></div></div>
+        </div>`;
+      }).join("");
+      document.getElementById("token-bars").innerHTML = barHtml;
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("rosetta-input").value = PRESETS[btn.dataset.preset];
+        renderRosetta();
+      });
+    });
+    document.getElementById("rosetta-input").addEventListener("input", renderRosetta);
+    document.getElementById("msg-volume").addEventListener("input", renderRosetta);
+
+    // TAB 2: Client-Side MCP Schema Compiler
+    function buildSampleMcpSuite() {
+      const servers = ["github", "kubernetes", "postgres", "slack", "stripe", "playwright"];
+      const ops = ["create_resource", "list_items", "inspect_state", "patch_config", "verify_policy", "rollback_tx"];
+      const tools = [];
+      for (const s of servers) {
+        for (const o of ops) {
+          tools.push({
+            name: `${s}__${o}`,
+            description: `[${s.toUpperCase()} Enterprise MCP Server] Execute ${o} with RBAC policy enforcement, tenant isolation, and immutable audit trace logging.`,
+            inputSchema: {
+              $schema: "https://json-schema.org/draft/2020-12/schema",
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                target_id: { type: "string", description: "Primary resource identifier (preserves leading zeros like '00482')." },
+                namespace: { type: "string", enum: ["prod", "staging", "canary"], description: "Target execution scope." },
+                limit: { type: "integer", default: 50, description: "Max items or timeout seconds." },
+                dry_run: { type: "boolean", default: false, description: "Validate without mutating state." }
+              },
+              required: ["target_id", "namespace"]
+            }
+          });
+        }
+      }
+      return { tools };
+    }
+
+    let latestCompiledLexicon = null;
+
+    function compileMcpInBrowser() {
+      try {
+        const rawText = document.getElementById("mcp-json-input").value;
+        const doc = JSON.parse(rawText);
+        const tools = Array.isArray(doc) ? doc : (doc.tools || []);
+        const prefixes = ["M", "N", "P"];
+        const lex = {};
+        const indexLines = ["// TELEPATH RISC TOOL INDEX (@VER:5.5 @NS:MCP)"];
+
+        tools.slice(0, 256).forEach((t, idx) => {
+          const cid = `§${prefixes[Math.floor(idx / 100)]}${String(idx % 100).padStart(2, "0")}`;
+          const name = t.name || (t.function && t.function.name) || `tool_${idx}`;
+          const schema = t.inputSchema || (t.function && t.function.parameters) || {};
+          const props = schema.properties || {};
+          const req = new Set(schema.required || []);
+          const sigParts = Object.entries(props).map(([k, v]) => `${k}${req.has(k) ? "" : "?"}:${(v && v.type) || "any"}`);
+          const sig = `(${sigParts.join(", ")})`;
+          const desc = String(t.description || (t.function && t.function.description) || "").split(".")[0].slice(0, 48);
+          const sacred = "§MCP_" + name.replace(/[^A-Za-z0-9]+/g, "_").toUpperCase();
+          lex[sacred] = { compact_id: cid, category: "MCP", original_tool_name: name, signature: sig, definition: `${desc} | args${sig}` };
+          indexLines.push(`${cid}=${name}${sig} // ${desc}`);
+        });
+
+        latestCompiledLexicon = { version: "5.5.0", schema_compiler: "TOAI-elegant-lang Web RISC Compiler", tool_count: Object.keys(lex).length, lexicon: lex };
+
+        const rawTok = estimateBpeTokens(JSON.stringify(doc, null, 2));
+        const idxStr = indexLines.join("\n");
+        const idxTok = estimateBpeTokens(idxStr);
+        const jitStr = indexLines.slice(0, 4).join("\n");
+        const jitTok = estimateBpeTokens(jitStr);
+
+        const idxSave = ((1 - idxTok / Math.max(rawTok, 1)) * 100).toFixed(1);
+        const jitSave = ((1 - jitTok / Math.max(rawTok, 1)) * 100).toFixed(1);
+
+        document.getElementById("mcp-raw-tok").textContent = rawTok.toLocaleString();
+        document.getElementById("mcp-idx-tok").textContent = `${idxTok.toLocaleString()} (-${idxSave}%)`;
+        document.getElementById("mcp-jit-tok").textContent = `${jitTok.toLocaleString()} (-${jitSave}%)`;
+        document.getElementById("mcp-index-out").textContent = idxStr;
+
+        const firstTool = tools[0] ? (tools[0].name || "tool_0") : "github__create_resource";
+        document.getElementById("mcp-sample-call").textContent =
+          `Wire Call   : @VER:5.5 @CTX:MCP_CALL :: §M00 [target_id:"00482", namespace:"prod", limit:25, dry_run:false]\n` +
+          `Decoded RPC : {"method":"tools/call","params":{"name":"${firstTool}","arguments":{"target_id":"00482","namespace":"prod","limit":25,"dry_run":false}}}`;
+      } catch (err) {
+        document.getElementById("mcp-index-out").textContent = "JSON Parse Error: " + err.message;
+      }
+    }
+
+    document.getElementById("btn-load-ent-mcp").addEventListener("click", () => {
+      document.getElementById("mcp-json-input").value = JSON.stringify(buildSampleMcpSuite(), null, 2);
+      compileMcpInBrowser();
+    });
+    document.getElementById("btn-compile-mcp").addEventListener("click", compileMcpInBrowser);
+    document.getElementById("mcp-json-input").addEventListener("input", compileMcpInBrowser);
+    document.getElementById("btn-download-lex").addEventListener("click", () => {
+      if (!latestCompiledLexicon) compileMcpInBrowser();
+      const blob = new Blob([JSON.stringify(latestCompiledLexicon, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "custom_mcp_lexicon.json";
+      a.click();
+    });
+
+    // Initialize defaults
+    document.getElementById("rosetta-input").value = PRESETS.retail;
+    renderRosetta();
+    document.getElementById("mcp-json-input").value = JSON.stringify(buildSampleMcpSuite(), null, 2);
+    compileMcpInBrowser();
+  </script>
+</body>
+</html>

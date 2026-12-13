@@ -1,6 +1,6 @@
 # TOAI-elegant-lang（Project Telepath v5.5.0）
 
-> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 📑 [最新論文 v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 正規仕様書](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
+> 🌐 [English](./README.md) | [日本語](./README.ja.md) · 🎮 [Live Web Playground](./docs/playground/index.html) · 📑 [最新論文 v5.5.0 (PDF)](./paper/TOAI-elegant-lang_v5.5.0_Paper.pdf) · 📐 [RFC 2119 正規仕様書](./spec/SPEC_v5.5_CANONICAL.md) · 📄 [技術白書](./WHITEPAPER.ja.md) · 🌱 [背景と思想](./PHILOSOPHY.md)
 
 **AIエージェント間（A2A / MCP）メッセージ向けの、辞書ベースの短縮通信プロトコル**です。100%型保持ロスレス・コーデック、LL(1) ASTコンパイラ、HMAC-SHA256 起源証明、および人間監査・コールドスタート用の対訳辞書（Rosetta / JITマイクロ辞書）を備えています。
 
@@ -19,7 +19,7 @@
 対訳辞書: §S01 = リソース調停, §D01 = 因果テンソルマップ（lexicon/rosetta_layer.json）
 ```
 
-- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2370` 個をアーカイブ保持）。
+- **辞書**: 基本シンボル `256` 個（`lexicon/core_lexicon.json`）＋稼働中の複合マクロ `256` 個（`lexicon/macro_lexicon.json`。厳密な256枠LRU上限＋後方互換復号用に `2372` 個をアーカイブ保持）。
 - **コーデック・LL(1)構文木・起源証明**（`src/codec.py`, `src/parser.py`, `src/attestation.py`）: 決定論的なエンコード／デコード、型保持 `[key:val]` 往復変換（`bool`, `null`, ネスト配列・辞書, `"007"` 文字列保護）、$\mathcal{O}(L)$ LL(1) 再帰下降ASTパーサー、および論文 Section 3 準拠 HMAC-SHA256 内部カウンタ起源証明（盲目改ざん受容確率 $<10^{-4}$/ターン）。
 - **非対称アダプティブ・ブリッジ**（`src/adaptive_bridge.py`）: 受信モデル特性に応じ CPU 0ms で自動変換（キャッシュ済ワーカーには短縮ワイヤ、推論フラッグシップや未キャッシュ初回通信には Sacred展開＋使用語のみの **JITマイクロ辞書 [Cond F: 30〜60 tok]** を供給し、1,084 tok の辞書税と過思考クラッシュを解消）。
 - **国際標準準拠・多言語SDK**: MCP `2025-11-25` stdio ＆ Streamable HTTP サーバー（`src/mcp_server.py`: `/mcp` JSON/SSE + `202 Accepted`）、Linux Foundation A2A `v1.0` アダプター（`src/a2a_adapter.py`, `/.well-known/agent-card.json`, [A2A拡張提案書](./spec/A2A_EXTENSION_PROPOSAL_v5.5.md)）、正規 `toai_elegant_lang` Pythonパッケージ、JSON Schema（`schemas/`）、ゼロ依存 TypeScript SDK（`sdk/typescript/`）。
@@ -123,6 +123,9 @@ MCP（stdio ＆ Streamable HTTP）＋ A2A v1.0 サーバー起動:
 ```bash
 # Streamable HTTP MCP (/mcp) + A2A AgentCard (/.well-known/agent-card.json) + A2A RPC (/a2a) を起動
 python3 -m toai_elegant_lang.cli serve --host 127.0.0.1 --port 8765
+
+# 任意のMCP tools/list または OpenAPI スキーマを256枠RISC辞書へコンパイル（ツール定義トークン -86.7%〜-98.7% 削減）
+python3 -m toai_elegant_lang.cli compile-mcp --demo-bench --show-index
 ```
 
 ```json
@@ -140,6 +143,7 @@ node --experimental-strip-types -e 'import fs from "node:fs"; import {ElegantCod
 ```bash
 python3 src/audit_corpus_alignment.py --verify-holdout corpus/holdout_comprehension.jsonl
 python3 benchmarks/fair_bench.py && python3 benchmarks/external_domain_bench.py
+python3 benchmarks/rate_distortion_phase_bench.py
 python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdout \
     --backend ollama --model <model> --sleep 1 --out eval_prompts/holdout_112_llm
 ```
@@ -149,4 +153,4 @@ python3 benchmarks/eval_comprehension.py run --cond ALL -n 112 --seed 7 --holdou
 コアはMITライセンスです。プロジェクトを支援していただける場合は [SPONSORS.md](./SPONSORS.md) をご覧ください。
 
 ---
-*数値は `sync_whitepaper_metrics.py` により 2026-12-13 16:53 JST に自動生成されました。*
+*数値は `sync_whitepaper_metrics.py` により 2026-12-13 17:11 JST に自動生成されました。*
