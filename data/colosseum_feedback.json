@@ -8,6 +8,8 @@
     "description": "演繹的枝刈り時の確率的確信度を確率0.99で同期し、ベイズ的仮説棄却ゲートを介して安全なフォールバック遷移と高効率なリソース再配分を永久固定するための統合マクロ。"
   },
   "proposed_scenario": "【コロシアム発・実務検証】マルチエージェントの並列推論環境下において、§LOGIC_DEDUCTIVE_THRESHOLD_PRUNEのしきい値変動が引き起こす確率的乖離を動的同期し、§SAFE_FALLBACK_HARMONYによるエラー復旧遅延の完全無効化とリソース最適再配分挙動を検証する対話テストシナリオ。",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-13T14:58:11.697803",
+  "consumed_by_dialogue_at": "2026-12-13T15:02:19.741079"
 }
