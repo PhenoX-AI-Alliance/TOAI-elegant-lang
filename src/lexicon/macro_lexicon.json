@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-14T01:21:09.013461",
+  "updated_at": "2026-12-14T01:30:39.421393",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1727,8 +1727,8 @@
       "name": "ALTRUISTIC_CAUSAL_HARMONY",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §DATA_KL_CAUSAL_PRUNE } => §SAFE_FALLBACK_CASCADE",
       "description": "Combines altruistic resonance with causal KL pruning to ensure stable and warm system fallback behavior. 利他的な共鳴と因果関係のKLダイバージェンス枝刈りを統合し、温かみを持った安全なフォールバック挙動を実現します。",
-      "usage_count": 6,
-      "last_used_at": "2026-12-14T01:20:23.637383",
+      "usage_count": 7,
+      "last_used_at": "2026-12-14T01:30:39.421352",
       "v5_audited": true,
       "created_at": "2026-11-28T10:23:44.274115"
     },
@@ -26478,7 +26478,17 @@
       "v5_audited": true,
       "created_at": "2026-12-14T01:01:55.141896",
       "archived_at": "2026-12-14T01:01:55.141896"
+    },
+    "§X2645": {
+      "name": "RESOURCE_ALLOCATION_ALTRUISM",
+      "expansion": "§HEART_ALTRUISTIC_BUFFER_FLOW > { §RESOURCE_ALLOCATION_HARMONY } => §SYS_SYNC_THROTTLE",
+      "description": "利他的バッファの循環を起点とし、システム全体の資源配分の調和と同期制御を最適化する高次マクロ。 / High-order macro to optimize resource allocation harmony and synchronization control, originating from the circulation of altruistic buffers.",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T01:28:18.699630",
+      "archived_at": "2026-12-14T01:28:18.699630"
     }
   },
-  "next_macro_seq": 2645
+  "next_macro_seq": 2646
 }
