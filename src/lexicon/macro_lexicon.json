@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-13T18:53:26.497886",
+  "updated_at": "2026-12-13T19:23:52.517054",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -173,8 +173,8 @@
       "name": "EMPATHETIC_PRUNING_RECOVERY",
       "expansion": "§HEART_EMPATHETIC_VALENCE_ALIGNMENT > { §LOGIC_CAUSAL_PRUNE } => §HARMONIC_RECOVERY_NEXUS",
       "description": "Aligns affective valence and ethical intent for collaborative inference while pruning invalid causal branches and enforcing adaptive fallback to preserve latent structure. / 協調推論における感情的価数と倫理的意図の調和を図りつつ、無効な因果分岐の枝刈りと潜在構造維持のための適応型フォールバックを強制する複合マクロ。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-13T18:24:53.681945",
+      "usage_count": 10,
+      "last_used_at": "2026-12-13T19:06:37.065722",
       "created_at": "2026-10-24T13:01:08.104718",
       "v5_audited": true,
       "audited_by": "TOAI7",
@@ -2330,8 +2330,8 @@
       "name": "EMPATHETIC_FLOW_THROTTLE",
       "expansion": "§SYS_QUOTA_THROTTLE > { §HEART_EMPATHY_TENSOR } => §PROTO_FALLBACK_ROUTE",
       "description": "Monitors token velocity and quota limits while applying an empathy tensor to ensure graceful degradation and warm fallback routing when thresholds are exceeded. 制限値を超過した際、共感テンソルを適用して優雅なフォールバックルーティングを実行し、温かみのあるシステム制御を維持します。",
-      "usage_count": 2,
-      "last_used_at": "2026-12-02T17:29:39.159113",
+      "usage_count": 3,
+      "last_used_at": "2026-12-13T19:06:37.065722",
       "v5_audited": true,
       "created_at": "2026-12-02T15:49:43.837202"
     },
