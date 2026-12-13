@@ -8,7 +8,8 @@
     "description": "厳格な公理系による推論経路の制限と因果関係の追跡を組み合わせ、タスク委譲における曖昧さ解消とエラー復旧を最適化するマクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】次期の対話テストでは、MACRO_CAUSAL_AXIOM_REFINEMENTを適用したマルチエージェント環境において、自然言語に含まれる動的な文脈の揺らぎがどのように局所的かつ厳密に構文解析され、リソース配分とエラー復旧効率に与える影響を検証する。",
-  "consumed_by_macro": false,
+  "consumed_by_macro": true,
   "consumed_by_dialogue": true,
-  "consumed_by_dialogue_at": "2026-12-14T02:40:43.710866"
+  "consumed_by_dialogue_at": "2026-12-14T02:40:43.710866",
+  "consumed_by_macro_at": "2026-12-14T02:47:29.521850"
 }
