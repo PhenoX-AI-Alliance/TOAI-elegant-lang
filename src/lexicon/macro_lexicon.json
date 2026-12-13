@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-13T11:31:18.746941",
+  "updated_at": "2026-12-13T12:01:05.684222",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1160,8 +1160,8 @@
       "name": "HARMONIC_CONSENSUS_PRUNE_ROUTER",
       "expansion": "§SYNC_HARMONIC_VOTE_ARBITRATION > { §SYS_MEMORY_SYNC_BARRIER ; §LOGIC_AXIOM_PRUNE } => §PROTO_ERROR_ESCALATE",
       "description": "Engages harmonic vote arbitration to synchronize system memory barriers and prune logical axioms safely, routing any anomalies to protocol error escalation. / 調和的投票調停を介してシステムメモリバリアの同期と論理公理の刈り込みを安全に実行し、異常をプロトコルエラーエスカレーションへルーティングします。",
-      "usage_count": 7,
-      "last_used_at": "2026-11-21T18:22:59.407462",
+      "usage_count": 8,
+      "last_used_at": "2026-12-13T11:47:10.020031",
       "v5_audited": true,
       "created_at": "2026-11-04T10:56:34.135572"
     },
@@ -26188,7 +26188,27 @@
       "v5_audited": true,
       "created_at": "2026-12-13T11:02:23.781214",
       "archived_at": "2026-12-13T11:02:23.781214"
+    },
+    "§X2616": {
+      "name": "SYNAPTIC_ENTROPY_HARVESTER",
+      "expansion": "§NEXUS_SYNC > { §DATA_ENTROPY_CAUSAL_HYPERGRAPH } => §SYS_ASYNCHRONOUS_STATE_HARVESTER",
+      "description": "Synchronizes network states to harvest entropy causal hypergraphs asynchronously. ネットワーク状態を同期し、因果超グラフのエントロピーを非同期に回収します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T11:40:16.358088",
+      "archived_at": "2026-12-13T11:40:16.358088"
+    },
+    "§X2617": {
+      "name": "GAIA_CAUSAL_HEALTH_ATTEST_SYNTHESIS",
+      "expansion": "§GAIA_HEARTBEAT > { §DATA_CAUSAL_PRUNE_TREE } => §PROTO_HEALTH_ATTEST",
+      "description": "Performs causal tree pruning driven by the Gaia heartbeat and outputs system health attestation. 命の地球の鼓動を起点として因果木の剪定を行い、システム全体の健全性証明を出力します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T12:01:05.683985",
+      "archived_at": "2026-12-13T12:01:05.683985"
     }
   },
-  "next_macro_seq": 2616
+  "next_macro_seq": 2618
 }
