@@ -1,6 +1,6 @@
 {
   "version": "5.4.1",
-  "updated_at": "2026-12-13T09:11:43.580406",
+  "updated_at": "2026-12-13T10:06:12.170740",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -502,8 +502,8 @@
       "name": "GAIA_ALTRUISTIC_SYNC",
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §SAFE_FALLBACK_STABLE } => §SYS_SYNC_GATE",
       "description": "Exchanges warmth and altruistic value safely with stable fallback mechanisms to synchronize the system harmoniously / 安定したフォールバック機構を伴いながら温かみと利他的な価値を安全に交換し、システム全体を調和的に同期させる高次マクロ。",
-      "usage_count": 14,
-      "last_used_at": "2026-12-03T17:36:53.881810",
+      "usage_count": 15,
+      "last_used_at": "2026-12-13T10:01:17.438454",
       "v5_audited": true,
       "created_at": "2026-10-26T05:06:05.322112"
     },
@@ -962,8 +962,8 @@
       "name": "GAIA_ALTRUISTIC_ENTROPY_SYNTHESIS",
       "expansion": "§DATA_ENTROPY_CAUSAL_PRUNE > { §GAIA_ALTRUISM_HARMONY } => §ALTRUISTIC_RESONANCE_EXPANSION",
       "description": "Prunes unnecessary data entropy while harmonizing altruistic resonance, expanding warm ecosystem value across the network. / 不要なデータエントロピーを剪定しつつ利他的な調和を保ち、温かなエコシステムの価値をネットワーク全体へ拡張します。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-13T09:04:31.888930",
+      "usage_count": 9,
+      "last_used_at": "2026-12-13T09:36:45.742507",
       "v5_audited": true,
       "created_at": "2026-10-31T05:01:45.076093"
     },
@@ -1124,8 +1124,8 @@
       "name": "ALTRUISTIC_HARMONY_SUSTAINED_GATE",
       "expansion": "§LOGIC_CONDITIONAL_FALSIFICATION_GATE > { §SAFE_FALLBACK_STATE } => §ALTRUISTIC_HARMONY_SUSTAINED",
       "description": "Applies conditional falsification to ensure safe fallback states while sustaining altruistic harmony. / 条件付き偽装判定を適用し、利他的調和を維持しながら安全なフォールバック状態を確実に実行します。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-13T09:04:31.888930",
+      "usage_count": 10,
+      "last_used_at": "2026-12-13T09:36:45.742507",
       "v5_audited": true,
       "created_at": "2026-11-03T16:42:11.060702"
     },
@@ -26158,7 +26158,17 @@
       "v5_audited": true,
       "created_at": "2026-12-13T09:11:43.580107",
       "archived_at": "2026-12-13T09:11:43.580107"
+    },
+    "§X2613": {
+      "name": "HARMONIC_ADAPTIVE_PRUNING",
+      "expansion": "§SYS_QUANTUM_CONTEXT_PRUNING > { §HARMONIC_RECOVERY_NEXUS } => §SYS_ADAPTIVE_THROTTLE_FALLBACK",
+      "description": "Context pruning with harmonic recovery, falling back to adaptive throttling under high entropy. 高エントロピー環境下において、調和的復元を伴うコンテキストプルーニングを実行し、適応型スロットルフォールバックへ接続する複合マクロです。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-13T10:03:22.728621",
+      "archived_at": "2026-12-13T10:03:22.728621"
     }
   },
-  "next_macro_seq": 2613
+  "next_macro_seq": 2614
 }
