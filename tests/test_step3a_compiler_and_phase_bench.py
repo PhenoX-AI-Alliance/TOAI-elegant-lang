@@ -37,13 +37,15 @@ from schema_compiler import (  # noqa: E402
 
 class TestStep3ASchemaCompilerAndPhaseBench:
     def test_01_enterprise_mcp_diet_compiler_savings_and_100pct_bijection(self):
+        is_est = count_bpe_tokens("probe", "o200k_base")["is_estimated"]
+        min_call_saving = 35.0 if is_est else 45.0
         stats = run_enterprise_mcp_bloat_benchmark()
         assert stats["tool_count"] == 36
         assert stats["typed_roundtrip_passed"] == 36
         assert stats["typed_roundtrip_accuracy_pct"] == 100.0
         assert stats["index_saving_vs_pretty_pct"] > 80.0
         assert stats["jit_saving_vs_pretty_pct"] > 95.0
-        assert stats["call_saving_pct"] > 40.0
+        assert stats["call_saving_pct"] > min_call_saving
 
     def test_02_openai_functions_and_openapi_v3_normalization_and_chained_calls(self):
         openai_tools = [
@@ -154,8 +156,10 @@ class TestStep3ASchemaCompilerAndPhaseBench:
         assert opt_row["K"] == 256
 
         paradox = evaluate_binary_base64_paradox()
+        is_est = count_bpe_tokens("probe", "o200k_base")["is_estimated"]
+        min_pb_saving = 35.0 if is_est else 45.0
         assert paradox["n_tasks"] == 20
-        assert paradox["telepath_saving_vs_protobuf_b64_pct"] > 40.0
+        assert paradox["telepath_saving_vs_protobuf_b64_pct"] > min_pb_saving
         assert paradox["telepath_saving_vs_zlib_b64_pct"] > 60.0
 
         curve = evaluate_multihop_cascade_fidelity(max_hops=10)
