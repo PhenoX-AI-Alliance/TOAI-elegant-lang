@@ -40,8 +40,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Verify zero-dependency TypeScript SDK round-trip
+      - name: Verify zero-dependency TypeScript & compiled ESM JS SDK round-trip
         run: |
+          node -e '
+            import fs from "node:fs";
+            import assert from "node:assert";
+            import { ElegantCodec } from "./sdk/typescript/lib/telepath.js";
+            const core = JSON.parse(fs.readFileSync("./lexicon/core_lexicon.json", "utf8"));
+            const macros = JSON.parse(fs.readFileSync("./lexicon/macro_lexicon.json", "utf8"));
+            const codec = new ElegantCodec(core, macros);
+            const s = "@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\"007\", ack:true, err:null] -> §DATA_CAUSAL_TENSOR_MAP";
+            const w = codec.encode(s);
+            assert.strictEqual(codec.decode(w), s);
+            const payloads = codec.extractPayloads(w);
+            assert.strictEqual(payloads[0].code, "007");
+            assert.strictEqual(payloads[0].ack, true);
+            assert.strictEqual(payloads[0].err, null);
+            console.log("ESM JS SDK verified:", w);
+          '
           node --experimental-strip-types -e '
             import fs from "node:fs";
             import assert from "node:assert";
@@ -52,8 +68,26 @@ jobs:
             const s = "@CTX:FX :: §SYS_RESOURCE_ARBITER [code:\"007\", ack:true, err:null] -> §DATA_CAUSAL_TENSOR_MAP";
             const w = codec.encode(s);
             assert.strictEqual(codec.decode(w), s);
-            console.log("TS SDK verified:", w);
+            console.log("TS source SDK verified:", w);
           '
+
+  publish-npm:
+    needs: [verify-python-and-schemas, verify-typescript-sdk]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Publish TypeScript/JS SDK to npm (when NPM_TOKEN is configured)
+        if: env.NODE_AUTH_TOKEN != ''
+        working-directory: sdk/typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm publish --access public
 
   publish-pypi:
     needs: [verify-python-and-schemas, verify-typescript-sdk]

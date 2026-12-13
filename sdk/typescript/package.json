@@ -3,8 +3,36 @@
   "version": "5.5.0",
   "description": "Zero-dependency TypeScript/JavaScript SDK for TOAI-elegant-lang (Project Telepath v5.5) A2A & MCP Wire Protocol",
   "type": "module",
-  "main": "./telepath.ts",
-  "types": "./telepath.ts",
+  "main": "./lib/telepath.js",
+  "types": "./lib/telepath.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/telepath.d.ts",
+      "import": "./lib/telepath.js",
+      "default": "./lib/telepath.js"
+    },
+    "./telepath.ts": "./telepath.ts"
+  },
+  "files": [
+    "lib",
+    "telepath.ts",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang.git",
+    "directory": "sdk/typescript"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
-  "keywords": ["a2a", "mcp", "telepath", "llm", "wire-protocol", "token-compression"]
+  "keywords": [
+    "a2a",
+    "mcp",
+    "telepath",
+    "llm",
+    "wire-protocol",
+    "token-compression"
+  ]
 }

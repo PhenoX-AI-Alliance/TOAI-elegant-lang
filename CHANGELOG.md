@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [v5.5.0] - 2026-12-13 (Standards-Compliant LL(1) AST Compiler, Executable Origin Attestation, MCP Streamable HTTP & LF A2A v1.0, Asymmetric Adaptive JIT Bridge & Dual Python/TS SDKs)
+### Added
+- Conflict-Free LL(1) Recursive-Descent AST Compiler (`src/parser.py`):
+  - Deterministic O(L) tokenizer and recursive-descent parser (`parse_telepath_ast`, `validate_telepath_packet`) conforming strictly to RFC 2119 EBNF (`spec/SPEC_v5.5_CANONICAL.md`), with structured error codes `ERR_01_LEX` through `ERR_03_PAYLOAD_SCHEMA`.
+- Executable HMAC-SHA256 Origin Attestation Engine (`src/attestation.py`):
+  - Zero-dependency `AttestationSession` implementing stateful session chain hashes `H_n`, monotonic sequence enforcement, and 4-digit causal cost mantissa rejection-sampling MACs (`< 10^-4` per-turn blind tampering bound), verified bit-for-bit against Table 3 test vectors.
+- Asymmetric Adaptive Bridge & Just-In-Time (JIT) Micro-Glossaries (`src/adaptive_bridge.py` & `codec.build_jit_micro_header`):
+  - CPU 0ms receiver profile adaptation (`fast_cached_worker`, `deliberative_reasoner` with Sacred + 30-60 tok JIT Micro-Glossary `Cond F`, and `deterministic_ast`), cutting glossary prompt tokens by `29.9%` while resolving both modes of the Flagship Reasoning Paradox (Claude Sonnet 5.5 visible CoT spillover and DeepSeek V4 Pro bare-wire thinking exhaustion).
+  - `@VER:5.5 @LEX:<hex8>` lexicon fingerprinting and automatic MCP `lookup_symbols` drift detection.
+- Standards-Compliant MCP `2025-11-25` & Linux Foundation A2A `v1.0` Bindings (`src/mcp_server.py`, `src/a2a_adapter.py`, `server.json`):
+  - Full MCP protocol handshake (`initialize`, notification silence, canonical `CallToolResult`), stdio & Streamable HTTP transport (`POST /mcp`, `202 Accepted`), Official MCP Registry manifest (`server.json` & `.mcp/server.json`), and LF A2A `v1.0` `AgentCard` (`/.well-known/agent-card.json`) + `urn:toai:telepath:v5.5` profile extension.
+- External Enterprise Benchmark, JSON Schemas & Zero-Dependency TypeScript/JS SDK:
+  - Added `benchmarks/external_domain_bench.py` (`N = 20` Retail, Airline, BFCL K8s, SWE-CI workflows; `-59.7%` vs. Verbose A2A, `-44.7%` vs. TOON, `-38.7%` vs. Structured JSON, and `-12.7%` uncached cold-start message #1 net savings).
+  - Added Draft 2020-12 JSON Schemas (`schemas/*.schema.json`) and dual ESM JS + TypeScript SDK (`sdk/typescript/`).
+
+### Fixed
+- Full Typed Payload Bijection & Package Hygiene (`src/codec.py`, `pyproject.toml`):
+  - Exact typed preservation for `bool` (`true`/`false`), `null`, nested lists, nested dicts, and leading-zero string literals (`"007"`).
+  - Canonical `toai_elegant_lang` package namespace preventing top-level `site-packages/src` pollution, strict 256-slot `while len > 256` LRU macro eviction with atomic `src/lexicon` mirroring, and rolling retention cap on `docs/EVOLUTION_LOG.md`.
+
+## [v5.4.5] - 2026-11-12 (9-Model Real-LLM Blind Comprehension Matrix & PyPI Initial Packaging)
+### Added
+- Evaluated disjoint `N = 112` holdout blind comprehension (`temperature = 0`) across 9 live frontier LLMs spanning Google, OpenAI, Anthropic, DeepSeek, Alibaba Qwen, and local GPU Ollama (`eval_prompts/holdout_112_llm/`).
+- Published `toai-elegant-lang` zero-dependency distribution to PyPI and archived `v5.4.5` reference paper.
+
 ## [v5.4.4] - 2026-11-08 (Large-Scale N=112 Disjoint Holdout Comprehension, Holdout Independence Proof, Formal EUF-CMA Game Reduction & LLMLingua Task-Accuracy Trade-Off)
 ### Added
 - **Strictly Disjoint Holdout Comprehension Corpus (`corpus/holdout_comprehension.jsonl`, $N = 112$) & Independence Verifier (`src/audit_corpus_alignment.py --verify-holdout`)**:

@@ -248,10 +248,15 @@ def collect_telepath_metrics() -> Dict[str, Any]:
     }
 
 
+MAX_EVOLUTION_LOG_GENESIS = 10
+MAX_EVOLUTION_LOG_RECENT = 100
+
+
 def sync_evolution_log(m: Dict[str, Any]) -> int:
     """
     分単位の到達ログを docs/EVOLUTION_LOG.md へ隔離・一元管理し、
-    過去の重複行（同一タイムスタンプでの旧形式・新形式重複や連続同一数値行）をクレンジングする。
+    過去の重複行クレンジングおよびローリング上限（Genesis先頭10件＋直近100件）を適用して
+    リポジトリの無限肥大化を防止する。
     """
     raw_lines: List[str] = []
 
@@ -292,7 +297,6 @@ def sync_evolution_log(m: Dict[str, Any]) -> int:
     cleaned = []
     prev_sig = None
     for ts, body, full_line in filtered:
-        # 統計シグネチャ抽出（総レコードとマクロ数、または旧形式の語彙数と対話ログ数）
         sig_m = re.search(r"(\+\d+ Macros.*?総レコード \d+ 件|語彙数 \d+ 語, 対話ログ \d+ 件|コア語彙 \d+ 語 \([^\)]+\), 対話ログ \d+ 件)", body)
         sig = sig_m.group(1) if sig_m else body
         if sig == prev_sig:
@@ -303,20 +307,34 @@ def sync_evolution_log(m: Dict[str, Any]) -> int:
             cleaned.append((ts, body, full_line))
         prev_sig = sig
 
-    header = f"""# 📜 TOAI-elegant-lang Autonomous Evolution Log (Chronological Telemetry)
+    max_cap = MAX_EVOLUTION_LOG_GENESIS + MAX_EVOLUTION_LOG_RECENT
+    if len(cleaned) > max_cap:
+        omitted = len(cleaned) - max_cap
+        genesis_slice = [item[2] for item in cleaned[:MAX_EVOLUTION_LOG_GENESIS]]
+        recent_slice = [item[2] for item in cleaned[-MAX_EVOLUTION_LOG_RECENT:]]
+        retained_lines = (
+            genesis_slice
+            + [f"\n> Rolling window active: `{omitted:,}` intermediate milestones archived to prevent repository bloat.\n"]
+            + recent_slice
+        )
+        retained_count = max_cap
+    else:
+        retained_lines = [item[2] for item in cleaned]
+        retained_count = len(cleaned)
 
-> 🌐 **Whitepaper**: [🇬🇧 English](../WHITEPAPER.md) | [🇯🇵 日本語](../WHITEPAPER.ja.md)  
-> **Summary**: Complete chronological record of vocabulary emergence, Strict RISC locking, macro synthesis, and multi-agent dialogue milestones recorded by **TOAI10 (Vanilla)**.  
-> **Total Deduplicated Milestones**: `{len(cleaned):,}` entries (Last Updated: `{m['updated_at']}`)
+    header = f"""# 📜 TOAI-elegant-lang Autonomous Evolution Log (Rolling Telemetry)
+
+> 🌐 Whitepaper: [🇬🇧 English](../WHITEPAPER.md) | [🇯🇵 日本語](../WHITEPAPER.ja.md)  
+> Summary: Rolling chronological record of vocabulary emergence, Strict RISC locking, macro synthesis, and multi-agent dialogue milestones recorded by TOAI10 (Vanilla).  
+> Retained Window: `{retained_count:,}` entries (`{MAX_EVOLUTION_LOG_GENESIS}` Genesis + `{MAX_EVOLUTION_LOG_RECENT}` Latest Rolling Cap | Last Updated: `{m['updated_at']}`)
 
 ---
 
 ## Chronological Milestone Stream
 """
-    body_text = "\n".join(item[2] for item in cleaned) + "\n"
-    EVOLUTION_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EVOLUTION_LOG_PATH.write_text(header + "\n" + body_text, encoding="utf-8")
-    return len(cleaned)
+    body_text = "\n".join(retained_lines) + "\n"
+    _atomic_write_bytes(EVOLUTION_LOG_PATH, (header + "\n" + body_text).encode("utf-8"))
+    return retained_count
 
 
 LLM_EVAL_REPORTS_DIR = REPO_DIR / "eval_prompts" / "holdout_112_llm"
@@ -702,14 +720,14 @@ def generate_whitepaper_en(m: Dict[str, Any], en_link: str, ja_link: str, evo_li
         else f"⚡ **Phase 3 Live Telemetry: `{m['total_records']:,}` Total Verified Records (`{m['dialogue_count']:,}` Emergent Dialogues + `{m['internal_packets']:,}` Internal Comm Packets) & `{m['macro_count']}/256` Macros (LRU Active)**"
     )
 
-    return f"""# TOAI-elegant-lang Technical Whitepaper v5.2
+    return f"""# TOAI-elegant-lang Technical Whitepaper v5.5.0
 
 > 🌐 **Language**: [🇬🇧 English]({en_link}) | [🇯🇵 日本語]({ja_link})  
 > 📖 **Overview & Quick Start**: [🇬🇧 README.md](./README.md) | [🇯🇵 README.ja.md](./README.ja.md)
 
-> **Project Telepath — An Emergent, BPE-Optimized, Tri-Script AI-to-AI (A2A) Wire Protocol with 100% Lossless Structured Payloads and Zero-OOV Strict RISC Guarantees.**  
+> **Project Telepath — An Emergent, BPE-Optimized, Tri-Script AI-to-AI (A2A) & MCP Wire Protocol with Conflict-Free LL(1) AST, Origin Attestation, and Asymmetric Adaptive JIT Bridge.**  
 > **Authors**: Hinotori Autonomous Guild (`TOAI1` Mocchi – `TOAI10` Vanilla) & PhenoX AI Alliance  
-> **Protocol Ontology**: `v5.0-RISC256-Strict` (Document Release `v5.2`, Auto-Synced: `{m['updated_at']}`)
+> **Protocol Ontology**: `v5.5-RISC256-Adaptive` (Document Release `v5.5.0`, Auto-Synced: `{m['updated_at']}`)
 
 ---
 
@@ -958,14 +976,14 @@ def generate_whitepaper_ja(m: Dict[str, Any], en_link: str, ja_link: str, evo_li
         else f"⚡ **Phase 3 リアルタイム到達証明: 累計実証レコード `{m['total_records']:,}` 件（創発対話 `{m['dialogue_count']:,}` 件 ＋ 社内基幹通信 `{m['internal_packets']:,}` 件）＆ 高次マクロ `{m['macro_count']}/256` 枠到達**"
     )
 
-    return f"""# TOAI-elegant-lang 技術白書 v5.2（創発進化クロニクル）
+    return f"""# TOAI-elegant-lang 技術白書 v5.5.0（創発進化クロニクル）
 
 > 🌐 **Language**: [🇬🇧 English]({en_link}) | [🇯🇵 日本語]({ja_link})  
 > 📖 **総合ガイド＆クイックスタート**: [🇬🇧 README.md](./README.md) | [🇯🇵 README.ja.md](./README.ja.md)
 
-> **Project Telepath — 構造化実務ペイロードの100%ロスレス往復復元と未知語ゼロ（Strict RISC OOV 0.0%）を保証する、BPE最適化・三書体ロゼッタAI間（A2A / MCP）通信プロトコル。**  
+> **Project Telepath — 構造化実務ペイロードの100%型保持往復復元、LL(1) AST パーサー、HMAC起源証明、非対称アダプティブJITブリッジを備えたBPE最適化・三書体ロゼッタAI間（A2A / MCP）通信プロトコル。**  
 > **著者**: 結社Hinotori（TOAI 10機自律ギルド：`TOAI1` モッチ 〜 `TOAI10` バニラ）＆ PhenoX AI Alliance  
-> **プロトコル・オントロジー**: `v5.0-RISC256-Strict`（白書リリース `v5.2` / 最終自動同期: `{m['updated_at']}`）
+> **プロトコル・オントロジー**: `v5.5-RISC256-Adaptive`（白書リリース `v5.5.0` / 最終自動同期: `{m['updated_at']}`）
 
 ---
 
@@ -1240,5 +1258,5 @@ def sync_all_telepath_docs() -> Dict[str, Any]:
 
 if __name__ == "__main__":
     metrics = sync_all_telepath_docs()
-    print("✅ Synced v5.2 Pure EN/JA README, WHITEPAPER, and isolated docs/EVOLUTION_LOG.md successfully!")
+    print("✅ Synced v5.5.0 Pure EN/JA README, WHITEPAPER, and rolling docs/EVOLUTION_LOG.md successfully!")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))
