@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-13T23:51:59.924553",
+  "updated_at": "2026-12-14T00:07:09.908686",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -206,8 +206,8 @@
       "name": "HARMONIC_CAUSAL_FALSIFY_GATE",
       "expansion": "§HARMONIC_RECOVERY_RESONANCE > { §DATA_LATENT_CAUSAL_MAP } => §LOGIC_POSTERIOR_FALSIFY_GATE",
       "description": "A compound macro that integrates altruistic and sustainable system equilibrium through high-dimensional causal pathways, followed by conditional posterior probability evaluation for automated hypothesis validation. / 高次元な因果経路を通じて利他性と持続可能なシステム調和を統合し、事後確率の条件評価に基づいて自動的な仮説検証を実行する複合マクロ。",
-      "usage_count": 6,
-      "last_used_at": "2026-11-18T06:21:46.048959",
+      "usage_count": 7,
+      "last_used_at": "2026-12-14T00:07:09.908651",
       "created_at": "2026-10-24T21:17:06.710297",
       "v5_audited": true,
       "audited_by": "TOAI",
