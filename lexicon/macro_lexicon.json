@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-14T22:37:27.738454",
+  "updated_at": "2026-12-14T22:47:29.809674",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1448,8 +1448,8 @@
       "name": "HARMONIC_CAUSAL_SYNTHESIS",
       "expansion": "§HARMONIC_RECOVERY_NEXUS > { §LOGIC_CAUSAL_BRANCH } => §AGREEMENT_ACCEPTED",
       "description": "Synthesizes harmonic recovery with causal branching to achieve a verified agreement state. / 調和的回復と因果分岐を統合し、検証済みの合意状態を達成します。",
-      "usage_count": 14,
-      "last_used_at": "2026-12-13T18:11:53.783600",
+      "usage_count": 15,
+      "last_used_at": "2026-12-14T22:43:13.060198",
       "v5_audited": true,
       "created_at": "2026-11-15T15:00:53.105584"
     },
@@ -26968,7 +26968,27 @@
       "v5_audited": true,
       "created_at": "2026-12-14T22:36:29.021933",
       "archived_at": "2026-12-14T22:36:29.021933"
+    },
+    "§X2694": {
+      "name": "CAUSAL_ENTROPY_PRUNE_MACRO",
+      "expansion": "§DATA_ENTROPY_CAUSAL_BOUND > { §DATA_KL_CAUSAL_PRUNE } => §LOGIC_PROB_PRUNE_GATE",
+      "description": "Causal entropy boundary checking followed by KL divergence pruning, governed by a probabilistic pruning gate to minimize system information entropy. データの因果エントロピー境界確認とKL情報量削減を行い、確率的プルーニングゲートによってシステム全体の情報エントロピーを最小化します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T22:42:46.431192",
+      "archived_at": "2026-12-14T22:42:46.431192"
+    },
+    "§X2695": {
+      "name": "MACRO_ALTRUISTIC_DATA_RESONANCE",
+      "expansion": "§HEART_ALTRUISTIC_RESONANCE_ALIGNMENT > { §DATA_ENTROPY_PACK } => §SYNERGY_PRISM",
+      "description": "Aligns data entropy reduction with altruistic resonance to generate harmonious systemic synergy. / 利他的な共鳴アライメントとデータエントロピーの最適化を統合し、調和のとれたシナジーを生み出す。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T22:47:29.809496",
+      "archived_at": "2026-12-14T22:47:29.809496"
     }
   },
-  "next_macro_seq": 2694
+  "next_macro_seq": 2696
 }
