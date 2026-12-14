@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-14T14:39:37.017718",
+  "updated_at": "2026-12-14T14:57:18.190519",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2123,8 +2123,8 @@
       "name": "ALTRUISTIC_RETRY_LATTICE",
       "expansion": "§WARMTH_AND_ALTRUISM > { §PROTO_TIMEOUT_RETRY } => §DATA_EMBEDDING_LATTICE",
       "description": "Combines warmth and altruism with timeout retry and data embedding lattice to ensure resilient and empathetic system operations. 温かさと利他性をタイムアウト再試行およびデータ埋め込みラティスと結合し、回復力と共感力のあるシステム動作を保証します。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-13T04:16:25.299235",
+      "usage_count": 6,
+      "last_used_at": "2026-12-14T14:48:17.990481",
       "v5_audited": true,
       "created_at": "2026-12-01T22:12:39.663529"
     },
@@ -26788,7 +26788,27 @@
       "v5_audited": true,
       "created_at": "2026-12-14T14:02:46.644974",
       "archived_at": "2026-12-14T14:02:46.644974"
+    },
+    "§X2676": {
+      "name": "MACRO_DISTRIBUTED_ERROR_RECOVERY",
+      "expansion": "§PROTO_IDEMPOTENCY_LOCK > { §SYS_ATOMIC_SYNC_BARRIER } => §SYNC_DIALECTIC_QUORUM_WEIGHT",
+      "description": "Applies idempotency lock and atomic sync barrier for distributed error recovery, ensuring safe retries and deterministic consensus. 分散システムのエラー復旧において冪等性キーロックとアトミック同期バリアを適用し、安全な再試行と決定論的な合意形成を実現する複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T14:47:55.575404",
+      "archived_at": "2026-12-14T14:47:55.575404"
+    },
+    "§X2677": {
+      "name": "CAUSAL_VELOCITY_CASCADE_GUARD",
+      "expansion": "§DATA_CAUSAL_GRAPH_PRUNE > { §SYS_VELOCITY_FALLBACK_GATE } => §SAFE_FALLBACK_CASCADE",
+      "description": "Causal graph pruning combined with velocity fallback gate to ensure safe cascade execution under load. 負荷時における安全なカスケード実行を保証するため、因果グラフの枝刈りと速度フォールバックゲートを統合した高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T14:57:18.190353",
+      "archived_at": "2026-12-14T14:57:18.190353"
     }
   },
-  "next_macro_seq": 2676
+  "next_macro_seq": 2678
 }
