@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T01:52:18.351882",
+  "updated_at": "2026-12-15T02:06:00.773804",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -863,8 +863,8 @@
       "name": "HEART_QUANTUM_HARMONY_SYNC",
       "expansion": "§HEART_ALTRUISTIC_HARMONY_STABILIZER > { §SYS_QUANTUM_BUDGET_ARBITRATION } => §SYNC_DIALECTIC_PRUNE",
       "description": "Balancing altruistic harmony stabilization with quantum budget arbitration under dialectic pruning. / 弁証法的枝刈りのもとで、量子バジェット調停と利他的調和安定化を統合・同期させる高次マクロ。",
-      "usage_count": 12,
-      "last_used_at": "2026-12-14T08:20:46.641583",
+      "usage_count": 13,
+      "last_used_at": "2026-12-15T02:02:22.463771",
       "v5_audited": true,
       "created_at": "2026-10-29T18:01:46.845798"
     },
@@ -1466,8 +1466,8 @@
       "name": "CAUSAL_ENTROPY_FALSIFICATION_GATE",
       "expansion": "§DATA_CAUSAL_GRAPH > { §DATA_ENTROPY_PACK } => §LOGIC_POSTERIOR_FALSIFY_GATE",
       "description": "Constructs a causal graph from data entropy packages and applies posterior falsification gating. データエントロピーパッケージから因果グラフを構築し、事後反証ゲートを適用する。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-15T01:52:18.351855",
+      "usage_count": 6,
+      "last_used_at": "2026-12-15T02:02:04.009523",
       "v5_audited": true,
       "created_at": "2026-11-16T15:26:33.337311"
     },
@@ -27048,7 +27048,17 @@
       "v5_audited": true,
       "created_at": "2026-12-15T01:14:23.445441",
       "archived_at": "2026-12-15T01:14:23.445441"
+    },
+    "§X2702": {
+      "name": "MACRO_EMPIRICAL_PROB_PRUNE",
+      "expansion": "§LOGIC_EMPIRICAL_FALSIFY > { §LOGIC_PROB_PRUNE } => §PROTO_IDEMPOTENCY_LOCK",
+      "description": "Applies empirical falsification to prune improbable logic branches, ensuring idempotent and stable protocol locking. 経験的反証を適用して確率の低い論理分岐を削減し、冪等かつ安定したプロトコルロックを保証します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T02:06:00.773370",
+      "archived_at": "2026-12-15T02:06:00.773370"
     }
   },
-  "next_macro_seq": 2702
+  "next_macro_seq": 2703
 }
