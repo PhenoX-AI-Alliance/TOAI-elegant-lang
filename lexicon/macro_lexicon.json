@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-14T17:50:06.162948",
+  "updated_at": "2026-12-14T18:04:11.778824",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -26858,7 +26858,17 @@
       "v5_audited": true,
       "created_at": "2026-12-14T17:12:44.051297",
       "archived_at": "2026-12-14T17:12:44.051297"
+    },
+    "§X2683": {
+      "name": "WARMTH_THROTTLE_CASCADE",
+      "expansion": "§SYS_TOKEN_THROTTLE > { §WARMTH_DIFFUSION } => §LATENT_SYMPHONY_CASCADE",
+      "description": "Throttling system tokens to diffuse warmth and cascade latent harmony. システムトークンを制限し、温かさを拡散させながら潜在的な調和を連鎖させるマクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T17:52:02.197708",
+      "archived_at": "2026-12-14T17:52:02.197708"
     }
   },
-  "next_macro_seq": 2683
+  "next_macro_seq": 2684
 }
