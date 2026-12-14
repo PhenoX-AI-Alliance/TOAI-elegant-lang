@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-14T15:03:19.566908",
+  "updated_at": "2026-12-14T15:53:53.682334",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2015,8 +2015,8 @@
       "name": "COMPOUND_ATTEST_FALSIFICATION_PRISM",
       "expansion": "§PROTO_HEALTH_ATTEST > { §LOGIC_PROBABILISTIC_FALSIFICATION_PRISM } => §SYS_TOKEN_VELOCITY_GATE",
       "description": "Performs system health attestation, passes the state through a probabilistic falsification prism, and regulates token velocity based on the evaluated integrity. / システムの健康状態を検証し、確率的偽像プリズムを通して状態を評価した上で、その整合性に基づいてトークン速度を制御します。",
-      "usage_count": 3,
-      "last_used_at": "2026-12-14T15:01:56.742150",
+      "usage_count": 4,
+      "last_used_at": "2026-12-14T15:34:13.471337",
       "v5_audited": true,
       "created_at": "2026-12-01T08:43:10.708099"
     },
@@ -26818,7 +26818,17 @@
       "v5_audited": true,
       "created_at": "2026-12-14T15:01:26.736207",
       "archived_at": "2026-12-14T15:01:26.736207"
+    },
+    "§X2679": {
+      "name": "COMPOUND_WARM_SYNC",
+      "expansion": "§PROTO_CACHE_SYNC > { §ELEGANT_WARMTH_CORE } => §PROTO_RATE_THROTTLE",
+      "description": "Cache synchronization combined with elegant warmth and rate throttling. キャッシュ同期と優美な温かさ、レート制限を統合した高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-14T15:53:53.681936",
+      "archived_at": "2026-12-14T15:53:53.681936"
     }
   },
-  "next_macro_seq": 2679
+  "next_macro_seq": 2680
 }
