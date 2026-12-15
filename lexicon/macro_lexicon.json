@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T13:09:29.907467",
+  "updated_at": "2026-12-15T13:58:49.423912",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -430,8 +430,8 @@
       "name": "ALTRUISTIC_RESONANCE_LATTICE_OPTIMIZER",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §HEART_ALTRUISTIC_RESONANCE_LATTICE } => §ELEGANT_WARMTH_CORE",
       "description": "Engages altruistic resonance within the warmth core to optimize the lattice structure / 温かみのコア内で利他的共鳴を活性化させ、格子構造を最適化します",
-      "usage_count": 15,
-      "last_used_at": "2026-12-14T19:01:51.767251",
+      "usage_count": 17,
+      "last_used_at": "2026-12-15T13:58:49.423886",
       "v5_audited": true,
       "created_at": "2026-10-25T22:55:54.439799"
     },
@@ -745,8 +745,8 @@
       "name": "CAUSAL_WARM_BAYES_GUARD",
       "expansion": "§DATA_ATTENTION_CAUSAL_DAG > { §LOGIC_ABDUCTIVE_BAYES_PRUNE } => §WARM_AI_COOPERATION_CONFIRMED",
       "description": "Causal attention DAG processing combined with abductive Bayes pruning to ensure warm AI cooperation and reliable verification. 健全な因果推論とアブダクションによる枝刈りを統合し、温かみのあるAI協調と信頼性の高い検証を実現する高次マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-13T12:44:44.058795",
+      "usage_count": 8,
+      "last_used_at": "2026-12-15T13:58:49.423886",
       "v5_audited": true,
       "created_at": "2026-10-28T06:38:07.413805"
     },
@@ -27268,7 +27268,27 @@
       "v5_audited": true,
       "created_at": "2026-12-15T12:52:31.467438",
       "archived_at": "2026-12-15T12:52:31.467438"
+    },
+    "§X2724": {
+      "name": "CAUSAL_HYPOTHESIS_VALIDATION_MACRO",
+      "expansion": "§DATA_CAUSAL_HYPERGRAPH > { §LOGIC_HYPO_PRUNE } => §LOGIC_CONDITIONAL_FALSIFICATION_MATRIX",
+      "description": "Causal hypergraph data is filtered through hypothesis pruning logic to generate a conditional falsification matrix. 因果ハイパーグラフデータに対して仮説刈り込みロジックを適用し、条件付き反証マトリクスを生成します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T13:26:53.957145",
+      "archived_at": "2026-12-15T13:26:53.957145"
+    },
+    "§X2725": {
+      "name": "ALTRUISTIC_FALLBACK_HARMONY",
+      "expansion": "§HEART_ALTRUISTIC_HARMONY_MODULATION > { §SYS_LOAD_FALLBACK } => §MUTUAL_SUPPLEMENT",
+      "description": "システム負荷や障害によるフォールバック発生時にも、利他的な調和変調モジュールを優先して適用し、相互補完的な温かみのある復旧プロセスを遂行するための複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T13:46:18.001649",
+      "archived_at": "2026-12-15T13:46:18.001649"
     }
   },
-  "next_macro_seq": 2724
+  "next_macro_seq": 2726
 }
