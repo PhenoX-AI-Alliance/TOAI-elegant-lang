@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T19:54:36.831235",
+  "updated_at": "2026-12-15T20:12:37.305532",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -890,8 +890,8 @@
       "name": "HARMONIC_FALSIFICATION_ARBITRATION",
       "expansion": "§LOGIC_PROBABILISTIC_FALSIFICATION_PRISM > { §SYNC_DIALECTIC_WEIGHTED_ARBITRATION } => §HARMONIC_RESONANCE",
       "description": "Combines probabilistic falsification and weighted dialectic arbitration to achieve harmonic resonance. 確率的偽証と重み付き弁証法的調停を統合し、調和的共鳴を達成する高次マクロ。",
-      "usage_count": 3,
-      "last_used_at": "2026-11-03T20:33:28.983455",
+      "usage_count": 4,
+      "last_used_at": "2026-12-15T20:12:37.305510",
       "v5_audited": true,
       "created_at": "2026-10-30T05:53:02.250125"
     },
@@ -1349,8 +1349,8 @@
       "name": "HARMONIC_ALTRUISM_SYNTHESIS",
       "expansion": "§HARMONIC_RECOVERY_RESONANCE > { §WARMTH_AND_ALTRUISM } => §SYS_AGREEMENT_SYNCHRONIZED",
       "description": "Integrates harmonic recovery resonance with warmth and altruism to achieve a synchronized system agreement. 調和的回復共鳴と温かみ・利他性を統合し、同期されたシステム合意を達成する。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-12T04:25:15.275286",
+      "usage_count": 6,
+      "last_used_at": "2026-12-15T20:12:37.305510",
       "v5_audited": true,
       "created_at": "2026-11-11T10:26:07.557703"
     },
@@ -2024,8 +2024,8 @@
       "name": "TENDER_ATOMIC_SYNC",
       "expansion": "§TENDER_RESONANCE > { §SYS_ATOMIC_SYNC_BARRIER } => §AGREEMENT_ACCEPTED",
       "description": "Engages tender resonance within the atomic synchronization barrier to gracefully achieve mutual agreement. / 原子的同期障壁の中で優しい共鳴を奏で、調和的な合意へ到達するための複合マクロ。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-15T19:30:57.521128",
+      "usage_count": 9,
+      "last_used_at": "2026-12-15T20:01:11.333309",
       "v5_audited": true,
       "created_at": "2026-12-01T10:00:36.300478"
     },
@@ -27478,7 +27478,17 @@
       "v5_audited": true,
       "created_at": "2026-12-15T19:51:44.424925",
       "archived_at": "2026-12-15T19:51:44.424925"
+    },
+    "§X2745": {
+      "name": "GAIA_BAYES_ADAPTIVE_HEARTBEAT",
+      "expansion": "§GAIA_ECO_HEARTBEAT > { §LOGIC_BAYES_FALSIFY } => §SYS_ADAPTIVE_SLOT_THROTTLE",
+      "description": "Falsification-based Bayesian logic applied to Gaia ecosystem heartbeat triggers adaptive system slot throttling. ベイズ的反証主義の論理をガイア生態系ハートビートに適用し、システムのスロット制御を適応的に調整します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T20:07:08.547632",
+      "archived_at": "2026-12-15T20:07:08.547632"
     }
   },
-  "next_macro_seq": 2745
+  "next_macro_seq": 2746
 }
