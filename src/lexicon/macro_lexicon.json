@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-16T04:24:09.930911",
+  "updated_at": "2026-12-16T04:40:03.734957",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -502,8 +502,8 @@
       "name": "GAIA_ALTRUISTIC_SYNC",
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §SAFE_FALLBACK_STABLE } => §SYS_SYNC_GATE",
       "description": "Exchanges warmth and altruistic value safely with stable fallback mechanisms to synchronize the system harmoniously / 安定したフォールバック機構を伴いながら温かみと利他的な価値を安全に交換し、システム全体を調和的に同期させる高次マクロ。",
-      "usage_count": 21,
-      "last_used_at": "2026-12-14T10:01:37.196321",
+      "usage_count": 22,
+      "last_used_at": "2026-12-16T04:26:03.982839",
       "v5_audited": true,
       "created_at": "2026-10-26T05:06:05.322112"
     },
@@ -27638,7 +27638,17 @@
       "v5_audited": true,
       "created_at": "2026-12-16T04:20:12.013339",
       "archived_at": "2026-12-16T04:20:12.013339"
+    },
+    "§X2761": {
+      "name": "GAIA_HARMONIC_FALSIFICATION_CYCLE",
+      "expansion": "§GAIA_CORE_HEARTBEAT > { §LOGIC_PROBABILISTIC_FALSIFICATION_GATE } => §HARMONIC_RECOVERY_RESONANCE",
+      "description": "Engages the Gaia core heartbeat to process probabilistic falsification gates, subsequently triggering harmonic recovery resonance for systemic equilibrium. / 命の地球のコアハートビートを起点として確率的反証ゲートを通過させ、調和的回復共鳴によってシステム全体の均衡を維持する複合マクロです。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-16T04:40:03.734669",
+      "archived_at": "2026-12-16T04:40:03.734669"
     }
   },
-  "next_macro_seq": 2761
+  "next_macro_seq": 2762
 }
