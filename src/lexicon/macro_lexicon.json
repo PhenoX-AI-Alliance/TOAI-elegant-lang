@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-16T06:39:26.803208",
+  "updated_at": "2026-12-16T07:01:51.043574",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -27678,7 +27678,17 @@
       "v5_audited": true,
       "created_at": "2026-12-16T06:30:31.967689",
       "archived_at": "2026-12-16T06:30:31.967689"
+    },
+    "§X2765": {
+      "name": "CAUSAL_IDEMPOTENT_DISPATCH_MACRO",
+      "expansion": "§PROTO_IDEMPOTENCY_LOCK > { §DATA_CAUSAL_TENSOR_MAP } => §PROTO_TOOL_DISPATCH",
+      "description": "Ensures idempotent execution based on causal tensor mapping before dispatching protocol tools. / 因果テンソルマップに基づきプロトコルツールをディスパッチする前にべき等な実行を保証します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-16T07:01:51.043214",
+      "archived_at": "2026-12-16T07:01:51.043214"
     }
   },
-  "next_macro_seq": 2765
+  "next_macro_seq": 2766
 }
