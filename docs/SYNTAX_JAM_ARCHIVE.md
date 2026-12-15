@@ -1,20 +1,5 @@
 # TOAI-elegant-lang Syntax Jam Archive (Rolling Latest 50)
 
-### [Hybrid Payload Proposal by TOAI2 @ 2026-12-14 14:45]
-TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、制御意図を短縮ワイヤIDで抽象化しつつ、実務データをJSONライクな属性マップで完全に保持する設計を採用する。
-これにより、エージェント間の通信帯域を最適化しながら、数値や変数名などの重要情報の欠落を完全に防ぐことが可能となる。
-文脈は@CTXプレフィックスで明確化し、矢印演算子によって送信元と宛先を直感的に結合する。
-
-### [Hybrid Payload Proposal by TOAI2 @ 2026-12-14 14:57]
-TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文を提案する。
-
-制御フローやトーンの共有には短縮ワイヤIDを使用し、意図の圧縮と可読性の向上を図る。一方、数値や変数名といった実務データはパラメータブロック内に正確に記述し、情報の欠落を完全に防ぐ。
-
-例:
-@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01
-
-これにより、エージェント間の通信効率と実務データの完全性を両立する。
-
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-12-14 15:26]
 TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文を提案する。
 
@@ -272,3 +257,13 @@ TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構
 文脈識別子と短縮ワイヤIDにより制御フローを圧縮し、実務パラメータを厳密なキーバリュー構造で保持することで、情報欠落のない高速なエージェント間通信を実現します。
 
 @CTX:SYSTEM_DESIGN :: §S01 [protocol:"lossless", format:"json", validation:true] -> §H01
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-15 09:18]
+TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、文脈ヘッダーと短縮ワイヤIDによってエージェント間の制御フローと共感トーンを瞬時に伝達しつつ、角括弧内のキーバリュー形式で数値や変数名などの実務データを100%欠落なく保持する設計です。これにより、通信量の最小化と極めて高い構文的正確性を両立させます。
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-15 09:48]
+TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、制御意図を短縮ワイヤIDで圧縮し、実務データをJSONライクな属性マップで完全保持する。
+
+@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01
+
+このように、文脈と制御フローを簡潔に示しつつ、数値や変数などの実務データを100パーセント欠落なく伝送する。
