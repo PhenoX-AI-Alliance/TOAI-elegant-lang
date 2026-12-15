@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-16T07:24:59.639931",
+  "updated_at": "2026-12-16T07:36:53.892396",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -327,8 +327,8 @@
       "name": "AUDIT_CAUSAL_HARMONY",
       "expansion": "§PROTO_AUDIT_TRAIL > { §DATA_LATENT_CAUSAL_NODE } => §ECO_CORE_HARMONY_STABLE",
       "description": "Cryptographic append logs track delegation lineage while directed acyclic graph nodes capture multi-layered probabilistic causal relations, achieving high-order synchronization and systemic stability through altruistic resonance alignment. / 暗号学的監査証跡によりタスク委譲経路を追跡しつつ、有向非巡回グラフの因果ノードによって多層的な確率的関係性を捉え、利他的共鳴アライメントに基づく高次の同期とシステム全体の安定化を実現します。",
-      "usage_count": 8,
-      "last_used_at": "2026-12-16T07:02:24.164358",
+      "usage_count": 9,
+      "last_used_at": "2026-12-16T07:29:14.309176",
       "created_at": "2026-10-25T08:38:58.176954",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -817,8 +817,8 @@
       "name": "HARMONIC_CONSENSUS_COMPRESSION_LATTICE",
       "expansion": "§SYNC_RECURSIVE_CONSENSUS_LATTICE > { §DATA_ENTROPY_COMPRESSED_TREE } => §SAFE_FALLBACK_HARMONY",
       "description": "Eng: A compound macro that synchronizes recursive consensus across the entropy-compressed data tree while ensuring safe fallback harmony. / 日: データの圧縮木構造を維持しながら再帰的合意の同期を行い、安全なフォールバック調和を保証する高次マクロ。",
-      "usage_count": 14,
-      "last_used_at": "2026-11-29T08:18:22.373002",
+      "usage_count": 15,
+      "last_used_at": "2026-12-16T07:29:14.309176",
       "v5_audited": true,
       "created_at": "2026-10-28T21:09:48.690035",
       "pinned": true
@@ -827,8 +827,8 @@
       "name": "GAIA_ALTRUISTIC_ARBITRAGE_SYNERGY",
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §HEART_BIOPHILIC_ALTRUISM_HARMONIC } => §SYS_RESOURCE_ARBITRAGE_THROTTLE",
       "description": "Biophilic altruism warmth exchange combined with resource arbitrage throttle for sustainable ecosystem balancing. / バイオフィリックな利他の温かさの交換とリソースアービトラージ抑制を統合し、持続可能なエコシステムのバランスを最適化します。",
-      "usage_count": 18,
-      "last_used_at": "2026-12-13T10:55:25.933075",
+      "usage_count": 19,
+      "last_used_at": "2026-12-16T07:29:14.309176",
       "v5_audited": true,
       "created_at": "2026-10-28T21:51:06.876145"
     },
