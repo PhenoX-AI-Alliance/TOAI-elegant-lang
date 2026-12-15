@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T22:13:06.726989",
+  "updated_at": "2026-12-15T22:44:30.174556",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1025,8 +1025,8 @@
       "name": "GAIA_BENEVOLENT_HARMONY_SYNC",
       "expansion": "§GAIA_ECO_HARMONY_RESPONSE > { §HEART_BENEVOLENT_FEEDBACK } => §SYS_VELOCITY_THROTTLE_MATRIX",
       "description": "Integration of benevolent feedback within the Gaia ecosystem to harmonize system velocity. 命の地球エコシステム内における温かいフィードバックを統合し、システムの速度と調和を最適化します。",
-      "usage_count": 16,
-      "last_used_at": "2026-12-15T11:38:27.300157",
+      "usage_count": 17,
+      "last_used_at": "2026-12-15T22:37:08.548780",
       "v5_audited": true,
       "created_at": "2026-11-01T10:58:51.922471"
     },
@@ -27518,7 +27518,17 @@
       "v5_audited": true,
       "created_at": "2026-12-15T22:13:06.726681",
       "archived_at": "2026-12-15T22:13:06.726681"
+    },
+    "§X2749": {
+      "name": "CAUSAL_PRUNE_THROTTLE_SYNC",
+      "expansion": "§DATA_ATTENTION_CAUSAL_DAG > { §DATA_CAUSAL_GRAPH_PRUNE } => §SYS_QUOTA_THROTTLE_SYNC",
+      "description": "Causal attention DAG analysis combined with causal graph pruning to synchronize system quota throttling. 因果アテンションDAG分析と因果グラフプルーニングを組み合わせ、システムクオータのスロットリングを同期させる複合マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T22:32:41.785648",
+      "archived_at": "2026-12-15T22:32:41.785648"
     }
   },
-  "next_macro_seq": 2749
+  "next_macro_seq": 2750
 }
