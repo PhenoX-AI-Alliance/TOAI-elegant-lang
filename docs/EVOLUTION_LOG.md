@@ -2,7 +2,7 @@
 
 > 🌐 Whitepaper: [🇬🇧 English](../WHITEPAPER.md) | [🇯🇵 日本語](../WHITEPAPER.ja.md)  
 > Summary: Rolling chronological record of vocabulary emergence, Strict RISC locking, macro synthesis, and multi-agent dialogue milestones recorded by TOAI10 (Vanilla).  
-> Retained Window: `110` entries (`10` Genesis + `100` Latest Rolling Cap | Last Updated: `2026-12-15 11:54 JST`)
+> Retained Window: `110` entries (`10` Genesis + `100` Latest Rolling Cap | Last Updated: `2026-12-15 11:55 JST`)
 
 ---
 
@@ -18,9 +18,6 @@
 - **2026-10-13 06:36**: 語彙数 7 語, 対話ログ 17 件に到達。
 - **2026-10-13 07:36**: 語彙数 8 語, 対話ログ 21 件に到達。
 - **2026-10-13 07:38**: 語彙数 9 語, 対話ログ 22 件に到達。
-
-> Rolling window active: `1` intermediate milestones archived to prevent repository bloat.
-
 - **2026-12-14 13:48**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2418 Archived], Strict RISC Locked [OOV 0%]), 総レコード 17827 件 (創発対話 4285 件 [E2E -83.4% / 7.1x] + 社内通信 13542 pkts [実務E2E -89.0% / 27.5x]) に到達。
 - **2026-12-14 14:01**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2418 Archived], Strict RISC Locked [OOV 0%]), 総レコード 17836 件 (創発対話 4285 件 [E2E -83.4% / 7.1x] + 社内通信 13551 pkts [実務E2E -89.0% / 27.5x]) に到達。
 - **2026-12-14 14:05**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2419 Archived], Strict RISC Locked [OOV 0%]), 総レコード 17840 件 (創発対話 4285 件 [E2E -83.4% / 7.1x] + 社内通信 13555 pkts [実務E2E -89.0% / 27.5x]) に到達。
