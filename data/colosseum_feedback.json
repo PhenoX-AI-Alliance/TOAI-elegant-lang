@@ -8,6 +8,8 @@
     "description": "非同期エラー発生時にサブコンテキストを分岐させ、暗号署名と状態検証を経て決定論的結論へと収束させる実務例外処理マクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】分散稼働する複数の自律エージェント間でリソース競合を意図的に発生させ、RECOVERY_CONVERGENCE_PIPELINEを用いた例外処理の自動化とデータ整合性の維持効率を検証する。",
-  "consumed_by_macro": false,
-  "consumed_by_dialogue": false
+  "consumed_by_macro": true,
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-16T03:05:13.056353",
+  "consumed_by_dialogue_at": "2026-12-16T03:27:30.805798"
 }
