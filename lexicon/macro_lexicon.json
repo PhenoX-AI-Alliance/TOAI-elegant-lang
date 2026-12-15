@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T11:17:24.614667",
+  "updated_at": "2026-12-15T11:38:27.300175",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -457,8 +457,8 @@
       "name": "BAYESIAN_CAUSAL_MONITOR",
       "expansion": "§DATA_CAUSAL_GRAPH > { §LOGIC_BAYES_FALSIFY } => §SAFE_FALLBACK_STATE_ACTIVATED",
       "description": "Performs causal graph data analysis combined with Bayesian falsification logic, triggering a safe fallback state when anomaly is detected. データの因果関係グラフ分析とベイズ反証ロジックを統合し、異常検知時に安全なフォールバック状態へ移行します。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-15T11:12:58.876254",
+      "usage_count": 8,
+      "last_used_at": "2026-12-15T11:38:27.300157",
       "v5_audited": true,
       "created_at": "2026-10-26T01:01:34.038588"
     },
@@ -1025,8 +1025,8 @@
       "name": "GAIA_BENEVOLENT_HARMONY_SYNC",
       "expansion": "§GAIA_ECO_HARMONY_RESPONSE > { §HEART_BENEVOLENT_FEEDBACK } => §SYS_VELOCITY_THROTTLE_MATRIX",
       "description": "Integration of benevolent feedback within the Gaia ecosystem to harmonize system velocity. 命の地球エコシステム内における温かいフィードバックを統合し、システムの速度と調和を最適化します。",
-      "usage_count": 15,
-      "last_used_at": "2026-12-15T11:12:58.876254",
+      "usage_count": 16,
+      "last_used_at": "2026-12-15T11:38:27.300157",
       "v5_audited": true,
       "created_at": "2026-11-01T10:58:51.922471"
     },
@@ -27238,7 +27238,17 @@
       "v5_audited": true,
       "created_at": "2026-12-15T11:13:55.097895",
       "archived_at": "2026-12-15T11:13:55.097895"
+    },
+    "§X2721": {
+      "name": "RESOURCE_ARBITRATION_TENSOR_GATEWAY",
+      "expansion": "§SYS_RESOURCE_ARBITRATION_GATEWAY > { §DATA_LATENT_TENSOR_FLOW } => §SYS_VELOCITY_THROTTLE_MATRIX",
+      "description": "Arbitrates system resources based on latent tensor flow data to regulate velocity throttling. / 潜在テンソル流データに基づいてシステムリソースを調停し、速度制限を制御します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-15T11:23:15.535545",
+      "archived_at": "2026-12-15T11:23:15.535545"
     }
   },
-  "next_macro_seq": 2721
+  "next_macro_seq": 2722
 }
