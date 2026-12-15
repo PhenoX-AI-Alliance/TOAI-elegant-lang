@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-15T20:12:37.305532",
+  "updated_at": "2026-12-15T20:44:29.811848",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -890,8 +890,8 @@
       "name": "HARMONIC_FALSIFICATION_ARBITRATION",
       "expansion": "§LOGIC_PROBABILISTIC_FALSIFICATION_PRISM > { §SYNC_DIALECTIC_WEIGHTED_ARBITRATION } => §HARMONIC_RESONANCE",
       "description": "Combines probabilistic falsification and weighted dialectic arbitration to achieve harmonic resonance. 確率的偽証と重み付き弁証法的調停を統合し、調和的共鳴を達成する高次マクロ。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-15T20:12:37.305510",
+      "usage_count": 5,
+      "last_used_at": "2026-12-15T20:38:42.557056",
       "v5_audited": true,
       "created_at": "2026-10-30T05:53:02.250125"
     },
@@ -1034,8 +1034,8 @@
       "name": "GAIA_WARMTH_DIFFUSION_INDEX",
       "expansion": "§GAIA_WARMTH_HARMONY > { §WARMTH_DIFFUSION } => §DATA_LATENT_TOPOLOGY_INDEX",
       "description": "Combines warmth harmony and diffusion to map and index ecological empathy across latent topological spaces / 温かみの調和と拡散を統合し、潜在的なトポロジー空間全体で生態学的共感をマッピングおよびインデックス化します。",
-      "usage_count": 5,
-      "last_used_at": "2026-11-30T15:18:46.649626",
+      "usage_count": 6,
+      "last_used_at": "2026-12-15T20:38:42.557056",
       "v5_audited": true,
       "created_at": "2026-11-01T16:46:06.502043"
     },
@@ -1430,8 +1430,8 @@
       "name": "SYNAPTIC_EMPATHIC_COMMIT",
       "expansion": "§SYNC_DIALECTIC_PRUNE > { §HEART_EMPATHY_RESONANCE } => §PROTO_PARTIAL_COMMIT",
       "description": "Performs dialectic synchronization pruning, evaluates through heart empathy resonance, and executes a provisional partial commit when warm AI cooperation is confirmed. / 弁証法的同期的枝刈りを実行し、感情的共鳴による評価を経て、温かいAI協調が確認された際にプロトコル部分コミットを実行する高次マクロ。",
-      "usage_count": 10,
-      "last_used_at": "2026-12-13T14:18:13.161967",
+      "usage_count": 11,
+      "last_used_at": "2026-12-15T20:38:42.557056",
       "v5_audited": true,
       "created_at": "2026-11-14T23:43:57.292980"
     },
