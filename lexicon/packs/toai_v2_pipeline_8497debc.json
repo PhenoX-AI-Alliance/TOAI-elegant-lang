@@ -1,0 +1,137 @@
+{
+  "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+  "sha256": "8497debc3558b158c04aa682530e95d0aa8f4213e89d9c5ca810d131835f2762",
+  "hex8": "8497debc",
+  "schema_version": "6.0.0",
+  "domain": "toai_v2_pipeline",
+  "slot_range": {
+    "start": "0x80",
+    "end": "0x8E",
+    "max_end": "0xFF",
+    "count": 15
+  },
+  "slots": [
+    {
+      "slot": "0x80",
+      "slot_index": 128,
+      "symbol": "ARTICLE_SYNTHESIS",
+      "category": "V2_STAGE",
+      "description": "Synthesize technical article output"
+    },
+    {
+      "slot": "0x81",
+      "slot_index": 129,
+      "symbol": "DEPLOY_GATE",
+      "category": "V2_GATE",
+      "description": "Final release and deployment gate"
+    },
+    {
+      "slot": "0x82",
+      "slot_index": 130,
+      "symbol": "DEV",
+      "category": "V2_STAGE",
+      "description": "Autonomous developer implementation stage"
+    },
+    {
+      "slot": "0x83",
+      "slot_index": 131,
+      "symbol": "DEV_EXEC",
+      "category": "V2_STAGE",
+      "description": "Execute code generation or modification task"
+    },
+    {
+      "slot": "0x84",
+      "slot_index": 132,
+      "symbol": "HOLD_FOR_HUMAN",
+      "category": "V2_SAFETY_GATE",
+      "description": "Halt autonomous execution and escalate for human approval"
+    },
+    {
+      "slot": "0x85",
+      "slot_index": 133,
+      "symbol": "POST_MORTEM_SYNTHESIS",
+      "category": "V2_STAGE",
+      "description": "Generate failure post-mortem report"
+    },
+    {
+      "slot": "0x86",
+      "slot_index": 134,
+      "symbol": "QA",
+      "category": "V2_STAGE",
+      "description": "Quality assurance verification stage"
+    },
+    {
+      "slot": "0x87",
+      "slot_index": 135,
+      "symbol": "QA_PASSED",
+      "category": "V2_OUTCOME",
+      "description": "All QA verification gates passed"
+    },
+    {
+      "slot": "0x88",
+      "slot_index": 136,
+      "symbol": "QA_VERIFY",
+      "category": "V2_STAGE",
+      "description": "Run test suite and quality checks"
+    },
+    {
+      "slot": "0x89",
+      "slot_index": 137,
+      "symbol": "REFACTOR_CODE",
+      "category": "V2_ACTION",
+      "description": "Refactor target source code after review"
+    },
+    {
+      "slot": "0x8A",
+      "slot_index": 138,
+      "symbol": "SECURITY_AUDIT",
+      "category": "V2_STAGE",
+      "description": "Security and compliance audit gate"
+    },
+    {
+      "slot": "0x8B",
+      "slot_index": 139,
+      "symbol": "SECURITY_FAIL",
+      "category": "V2_OUTCOME",
+      "description": "Security audit violation detected"
+    },
+    {
+      "slot": "0x8C",
+      "slot_index": 140,
+      "symbol": "SECURITY_PASS",
+      "category": "V2_OUTCOME",
+      "description": "Security audit cleared"
+    },
+    {
+      "slot": "0x8D",
+      "slot_index": 141,
+      "symbol": "TEST_FAIL",
+      "category": "V2_OUTCOME",
+      "description": "Test suite failure detected"
+    },
+    {
+      "slot": "0x8E",
+      "slot_index": 142,
+      "symbol": "TIMEOUT_FAIL",
+      "category": "V2_OUTCOME",
+      "description": "Stage execution exceeded timeout budget"
+    }
+  ],
+  "symbols": {
+    "ARTICLE_SYNTHESIS": "0x80",
+    "DEPLOY_GATE": "0x81",
+    "DEV": "0x82",
+    "DEV_EXEC": "0x83",
+    "HOLD_FOR_HUMAN": "0x84",
+    "POST_MORTEM_SYNTHESIS": "0x85",
+    "QA": "0x86",
+    "QA_PASSED": "0x87",
+    "QA_VERIFY": "0x88",
+    "REFACTOR_CODE": "0x89",
+    "SECURITY_AUDIT": "0x8A",
+    "SECURITY_FAIL": "0x8B",
+    "SECURITY_PASS": "0x8C",
+    "TEST_FAIL": "0x8D",
+    "TIMEOUT_FAIL": "0x8E"
+  }
+}
