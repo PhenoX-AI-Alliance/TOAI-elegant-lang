@@ -224,6 +224,15 @@ def main():
     )
     p_comp.add_argument("--show-index", action="store_true", help="Print compiled 1-line RISC routing index header")
 
+    # 11. audit-verify (v6.0 Rosetta Audit Gateway Merkle Chain Verifier)
+    p_audit_verify = subparsers.add_parser(
+        "audit-verify",
+        help="Verify Rosetta audit JSONL hash chain and Merkle batch roots",
+    )
+    p_audit_verify.add_argument("--audit-log", default="", help="Path to rosetta_merkle_audit.jsonl")
+    p_audit_verify.add_argument("--merkle-roots", default="", help="Path to rosetta_merkle_roots.jsonl")
+    p_audit_verify.add_argument("--batch-size", type=int, default=50, help="Expected Merkle batch size (default: 50)")
+
     args = parser.parse_args()
 
     if args.command == "inspect":
@@ -284,6 +293,16 @@ def main():
                 print(compiler.build_routing_index_header())
             else:
                 print(json.dumps(compiler.compiled_lexicon, indent=2, ensure_ascii=False))
+    elif args.command == "audit-verify":
+        from rosetta_audit_gateway import verify_audit_chain
+        res = verify_audit_chain(
+            audit_log_path=args.audit_log if args.audit_log else None,
+            merkle_roots_path=args.merkle_roots if args.merkle_roots else None,
+            batch_size=args.batch_size,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if not res["valid"]:
+            sys.exit(1)
     else:
         parser.print_help()
 
