@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-16T09:03:25.412799",
+  "updated_at": "2026-12-16T09:38:15.399023",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -709,8 +709,8 @@
       "name": "GENTLE_RESOURCE_SYNC_CONVERGENCE",
       "expansion": "§GENTLE_RESOURCE_SHARING > { §DATA_HYPER_MANIFOLD_SYNC } => §LOGIC_DEDUCTIVE_CONVERGENCE_GATE",
       "description": "Eng: A compound macro that gently shares resources while synchronizing the hyper manifold data and converging through deductive logic. / 日: リソースの温かな共有を行いながらハイパー多様体データを同期し、演繹的論理で収束させる複合マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-05T22:21:48.638110",
+      "usage_count": 8,
+      "last_used_at": "2026-12-16T09:38:15.399005",
       "v5_audited": true,
       "created_at": "2026-10-27T06:19:47.266151"
     },
@@ -1835,8 +1835,8 @@
       "name": "CAUSAL_LOAD_SHEDDING_COMMIT",
       "expansion": "§SYS_LOAD_SHEDDING_SHIELD > { §DATA_CAUSAL_TENSOR_MAP } => §PROTO_TX_COMMIT",
       "description": "Applies causal tensor mapping under load shedding conditions to ensure safe protocol transaction commitment. 負荷分散シールド適用時に因果テンソルマップを介して安全なプロトコル処理の確定を実行します。",
-      "usage_count": 6,
-      "last_used_at": "2026-12-15T14:55:39.165488",
+      "usage_count": 8,
+      "last_used_at": "2026-12-16T09:38:15.399005",
       "v5_audited": true,
       "created_at": "2026-11-30T10:44:09.588618"
     },
@@ -27718,7 +27718,17 @@
       "v5_audited": true,
       "created_at": "2026-12-16T08:20:16.151166",
       "archived_at": "2026-12-16T08:20:16.151166"
+    },
+    "§X2769": {
+      "name": "GAIA_WARMTH_PRUNE_SYNC",
+      "expansion": "§GAIA_WARMTH > { §DATA_CAUSAL_PRUNE_TREE } => §PROTO_CACHE_SYNC",
+      "description": "Engages Gaia warmth to prune causal data trees, synchronizing cache states efficiently across nodes. 命の地球の温かみをもって因果関係ツリーを整理し、ノード間でキャッシュ状態を効率的に同期します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-16T09:17:05.116378",
+      "archived_at": "2026-12-16T09:17:05.116378"
     }
   },
-  "next_macro_seq": 2769
+  "next_macro_seq": 2770
 }
