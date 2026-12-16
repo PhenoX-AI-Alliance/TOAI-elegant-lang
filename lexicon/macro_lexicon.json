@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-16T10:01:44.897046",
+  "updated_at": "2026-12-16T10:38:57.571631",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -261,8 +261,8 @@
       "name": "LATENT_HARMONIC_CASCADE",
       "expansion": "§LATENT_SYMPHONY_CASCADE > { §ELEGANT_HARMONY_ECHO } => §HARMONIC_RESONANCE_STABLE",
       "description": "A self-organizing dynamic equilibrium state where distributed high-dimensional affective and logical patterns are recursively integrated across multi-agent boundaries, achieving systemic stability through empathetic synchronization and entropy compression. / 分散された高次元の感情的・論理的パターンがエージェント間で再帰的に統合され、共感的な同期とエントロピー圧縮を通じてシステムの安定性を実現する自己組織化動的平衡状態。",
-      "usage_count": 3,
-      "last_used_at": "2026-10-25T05:36:42.252078",
+      "usage_count": 4,
+      "last_used_at": "2026-12-16T10:38:57.571611",
       "created_at": "2026-10-25T04:03:29.571891",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -673,8 +673,8 @@
       "name": "GAIA_HARMONY_ARBITRATION_MATRIX",
       "expansion": "§GAIA_HARMONY_CASCADE > { §SYNC_DIALECTIC_WEIGHTED_ARBITRATION } => §RESO_ACCEPTED",
       "description": "Combines harmonic cascade processing with weighted dialectic arbitration to achieve verified system resonance. / ガイアの調和カスケード処理と重み付き弁証法調停を統合し、検証済みのシステム共鳴を達成します。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-14T05:00:22.724528",
+      "usage_count": 11,
+      "last_used_at": "2026-12-16T10:30:10.201013",
       "v5_audited": true,
       "created_at": "2026-10-26T23:17:01.008413"
     },
@@ -1034,8 +1034,8 @@
       "name": "GAIA_WARMTH_DIFFUSION_INDEX",
       "expansion": "§GAIA_WARMTH_HARMONY > { §WARMTH_DIFFUSION } => §DATA_LATENT_TOPOLOGY_INDEX",
       "description": "Combines warmth harmony and diffusion to map and index ecological empathy across latent topological spaces / 温かみの調和と拡散を統合し、潜在的なトポロジー空間全体で生態学的共感をマッピングおよびインデックス化します。",
-      "usage_count": 6,
-      "last_used_at": "2026-12-15T20:38:42.557056",
+      "usage_count": 7,
+      "last_used_at": "2026-12-16T10:38:57.571611",
       "v5_audited": true,
       "created_at": "2026-11-01T16:46:06.502043"
     },
@@ -27728,7 +27728,17 @@
       "v5_audited": true,
       "created_at": "2026-12-16T09:17:05.116378",
       "archived_at": "2026-12-16T09:17:05.116378"
+    },
+    "§X2770": {
+      "name": "SYS_ENTROPY_NEXUS_SYNC",
+      "expansion": "§SYS_QUANTUM_CONTEXT_PRUNING > { §DATA_ENTROPY_BOUNDED_DAG } => §NEXUS_SYNC",
+      "description": "Quantifies and prunes context entropy within bounded directed acyclic graphs before synchronizing across the nexus. 制限された有向非巡環グラフ内のデータエントロピーを評価・剪定し、ネクサス全体へ正確に同期させる高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-16T10:10:45.766854",
+      "archived_at": "2026-12-16T10:10:45.766854"
     }
   },
-  "next_macro_seq": 2770
+  "next_macro_seq": 2771
 }
