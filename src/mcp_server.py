@@ -27,12 +27,19 @@ from codec import ElegantCodec
 from parser import validate_telepath_packet
 
 SUPPORTED_PROTOCOL_VERSIONS = [
+    "2026-07-28",
     "2025-11-25",
     "2025-06-18",
     "2025-03-26",
     "2024-11-05",
 ]
-LATEST_PROTOCOL_VERSION = "2025-11-25"
+STATELESS_PROTOCOL_VERSIONS = [
+    "2026-07-28",
+    "2025-11-25",
+]
+LATEST_PROTOCOL_VERSION = "2026-07-28"
+DEFAULT_CACHE_TTL_MS = 86400000
+DEFAULT_CACHE_SCOPE = "global"
 SERVER_INFO = {
     "name": "toai-elegant-lang",
     "version": "5.5.0",
@@ -223,7 +230,9 @@ def handle_list_tools() -> Dict[str, Any]:
                     },
                 },
             },
-        ]
+        ],
+        "ttlMs": DEFAULT_CACHE_TTL_MS,
+        "cacheScope": DEFAULT_CACHE_SCOPE,
     }
 
 
@@ -414,7 +423,9 @@ def handle_list_resources() -> Dict[str, Any]:
                 "description": "EBNF grammar, Adaptive Bridge, and Cryptographic Attestation spec.",
                 "mimeType": "text/markdown",
             },
-        ]
+        ],
+        "ttlMs": DEFAULT_CACHE_TTL_MS,
+        "cacheScope": DEFAULT_CACHE_SCOPE,
     }
 
 
@@ -486,7 +497,9 @@ def handle_list_prompts() -> Dict[str, Any]:
                     {"name": "statement", "description": "Demotic Wire statement to decode", "required": True}
                 ],
             },
-        ]
+        ],
+        "ttlMs": DEFAULT_CACHE_TTL_MS,
+        "cacheScope": DEFAULT_CACHE_SCOPE,
     }
 
 
@@ -529,7 +542,59 @@ def handle_get_prompt(name: str, arguments: Optional[Dict[str, Any]] = None) -> 
     raise KeyError(f"Unknown prompt name: {name}")
 
 
-def handle_jsonrpc_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def handle_server_discover() -> Dict[str, Any]:
+    """Return MCP 2026-07-28 stateless server/discover metadata with global caching hints."""
+    return {
+        "resultType": "server/discover",
+        "supportedProtocolVersions": list(STATELESS_PROTOCOL_VERSIONS),
+        "serverInfo": SERVER_INFO,
+        "capabilities": {
+            "tools": {"listChanged": False},
+            "resources": {"subscribe": False, "listChanged": False},
+            "prompts": {"listChanged": False},
+        },
+        "stateless": True,
+        "ttlMs": DEFAULT_CACHE_TTL_MS,
+        "cacheScope": DEFAULT_CACHE_SCOPE,
+    }
+
+
+def validate_stateless_meta(
+    headers: Optional[Dict[str, str]],
+    params_meta: Optional[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    """
+    Validate MCP-Protocol-Version header and params._meta.protocolVersion.
+    Returns a JSON-RPC error object (-32020 on mismatch, -32022 on unsupported), or None if valid.
+    """
+    norm_headers = {str(k).lower(): str(v) for k, v in (headers or {}).items()}
+    header_ver = norm_headers.get("mcp-protocol-version", "").strip()
+    meta_ver = ""
+    if isinstance(params_meta, dict) and params_meta.get("protocolVersion") is not None:
+        meta_ver = str(params_meta.get("protocolVersion", "")).strip()
+
+    if header_ver and meta_ver and header_ver != meta_ver:
+        return {
+            "code": -32020,
+            "message": f"MCP-Protocol-Version mismatch: header '{header_ver}' != params._meta.protocolVersion '{meta_ver}'",
+        }
+    if header_ver and header_ver not in SUPPORTED_PROTOCOL_VERSIONS:
+        return {
+            "code": -32022,
+            "message": f"Unsupported MCP-Protocol-Version header: {header_ver}",
+        }
+    if meta_ver and meta_ver not in SUPPORTED_PROTOCOL_VERSIONS:
+        return {
+            "code": -32022,
+            "message": f"Unsupported protocolVersion in params._meta: {meta_ver}",
+        }
+    return None
+
+
+def handle_jsonrpc_request(
+    req: Dict[str, Any],
+    headers: Optional[Dict[str, str]] = None,
+) -> Optional[Dict[str, Any]]:
     """
     Process a single JSON-RPC 2.0 request or notification.
     Returns `None` for notifications (no response permitted by JSON-RPC 2.0 / MCP).
@@ -551,6 +616,15 @@ def handle_jsonrpc_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
 
     try:
+        params_meta = params.get("_meta") if isinstance(params, dict) else None
+        meta_err = validate_stateless_meta(headers, params_meta)
+        if meta_err is not None:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": meta_err,
+            }
+
         if method == "initialize":
             client_ver = str(params.get("protocolVersion", "")).strip()
             negotiated = client_ver if client_ver in SUPPORTED_PROTOCOL_VERSIONS else LATEST_PROTOCOL_VERSION
@@ -563,6 +637,8 @@ def handle_jsonrpc_request(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 },
                 "serverInfo": SERVER_INFO,
             }
+        elif method == "server/discover":
+            result = handle_server_discover()
         elif method == "ping":
             result = {}
         elif method == "tools/list":
@@ -682,7 +758,10 @@ def create_streamable_http_server(host: str = "127.0.0.1", port: int = 8765):
         def _send_cors_headers(self) -> None:
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id, A2A-Extensions")
+            self.send_header(
+                "Access-Control-Allow-Headers",
+                "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, A2A-Extensions",
+            )
             self.send_header("Access-Control-Expose-Headers", "Mcp-Session-Id")
 
         def _send_json(self, status: int, payload: Any, extra_headers: Optional[Dict[str, str]] = None) -> None:
@@ -776,13 +855,14 @@ def create_streamable_http_server(host: str = "127.0.0.1", port: int = 8765):
 
             if path == "/mcp":
                 session_id = self.headers.get("Mcp-Session-Id") or uuid.uuid4().hex
+                req_headers = {k: v for k, v in self.headers.items()}
                 accept = (self.headers.get("Accept") or "").lower()
                 wants_sse = "text/event-stream" in accept and "application/json" not in accept
 
                 if isinstance(payload, list):
                     responses = []
                     for item in payload:
-                        r = handle_jsonrpc_request(item)
+                        r = handle_jsonrpc_request(item, headers=req_headers)
                         if r is not None:
                             responses.append(r)
                     if not responses:
@@ -798,7 +878,7 @@ def create_streamable_http_server(host: str = "127.0.0.1", port: int = 8765):
                         self._send_json(200, responses, {"Mcp-Session-Id": session_id})
                     return
 
-                resp = handle_jsonrpc_request(payload)
+                resp = handle_jsonrpc_request(payload, headers=req_headers)
                 if resp is None:
                     # MCP Streamable HTTP: notifications receive 202 Accepted with empty body
                     self.send_response(202)
