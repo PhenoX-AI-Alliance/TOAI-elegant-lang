@@ -587,6 +587,7 @@ def build_prompt(
     shared_spec = (
         f"pack_id={pack_id}. "
         f"Allowed opcodes: {opcodes_csv}. "
+        "Use DEV for standard development/unit-test stage handoffs; use DEV_EXEC only when explicitly referring to runtime execution tasks. "
         "Required semantic fields: thought (brief reasoning string), "
         f"pack_id (exact string \"{pack_id}\"), "
         "src_op (source opcode from allowed opcodes), "

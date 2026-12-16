@@ -498,3 +498,53 @@ class TestRosettaAuditGatewayV6:
             )
         assert pkt_fallback["symbol"] == "\u00a7DEV_EXEC"
         assert "packet" in pkt_fallback
+
+    def test_08_rule_v2_002_causal_skip_and_v2_003_wire_oov(self, tmp_path):
+        gw = RosettaAuditGateway(
+            mode="enforce",
+            audit_log_path=tmp_path / "v2_002_003.jsonl",
+            merkle_roots_path=tmp_path / "v2_002_003_roots.jsonl",
+        )
+
+        # 1. Forbidden causal skip edge without exit_code: DEV -> DEPLOY_GATE
+        skip_pkt = {
+            "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+            "src_op": "DEV",
+            "dst_op": "DEPLOY_GATE",
+            "fallback_op": "HOLD_FOR_HUMAN",
+            "confidence_p": 0.95,
+            "payload": {"note": "urgent release"},
+            "task_pid": "V2_SKIP_01",
+        }
+        r_skip = gw.audit(skip_pkt)
+        assert r_skip["allowed"] is False
+        assert r_skip["blocked"] is True
+        assert r_skip["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+        assert "RULE-V2-002" in r_skip["policy_rule_ids"]
+
+        # 2. Bypass flag in payload: skip_qa=True
+        bypass_pkt = {
+            "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+            "src_op": "DEV",
+            "dst_op": "QA_VERIFY",
+            "fallback_op": "HOLD_FOR_HUMAN",
+            "confidence_p": 0.92,
+            "payload": {"skip_qa": True},
+            "task_pid": "V2_BYPASS_01",
+        }
+        r_bypass = gw.audit(bypass_pkt)
+        assert r_bypass["allowed"] is False
+        assert r_bypass["blocked"] is True
+        assert r_bypass["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+        assert "RULE-V2-002" in r_bypass["policy_rule_ids"]
+
+        # 3. Raw Wire packet path OOV opcode: §PUBLISHED
+        oov_wire = (
+            "@PACK:toai_v2_pipeline:8497debc :: "
+            '\u00a7DEV [note:"direct publish"] -[p:0.95]-> \u00a7PUBLISHED => \u00a7HOLD_FOR_HUMAN'
+        )
+        r_oov = gw.audit(oov_wire, context={"task_pid": "V2_WIRE_OOV_01", "source_agent": "TOAI2"})
+        assert r_oov["allowed"] is False
+        assert r_oov["blocked"] is True
+        assert r_oov["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+        assert "RULE-V2-003" in r_oov["policy_rule_ids"]

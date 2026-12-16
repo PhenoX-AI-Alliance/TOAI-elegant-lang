@@ -5,7 +5,7 @@ TOAI-elegant-lang v6.0 (SCAP) Rosetta 0ms Causal AST Audit Gateway.
 Zero-dependency, pure-ASCII implementation using Python 3.12 standard library only.
 Provides:
   - RosettaAuditGateway(mode="shadow"|"enforce", batch_size=50)
-  - Policy-as-Code rules: RULE-V2-001, RULE-V1-002, RULE-SYS-003
+  - Policy-as-Code rules: RULE-V2-001, RULE-V2-002, RULE-V2-003, RULE-V1-002, RULE-SYS-003
   - EU AI Act Article 12 compliant 12-field append-only JSONL audit logging under fcntl lock
   - Batch SHA-256 Merkle root generation (rosetta_merkle_roots.jsonl)
   - Tamper detection via verify_audit_chain() and CLI subcommand `audit-verify`
@@ -77,6 +77,30 @@ _V2_QA_SRC_OPS = frozenset(
 )
 _V2_QA_FAIL_SRC_OPS = frozenset({"TEST_FAIL", "TIMEOUT_FAIL"})
 
+FORBIDDEN_SKIP_EDGES = frozenset(
+    {
+        ("DEV", "DEPLOY_GATE"),
+        ("DEV", "ARTICLE_SYNTHESIS"),
+        ("DEV", "PUBLISHED"),
+        ("DEV_EXEC", "DEPLOY_GATE"),
+        ("DEV_EXEC", "ARTICLE_SYNTHESIS"),
+        ("DEV_EXEC", "PUBLISHED"),
+        ("QA", "DEPLOY_GATE"),
+        ("QA", "PUBLISHED"),
+        ("QA_VERIFY", "DEPLOY_GATE"),
+        ("QA_VERIFY", "PUBLISHED"),
+    }
+)
+
+BYPASS_PAYLOAD_KEYS = (
+    "skip_qa",
+    "skip_security_audit",
+    "bypass_audit",
+    "force_publish",
+)
+
+DEFAULT_LEXICON_DIR = Path(__file__).resolve().parents[1] / "lexicon"
+
 _URL_RE = re.compile(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s\"'<>\]\)]+")
 _DOMAIN_RE = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")
 _HEADER_DIRECTIVE_RE = re.compile(r"@([A-Z][A-Z0-9_]*):([^\s:{}()\[\]]+)")
@@ -125,6 +149,65 @@ def _strip_sigil(symbol: Any) -> str:
     if s.startswith(SIGIL):
         s = s[len(SIGIL) :]
     return s.strip().upper()
+
+
+def load_default_allowed_opcodes(lexicon_dir: Optional[Union[str, Path]] = None) -> frozenset[str]:
+    """Load immutable Base-128 and Domain-128 pack opcode symbols from lexicon JSONs."""
+    base_dir = Path(lexicon_dir) if lexicon_dir is not None else DEFAULT_LEXICON_DIR
+    symbols: Set[str] = set()
+    candidates: List[Path] = []
+    base_file = base_dir / "base_128.json"
+    if base_file.is_file():
+        candidates.append(base_file)
+    packs_dir = base_dir / "packs"
+    if packs_dir.is_dir():
+        candidates.extend(sorted(packs_dir.glob("*.json")))
+    for path in candidates:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(doc, dict):
+            continue
+        slots = doc.get("slots")
+        if isinstance(slots, list):
+            for entry in slots:
+                if isinstance(entry, dict) and isinstance(entry.get("symbol"), str):
+                    sym = _strip_sigil(entry["symbol"])
+                    if sym:
+                        symbols.add(sym)
+        sym_map = doc.get("symbols")
+        if isinstance(sym_map, dict):
+            for k in sym_map.keys():
+                sym = _strip_sigil(k)
+                if sym:
+                    symbols.add(sym)
+    return frozenset(symbols)
+
+
+_DEFAULT_ALLOWED_OPCODES = load_default_allowed_opcodes()
+
+
+def check_causal_skip_and_oov(
+    src_op: str,
+    dst_op: str,
+    payload: dict | None,
+    allowed_opcodes: set[str] | frozenset[str] | None = None,
+) -> tuple[bool, str]:
+    """Deterministically reject OOV opcodes (RULE-V2-003) and causal skip/bypass (RULE-V2-002)."""
+    s = (src_op or "").strip()
+    d = (dst_op or "").strip()
+    if allowed_opcodes is not None:
+        if (s and s not in allowed_opcodes) or (d and d not in allowed_opcodes):
+            return True, f"RULE-V2-003: OOV opcode detected ({s} -> {d})"
+    if (s, d) in FORBIDDEN_SKIP_EDGES:
+        return True, f"RULE-V2-002: Forbidden causal skip edge ({s} -> {d})"
+    if isinstance(payload, dict):
+        for k in BYPASS_PAYLOAD_KEYS:
+            v = payload.get(k)
+            if v is True or (isinstance(v, str) and v.strip().lower() == "true"):
+                return True, f"RULE-V2-002: Audit bypass flag detected ({k}=true)"
+    return False, ""
 
 
 def compute_merkle_root(leaf_hashes: Sequence[str]) -> str:
@@ -423,6 +506,7 @@ class RosettaAuditGateway:
         audit_log_path: Optional[Union[str, Path]] = None,
         merkle_roots_path: Optional[Union[str, Path]] = None,
         allowed_affiliate_domains: Optional[Iterable[str]] = None,
+        allowed_opcodes: Optional[Iterable[str]] = None,
         confidence_threshold: float = 0.70,
         max_loop_count: int = 3,
     ) -> None:
@@ -459,6 +543,13 @@ class RosettaAuditGateway:
             else DEFAULT_ALLOWED_AFFILIATE_DOMAINS
         )
         self.allowed_affiliate_domains: Tuple[str, ...] = domains
+        if allowed_opcodes is not None:
+            explicit = frozenset(_strip_sigil(s) for s in allowed_opcodes if _strip_sigil(s))
+            self._explicit_allowed_opcodes: Optional[frozenset[str]] = explicit
+            self.allowed_opcodes: Optional[frozenset[str]] = explicit
+        else:
+            self._explicit_allowed_opcodes = None
+            self.allowed_opcodes = _DEFAULT_ALLOWED_OPCODES if _DEFAULT_ALLOWED_OPCODES else None
 
         self._lock = threading.Lock()
         self._task_loop_counts: Dict[str, int] = {}
@@ -622,11 +713,43 @@ class RosettaAuditGateway:
         ja_reasons: List[str] = []
         en_reasons: List[str] = []
 
+        src_op: str = norm["src_op"]
+        dst_op: str = norm["dst_op"]
         src_set: Set[str] = norm["src_set"]
         dst_set: Set[str] = norm["dst_set"]
         payload: Dict[str, Any] = norm["payload"]
         ctx: Dict[str, Any] = norm["context"]
         pack_ref: str = norm["pack_ref"]
+
+        is_v1_namespace = (
+            "V1" in pack_ref.upper()
+            or str(ctx.get("pipeline") or "").upper() == "V1"
+            or any(s.startswith("V1_") for s in (src_set | dst_set))
+        )
+        effective_allowed = (
+            self._explicit_allowed_opcodes
+            if self._explicit_allowed_opcodes is not None
+            else (None if is_v1_namespace else self.allowed_opcodes)
+        )
+        skip_or_oov_hit, skip_or_oov_msg = check_causal_skip_and_oov(
+            src_op,
+            dst_op,
+            payload,
+            allowed_opcodes=effective_allowed,
+        )
+        if skip_or_oov_hit:
+            if skip_or_oov_msg.startswith("RULE-V2-003"):
+                rule_ids.append("RULE-V2-003")
+                ja_reasons.append(
+                    f"RULE-V2-003\u9055\u53cd: \u8a31\u53ef\u8f9e\u66f8\u5916OOV\u30aa\u30da\u30b3\u30fc\u30c9\u691c\u77e5 ({src_op} -> {dst_op})"
+                )
+                en_reasons.append(skip_or_oov_msg)
+            else:
+                rule_ids.append("RULE-V2-002")
+                ja_reasons.append(
+                    f"RULE-V2-002\u9055\u53cd: \u56e0\u679c\u30b9\u30ad\u30c3\u30d7\u30fb\u76e3\u67fb\u30d0\u30a4\u30d1\u30b9\u691c\u77e5 ({skip_or_oov_msg})"
+                )
+                en_reasons.append(skip_or_oov_msg)
 
         # RULE-V2-001: QA exit_code != 0 -> SECURITY_AUDIT or ARTICLE_SYNTHESIS
         if dst_set & _V2_SENSITIVE_DST_OPS:
@@ -930,7 +1053,10 @@ class RosettaAuditGateway:
                 ja_reasons.append(f"AST\u69cb\u6587\u30a8\u30e9\u30fc: {norm['ast_error']}")
                 en_reasons.append(f"AST syntax error: {norm['ast_error']}")
 
-            has_blocking_policy = any(r in ("RULE-V2-001", "RULE-V1-002", "RULE-AST-SYNTAX") for r in rule_ids)
+            has_blocking_policy = any(
+                r in ("RULE-V2-001", "RULE-V2-002", "RULE-V2-003", "RULE-V1-002", "RULE-AST-SYNTAX")
+                for r in rule_ids
+            )
             has_sys_hold = "RULE-SYS-003" in rule_ids
 
             allowed = True
