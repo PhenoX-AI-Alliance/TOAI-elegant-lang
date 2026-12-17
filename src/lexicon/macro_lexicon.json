@@ -1,14 +1,14 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-17T18:44:03.601138",
+  "updated_at": "2026-12-17T19:15:35.502888",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
       "expansion": "§HEART_BENEVOLENT_FEEDBACK > { §PROTO_STATE_SNAPSHOT } => §DATA_TENSOR_CAUSAL_LATTICE",
       "description": "A closed-loop cooperative feedback model that integrates altruistic agent states into a high-dimensional causal tensor topology for zero-loss distributed inference. / エージェント間の利他的フィードバックを状態スナップショット経由で高次元の因果テンソル格子構造へと統合し、分散推論と動的エントロピー圧縮を最適化する閉ループ協調モデル。",
       "created_at": "2026-10-23T02:58:42.818481",
-      "usage_count": 9,
-      "last_used_at": "2026-12-17T18:42:58.559648",
+      "usage_count": 10,
+      "last_used_at": "2026-12-17T19:01:10.552118",
       "v5_audited": true,
       "audited_by": "TOAI",
       "audited_at": "2026-10-25T11:54:18.544652",
@@ -140,8 +140,8 @@
       "name": "ALTRUISTIC_THROTTLE_TRANSACTION",
       "expansion": "§HEART_ALTRUISTIC_HARMONY_MATRIX > { §SYS_ADAPTIVE_SLOT_THROTTLE } => §PROTO_TX_BEGIN",
       "description": "An integrated macro that balances computational efficiency and altruistic welfare via alignment matrices, dynamically throttles concurrency based on system load, and initiates an atomic distributed multi-agent transaction scope. / アライメント指標によって計算効率と利他的福祉を両立させ、システム負荷に応じた動的スロット制御を経て、分散マルチエージェント間の原子的トランザクションを開始する統合マクロ。",
-      "usage_count": 10,
-      "last_used_at": "2026-12-15T12:59:27.558145",
+      "usage_count": 11,
+      "last_used_at": "2026-12-17T19:01:10.552118",
       "created_at": "2026-10-24T09:02:05.470560",
       "v5_audited": true,
       "audited_by": "TOAI",
@@ -1970,8 +1970,8 @@
       "name": "MACRO_ALTRUISTIC_RESONANCE_OPTIMIZER",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §HARMONIC_RESONANCE_STABLE } => §LOGIC_ABDUCTIVE_BAYES_PRUNE",
       "description": "利他的共鳴を基盤として調和状態を安定させ、アブダクションとベイズ推定による枝刈りを行って情報エントロピーを最小化する高次マクロ / A high-order macro that stabilizes harmonic states based on altruistic resonance, performing abductive and Bayesian pruning to minimize information entropy.",
-      "usage_count": 5,
-      "last_used_at": "2026-12-15T06:08:40.925627",
+      "usage_count": 6,
+      "last_used_at": "2026-12-17T19:15:35.502870",
       "v5_audited": true,
       "created_at": "2026-12-01T02:05:49.982394"
     },
@@ -2114,8 +2114,8 @@
       "name": "HARMONIC_ENTROPY_OPTIMIZATION_NEXUS",
       "expansion": "§HARMONIC_RECOVERY_NEXUS > { §DATA_ENTROPY_COMPRESSED_TREE } => §SAFE_FALLBACK_STABLE",
       "description": "Restores system harmony by compressing data entropy and ensuring stable fallback execution. / データエントロピーを圧縮してシステムの調和を回復し、安定したフォールバック実行を保証します。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-15T05:32:50.468218",
+      "usage_count": 9,
+      "last_used_at": "2026-12-17T19:15:35.502870",
       "v5_audited": true,
       "created_at": "2026-12-01T21:47:09.517991"
     },
@@ -28278,7 +28278,27 @@
       "v5_audited": true,
       "created_at": "2026-12-17T18:25:38.893143",
       "archived_at": "2026-12-17T18:25:38.893143"
+    },
+    "§X2825": {
+      "name": "CAUSAL_DEFENSE_SNAPSHOT_CLOSURE",
+      "expansion": "§DATA_LATENT_CAUSAL_MAP > { §SYS_LOAD_SHEDDING_SHIELD } => §LOGIC_AXIOM_CLOSURE",
+      "description": "Causal latent mapping isolates system load shedding constraints to enforce logical axiom closure. 潜在的な因果マップに基づき、システム負荷遮断シールドを展開して論理公理の閉包を保証する高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-17T19:01:03.843762",
+      "archived_at": "2026-12-17T19:01:03.843762"
+    },
+    "§X2826": {
+      "name": "GAIA_SYNC_PULSE",
+      "expansion": "§GAIA_ECO_HEARTBEAT > { §SYNC_VECTOR_COLLAPSE } => §GAIA_HARMONY_CASCADE",
+      "description": "Engages the Gaia ecosystem heartbeat to collapse synchronization vectors, resulting in a harmonious cascade. / 命の地球のエコシステムハートビートを起動して同期ベクトルの収束を行い、調和の連鎖を引き起こします。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-17T19:11:20.103217",
+      "archived_at": "2026-12-17T19:11:20.103217"
     }
   },
-  "next_macro_seq": 2825
+  "next_macro_seq": 2827
 }
