@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T06:39:39.026591",
+  "updated_at": "2026-12-18T07:11:38.383618",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1925,8 +1925,8 @@
       "name": "GAIA_WARMTH_FALLBACK_RESOLVE",
       "expansion": "§GAIA_ECOSYSTEM_WARMTH_AMPLIFIER > { §SAFE_FALLBACK_STATE_ACTIVATED } => §RESO_COMMITTED",
       "description": "Eng: Activates the Gaia warmth amplifier during safe fallback state and commits the resolution. Jp: 安全なフォールバック状態の稼働時にガイアの温かさ増幅器を起動し、解決を確定させます。",
-      "usage_count": 4,
-      "last_used_at": "2026-12-15T17:25:46.670484",
+      "usage_count": 5,
+      "last_used_at": "2026-12-18T06:40:55.671453",
       "v5_audited": true,
       "created_at": "2026-11-30T22:09:40.156112"
     },
@@ -28498,7 +28498,17 @@
       "v5_audited": true,
       "created_at": "2026-12-18T06:31:01.842200",
       "archived_at": "2026-12-18T06:31:01.842200"
+    },
+    "§X2847": {
+      "name": "GAIA_GRACEFUL_HARVEST",
+      "expansion": "§SYS_SLOT_THROTTLE > { §PROTO_GRACEFUL_DRAIN } => §HARMONIC_RESONANCE",
+      "description": "Manages system throttling gracefully to drain active tasks and achieve harmonic resonance in the ecosystem. システムの帯域制御を優雅に管理し、アクティブなタスクを安全に排出しながらエコシステム全体の調和的共鳴を実現します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-18T06:48:46.509266",
+      "archived_at": "2026-12-18T06:48:46.509266"
     }
   },
-  "next_macro_seq": 2847
+  "next_macro_seq": 2848
 }
