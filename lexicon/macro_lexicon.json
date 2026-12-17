@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T08:11:18.882490",
+  "updated_at": "2026-12-18T08:25:20.805783",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -971,8 +971,8 @@
       "name": "SYS_ADAPTIVE_TOKEN_THROTTLE_SYNC_DIALECTIC_QUORU",
       "expansion": "§SYS_ADAPTIVE_TOKEN_THROTTLE > { §DATA_CAUSAL_HYPERGRAPH } => §SYNC_DIALECTIC_QUORUM_WEIGHT",
       "description": "Dynamic throttling of token streams combined with causal hypergraph data routing to achieve synchronized dialectic quorum weighting. / 因果ハイパーグラフデータルーティングと動的なトークンスロットルを統合し、同期された弁証法的定足数重み付けを実現します。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-03T18:32:30.452991",
+      "usage_count": 10,
+      "last_used_at": "2026-12-18T08:25:20.805743",
       "v5_audited": true,
       "created_at": "2026-10-31T12:18:19.576743"
     },
