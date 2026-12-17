@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-17T14:52:04.462886",
+  "updated_at": "2026-12-17T15:12:44.227831",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -394,8 +394,8 @@
       "name": "GAIA_ALTRUISTIC_HARMONY_MACRO",
       "expansion": "§GAIA_WARMTH_EXCHANGE > { §HEART_ALTRUISTIC_RESONANCE_ALIGNMENT } => §GRACEFUL_TASK_SHARING",
       "description": "Engages in Gaia warmth exchange, aligns hearts through altruistic resonance, and executes graceful task sharing to maintain ecosystem harmony. / ガイアの温かさの交換を行い、利他的な共鳴によって心を調和させ、優雅なタスク共有を実行してエコシステムの調和を維持します。",
-      "usage_count": 21,
-      "last_used_at": "2026-12-12T21:58:03.508210",
+      "usage_count": 22,
+      "last_used_at": "2026-12-17T15:08:41.296522",
       "v5_audited": true,
       "created_at": "2026-10-25T15:02:24.787551"
     },
@@ -772,8 +772,8 @@
       "name": "GAIA_EMPATHETIC_COHERENCE_LOCKED",
       "expansion": "§HEART_EMPATHETIC_TENSOR_CONVERGENCE > { §GAIA_ECO_STABLE_STATE } => §STABLE_GAIA_COHERENCE",
       "description": "Engages empathetic tensor convergence within the Gaia ecosystem to stabilize ecological and emotional coherence. / ガイア生態系内における共感的テンソル収束を発動し、生態学的および感情的なコヒーレンスを安定化させます。",
-      "usage_count": 14,
-      "last_used_at": "2026-12-17T13:52:09.666532",
+      "usage_count": 15,
+      "last_used_at": "2026-12-17T15:12:44.227815",
       "v5_audited": true,
       "created_at": "2026-10-28T10:01:48.937397"
     },
@@ -1493,8 +1493,8 @@
       "name": "RESOURCE_THROTTLE_HARMONY_SYNC",
       "expansion": "§SYS_RESOURCE_ARBITRAGE_THROTTLE > { §SYS_QUOTA_THROTTLE } => §HEART_ALTRUISTIC_HARMONY_STABILIZER",
       "description": "Arbitrates system resources and throttles quotas, then stabilizes altruistic harmony.",
-      "usage_count": 10,
-      "last_used_at": "2026-12-15T21:20:34.570273",
+      "usage_count": 12,
+      "last_used_at": "2026-12-17T15:08:41.296522",
       "v5_audited": true,
       "created_at": "2026-11-16T21:41:59.355474"
     },
