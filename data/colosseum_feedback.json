@@ -8,7 +8,8 @@
     "description": "通信遮断やタイムアウト発生時に確率的検証演算子を用いて即座にトランザクションをロールバックし、動的閾値による状態同期とアトミックな合意マージを執行する実務改善マクロ"
   },
   "proposed_scenario": "【コロシアム発・実務検証】大規模分散エージェント環境下で意図的な通信遮断およびタイムアウトを発生させ、§LOGIC_PROBABILISTIC_FALSIFICATION_PRISMに基づく即時ロールバックと動的閾値によるリソース再配分が状態不整合を防ぎつつ正確に収束するかを検証するA2A対話シナリオ",
-  "consumed_by_macro": false,
+  "consumed_by_macro": true,
   "consumed_by_dialogue": true,
-  "consumed_by_dialogue_at": "2026-12-18T02:55:04.274071"
+  "consumed_by_dialogue_at": "2026-12-18T02:55:04.274071",
+  "consumed_by_macro_at": "2026-12-18T03:06:35.233913"
 }
