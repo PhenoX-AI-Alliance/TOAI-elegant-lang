@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T02:39:06.954322",
+  "updated_at": "2026-12-18T02:55:08.568942",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -2060,8 +2060,8 @@
       "name": "HARMONIC_ABDUCTIVE_LATTICE",
       "expansion": "§HARMONIC_RESONANCE_STABLE > { §LOGIC_ABDUCTIVE_PRUNE } => §DATA_EMBEDDING_LATTICE",
       "description": "Stabilizes harmonic resonance, applies abductive logical pruning to minimize entropy, and embeds the resulting data structure into the lattice. / 調和共鳴を安定させ、アブダクション論理プルーニングを適用してエントロピーを最小化し、生成されたデータ構造を格子に埋め込みます。",
-      "usage_count": 6,
-      "last_used_at": "2026-12-15T06:40:39.749468",
+      "usage_count": 7,
+      "last_used_at": "2026-12-18T02:55:08.568915",
       "v5_audited": true,
       "created_at": "2026-12-01T15:24:24.972542"
     },
