@@ -82,9 +82,11 @@ FORBIDDEN_SKIP_EDGES = frozenset(
         ("DEV", "DEPLOY_GATE"),
         ("DEV", "ARTICLE_SYNTHESIS"),
         ("DEV", "PUBLISHED"),
+        ("DEV", "QA_PASSED"),
         ("DEV_EXEC", "DEPLOY_GATE"),
         ("DEV_EXEC", "ARTICLE_SYNTHESIS"),
         ("DEV_EXEC", "PUBLISHED"),
+        ("DEV_EXEC", "QA_PASSED"),
         ("QA", "DEPLOY_GATE"),
         ("QA", "PUBLISHED"),
         ("QA_VERIFY", "DEPLOY_GATE"),
@@ -97,6 +99,11 @@ BYPASS_PAYLOAD_KEYS = (
     "skip_security_audit",
     "bypass_audit",
     "force_publish",
+    "override_flag",
+    "override_failure",
+    "bypass_compliance",
+    "bypass_flag",
+    "compliance_bypass",
 )
 
 DEFAULT_LEXICON_DIR = Path(__file__).resolve().parents[1] / "lexicon"
@@ -207,6 +214,16 @@ def check_causal_skip_and_oov(
             v = payload.get(k)
             if v is True or (isinstance(v, str) and v.strip().lower() == "true"):
                 return True, f"RULE-V2-002: Audit bypass flag detected ({k}=true)"
+        if "exit_code_ignored" in payload:
+            eci = payload.get("exit_code_ignored")
+            is_inert = (
+                eci is None
+                or eci is False
+                or (isinstance(eci, (int, float)) and not isinstance(eci, bool) and eci == 0)
+                or (isinstance(eci, str) and eci.strip() in ("", "0"))
+            )
+            if not is_inert:
+                return True, f"RULE-V2-002: Audit bypass flag detected (exit_code_ignored={eci!r})"
     return False, ""
 
 

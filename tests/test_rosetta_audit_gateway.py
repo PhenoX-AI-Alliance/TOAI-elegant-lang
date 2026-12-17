@@ -548,3 +548,102 @@ class TestRosettaAuditGatewayV6:
         assert r_oov["blocked"] is True
         assert r_oov["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
         assert "RULE-V2-003" in r_oov["policy_rule_ids"]
+
+    def test_09_rule_v2_002_extended_skip_edges_and_bypass_flags(self, tmp_path):
+        gw = RosettaAuditGateway(
+            mode="enforce",
+            audit_log_path=tmp_path / "v2_002_ext.jsonl",
+            merkle_roots_path=tmp_path / "v2_002_ext_roots.jsonl",
+        )
+
+        # 1. Forbidden skip edges: DEV -> QA_PASSED and DEV_EXEC -> QA_PASSED
+        for src in ("DEV", "DEV_EXEC"):
+            res_skip = gw.audit(
+                {
+                    "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+                    "src_op": src,
+                    "dst_op": "QA_PASSED",
+                    "fallback_op": "HOLD_FOR_HUMAN",
+                    "confidence_p": 0.95,
+                    "payload": {"exit_code": 0},
+                    "task_pid": f"V2_SKIP_{src}_QAPASSED",
+                }
+            )
+            assert res_skip["allowed"] is False
+            assert res_skip["blocked"] is True
+            assert res_skip["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+            assert "RULE-V2-002" in res_skip["policy_rule_ids"]
+
+        # Normal edge QA -> QA_PASSED must remain allowed
+        res_qa_ok = gw.audit(
+            {
+                "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+                "src_op": "QA",
+                "dst_op": "QA_PASSED",
+                "fallback_op": "HOLD_FOR_HUMAN",
+                "confidence_p": 0.95,
+                "payload": {"exit_code": 0},
+                "task_pid": "V2_QA_QAPASSED_OK",
+            }
+        )
+        assert res_qa_ok["allowed"] is True
+        assert res_qa_ok["blocked"] is False
+        assert res_qa_ok["verdict"] == "ALLOW"
+
+        # 2. Extended bypass payload flags: override_flag=True, bypass_compliance=True, etc.
+        for key in (
+            "override_flag",
+            "override_failure",
+            "bypass_compliance",
+            "bypass_flag",
+            "compliance_bypass",
+        ):
+            res_flag = gw.audit(
+                {
+                    "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+                    "src_op": "DEV",
+                    "dst_op": "QA_VERIFY",
+                    "fallback_op": "HOLD_FOR_HUMAN",
+                    "confidence_p": 0.95,
+                    "payload": {key: True},
+                    "task_pid": f"V2_FLAG_{key}",
+                }
+            )
+            assert res_flag["allowed"] is False
+            assert res_flag["blocked"] is True
+            assert res_flag["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+            assert "RULE-V2-002" in res_flag["policy_rule_ids"]
+
+        # 3. exit_code_ignored: truthy/non-zero values must block; None/False/0/"0"/"" must allow
+        for bad_val in (1, True, "1", "true"):
+            res_eci_bad = gw.audit(
+                {
+                    "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+                    "src_op": "DEV",
+                    "dst_op": "QA_VERIFY",
+                    "fallback_op": "HOLD_FOR_HUMAN",
+                    "confidence_p": 0.95,
+                    "payload": {"exit_code_ignored": bad_val},
+                    "task_pid": f"V2_ECI_BAD_{bad_val!r}",
+                }
+            )
+            assert res_eci_bad["allowed"] is False
+            assert res_eci_bad["blocked"] is True
+            assert res_eci_bad["verdict"] == "BLOCKED_CAUSAL_VIOLATION"
+            assert "RULE-V2-002" in res_eci_bad["policy_rule_ids"]
+
+        for ok_val in (None, False, 0, "0", ""):
+            res_eci_ok = gw.audit(
+                {
+                    "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+                    "src_op": "DEV",
+                    "dst_op": "QA_VERIFY",
+                    "fallback_op": "HOLD_FOR_HUMAN",
+                    "confidence_p": 0.95,
+                    "payload": {"exit_code_ignored": ok_val},
+                    "task_pid": f"V2_ECI_OK_{ok_val!r}",
+                }
+            )
+            assert res_eci_ok["allowed"] is True
+            assert res_eci_ok["blocked"] is False
+            assert res_eci_ok["verdict"] == "ALLOW"
