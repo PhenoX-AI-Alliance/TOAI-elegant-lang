@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T00:21:42.491722",
+  "updated_at": "2026-12-18T00:48:56.548816",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -28398,7 +28398,17 @@
       "v5_audited": true,
       "created_at": "2026-12-18T00:11:19.796195",
       "archived_at": "2026-12-18T00:11:19.796195"
+    },
+    "§X2837": {
+      "name": "CAUSAL_CIRCUIT_TOPOLOGY_SYNC",
+      "expansion": "§DATA_TENSOR_CAUSAL_TOPOLOGY > { §PROTO_CIRCUIT_BREAK } => §SYNC_REPUTATION_VOTE",
+      "description": "Causal tensor topology evaluation triggering protective circuit breaking and subsequent reputation synchronization. 因果テンソル構造の評価に基づいて回路遮断を発動し、レピュテーション同期を完了させる高次マクロ。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-18T00:27:56.029136",
+      "archived_at": "2026-12-18T00:27:56.029136"
     }
   },
-  "next_macro_seq": 2837
+  "next_macro_seq": 2838
 }
