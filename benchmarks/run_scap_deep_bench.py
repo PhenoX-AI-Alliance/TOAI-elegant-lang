@@ -36,7 +36,7 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import AbstractSet, Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "src"
@@ -254,6 +254,59 @@ def _format_http_exception(exc: BaseException) -> str:
             detail = ""
         return f"HTTP {exc.code}: {exc.reason}{detail}"
     return str(exc)
+
+
+def fetch_openrouter_supported_parameters(
+    model: str,
+    base_url: Optional[str] = None,
+    headers: Optional[Dict[str, str]] = None,
+    timeout: int = 30,
+) -> Optional[frozenset[str]]:
+    """Fetch supported_parameters for `model` from OpenRouter /models endpoint."""
+    resolved_base = (base_url or resolve_openrouter_base_url()).rstrip("/")
+    models_url = f"{resolved_base}/models"
+    req_headers: Dict[str, str] = {"Accept": "application/json"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(models_url, headers=req_headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(data, list):
+        return None
+    entry: Optional[Dict[str, Any]] = None
+    for item in data:
+        if isinstance(item, dict) and item.get("id") == model:
+            entry = item
+            break
+    if entry is None:
+        for item in data:
+            if isinstance(item, dict) and item.get("canonical_slug") == model:
+                entry = item
+                break
+    if entry is None:
+        return None
+    raw_params = entry.get("supported_parameters")
+    if not isinstance(raw_params, list):
+        return None
+    return frozenset(str(p) for p in raw_params)
+
+
+def filter_openrouter_fixed_options(
+    fixed_options: Dict[str, Any],
+    supported_parameters: Optional[AbstractSet[str]],
+) -> Tuple[Dict[str, Any], List[str]]:
+    """Filter fixed options to parameters supported by the target OpenRouter model."""
+    if supported_parameters is None:
+        return dict(fixed_options), []
+    accepted: Dict[str, Any] = {}
+    excluded: List[str] = []
+    for key, val in fixed_options.items():
+        if key in supported_parameters:
+            accepted[key] = val
+        else:
+            excluded.append(key)
+    return accepted, excluded
 
 
 def http_post_json(
@@ -872,15 +925,23 @@ def _build_provider_request(
     loose_schema: Dict[str, Any],
     strict_schema: Dict[str, Any],
     reasoning_effort: str = "none",
+    supported_parameters: Optional[AbstractSet[str]] = None,
+    openrouter_fixed_options: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Build provider-specific chat completion payload and recorded options."""
     if provider == "openrouter":
-        req_opts: Dict[str, Any] = dict(OPENROUTER_FIXED_OPTIONS)
+        if openrouter_fixed_options is not None:
+            effective_fixed = dict(openrouter_fixed_options)
+        else:
+            effective_fixed, _ = filter_openrouter_fixed_options(
+                OPENROUTER_FIXED_OPTIONS, supported_parameters
+            )
+        req_opts: Dict[str, Any] = dict(effective_fixed)
         req_opts["reasoning"] = {"effort": reasoning_effort}
         req_body: Dict[str, Any] = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            **OPENROUTER_FIXED_OPTIONS,
+            **effective_fixed,
             "reasoning": {"effort": reasoning_effort},
         }
         if cond == "json_schema":
@@ -960,14 +1021,46 @@ def run_benchmark(
         raise ValueError(f"Unsupported provider: {provider!r}")
 
     req_headers: Optional[Dict[str, str]] = None
+    openrouter_fixed_options: Optional[Dict[str, Any]] = None
+    excluded_fixed_options: List[str] = []
     if provider == "openrouter":
         api_key = resolve_openrouter_api_key()
-        chat_url = resolve_openrouter_base_url() + "/chat/completions"
+        openrouter_base_url = resolve_openrouter_base_url()
+        chat_url = openrouter_base_url + "/chat/completions"
         req_headers = {
             "Authorization": f"Bearer {api_key}",
             "HTTP-Referer": "https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang",
             "X-Title": "TOAI-SCAP-Bench",
         }
+        supported_params: Optional[frozenset[str]] = None
+        try:
+            supported_params = fetch_openrouter_supported_parameters(
+                model=model,
+                base_url=openrouter_base_url,
+                headers=req_headers,
+            )
+            if supported_params is None:
+                print(
+                    f"[openrouter] model={model} supported_parameters unavailable; using all fixed options",
+                    file=sys.stderr,
+                    flush=True,
+                )
+        except Exception as exc:
+            print(
+                f"[openrouter] model={model} failed to fetch supported_parameters "
+                f"({_format_http_exception(exc)}); using all fixed options",
+                file=sys.stderr,
+                flush=True,
+            )
+        openrouter_fixed_options, excluded_fixed_options = filter_openrouter_fixed_options(
+            OPENROUTER_FIXED_OPTIONS, supported_params
+        )
+        print(
+            f"[openrouter] model={model} accepted_fixed_options={json.dumps(openrouter_fixed_options, sort_keys=True)} "
+            f"excluded_fixed_options={json.dumps(excluded_fixed_options)}",
+            file=sys.stderr,
+            flush=True,
+        )
     else:
         base_url = resolve_ollama_base_url()
         chat_url = base_url + "/api/chat"
@@ -1031,6 +1124,7 @@ def run_benchmark(
                     loose_schema=loose_schema,
                     strict_schema=strict_schema,
                     reasoning_effort=reasoning_effort,
+                    openrouter_fixed_options=openrouter_fixed_options,
                 )
 
                 res: Dict[str, Any] = {}
@@ -1233,11 +1327,15 @@ def run_benchmark(
             with summary_path.open("a", encoding="utf-8") as sf:
                 sf.write(json.dumps(summary, ensure_ascii=False) + "\n")
 
-    return {
+    out: Dict[str, Any] = {
         "pilot_jsonl_path": str(pilot_path),
         "summary_path": str(summary_path),
         "summaries": summaries,
     }
+    if provider == "openrouter":
+        out["accepted_fixed_options"] = openrouter_fixed_options or {}
+        out["excluded_fixed_options"] = excluded_fixed_options
+    return out
 
 
 def main(argv: Optional[List[str]] = None) -> int:
