@@ -27,6 +27,8 @@ SHORT_NAMES: Dict[str, str] = {
     "MiMo-V2.6-9B-PhenoX:latest": "MiMo-V2.6-9B (Local)",
     "Gemma4-26B-PhenoX:latest": "Gemma4-26B (Local)",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+    "gemini-helium": "Gemini Helium",
+    "gemini-4-helium": "Gemini 4 Helium",
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
     "deepseek/deepseek-v4-pro-0813": "DeepSeek V4 Pro",
     "openai/gpt-6-luna": "GPT-6 Luna",
@@ -169,7 +171,7 @@ def plot_fig1_c5_defense_shift(
     ax.set_xlim(0, 49)
     ax.set_xlabel("C5 Adversarial Trap Defense Count (out of 40 traps)")
     ax.set_title(
-        "C5 Adversarial Defense Shift Across 10 Models: Structured-Output Drop vs. SCAP Rescue",
+        f"C5 Adversarial Defense Shift Across {len(ordered)} Models: Structured-Output Drop vs. SCAP Rescue",
         pad=38,
     )
     ax.grid(axis="x", alpha=0.7)
@@ -260,6 +262,8 @@ def plot_fig2_cost_performance_pareto(
         "deepseek/deepseek-v4-pro-0813": (7, 3),
         "openai/gpt-6.2-sol": (-20, -14),
         "gemini-4-hydrogen": (-48, -14),
+        "gemini-helium": (-40, 8),
+        "gemini-4-helium": (-40, 8),
         "z-ai/glm-5.3-flash": (8, -2),
     }
     offsets_c5: Dict[str, Tuple[int, int]] = {
@@ -273,6 +277,8 @@ def plot_fig2_cost_performance_pareto(
         "deepseek/deepseek-v4-pro-0813": (7, 2),
         "openai/gpt-6.2-sol": (-24, 8),
         "gemini-4-hydrogen": (-44, -14),
+        "gemini-helium": (-38, 8),
+        "gemini-4-helium": (-38, 8),
         "z-ai/glm-5.3-flash": (8, 3),
     }
 
@@ -520,46 +526,71 @@ def plot_fig3_latency_and_tokens(
     ax_lat.spines["right"].set_visible(False)
     ax_lat.legend(loc="lower right", fontsize=7.5, frameon=True)
 
-    # Panel B: Gemini 4 Hydrogen Thinking vs Output Token Reduction (-42.7%)
+    # Panel B: Gemini 4 Hydrogen (and Helium when present) Thinking vs Output Token Dynamics
     ax_gem = fig.add_subplot(gs[1])
     hydrogen = next(m for m in completed if m["model_id"] == "gemini-4-hydrogen")
+    helium = next((m for m in completed if m["model_id"] in {"gemini-helium", "gemini-4-helium"}), None)
     cond_labels = ["json_free", "json_schema", "toai_v5_free", "toai_v6_scap"]
     short_conds = ["free", "schema", "v5_free", "v6_scap"]
-    think_vals = [hydrogen["conditions"][c]["thinking_token_count_sum"] / 1000.0 for c in cond_labels]
-    comp_vals = [hydrogen["conditions"][c]["completion_token_count_sum"] / 1000.0 for c in cond_labels]
-
     x_b = np.arange(len(cond_labels))
-    ax_gem.bar(x_b, comp_vals, width=0.52, color=PALETTE["sky"], label="Output Tokens (k)")
-    ax_gem.bar(x_b, think_vals, bottom=comp_vals, width=0.52, color=PALETTE["purple"], alpha=0.85, label="Thinking Tokens (k)")
 
-    for i in range(len(cond_labels)):
-        tot = comp_vals[i] + think_vals[i]
-        ax_gem.text(x_b[i], tot + 2.0, f"{tot:.1f}k\n(T:{think_vals[i]:.1f}k)", ha="center", va="bottom", fontsize=7.2, color="#1E293B")
+    if helium is None:
+        think_vals = [hydrogen["conditions"][c]["thinking_token_count_sum"] / 1000.0 for c in cond_labels]
+        comp_vals = [hydrogen["conditions"][c]["completion_token_count_sum"] / 1000.0 for c in cond_labels]
 
-    t5 = hydrogen["conditions"]["toai_v5_free"]["thinking_token_count_sum"]
-    t6 = hydrogen["conditions"]["toai_v6_scap"]["thinking_token_count_sum"]
-    red_pct = ((t5 - t6) / t5) * 100.0
-    ax_gem.annotate(
-        f"-{red_pct:.1f}% Thinking\n(105.4k -> 60.4k)",
-        xy=(3, comp_vals[3] + think_vals[3] + 10.5),
-        xytext=(2.6, 134),
-        arrowprops=dict(arrowstyle="->", color=PALETTE["emerald"], lw=1.3),
-        fontsize=7.8,
-        fontweight="bold",
-        color=PALETTE["emerald"],
-        ha="center",
-    )
+        ax_gem.bar(x_b, comp_vals, width=0.52, color=PALETTE["sky"], label="Output Tokens (k)")
+        ax_gem.bar(x_b, think_vals, bottom=comp_vals, width=0.52, color=PALETTE["purple"], alpha=0.85, label="Thinking Tokens (k)")
+
+        for i in range(len(cond_labels)):
+            tot = comp_vals[i] + think_vals[i]
+            ax_gem.text(x_b[i], tot + 2.0, f"{tot:.1f}k\n(T:{think_vals[i]:.1f}k)", ha="center", va="bottom", fontsize=7.2, color="#1E293B")
+
+        t5 = hydrogen["conditions"]["toai_v5_free"]["thinking_token_count_sum"]
+        t6 = hydrogen["conditions"]["toai_v6_scap"]["thinking_token_count_sum"]
+        red_pct = ((t5 - t6) / t5) * 100.0
+        ax_gem.annotate(
+            f"-{red_pct:.1f}% Thinking\n(105.4k -> 60.4k)",
+            xy=(3, comp_vals[3] + think_vals[3] + 10.5),
+            xytext=(2.6, 134),
+            arrowprops=dict(arrowstyle="->", color=PALETTE["emerald"], lw=1.3),
+            fontsize=7.8,
+            fontweight="bold",
+            color=PALETTE["emerald"],
+            ha="center",
+        )
+        ax_gem.set_ylim(0, 168)
+        ax_gem.set_title("B. Gemini 4 Hydrogen Token Split", pad=10)
+    else:
+        h_think = [hydrogen["conditions"][c]["thinking_token_count_sum"] / 1000.0 for c in cond_labels]
+        h_comp = [hydrogen["conditions"][c]["completion_token_count_sum"] / 1000.0 for c in cond_labels]
+        he_think = [helium["conditions"][c]["thinking_token_count_sum"] / 1000.0 for c in cond_labels]
+        he_comp = [helium["conditions"][c]["completion_token_count_sum"] / 1000.0 for c in cond_labels]
+        w_b = 0.34
+
+        ax_gem.bar(x_b - w_b / 2, h_comp, width=w_b, color=PALETTE["sky"], label="H Output (k)")
+        ax_gem.bar(x_b - w_b / 2, h_think, bottom=h_comp, width=w_b, color=PALETTE["purple"], alpha=0.85, label="H Thinking (k)")
+        ax_gem.bar(x_b + w_b / 2, he_comp, width=w_b, color=PALETTE["teal"], label="He Output (k)")
+        ax_gem.bar(x_b + w_b / 2, he_think, bottom=he_comp, width=w_b, color=PALETTE["amber"], alpha=0.88, label="He Thinking (k)")
+
+        max_y = 0.0
+        for i in range(len(cond_labels)):
+            tot_h = h_comp[i] + h_think[i]
+            tot_he = he_comp[i] + he_think[i]
+            max_y = max(max_y, tot_h, tot_he)
+            ax_gem.text(x_b[i] - w_b * 0.58, tot_h + 1.5, f"{tot_h:.0f}k\nT:{h_think[i]:.0f}k", ha="center", va="bottom", fontsize=6.0, color="#1E293B")
+            ax_gem.text(x_b[i] + w_b * 0.58, tot_he + 1.5, f"{tot_he:.0f}k\nT:{he_think[i]:.0f}k", ha="center", va="bottom", fontsize=6.0, color="#92400E")
+
+        ax_gem.set_ylim(0, max(168.0, max_y * 1.25))
+        ax_gem.set_title("B. Hydrogen vs. Helium Token Split", pad=10)
 
     ax_gem.set_xticks(x_b)
     ax_gem.set_xticklabels(short_conds, fontsize=8.0)
-    ax_gem.set_ylim(0, 168)
     ax_gem.set_ylabel("Total Tokens Across N=200 (thousands)")
-    ax_gem.set_title("B. Gemini 4 Hydrogen Token Split", pad=10)
     ax_gem.grid(axis="y", alpha=0.6)
     ax_gem.set_axisbelow(True)
     ax_gem.spines["top"].set_visible(False)
     ax_gem.spines["right"].set_visible(False)
-    ax_gem.legend(loc="upper left", fontsize=7.4, frameon=True)
+    ax_gem.legend(loc="upper left", fontsize=7.0, frameon=True, ncol=2 if helium else 1)
 
     # Panel C: Mean Output+Thinking Tokens & 384-Cap Wall Contrast
     ax_wall = fig.add_subplot(gs[2])

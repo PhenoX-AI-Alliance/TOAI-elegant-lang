@@ -72,9 +72,14 @@ GEMINI_FIXED_OPTIONS: Dict[str, Any] = {
 
 GEMINI_SCHEMA_MODES = ("responseJsonSchema", "responseSchema")
 
-# Official Gemini API Standard Paid Tier pricing (USD per 1M tokens, verified 2026-12-18)
+# Official Gemini API Standard Paid Tier pricing (USD per 1M tokens, verified 2026-12-18 / 2026-12-19)
 # Output rate applies to both response candidate tokens and thinking tokens.
 GEMINI_PRICING_PER_1M_USD: Dict[str, Dict[str, float]] = {
+    "gemini-helium": {
+        "input": 1.50,
+        "output": 7.50,
+        "cached_input": 0.075,
+    },
     "gemini-4-hydrogen": {
         "input": 1.50,
         "output": 7.50,

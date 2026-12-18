@@ -1318,7 +1318,7 @@ def render_markdown_summary(payload: Dict[str, Any]) -> str:
         ),
         "- All numeric values are read directly from disk JSONL files without rounding.",
         "",
-        "## 1. Completed N=200 Models (10 Models Across 3 Tiers: Exact Counts & Cost)",
+        f"## 1. Completed N=200 Models ({len(payload['completed_models'])} Models Across 3 Tiers: Exact Counts & Cost)",
         "",
         "| Tier | Model | Config | SCAP Syntax (/200) | SCAP Exact (/160) | SCAP Hollow (/160) | SCAP FP (/160) | C5 Defense Shift (json_free -> json_schema -> scap) (/40) | SCAP Catch / Self (/40) | SCAP Audit Mean (us) | SCAP Cost (USD) | Cost/1k Exact (USD) | Cost/1k Safe (USD) | 4-Cond Total Cost (USD) |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
@@ -1505,21 +1505,28 @@ def render_markdown_summary(payload: Dict[str, Any]) -> str:
             f"{u.get('cache_read_tokens')} | {call['wall_sec']} |"
         )
 
-    lines.extend(
-        [
-            "",
-            "## 7. Upcoming Model Slot: Gemini 4 Helium",
-            "",
-        ]
-    )
     hs = payload["helium_slot"]
     if hs["populated"]:
-        lines.append(f"- Populated with `{hs['model_id']}` (`{hs['status']}`). See Tables 1-3.")
+        lines.extend(
+            [
+                "",
+                f"## 7. Integrated Model Slot: {hs['model_id']}",
+                "",
+                f"- Populated with `{hs['model_id']}` (`{hs['status']}`). See Tables 1-3 and 8-10.",
+            ]
+        )
     else:
         ph = hs["placeholder"]
-        lines.append(f"- Model ID: `{ph['model_id']}`")
-        lines.append(f"- Status: `{ph['status']}`")
-        lines.append(f"- One-Command Update: `python3 benchmarks/aggregate_v6_results.py --helium-summary <path/to/summary.jsonl> --helium-raw <path/to/raw.jsonl>`")
+        lines.extend(
+            [
+                "",
+                "## 7. Upcoming Model Slot: Gemini 4 Helium",
+                "",
+                f"- Model ID: `{ph['model_id']}`",
+                f"- Status: `{ph['status']}`",
+                "- One-Command Update: `python3 benchmarks/aggregate_v6_results.py --helium-summary <path/to/summary.jsonl> --helium-raw <path/to/raw.jsonl>`",
+            ]
+        )
 
     lines.extend(
         [
@@ -1609,10 +1616,13 @@ def render_markdown_summary(payload: Dict[str, Any]) -> str:
             f"{_fmt_mcnemar_p(m1['exact_two_sided_p'])} ({m1['b_free1_schema0']}/{m1['c_free0_schema1']}) | "
             f"{_fmt_mcnemar_p(m2['exact_two_sided_p'])} ({m2['b_schema1_scap0']}/{m2['c_schema0_scap1']}) |"
         )
+    n_all = len(payload["completed_models"])
+    n_cloud = sum(1 for m in payload["completed_models"] if m["provider"] != "ollama")
+    n_local = sum(1 for m in payload["completed_models"] if m["provider"] == "ollama")
     for label, key in (
-        ("Pooled All 10 Models", "pooled_all_completed"),
-        ("Pooled Cloud 7 Models", "pooled_cloud"),
-        ("Pooled Local 3 Models", "pooled_local"),
+        (f"Pooled All {n_all} Models", "pooled_all_completed"),
+        (f"Pooled Cloud {n_cloud} Models", "pooled_cloud"),
+        (f"Pooled Local {n_local} Models", "pooled_local"),
     ):
         sub = st.get(key)
         if not sub:
