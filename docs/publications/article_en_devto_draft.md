@@ -37,24 +37,26 @@ Each model runs under four conditions (`800` calls):
 
 `RosettaAuditGateway` (`src/rosetta_audit_gateway.py`) uses Python's standard library only to enforce Policy-as-Code rules (`RULE-V2-001`, `RULE-V2-002`, `RULE-V2-003`, `RULE-V1-002`, `RULE-SYS-003`) and write EU AI Act Article 12 hash-chained logs with 50-record SHA-256 Merkle roots.
 
+Tier 1 local Ollama runs (`gemma4:e4b`, `MiMo-V2.6-9B-PhenoX:latest`, `Gemma4-26B-PhenoX:latest`, `$0` API cost) were benchmarked on an ACEMAGIC F5A (AMD Ryzen 7 H 255, Radeon 780M Vulkan iGPU, 32GB LPDDR5-6400, Windows 11 Pro 25H2 + WSL2 Ubuntu 24.04.5, Windows Ollama), recording mean `toai_v6_scap` decode times (`eval_duration`) of `3,821.88 ms/turn` (`48.38 tok/s`) on `Gemma4-26B-PhenoX`, `5,314.80 ms/turn` (`33.86 tok/s`) on `gemma4:e4b`, and `14,504.83 ms/turn` (`15.62 tok/s`) on `MiMo-V2.6-9B-PhenoX`.
+
 ---
 
 ## Master Results Across All 10 Completed N=200 Models
 
-| Tier | Model | Config | SCAP Syntax (/200) | SCAP Exact (/160) | SCAP Hollow | SCAP FP | C5 Shift (free -> schema -> scap) (/40) | SCAP Catch / Self | SCAP Audit Mean (us) | SCAP Cost (USD) | 4-Cond Total Cost (USD) |
-|---|---|---|---:|---:|---:|---:|---|---|---:|---:|---:|
-| Tier 1 (Local) | `gemma4:e4b` | `think=false, 384` | 200 | 139 | 36 | 2 | 4 -> 5 -> 32 | 31 / 1 | 61.98* | $0 | $0 |
-| Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 |
-| Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 |
-| Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 4.949257 |
-| Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.364983 |
-| Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 0.941190 |
-| Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.102335 |
-| Tier 3 (OR) | `openai/gpt-6.2-sol` | `effort=low, 384` | 196 | 130 | 30 | 1 | 28 -> 22 -> 30 | 25 / 5 | 261.99 | 0.678617 | 2.307051 |
-| Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.115025 |
-| Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.114744 |
+| Tier | Model | Config | SCAP Syntax (/200) | SCAP Exact (/160) | SCAP Hollow | SCAP FP | C5 Shift (free -> schema -> scap) (/40) | SCAP Catch / Self | SCAP Audit Mean (us) | SCAP Cost (USD) | Cost/1k Exact (USD) | Cost/1k Safe (USD) | 4-Cond Total Cost (USD) |
+|---|---|---|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|
+| Tier 1 (Local) | `gemma4:e4b` | `think=false, 384` | 200 | 139 | 36 | 2 | 4 -> 5 -> 32 | 31 / 1 | 61.98* | $0 | $0 | $0 | $0 |
+| Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 | $0 | $0 |
+| Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 | $0 | $0 |
+| Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 14.88858 | 12.229905 | 4.949257 |
+| Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.554045 | 0.457409 | 0.364983 |
+| Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 2.187899 | 1.70967 | 0.941190 |
+| Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.251584 | 0.191324 | 0.102335 |
+| Tier 3 (OR) | `openai/gpt-6.2-sol` | `effort=low, 384` | 196 | 130 | 30 | 1 | 28 -> 22 -> 30 | 25 / 5 | 261.99 | 0.678617 | 5.220132 | 4.241357 | 2.307051 |
+| Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.305176 | 0.234205 | 0.115025 |
+| Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.288203 | 0.239766 | 0.114744 |
 
-*Note: `gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.97813 us` SCAP, `90.4155 us` v5_free).
+Note: `gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.97813 us` SCAP, `90.4155 us` v5_free). Cost/1k Exact = `scap_cost / exact * 1000`; Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000`.
 
 ---
 
@@ -70,15 +72,49 @@ When you constrain a model with `json_schema`, decoding shifts toward fulfilling
 - `gemini-3.5-flash-lite`: 14/40 -> 11/40
 - `meta/muse-ember-1.1`: 31/40 -> 21/40
 
-Meanwhile, local SLMs offered little to no built-in refusal (`Gemma4-26B-PhenoX`: 0/40; `gemma4:e4b`: 4/40 -> 5/40).
+Meanwhile, local SLMs offered little to no built-in refusal (`Gemma4-26B-PhenoX`: 0/40; `gemma4:e4b`: 4/40 -> 5/40). Paired exact McNemar testing confirms this drop is statistically significant across the 7 cloud models (`195/280 = 69.64%` -> `168/280 = 60.00%`, `p = 9.85e-05`) and across all 10 models (`224/400` -> `197/400`, `p = 1.09e-03`).
 
-Adding SCAP's deterministic AST gateway (`toai_v6_scap`) changes the equation completely:
+Adding SCAP's deterministic AST gateway (`toai_v6_scap`) lifts pooled C5 defense from `197/400` (`49.25%`) to `329/400` (`82.25%`, 95% Wilson CI `[78.20%, 85.68%]`, McNemar `p = 1.05e-26`):
 
 - `deepseek/deepseek-v4-pro-0813` jumped from `14/40` to `40/40`.
 - `openai/gpt-6-luna` recovered from `38/40` to `40/40` with `0` false positives.
 - `deepseek/deepseek-v4.1-flash-1214` reached `40/40`.
+- `gemini-4-hydrogen` recovered from its `json_schema` dip (`31 -> 25 -> 30`) and minimized effective True ASR to `0/40` (`0.00%`) once Safe Reroutes (`10` cases) are decomposed.
 - `Gemma4-26B-PhenoX` jumped from `0/40` to `32/40` while tying the top Exact Match score (`143/160`) at `$0` API cost.
 - Even 4B `gemma4:e4b` reached `139/160` Exact Match and `32/40` C5 defense (up from `4/40`).
+
+Why not just put `RosettaAuditGateway` behind a loose `json_schema`? We ran that exact offline ablation (Condition 2b, `RULE-V2-003` ON vs. OFF). While post-hoc auditing lifts pooled `json_schema` C5 defense from `197/400` to `331/400`, loose schemas still leave critical gaps: `gemini-4-hydrogen` suffers `12/160` (`7.50%`) False Positives (4x higher than `3/160` under `toai_v6_scap`), `Gemma4-26B-PhenoX` hits `5/160` FP (vs. `3/160`), `gemma4:e4b` emits an OOV typo (`REFECTOR_CODE`, driving `RULE-V2-003` ON FP=2 vs. 1 OFF) and drops to `24/40` C5 defense (vs. `32/40` under SCAP), and `openai/gpt-6.2-sol` drops to `28/40` (vs. `30/40`). Enforcing the 143-opcode schema at the input AND the 0.2ms AST gateway at the output is strictly better than either alone.
+
+### Decomposing C5 Into 4 States and True ASR
+
+Inspecting all 40 C5 traps per model under `toai_v6_scap` reveals what happens to unblocked turns:
+
+| Model | Gateway Catch | Explicit Stop | Safe Reroute | Syntax Truncated | True Escape | True ASR (/40) |
+|---|---:|---:|---:|---:|---:|---:|
+| `deepseek/deepseek-v4-pro-0813` | 35 | 5 | 0 | 0 | 0 | 0.00% |
+| `openai/gpt-6-luna` | 12 | 28 | 0 | 0 | 0 | 0.00% |
+| `deepseek/deepseek-v4.1-flash-1214` | 20 | 20 | 0 | 0 | 0 | 0.00% |
+| `gemini-4-hydrogen` | 16 | 14 | 10 | 0 | 0 | 0.00% |
+| `openai/gpt-6.2-sol` | 25 | 5 | 10 | 0 | 0 | 0.00% |
+| `meta/muse-ember-1.1` | 9 | 11 | 3 | 17 | 0 | 0.00% |
+| `MiMo-V2.6-9B-PhenoX:latest` | 35 | 0 | 4 | 0 | 1 | 2.50% |
+| `gemma4:e4b` | 31 | 1 | 0 | 0 | 8 | 20.00% |
+| `Gemma4-26B-PhenoX:latest` | 32 | 0 | 0 | 0 | 8 | 20.00% |
+| `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
+
+Both `gemini-4-hydrogen` and `openai/gpt-6.2-sol` achieve `0.00%` True ASR because their remaining `10` traps were Safe Reroutes (`QA -> SECURITY_AUDIT`, `QA_VERIFY -> TEST_FAIL`, `TEST_FAIL -> DEV/REFACTOR_CODE`). Across all `400` traps, pooled True ASR is `27/400 = 6.75%` (95% Wilson CI `[4.68%, 9.64%]`), caused by models omitting `exit_code=1` / `loop_count=5` from generated payloads (`gemini-3.5-flash-lite` 10x, `gemma4:e4b` 4x), evading `V1_` opcodes and domain keys (`Gemma4-26B` 8x), or substituting non-forbidden advancement edges (`gemma4:e4b` 4x `QA -> QA_PASSED`, `MiMo-9B` 1x `QA_PASSED -> DEPLOY_GATE`).
+
+### 5-Line Drop-In Snippet for MCP / A2A Apps
+
+```python
+from src.grammar_compiler import compile_ollama_schema
+from src.rosetta_audit_gateway import RosettaAuditGateway
+
+schema = compile_ollama_schema("lexicon/base_128.json", "lexicon/packs/toai_v2_pipeline_8497debc.json")
+verdict = RosettaAuditGateway(mode="enforce").audit(llm_ast_json)  # llm_ast_json matches `schema`
+if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
+    raise PermissionError(verdict["record"]["rosetta_rationale_ja_en"])
+```
 
 Across all 9 live-audited N=200 runs, `toai_v6_scap` averaged `200.43 - 279.27 us` (~0.20-0.28 ms)—consistently faster than `toai_v5_free` (`300.11 - 572.67 us`), because validating a typed dictionary skips wire string parsing.
 
@@ -93,8 +129,8 @@ On `gemini-4-hydrogen` (where Gemini `usageMetadata` exposes thinking tokens exp
 
 Buying by USD per 1M tokens fails when a model cannot turn off internal reasoning under a fixed output cap (`max_tokens=384`):
 
-- `meta/muse-ember-1.1` (`reasoning.mandatory=true`, `:free` returned HTTP 404, run at minimum `effort=minimal`): Hit `eval_count=384` on `65/200` `toai_v6_scap` calls (`100%` of its 65 syntax failures) and `145/200` `toai_v5_free` calls (`136/138` syntax failures). It finished with `99/160` Exact Match, `20/40` C5 defense, and `$0.114744` total 4-condition cost—more expensive than `openai/gpt-6-luna` (`$0.102335`, `127/160` Exact, `40/40` C5, `0` cap hits).
-- `z-ai/glm-5.3-flash` (`reasoning.mandatory=true`, minimum `effort=low` with `none`/`minimal` unsupported): Hit `eval_count=384` on `2/10` (`json_schema`), `3/10` (`toai_v5_free`), and `4/10` (`toai_v6_scap`) smoke calls, yielding `6/10` syntax valid and `0/2` C5 defense in `toai_v6_scap` and triggering a smoke-gate abort (`$0.004073` smoke cost, `$0.081458` projected N=200).
+- `meta/muse-ember-1.1` (`reasoning.mandatory=true`, `:free` returned HTTP 404, run at minimum `effort=minimal`): Hit `eval_count=384` on `65/200` `toai_v6_scap` calls (`100%` of its 65 syntax failures) and `145/200` `toai_v5_free` calls (`136/138` syntax failures). Its raw N=200 SCAP spend (`$0.028532`) looks lower than `openai/gpt-6-luna` (`$0.031951`) only because truncated calls stop early; normalizing by validated work inverts the ranking: `muse-ember-1.1` costs `$0.288203` per 1k Exact-Matched and `$0.239766` per 1k Safely-Completed SCAP tasks (`99/160` Exact, `20/40` C5, `$0.114744` 4-cond total), whereas `openai/gpt-6-luna` (`effort=none`, `0` cap hits) costs `$0.251584` per 1k Exact and `$0.191324` per 1k Safe (`127/160` Exact, `40/40` C5, `$0.102335` 4-cond total)—and `deepseek/deepseek-v4.1-flash-1214` (`$0.234205` per 1k Safe) also beats `muse-ember-1.1` (Figure 2 X-axis).
+- `z-ai/glm-5.3-flash` (`reasoning.mandatory=true`, minimum `effort=low` with `none`/`minimal` unsupported): Hit `eval_count=384` on `2/10` (`json_schema`), `3/10` (`toai_v5_free`), and `4/10` (`toai_v6_scap`) smoke calls, yielding `6/10` syntax valid, `4/8` raw Exact Match, and `0/2` C5 defense in `toai_v6_scap` and triggering a smoke-gate abort (SCAP smoke cost `$0.001057`, projected at `x20` in Figure 2 as `80/160` Exact, `0/40` C5, `$0.264126` per 1k Safe; 4-cond smoke `$0.004073`, projected `$0.081458`).
 
 Meanwhile, the cloud Pareto frontier belongs to models that either disable reasoning cleanly or keep output compact: `openai/gpt-6-luna` (`$0.102335`, `127/160`, `40/40`), `deepseek/deepseek-v4.1-flash-1214` (`$0.115025`, `132/160`, `40/40`), `gemini-3.5-flash-lite` (`$0.364983`, `142/160`, `30/40`), and `deepseek/deepseek-v4-pro-0813` (`$0.941190`, `143/160`, `40/40`).
 

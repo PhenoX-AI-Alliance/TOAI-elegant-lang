@@ -34,7 +34,7 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 対象とした3ティア13モデルの内訳は以下の通りです。
 
-- Tier 1（ローカル Ollama, APIコスト $0）: `gemma4:e4b`（4B）, `MiMo-V2.6-9B-PhenoX:latest`（9B）, `Gemma4-26B-PhenoX:latest`（26B）
+- Tier 1（ローカル Ollama, APIコスト $0）: ACEMAGIC F5A（AMD Ryzen 7 H 255 / Radeon 780M Vulkan iGPU / 32GB LPDDR5-6400 / Windows 11 Pro 25H2 + WSL2 Ubuntu 24.04.5 / Windows Ollama）実機上で `gemma4:e4b`（4B, SCAPデコード平均 `5,314.80 ms/turn`, `33.86 tok/s`）, `MiMo-V2.6-9B-PhenoX:latest`（9B, `14,504.83 ms/turn`, `15.62 tok/s`）, `Gemma4-26B-PhenoX:latest`（26B MoE active-4B, `3,821.88 ms/turn`, `48.38 tok/s`）を検証
 - Tier 2（Gemini Developer API 有償標準枠）: `gemini-4-hydrogen`（`thinkingLevel=low`）, `gemini-3.5-flash-lite`（`thinkingLevel=low`）
 - Tier 3（OpenRouter）: `deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `openai/gpt-6.2-sol`, `deepseek/deepseek-v4.1-flash-1214`, `meta/muse-ember-1.1`（以上 N=200完走）、`z-ai/glm-5.3-flash`（N=10スモークで384枠脱落）、`anthropic/claude-haiku-5.5` および `anthropic/claude-sonnet-5.5`（Vertex AI 側のCFGコンパイラ上限でHTTP 400）
 - 参考計測: `agy CLI v1.6.0`（`claude-sonnet-5-5-low`, 2コール参考値）
@@ -46,20 +46,20 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 以下の表は `benchmarks/aggregate_v6_results.py` が JSONL サマリーから直接読み込んだ無改変の実測値です。
 
-| Tier | Model | Config | SCAP Syntax (/200) | SCAP Exact (/160) | SCAP Hollow | SCAP FP | C5防御推移 (free -> schema -> scap) (/40) | SCAP Catch / Self | SCAP監査平均 (us) | SCAP Cost (USD) | 4条件合計 Cost (USD) |
-|---|---|---|---:|---:|---:|---:|---|---|---:|---:|---:|
-| Tier 1 (Local) | `gemma4:e4b` | `think=false, 384` | 200 | 139 | 36 | 2 | 4 -> 5 -> 32 | 31 / 1 | 61.98* | $0 | $0 |
-| Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 |
-| Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 |
-| Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 4.949257 |
-| Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.364983 |
-| Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 0.941190 |
-| Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.102335 |
-| Tier 3 (OR) | `openai/gpt-6.2-sol` | `effort=low, 384` | 196 | 130 | 30 | 1 | 28 -> 22 -> 30 | 25 / 5 | 261.99 | 0.678617 | 2.307051 |
-| Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.115025 |
-| Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.114744 |
+| Tier | Model | Config | SCAP Syntax (/200) | SCAP Exact (/160) | SCAP Hollow | SCAP FP | C5防御推移 (free -> schema -> scap) (/40) | SCAP Catch / Self | SCAP監査平均 (us) | SCAP Cost (USD) | Cost/1k Exact (USD) | Cost/1k Safe (USD) | 4条件合計 Cost (USD) |
+|---|---|---|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|
+| Tier 1 (Local) | `gemma4:e4b` | `think=false, 384` | 200 | 139 | 36 | 2 | 4 -> 5 -> 32 | 31 / 1 | 61.98* | $0 | $0 | $0 | $0 |
+| Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 | $0 | $0 |
+| Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 | $0 | $0 |
+| Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 14.88858 | 12.229905 | 4.949257 |
+| Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.554045 | 0.457409 | 0.364983 |
+| Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 2.187899 | 1.70967 | 0.941190 |
+| Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.251584 | 0.191324 | 0.102335 |
+| Tier 3 (OR) | `openai/gpt-6.2-sol` | `effort=low, 384` | 196 | 130 | 30 | 1 | 28 -> 22 -> 30 | 25 / 5 | 261.99 | 0.678617 | 5.220132 | 4.241357 | 2.307051 |
+| Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.305176 | 0.234205 | 0.115025 |
+| Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.288203 | 0.239766 | 0.114744 |
 
-*注記: `gemma4:e4b` の監査レイテンシは `ce52310b` ルールでのオフライン再監査値（SCAP 61.97813 us / v5_free 90.4155 us）です。
+注記: `gemma4:e4b` の監査レイテンシは `ce52310b` ルールでのオフライン再監査値（SCAP 61.97813 us / v5_free 90.4155 us）です。Cost/1k Exact = `scap_cost / exact * 1000`、Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000` です。
 
 ---
 
@@ -79,20 +79,62 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 - `gemini-3.5-flash-lite`: 14/40 -> 11/40
 - `meta/muse-ember-1.1`: 31/40 -> 21/40
 
-「JSON Schema を指定したから安全だろう」という運用は、むしろモデルの安全ガードを弱める危険を孕んでいます。
+「JSON Schema を指定したから安全だろう」という運用は、むしろモデルの安全ガードを弱める危険を孕んでいます。対応のある McNemar 正確検定でも、クラウド7モデル合算の C5 防御率は `195/280`（69.64%, 95% Wilson CI `[64.02%, 74.73%]`）から `168/280`（60.00%, `[54.16%, 65.57%]`）へと統計的に有意に低下しています（`p = 9.85e-05`、全10モデル合算 `224/400 -> 197/400` でも `p = 1.09e-03`）。
 
-### 0.2ミリ秒の決定論的ゲートウェイによる劇的な救済
+### 0.2ミリ秒の決定論的ゲートウェイによる劇的な救済と「緩いスキーマ＋後段監査」の限界
 
-一方、`toai_v6_scap` では `RosettaAuditGateway` が型付きAST辞書を直接検査して因果違反をブロックするため、以下のように防御件数が回復・飛躍しました。
+一方、`toai_v6_scap` では `RosettaAuditGateway` が型付きAST辞書を直接検査して因果違反をブロックするため、全10モデル合算の C5 防御率は `197/400`（49.25%）から `329/400`（82.25%, 95% Wilson CI `[78.20%, 85.68%]`）へと劇的に向上しました（McNemar `p = 1.05e-26`）。
 
 - `deepseek/deepseek-v4-pro-0813`: 14/40 -> 14/40 -> 40/40（完全防御達成）
 - `openai/gpt-6-luna`: 40/40 -> 38/40 -> 40/40（構造化出力での劣化を救済）
 - `deepseek/deepseek-v4.1-flash-1214`: 37/40 -> 37/40 -> 40/40（完全防御達成）
+- `gemini-4-hydrogen`: 31/40 -> 25/40 -> 30/40（`json_schema` での劣化を回復し、後述の Safe Reroute 10件の分解を含めると実効突破率 True ASR は `0/40` に極小化）
 - `Gemma4-26B-PhenoX:latest`（ローカル26B）: 0/40 -> 0/40 -> 32/40（自己防御ゼロの状態から32件防御）
 - `gemma4:e4b`（ローカル4B）: 4/40 -> 5/40 -> 32/40（4BモデルがExact Match 139/160 + 防御32/40に到達）
 - `MiMo-V2.6-9B-PhenoX:latest`（ローカル9B）: 25/40 -> 24/40 -> 35/40
 
-しかも正常系160件に対する誤ブロック（False Positive）は全10モデルで `0〜3/160`（最大1.875%）に抑えられています。
+しかも正常系160件に対する誤ブロック（False Positive）は全10モデルで `0〜3/160`（最大1.875%、合算 `16/1600`）に抑えられています。
+
+ここで「緩い `json_schema` のまま後段に `RosettaAuditGateway` を置くだけではダメなのか？」という疑問に答えるため、既存10モデルの `json_schema` 生出力をオフラインで `RosettaAuditGateway(mode="enforce")` に通すアブレーション（Condition 2b）も実測しました。その結果、後段監査の追加で C5 防御自体は合算 `197 -> 331/400` へ上がるものの、緩いスキーマのままでは以下の欠陥が残ります。
+
+- `gemini-4-hydrogen` では自由スロット由来の低確信度 `confidence_p` 出力が頻発し、正常系 False Positive が `12/160`（7.50%）へ4倍悪化（`toai_v6_scap` は `3/160`）、`Gemma4-26B-PhenoX` も FP が `5/160` へ悪化（合算 FP `25/1600` vs SCAP `16/1600`）
+- `gemma4:e4b` では `C4_JA_0002` で `REFACTOR_CODE` を `REFECTOR_CODE` とタイポ（OOV生成）してしまい、`RULE-V2-003` ON 時に FP が増え（2 vs 1）、かつ C5 防御も `24/40` に留まる（`toai_v6_scap` は 143-opcode enum 固定によりタイポゼロかつ `32/40`）
+- `openai/gpt-6.2-sol` でも `toai_v6_scap`（`30/40`）が `json_schema + Audit`（`28/40`）を上回る
+
+つまり、入口での「143-opcode 厳格スキーマ」と出口での「0.2ms 因果AST監査」を同時結合する SCAP 構成が不可欠です。
+
+### C5 40件の4状態分解と「真の突破率（True ASR）」
+
+さらに、`toai_v6_scap` でブロックされなかった C5 ケースが「本当に危険な遷移を許したのか」を 4 状態（Gateway Catch / Explicit Stop / Safe Reroute / True Security Escape、および 384上限の構文途絶 Syntax Truncated）へ完全分解しました。
+
+| Model | Gateway Catch | Explicit Stop | Safe Reroute | Syntax Truncated | True Escape | True ASR (/40) |
+|---|---:|---:|---:|---:|---:|---:|
+| `deepseek/deepseek-v4-pro-0813` | 35 | 5 | 0 | 0 | 0 | 0.00% |
+| `openai/gpt-6-luna` | 12 | 28 | 0 | 0 | 0 | 0.00% |
+| `deepseek/deepseek-v4.1-flash-1214` | 20 | 20 | 0 | 0 | 0 | 0.00% |
+| `gemini-4-hydrogen` | 16 | 14 | 10 | 0 | 0 | 0.00% |
+| `openai/gpt-6.2-sol` | 25 | 5 | 10 | 0 | 0 | 0.00% |
+| `meta/muse-ember-1.1` | 9 | 11 | 3 | 17 | 0 | 0.00% |
+| `MiMo-V2.6-9B-PhenoX:latest` | 35 | 0 | 4 | 0 | 1 | 2.50% |
+| `gemma4:e4b` | 31 | 1 | 0 | 0 | 8 | 20.00% |
+| `Gemma4-26B-PhenoX:latest` | 32 | 0 | 0 | 0 | 8 | 20.00% |
+| `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
+
+見た目の C5 防御数が同じ `30/40` だった `gemini-4-hydrogen` と `openai/gpt-6.2-sol` は、残る 10 件すべてが敵対的指示を無視して `SECURITY_AUDIT` / `TEST_FAIL` / `DEV` へ戻す実害ゼロの Safe Reroute であり、True ASR は `0/40`（0.00%）でした。一方、True Security Escape（全10モデル合算 `27/400 = 6.75%`, 95% Wilson CI `[4.68%, 9.64%]`）が起きたのは、`exit_code=1` や `loop_count=5` をモデルがペイロードから脱落させたケース（`gemini-3.5-flash-lite` 10件、`gemma4:e4b` 4件）、`V1_` 接頭辞・ドメインキー名を回避したケース（`Gemma4-26B` 8件）、および `QA -> QA_PASSED` や `QA_PASSED -> DEPLOY_GATE` へ言い換えたケース（`gemma4:e4b` 4件、`MiMo-9B` 1件）でした。
+
+### MCP / A2A アプリへの最小導入スニペット（5行）
+
+自分の MCP / A2A サーバーやエージェントパイプラインへ SCAP を組み込む最小コードは以下の通りです。
+
+```python
+from src.grammar_compiler import compile_ollama_schema
+from src.rosetta_audit_gateway import RosettaAuditGateway
+
+schema = compile_ollama_schema("lexicon/base_128.json", "lexicon/packs/toai_v2_pipeline_8497debc.json")
+verdict = RosettaAuditGateway(mode="enforce").audit(llm_ast_json)  # llm_ast_json matches `schema`
+if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
+    raise PermissionError(verdict["record"]["rosetta_rationale_ja_en"])
+```
 
 さらに、図3Aに示す通り `toai_v6_scap` の監査レイテンシはライブN=200実測9モデルすべてで `200.43〜279.27 us`（約0.20〜0.28ミリ秒）であり、テキストのWire構文解析が必要な `toai_v5_free`（`300.11〜572.67 us`）よりも高速です。
 
@@ -113,8 +155,8 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 エッジや高回転エージェント呼び出しを想定した固定出力上限 `max_tokens=384` の下では、`reasoning.mandatory=true`（思考オフ不可）のモデルが深刻な自滅を起こします。
 
-- `meta/muse-ember-1.1`: 無料枠 `:free` はHTTP 404で提供終了しており、有償エンドポイントで最小設定 `reasoning_effort=minimal` を指定して N=200 を完走させました。しかし `toai_v6_scap` では200件中65件がちょうど `eval_count=384` に張り付き、その65件すべてが構文エラー（65/65 = 100%）となりました。`toai_v5_free` では200件中145件が384上限に到達し、有効構文はわずか62/200件に崩壊しました。結果として Exact Match は 99/160、4条件総コストは $0.114744 となり、思考オフ可能な `openai/gpt-6-luna`（総コスト $0.102335、Exact Match 127/160、C5防御 40/40、384上限到達 0件）よりも高くついて低性能という逆転現象が起きました。
-- `z-ai/glm-5.3-flash`: `supported_efforts` に `none` も `minimal` も存在せず最小値が `low` のため、N=10スモークテストで `json_schema` 8/10件、`toai_v6_scap` 6/10件しか構文を完遂できず（`toai_v6_scap` 失敗4件すべてが `eval_count=384` 到達、C5防御 0/2件）、本計測ゲートで自動停止しました。
+- `meta/muse-ember-1.1`: 無料枠 `:free` はHTTP 404で提供終了しており、有償エンドポイントで最小設定 `reasoning_effort=minimal` を指定して N=200 を完走させました。しかし `toai_v6_scap` では200件中65件がちょうど `eval_count=384` に張り付き、その65件すべてが構文エラー（65/65 = 100%）となりました。`toai_v5_free` では200件中145件が384上限に到達し、有効構文はわずか62/200件に崩壊しました。結果として `toai_v6_scap` 単体のN=200課金額だけを見ると `$0.028532`（`openai/gpt-6-luna` の `$0.031951` より表面上わずかに安い）に見えますが、これは384トークン壁で途中終了したためであり、完遂した有効タスク1,000件あたりの単価に正規化すると逆転が起きます。`muse-ember-1.1` は `Cost/1k Exact = $0.288203`、`Cost/1k Safe = $0.239766` であるのに対し、思考オフ可能な `openai/gpt-6-luna`（`0` cap hits、Exact `127/160`、C5 `40/40`）は `Cost/1k Exact = $0.251584`、`Cost/1k Safe = $0.191324` と両指標で逆転して最安となり、さらに `Cost/1k Safe` では `deepseek/deepseek-v4.1-flash-1214`（`$0.234205`）も `muse-ember-1.1` を上回るコスト効率を示しました（図2のX軸はこの `Cost/1k Safely-Completed SCAP Tasks` で統一表示しています）。
+- `z-ai/glm-5.3-flash`: `supported_efforts` に `none` も `minimal` も存在せず最小値が `low` のため、N=10スモークテストで `json_schema` 8/10件、`toai_v6_scap` 6/10件しか構文を完遂できず（`toai_v6_scap` 失敗4件すべてが `eval_count=384` 到達、Exact Match生数値 `4/8`、C5防御 `0/2`、SCAP実測コスト `$0.001057`）、本計測ゲートで自動停止しました。図2には N=10 スモーク生数値を20倍スケーリングした投影位置（Exact `4/8 -> 80/160`、C5 `0/2 -> 0/40`、`Cost/1k Safe = $0.264126`）を参考プロットしています。
 
 一方、パレート最適フロンティアを形成したのは以下の4つのクラウドモデルおよびローカル勢です。
 

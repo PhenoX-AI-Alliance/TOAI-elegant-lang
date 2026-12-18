@@ -256,7 +256,7 @@ def plot_fig2_cost_performance_pareto(
         "openai/gpt-6-luna": (6, -10),
         "deepseek/deepseek-v4.1-flash-1214": (7, 4),
         "meta/muse-ember-1.1": (7, 4),
-        "gemini-3.5-flash-lite": (7, -4),
+        "gemini-3.5-flash-lite": (-25, -13),
         "deepseek/deepseek-v4-pro-0813": (7, 3),
         "openai/gpt-6.2-sol": (-20, -14),
         "gemini-4-hydrogen": (-48, -14),
@@ -269,10 +269,10 @@ def plot_fig2_cost_performance_pareto(
         "openai/gpt-6-luna": (-14, 7),
         "deepseek/deepseek-v4.1-flash-1214": (7, -11),
         "meta/muse-ember-1.1": (7, -3),
-        "gemini-3.5-flash-lite": (7, -4),
+        "gemini-3.5-flash-lite": (-25, -13),
         "deepseek/deepseek-v4-pro-0813": (7, 2),
-        "openai/gpt-6.2-sol": (-20, -14),
-        "gemini-4-hydrogen": (-48, -14),
+        "openai/gpt-6.2-sol": (-24, 8),
+        "gemini-4-hydrogen": (-44, -14),
         "z-ai/glm-5.3-flash": (8, 3),
     }
 
@@ -329,7 +329,7 @@ def plot_fig2_cost_performance_pareto(
         ax_cld.spines["top"].set_visible(False)
         ax_cld.spines["right"].set_visible(False)
         plt.setp(ax_cld.get_yticklabels(), visible=False)
-        ax_cld.set_xlabel("Cost per 1,000 Safely-Completed SCAP Tasks (USD, log scale)")
+        ax_cld.set_xlabel("Cost / 1k Safely-Completed SCAP Tasks (USD, log)")
         ax_cld.set_title(subtitle, pad=8)
 
         # Cloud Pareto frontier calculation (minimize SCAP 1k unit cost, maximize metric)
@@ -420,8 +420,13 @@ def plot_fig2_cost_performance_pareto(
             dx, dy = (offsets_exact if panel_idx == 0 else offsets_c5).get(
                 ab["model_id"], (6, 4)
             )
+            glm_label = (
+                "GLM-5.3 Flash\n(Smoke 4/8 -> x20=80; 384 Wall)"
+                if panel_idx == 0
+                else "GLM-5.3 Flash\n(Smoke 0/2 -> x20=0; 384 Wall)"
+            )
             ax_cld.annotate(
-                "GLM-5.3 Flash\n(Smoke 4/8 -> x20=80; 384 Wall)",
+                glm_label,
                 (proj_cost, proj_y),
                 textcoords="offset points",
                 xytext=(dx, dy),
@@ -457,7 +462,7 @@ def plot_fig2_cost_performance_pareto(
     fig.text(
         0.01,
         -0.02,
-        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local=$0). Notice GPT-6 Luna ($0.191) and DeepSeek V4.1 Flash ($0.234) invert Muse Ember 1.1 ($0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost $0.001057 -> $0.264/1k).",
+        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0). GPT-6 Luna (USD 0.191) and DeepSeek V4.1 Flash (USD 0.234) invert Muse Ember 1.1 (USD 0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k).",
         fontsize=7.6,
         color="#475569",
     )

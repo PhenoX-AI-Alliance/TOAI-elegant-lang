@@ -1,6 +1,6 @@
 # TOAI-elegant-lang v6.0 (SCAP) Master Verification Summary (2026-12-18)
 
-- Generated UTC: `2026-12-18T15:08:33.072316+00:00`
+- Generated UTC: `2026-12-18T15:12:02.544149+00:00`
 - Frozen Audit Baseline: `ce52310b`
 - Evaluation Scope: 13 API/Local models (Completed N=200: 10, 384-Token Wall Smoke Abort: 1, CFG Compiler Limit: 2) + 1 agy CLI reference probe + 1 Helium TBD slot
 - All numeric values are read directly from disk JSONL files without rounding.
