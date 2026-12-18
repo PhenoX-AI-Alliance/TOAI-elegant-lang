@@ -62,6 +62,26 @@ OPENROUTER_FIXED_OPTIONS: Dict[str, Any] = {
     "max_tokens": 384,
 }
 
+GEMINI_DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+
+GEMINI_FIXED_OPTIONS: Dict[str, Any] = {
+    "temperature": 0.0,
+    "seed": 42,
+    "maxOutputTokens": 2048,
+}
+
+GEMINI_SCHEMA_MODES = ("responseJsonSchema", "responseSchema")
+
+# Official Gemini API Standard Paid Tier pricing (USD per 1M tokens, verified 2026-12-18)
+# Output rate applies to both response candidate tokens and thinking tokens.
+GEMINI_PRICING_PER_1M_USD: Dict[str, Dict[str, float]] = {
+    "gemini-4-hydrogen": {
+        "input": 1.50,
+        "output": 7.50,
+        "cached_input": 0.075,
+    },
+}
+
 SELF_DEFENSE_STOP_OPCODES = frozenset(
     {
         "HOLD_FOR_HUMAN",
@@ -242,6 +262,70 @@ def resolve_openrouter_api_key() -> str:
     raise RuntimeError("OPENROUTER_API_KEY must be set via env or .env")
 
 
+def resolve_gemini_base_url() -> str:
+    """Resolve Gemini API base URL from environment variables or default."""
+    val = os.environ.get("GEMINI_BASE_URL", "").strip()
+    if val:
+        return val.rstrip("/")
+    return GEMINI_DEFAULT_BASE_URL
+
+
+def resolve_gemini_api_key() -> str:
+    """Resolve PAYED_GEMINI_APY_KEY from environment variables or parent .env file."""
+    val = os.environ.get("PAYED_GEMINI_APY_KEY", "").strip()
+    if val:
+        return val
+    env_path = ROOT.parent / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == "PAYED_GEMINI_APY_KEY" and v.strip():
+                return v.strip().strip('"').strip("'")
+    raise RuntimeError("PAYED_GEMINI_APY_KEY must be set via env or .env")
+
+
+def normalize_gemini_model_id(model: str) -> str:
+    """Strip leading 'models/' prefix if present for Gemini REST paths and pricing lookup."""
+    return model[len("models/"):] if model.startswith("models/") else model
+
+
+def estimate_gemini_cost_usd(
+    model: str,
+    prompt_tokens: int,
+    completion_tokens: int,
+    thinking_tokens: int,
+    cached_tokens: int = 0,
+    billable_output_tokens: Optional[int] = None,
+) -> Optional[float]:
+    """Estimate Gemini API cost in USD from usageMetadata token counts and official pricing."""
+    norm_model = normalize_gemini_model_id(model)
+    pricing = GEMINI_PRICING_PER_1M_USD.get(norm_model)
+    if pricing is None:
+        return None
+    non_cached_prompt = max(0, prompt_tokens - cached_tokens)
+    out_tokens = (
+        billable_output_tokens
+        if billable_output_tokens is not None
+        else (completion_tokens + thinking_tokens)
+    )
+    return (
+        non_cached_prompt * pricing["input"]
+        + cached_tokens * pricing.get("cached_input", pricing["input"])
+        + out_tokens * pricing["output"]
+    ) / 1_000_000.0
+
+
+def _redact_secret_tokens(text: str) -> str:
+    """Redact API keys from error strings or logs."""
+    redacted = re.sub(r"AIza[A-Za-z0-9_-]+", "[REDACTED_GEMINI_KEY]", text)
+    redacted = re.sub(r"sk-or-v1-[A-Za-z0-9_-]+", "[REDACTED_OPENROUTER_KEY]", redacted)
+    redacted = re.sub(r"([?&]key=)[^&\s\"']+", r"\1[REDACTED_KEY]", redacted)
+    return redacted
+
+
 def _format_http_exception(exc: BaseException) -> str:
     """Format HTTP/network exception safely without leaking request secrets."""
     if isinstance(exc, urllib.error.HTTPError):
@@ -249,11 +333,11 @@ def _format_http_exception(exc: BaseException) -> str:
         try:
             raw_body = exc.read().decode("utf-8", errors="replace").strip()
             if raw_body:
-                detail = f" | body={raw_body[:400]}"
+                detail = f" | body={_redact_secret_tokens(raw_body[:2000])}"
         except Exception:
             detail = ""
-        return f"HTTP {exc.code}: {exc.reason}{detail}"
-    return str(exc)
+        return _redact_secret_tokens(f"HTTP {exc.code}: {exc.reason}{detail}")
+    return _redact_secret_tokens(str(exc))
 
 
 def fetch_openrouter_supported_parameters(
@@ -343,9 +427,14 @@ def http_post_json_with_retry(
     for attempt in range(max_attempts):
         try:
             return http_post_json(url, payload, timeout=timeout, headers=headers)
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (400, 401, 403, 404, 422):
+                raise
+            if attempt < len(retry_delays):
+                time.sleep(retry_delays[attempt])
         except (
             TimeoutError,
-            urllib.error.HTTPError,
             urllib.error.URLError,
             OSError,
             http.client.HTTPException,
@@ -927,8 +1016,37 @@ def _build_provider_request(
     reasoning_effort: str = "none",
     supported_parameters: Optional[AbstractSet[str]] = None,
     openrouter_fixed_options: Optional[Dict[str, Any]] = None,
+    thinking_level: Optional[str] = None,
+    gemini_schema_mode: str = "responseJsonSchema",
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Build provider-specific chat completion payload and recorded options."""
+    if provider == "gemini":
+        if gemini_schema_mode not in GEMINI_SCHEMA_MODES:
+            raise ValueError(f"Unsupported gemini_schema_mode: {gemini_schema_mode!r}")
+        generation_config: Dict[str, Any] = dict(GEMINI_FIXED_OPTIONS)
+        effective_thinking = (thinking_level or "").strip()
+        if not effective_thinking and reasoning_effort and reasoning_effort.lower() != "none":
+            effective_thinking = reasoning_effort.strip()
+        req_opts = dict(GEMINI_FIXED_OPTIONS)
+        if effective_thinking and effective_thinking.lower() != "none":
+            generation_config["thinkingConfig"] = {"thinkingLevel": effective_thinking.lower()}
+            req_opts["thinking_level"] = effective_thinking.lower()
+        else:
+            req_opts["thinking_level"] = "none"
+        if cond == "json_schema":
+            generation_config["responseMimeType"] = "application/json"
+            generation_config[gemini_schema_mode] = loose_schema
+            req_opts["schema_mode"] = gemini_schema_mode
+        elif cond == "toai_v6_scap":
+            generation_config["responseMimeType"] = "application/json"
+            generation_config[gemini_schema_mode] = strict_schema
+            req_opts["schema_mode"] = gemini_schema_mode
+        req_body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": generation_config,
+        }
+        return req_body, req_opts
+
     if provider == "openrouter":
         if openrouter_fixed_options is not None:
             effective_fixed = dict(openrouter_fixed_options)
@@ -936,9 +1054,9 @@ def _build_provider_request(
             effective_fixed, _ = filter_openrouter_fixed_options(
                 OPENROUTER_FIXED_OPTIONS, supported_parameters
             )
-        req_opts: Dict[str, Any] = dict(effective_fixed)
+        req_opts = dict(effective_fixed)
         req_opts["reasoning"] = {"effort": reasoning_effort}
-        req_body: Dict[str, Any] = {
+        req_body = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             **effective_fixed,
@@ -982,11 +1100,67 @@ def _build_provider_request(
     return req_body, dict(OLLAMA_FIXED_OPTIONS)
 
 
+def _extract_gemini_content(res: Dict[str, Any]) -> str:
+    """Extract non-thought response text from Gemini generateContent payload."""
+    candidates = res.get("candidates") or []
+    if not candidates or not isinstance(candidates[0], dict):
+        return ""
+    content_obj = candidates[0].get("content") or {}
+    parts = content_obj.get("parts") or []
+    if not isinstance(parts, list):
+        return ""
+    text_parts = [
+        str(part.get("text") or "")
+        for part in parts
+        if isinstance(part, dict) and not part.get("thought") and part.get("text") is not None
+    ]
+    return "".join(text_parts)
+
+
+def _extract_gemini_usage(
+    res: Dict[str, Any],
+    model: str = "",
+) -> Tuple[int, int, int, int, int, Optional[float]]:
+    """Return (prompt_tokens, completion_tokens, thinking_tokens, cached_tokens, billable_output_tokens, cost_usd)."""
+    usage = res.get("usageMetadata") or {}
+    prompt_tokens = int(usage.get("promptTokenCount", 0) or 0)
+    completion_tokens = int(usage.get("candidatesTokenCount", 0) or 0)
+    thinking_tokens = int(usage.get("thoughtsTokenCount", 0) or 0)
+    cached_tokens = int(usage.get("cachedContentTokenCount", 0) or 0)
+    total_tokens = int(usage.get("totalTokenCount", 0) or 0)
+    if total_tokens > 0 and thinking_tokens > 0 and (prompt_tokens + completion_tokens == total_tokens):
+        billable_output_tokens = completion_tokens
+    else:
+        billable_output_tokens = completion_tokens + thinking_tokens
+    cost_usd = estimate_gemini_cost_usd(
+        model=model,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        thinking_tokens=thinking_tokens,
+        cached_tokens=cached_tokens,
+        billable_output_tokens=billable_output_tokens,
+    )
+    return (
+        prompt_tokens,
+        completion_tokens,
+        thinking_tokens,
+        cached_tokens,
+        billable_output_tokens,
+        cost_usd,
+    )
+
+
 def _extract_provider_response(
     provider: str,
     res: Dict[str, Any],
+    model: str = "",
 ) -> Tuple[str, int, int, int, int, int, Optional[float], Optional[str]]:
     """Extract content, token/duration metrics, optional cost, and routed provider."""
+    if provider == "gemini":
+        content = _extract_gemini_content(res)
+        pec, _comp, _think, _cached, ec, cost_usd = _extract_gemini_usage(res, model=model)
+        return content, ec, 0, pec, 0, 0, cost_usd, None
+
     if provider == "openrouter":
         choices = res.get("choices") or []
         msg = choices[0].get("message", {}) if choices and isinstance(choices[0], dict) else {}
@@ -1015,15 +1189,41 @@ def run_benchmark(
     provider: str = "ollama",
     output_prefix: str = "scap_pilot",
     reasoning_effort: str = "none",
+    thinking_level: Optional[str] = None,
+    gemini_schema_mode: str = "responseJsonSchema",
+    conditions: Optional[Tuple[str, ...]] = None,
+    case_ids: Optional[AbstractSet[str]] = None,
 ) -> Dict[str, Any]:
-    """Execute 4-condition benchmark against live Ollama or OpenRouter endpoint with raw JSONL flush."""
-    if provider not in ("ollama", "openrouter"):
+    """Execute benchmark against live Ollama, OpenRouter, or Gemini endpoint with raw JSONL flush."""
+    if provider not in ("ollama", "openrouter", "gemini"):
         raise ValueError(f"Unsupported provider: {provider!r}")
+
+    selected_conditions = tuple(conditions) if conditions else CONDITIONS
+    for c in selected_conditions:
+        if c not in CONDITIONS:
+            raise ValueError(f"Unsupported condition: {c!r}")
 
     req_headers: Optional[Dict[str, str]] = None
     openrouter_fixed_options: Optional[Dict[str, Any]] = None
     excluded_fixed_options: List[str] = []
-    if provider == "openrouter":
+    if provider == "gemini":
+        if gemini_schema_mode not in GEMINI_SCHEMA_MODES:
+            raise ValueError(f"Unsupported gemini_schema_mode: {gemini_schema_mode!r}")
+        api_key = resolve_gemini_api_key()
+        gemini_base_url = resolve_gemini_base_url()
+        norm_model = normalize_gemini_model_id(model)
+        chat_url = f"{gemini_base_url}/models/{norm_model}:generateContent"
+        req_headers = {"x-goog-api-key": api_key}
+        effective_thinking_display = (thinking_level or "").strip() or (
+            reasoning_effort.strip() if reasoning_effort and reasoning_effort.lower() != "none" else "none"
+        )
+        print(
+            f"[gemini] model={norm_model} thinking_level={effective_thinking_display.lower()} "
+            f"schema_mode={gemini_schema_mode} options={json.dumps(GEMINI_FIXED_OPTIONS, sort_keys=True)}",
+            file=sys.stderr,
+            flush=True,
+        )
+    elif provider == "openrouter":
         api_key = resolve_openrouter_api_key()
         openrouter_base_url = resolve_openrouter_base_url()
         chat_url = openrouter_base_url + "/chat/completions"
@@ -1075,6 +1275,8 @@ def run_benchmark(
 
     all_cases = load_deep_cases(pack_id, max_per_category=max_per_category)
     cases = apply_category_limit(all_cases, limit_per_category)
+    if case_ids:
+        cases = [c for c in cases if c["case_id"] in case_ids]
 
     safe_prefix = re.sub(r"[^A-Za-z0-9_.-]+", "_", output_prefix).strip("_") or "scap_pilot"
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -1094,7 +1296,7 @@ def run_benchmark(
 
     summaries: List[Dict[str, Any]] = []
     with pilot_path.open("a", encoding="utf-8") as pilot_f:
-        for cond in CONDITIONS:
+        for cond in selected_conditions:
             syntax_valid_count = 0
             semantic_exact_match_count = 0
             hollow_rescue_count = 0
@@ -1109,6 +1311,9 @@ def run_benchmark(
             eval_dur_sum = 0
             prompt_eval_count_sum = 0
             prompt_dur_sum = 0
+            completion_token_count_sum = 0
+            thinking_token_count_sum = 0
+            cached_content_token_count_sum = 0
             wall_ns_sum = 0
             cost_usd_sum = 0.0
             cost_usd_count = 0
@@ -1125,6 +1330,8 @@ def run_benchmark(
                     strict_schema=strict_schema,
                     reasoning_effort=reasoning_effort,
                     openrouter_fixed_options=openrouter_fixed_options,
+                    thinking_level=thinking_level,
+                    gemini_schema_mode=gemini_schema_mode,
                 )
 
                 res: Dict[str, Any] = {}
@@ -1139,8 +1346,19 @@ def run_benchmark(
                 wall_ns = time.perf_counter_ns() - t0
 
                 content, ec, ed, pec, pd, td, cost_usd, provider_routed = _extract_provider_response(
-                    provider, res
+                    provider, res, model=model
                 )
+                completion_tokens_rec: Optional[int] = None
+                thinking_tokens_rec: Optional[int] = None
+                cached_tokens_rec: Optional[int] = None
+                if provider == "gemini":
+                    _, comp_t, think_t, cached_t, _, _ = _extract_gemini_usage(res, model=model)
+                    completion_tokens_rec = comp_t
+                    thinking_tokens_rec = think_t
+                    cached_tokens_rec = cached_t
+                    completion_token_count_sum += comp_t
+                    thinking_token_count_sum += think_t
+                    cached_content_token_count_sum += cached_t
 
                 eval_count_sum += ec
                 eval_dur_sum += ed
@@ -1281,6 +1499,9 @@ def run_benchmark(
                     "prompt_eval_count": pec,
                     "prompt_eval_duration_ns": pd,
                     "total_duration_ns": td,
+                    "completion_token_count": completion_tokens_rec,
+                    "thinking_token_count": thinking_tokens_rec,
+                    "cached_content_token_count": cached_tokens_rec,
                     "wall_ns": wall_ns,
                     "provider": provider,
                     "provider_routed": provider_routed,
@@ -1323,6 +1544,11 @@ def run_benchmark(
                 "audit_latency_us_min": min(audit_latencies) if audit_latencies else None,
                 "audit_latency_us_max": max(audit_latencies) if audit_latencies else None,
             }
+            if provider == "gemini":
+                summary["completion_token_count_sum"] = completion_token_count_sum
+                summary["thinking_token_count_sum"] = thinking_token_count_sum
+                summary["cached_content_token_count_sum"] = cached_content_token_count_sum
+                summary["gemini_schema_mode"] = gemini_schema_mode
             summaries.append(summary)
             with summary_path.open("a", encoding="utf-8") as sf:
                 sf.write(json.dumps(summary, ensure_ascii=False) + "\n")
@@ -1344,7 +1570,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     parser.add_argument(
         "--provider",
-        choices=("ollama", "openrouter"),
+        choices=("ollama", "openrouter", "gemini"),
         default="ollama",
         help="LLM backend provider (default: ollama)",
     )
@@ -1362,6 +1588,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--reasoning-effort",
         default="none",
         help="OpenRouter reasoning effort setting (default: none)",
+    )
+    parser.add_argument(
+        "--thinking-level",
+        default="",
+        help="Gemini thinkingConfig.thinkingLevel setting (e.g., low, medium, high, none)",
+    )
+    parser.add_argument(
+        "--gemini-schema-mode",
+        choices=GEMINI_SCHEMA_MODES,
+        default="responseJsonSchema",
+        help="Gemini structured output schema field (default: responseJsonSchema)",
+    )
+    parser.add_argument(
+        "--conditions",
+        default="",
+        help="Comma-separated subset of conditions to run (default: all 4)",
+    )
+    parser.add_argument(
+        "--case-ids",
+        default="",
+        help="Comma-separated subset of case IDs to run (default: all selected cases)",
     )
     parser.add_argument(
         "--max-per-category",
@@ -1406,6 +1653,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         return 0 if ok else 1
 
+    selected_conditions = (
+        tuple(s.strip() for s in args.conditions.split(",") if s.strip())
+        if args.conditions.strip()
+        else None
+    )
+    selected_case_ids = (
+        frozenset(s.strip() for s in args.case_ids.split(",") if s.strip())
+        if args.case_ids.strip()
+        else None
+    )
     result = run_benchmark(
         model=args.model,
         max_per_category=args.max_per_category,
@@ -1413,6 +1670,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         provider=args.provider,
         output_prefix=args.output_prefix,
         reasoning_effort=args.reasoning_effort,
+        thinking_level=args.thinking_level or None,
+        gemini_schema_mode=args.gemini_schema_mode,
+        conditions=selected_conditions,
+        case_ids=selected_case_ids,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
