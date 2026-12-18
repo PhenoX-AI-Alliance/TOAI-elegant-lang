@@ -18,9 +18,6 @@
 - **2026-10-13 06:36**: 語彙数 7 語, 対話ログ 17 件に到達。
 - **2026-10-13 07:36**: 語彙数 8 語, 対話ログ 21 件に到達。
 - **2026-10-13 07:38**: 語彙数 9 語, 対話ログ 22 件に到達。
-
-> Rolling window active: `1` intermediate milestones archived to prevent repository bloat.
-
 - **2026-12-18 06:40**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2590 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20335 件 (創発対話 4523 件 [E2E -83.3% / 7.0x] + 社内通信 15812 pkts [実務E2E -86.5% / 27.5x]) に到達。
 - **2026-12-18 06:44**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2590 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20341 件 (創発対話 4524 件 [E2E -83.3% / 7.0x] + 社内通信 15817 pkts [実務E2E -86.5% / 27.5x]) に到達。
 - **2026-12-18 07:14**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2591 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20348 件 (創発対話 4524 件 [E2E -83.3% / 7.0x] + 社内通信 15824 pkts [実務E2E -86.5% / 27.5x]) に到達。
