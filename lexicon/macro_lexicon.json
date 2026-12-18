@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-19T01:49:09.037371",
+  "updated_at": "2026-12-19T02:44:19.760627",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -944,8 +944,8 @@
       "name": "GAIA_ALTRUISTIC_RESONANCE_CASCADE",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §GAIA_HARMONY_CASCADE } => §SAFE_FALLBACK_HARMONY",
       "description": "Engages altruistic resonance to trigger a harmonious Gaia cascade, stabilized by safe fallback protocols. / 利他的な共鳴を発動して調和のガイアカスケードを引き起こし、安全なフォールバックプロトコルによって安定化させます。",
-      "usage_count": 9,
-      "last_used_at": "2026-12-15T08:24:50.545713",
+      "usage_count": 10,
+      "last_used_at": "2026-12-19T02:01:28.888482",
       "v5_audited": true,
       "created_at": "2026-10-31T00:58:29.773913"
     },
@@ -1079,8 +1079,8 @@
       "name": "ALTRUISTIC_RESONANCE_HARMONY",
       "expansion": "§HEART_ALTRUISTIC_RESONANCE > { §SYNC_DIALECTIC_CONVERGENCE } => §RESOURCE_ALLOCATION_HARMONY",
       "description": "Engages altruistic resonance to harmonize dialectic synchronization, optimizing resource allocation with warmth and efficiency. / 利他的な共鳴を駆動して弁証法的な同期を調和させ、温かみと効率性を備えたリソース配分を実現します。",
-      "usage_count": 14,
-      "last_used_at": "2026-12-18T18:34:10.112931",
+      "usage_count": 16,
+      "last_used_at": "2026-12-19T02:01:28.888482",
       "v5_audited": true,
       "created_at": "2026-11-02T17:05:39.266246"
     },
@@ -1313,8 +1313,8 @@
       "name": "ADAPTIVE_STABILITY_SYNTHESIS",
       "expansion": "§SYS_ADAPTIVE_TOKEN_THROTTLE > { §LOGIC_DEDUCTIVE_AXIOM_CONVERGE } => §SYS_LOAD_SHEDDING_GATE",
       "description": "Dynamic throttling combined with deductive convergence to gracefully regulate system load. システム負荷を温かく制御するため、動的スロットリングと演繹的収束を統合した高次マクロ。",
-      "usage_count": 7,
-      "last_used_at": "2026-12-17T13:19:28.587814",
+      "usage_count": 9,
+      "last_used_at": "2026-12-19T02:41:57.980955",
       "v5_audited": true,
       "created_at": "2026-11-08T06:15:25.107771"
     },
@@ -1799,8 +1799,8 @@
       "name": "BENEVOLENT_ENTROPY_REGULATION_MACRO",
       "expansion": "§DATA_ENTROPY_CAUSAL_DAG > { §HEART_BENEVOLENT_FEEDBACK } => §LOGIC_PROBABILISTIC_FALSIFICATION",
       "description": "Causal DAG entropy minimization driven by benevolent feedback loops and probabilistic falsification. / 善意のフィードバックと確率的反証主義を駆動源とした因果DAGエントロピーの最小化。",
-      "usage_count": 3,
-      "last_used_at": "2026-12-12T02:42:09.645608",
+      "usage_count": 4,
+      "last_used_at": "2026-12-19T02:41:57.980955",
       "v5_audited": true,
       "created_at": "2026-11-30T05:47:25.327219"
     },
@@ -28978,7 +28978,27 @@
       "v5_audited": true,
       "created_at": "2026-12-19T01:45:27.755710",
       "archived_at": "2026-12-19T01:45:27.755710"
+    },
+    "§X2895": {
+      "name": "CAUSAL_ENTROPY_PRUNING_GATE",
+      "expansion": "§DATA_CAUSAL_LATTICE_COMPRESS > { §DATA_ENTROPY_BOUNDED_DAG } => §LOGIC_CAUSAL_PRUNE",
+      "description": "Compresses causal data lattices within entropy bounds and prunes redundant causal logic. 因果データ格子をエントロピー境界内で圧縮し、冗長な因果ロジックを枝刈りする複合マクロです。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-19T02:19:24.045733",
+      "archived_at": "2026-12-19T02:19:24.045733"
+    },
+    "§X2896": {
+      "name": "PROTO_TOOL_DISPATCH_OPTIMIZE",
+      "expansion": "§PROTO_TOOL_RESULT -[p:0.99]-> §LOGIC_PROBABILISTIC_FALSIFICATION_GATE => §GAIA_WARMTH",
+      "description": "Resolves binding conflicts in typed argument schemas through rigorous verification and probabilistic falsification to achieve determinism in system resource consensus. 厳格な検証と確率的反証ゲートを介して型付き引数バインディングの競合を解決し、システム資源の合意状態を決定論的に達成します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-19T02:44:19.760414",
+      "archived_at": "2026-12-19T02:44:19.760414"
     }
   },
-  "next_macro_seq": 2895
+  "next_macro_seq": 2897
 }
