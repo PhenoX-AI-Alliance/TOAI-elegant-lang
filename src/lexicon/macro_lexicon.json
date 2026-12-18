@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-19T04:36:55.299747",
+  "updated_at": "2026-12-19T05:02:48.131951",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -29018,7 +29018,17 @@
       "v5_audited": true,
       "created_at": "2026-12-19T04:21:55.212227",
       "archived_at": "2026-12-19T04:21:55.212227"
+    },
+    "§X2899": {
+      "name": "COMPOUND_ENTROPY_VELOCITY_HUB",
+      "expansion": "§DATA_ENTROPY_CAUSAL_PACK > { §SYS_TOKEN_VELOCITY_GATE } => §SYS_VELOCITY_FALLBACK_GATE",
+      "description": "Manages causal entropy packets under velocity constraints and triggers fallback routing when velocity thresholds are exceeded. 速度制約下における因果エントロピーパケットの管理を行い、閾値超過時にはフォールバック経路を起動します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-19T04:58:42.725322",
+      "archived_at": "2026-12-19T04:58:42.725322"
     }
   },
-  "next_macro_seq": 2899
+  "next_macro_seq": 2900
 }

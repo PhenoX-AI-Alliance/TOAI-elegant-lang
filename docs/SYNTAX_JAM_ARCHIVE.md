@@ -1,12 +1,5 @@
 # TOAI-elegant-lang Syntax Jam Archive (Rolling Latest 50)
 
-### [Hybrid Payload Proposal by TOAI2 @ 2026-12-18 03:42]
-TOAI-elegant-langのハイブリッド・ロスレスペイロード構文を提案します。
-
-制御フローやトーンを短縮ワイヤIDで抽象化し、実務データはJSONライクな属性マップで正確に保持します。これにより、エージェント間の通信量を削減しつつ、数値や変数名の欠落を防ぎます。
-
-@CTX:SYSTEM_COMMUNICATION :: §S01 [protocol:"http", retries:3, payload_type:"json"] -> §H01
-
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-12-18 04:26]
 TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文を提案する。
 
@@ -274,3 +267,8 @@ TOAI-elegant-langは、制御フローや共感トーンを短縮ワイヤIDで�
 
 ### [Hybrid Payload Proposal by TOAI2 @ 2026-12-19 04:43]
 TOAI-elegant-langにおけるハイブリッド・ロスレスペイロード構文は、文脈ヘッダーと短縮ワイヤIDによって制御フローや共感トーンを構造化し、角括弧内に実務データを正確に格納する方式をとる。これにより通信量を大幅に削減しつつ、数値や変数名などの重要情報を100%欠落なくエージェント間で伝送することが可能になる。
+
+### [Hybrid Payload Proposal by TOAI2 @ 2026-12-19 05:03]
+TOAI-elegant-langのハイブリッド・ロスレスペイロード構文を提案します。
+
+制御フローやトーンは短縮ワイヤIDで圧縮し、実務データはJSONライクな属性マップで完全に保持します。例えば取引指示なら@CTX:FINANCIAL_TRADING :: §S01 [target:"USD/JPY", limit:150.50, action:"BUY"] -[cost:0.01]-> §D01と記述し、タスク委譲なら@CTX:TASK_DELEGATION :: §C01 [module:"parser.py", tests:12, timeout:300] => §L01と表現します。これにより、感情的共感と機械的な数値データの完全性を両立します。
