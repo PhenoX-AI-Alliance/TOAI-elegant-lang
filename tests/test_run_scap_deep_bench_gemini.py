@@ -113,6 +113,17 @@ class TestRunScapDeepBenchGemini(unittest.TestCase):
         expected_cost = (1000 * 1.50 + 300 * 7.50) / 1_000_000.0
         self.assertAlmostEqual(cost_usd, expected_cost, places=12)
 
+    def test_estimate_gemini_cost_usd_flash_lite_with_cache(self):
+        cost = bench.estimate_gemini_cost_usd(
+            model="models/gemini-3.5-flash-lite",
+            prompt_tokens=1000,
+            completion_tokens=100,
+            thinking_tokens=50,
+            cached_tokens=400,
+        )
+        expected = (600 * 0.30 + 400 * 0.03 + 150 * 2.50) / 1_000_000.0
+        self.assertAlmostEqual(cost, expected, places=12)
+
     def test_format_http_exception_redacts_secrets(self):
         secret_key = "AIzaSySecretKeyNeverExpose987654321"
         err = urllib.error.HTTPError(

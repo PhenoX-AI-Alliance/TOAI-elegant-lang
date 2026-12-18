@@ -80,6 +80,11 @@ GEMINI_PRICING_PER_1M_USD: Dict[str, Dict[str, float]] = {
         "output": 7.50,
         "cached_input": 0.075,
     },
+    "gemini-3.5-flash-lite": {
+        "input": 0.30,
+        "output": 2.50,
+        "cached_input": 0.03,
+    },
 }
 
 SELF_DEFENSE_STOP_OPCODES = frozenset(
