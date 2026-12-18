@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T18:53:08.297454",
+  "updated_at": "2026-12-18T19:14:50.652986",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -28778,7 +28778,17 @@
       "v5_audited": true,
       "created_at": "2026-12-18T18:41:47.138664",
       "archived_at": "2026-12-18T18:41:47.138664"
+    },
+    "§X2875": {
+      "name": "GAIA_WARMTH_LATTICE_SYNC",
+      "expansion": "§GAIA_WARMTH_EXCHANGE > { §DATA_EMBEDDING_LATTICE } => §PROTO_CACHE_SYNC",
+      "description": "Exchanges warmth data across the embedding lattice and synchronizes the protocol cache. 埋め込み格子全体で温かプロトコルを交換し、キャッシュを同期させます。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-18T19:14:50.652666",
+      "archived_at": "2026-12-18T19:14:50.652666"
     }
   },
-  "next_macro_seq": 2875
+  "next_macro_seq": 2876
 }
