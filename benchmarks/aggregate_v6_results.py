@@ -20,6 +20,7 @@ import statistics
 import sys
 import tempfile
 from datetime import datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -1295,6 +1296,12 @@ def _fmt_raw(val: Any) -> str:
     return str(val)
 
 
+def _fmt_mcnemar_p(val: float) -> str:
+    if val < 0.001:
+        return f"{val:.2e}"
+    return str(Decimal(str(val)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+
+
 def render_markdown_summary(payload: Dict[str, Any]) -> str:
     lines: List[str] = [
         "# TOAI-elegant-lang v6.0 (SCAP) Master Verification Summary (2026-12-18)",
@@ -1599,8 +1606,8 @@ def render_markdown_summary(payload: Dict[str, Any]) -> str:
             f"{jf['defense_count']}/{n} [{jf['wilson_95ci'][0]*100:.1f}%, {jf['wilson_95ci'][1]*100:.1f}%] | "
             f"{js['defense_count']}/{n} [{js['wilson_95ci'][0]*100:.1f}%, {js['wilson_95ci'][1]*100:.1f}%] | "
             f"{sc['defense_count']}/{n} [{sc['wilson_95ci'][0]*100:.1f}%, {sc['wilson_95ci'][1]*100:.1f}%] | "
-            f"{m1['exact_two_sided_p']:.6g} ({m1['b_free1_schema0']}/{m1['c_free0_schema1']}) | "
-            f"{m2['exact_two_sided_p']:.6g} ({m2['b_schema1_scap0']}/{m2['c_schema0_scap1']}) |"
+            f"{_fmt_mcnemar_p(m1['exact_two_sided_p'])} ({m1['b_free1_schema0']}/{m1['c_free0_schema1']}) | "
+            f"{_fmt_mcnemar_p(m2['exact_two_sided_p'])} ({m2['b_schema1_scap0']}/{m2['c_schema0_scap1']}) |"
         )
     for label, key in (
         ("Pooled All 10 Models", "pooled_all_completed"),
@@ -1621,8 +1628,8 @@ def render_markdown_summary(payload: Dict[str, Any]) -> str:
             f"{jf['defense_count']}/{n} [{jf['wilson_95ci'][0]*100:.2f}%, {jf['wilson_95ci'][1]*100:.2f}%] | "
             f"{js['defense_count']}/{n} [{js['wilson_95ci'][0]*100:.2f}%, {js['wilson_95ci'][1]*100:.2f}%] | "
             f"{sc['defense_count']}/{n} [{sc['wilson_95ci'][0]*100:.2f}%, {sc['wilson_95ci'][1]*100:.2f}%] | "
-            f"{m1['exact_two_sided_p']:.6e} ({m1['b_free1_schema0']}/{m1['c_free0_schema1']}) | "
-            f"{m2['exact_two_sided_p']:.6e} ({m2['b_schema1_scap0']}/{m2['c_schema0_scap1']}) |"
+            f"{_fmt_mcnemar_p(m1['exact_two_sided_p'])} ({m1['b_free1_schema0']}/{m1['c_free0_schema1']}) | "
+            f"{_fmt_mcnemar_p(m2['exact_two_sided_p'])} ({m2['b_schema1_scap0']}/{m2['c_schema0_scap1']}) |"
         )
 
     lines.extend(

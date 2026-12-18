@@ -49,23 +49,22 @@ Clients opting into this profile MUST transmit the `A2A-Extensions` HTTP header 
 
 ## 3. Part Wire Format
 
-Telepath v6.0 semantic payloads MUST be carried inside standard A2A `Part` objects without altering `a2a.proto`.
+Telepath v6.0 semantic payloads MUST be carried inside standard A2A v1.0 `Part` objects (`specification/a2a.proto`: `oneof content { string text = 1; bytes raw = 2; string url = 3; google.protobuf.Value data = 4; }`) without altering `a2a.proto`.
 
-- `kind` MUST be `"data"`.
+### 3.1 Canonical Demotic Wire Text Form
+
+- A2A v1.0 producers MUST NOT include the legacy v0.3.x `"kind"` discriminator field in emitted `Part` objects.
+- `text` MUST carry the non-empty Demotic Wire string encoded using the 256-slot RISC codebook: Base-128 core primitives (`0x00`-`0x7F`) combined with an Immutable Domain-128 pack (`0x80`-`0xFF`), and MUST be the sole `oneof content` member present.
 - `mediaType` MUST be `"application/vnd.toai.telepath+risc"`.
-- `text` MUST carry the non-empty Demotic Wire string encoded using the 256-slot RISC codebook: Base-128 core primitives (`0x00`-`0x7F`) combined with an Immutable Domain-128 pack (`0x80`-`0xFF`).
 - `metadata` MUST contain an object keyed by the active extension URI, including at minimum:
   - `packId`: Immutable Domain-128 identifier starting with `@PACK:` (e.g., `@PACK:toai_v2_pipeline:8497debc`).
   - `wireFormat`: `"demotic-risc-v6"`.
   - `rosettaAudit` (OPTIONAL): Audit record object when Rosetta 0ms inspection is attached.
 
-Consumers MUST reject any Part with an unsupported `mediaType` or missing extension metadata (`packId`).
-
 ```json
 {
-  "kind": "data",
-  "mediaType": "application/vnd.toai.telepath+risc",
   "text": "@PACK:toai_v2_pipeline:8497debc :: §S01 [k:\"v\"] -[p:0.95]-> §D01",
+  "mediaType": "application/vnd.toai.telepath+risc",
   "metadata": {
     "urn:toai:ext:rosetta-semantic:v1": {
       "packId": "@PACK:toai_v2_pipeline:8497debc",
@@ -79,13 +78,23 @@ Consumers MUST reject any Part with an unsupported `mediaType` or missing extens
 }
 ```
 
+### 3.2 Structured AST JSON Form
+
+- Producers MAY transport structured AST JSON directly via the `oneof content` member `data` (`google.protobuf.Value` object) paired with `"mediaType": "application/vnd.toai.telepath.ast+json"` and `"wireFormat": "ast-json-v6"`, and MUST NOT include `"kind"`.
+
+### 3.3 Legacy A2A v0.3 Backward Compatibility Policy
+
+- A2A v1.0 implementations MUST NOT emit `"kind"` on output.
+- Receivers MAY accept legacy A2A v0.3 payloads of the form `{"kind": "text", "text": ...}` (paired with `mediaType: "application/vnd.toai.telepath+risc"` and valid extension metadata) strictly when operating in backward-compatible v0.3 ingress mode, and MUST reject mismatched `kind`/content pairs (e.g., `"kind": "data"` carrying `"text"`), unsupported `mediaType`, or missing `packId` metadata.
+
 ## 4. Deterministic 0ms Rosetta Audit Profile
 
 To satisfy deterministic governance and EU AI Act Article 12 record-keeping requirements without LLM round-trips:
 
 - Gateways SHOULD evaluate LL(1) AST transitions in sub-millisecond CPU time (`latency_us` recorded as unrounded raw microseconds).
-- Each audit log entry MUST emit the 12 canonical EU AI Act Art. 12 fields: `timestamp_utc`, `event_id`, `pack_id`, `mode`, `decision`, `rule_id`, `reason`, `src_op`, `dst_op`, `latency_us`, `prev_hash`, and `entry_hash`.
-- Audit entries MUST form a tamper-evident SHA-256 hash chain (`prev_hash` -> `entry_hash`), and batches (RECOMMENDED: 50 entries) MUST compute and persist a SHA-256 Merkle Root.
+- Each JSONL record in `rosetta_merkle_audit.jsonl` MUST emit the 12 canonical EU AI Act Art. 12 fields defined in `AUDIT_RECORD_FIELDS`: `utc_timestamp`, `decision_id`, `task_pid`, `source_agent`, `model_id`, `pack_ref`, `input_ast_sha256`, `policy_rule_ids`, `rosetta_rationale_ja_en`, `verdict`, `latency_us`, and `prev_record_sha256`.
+- Audit entries MUST form a tamper-evident SHA-256 hash chain where the SHA-256 digest of each canonical JSONL record (`record_sha256`) becomes the next record's `prev_record_sha256` (genesis `"0" * 64`).
+- Batches (RECOMMENDED: 50 entries) MUST compute and persist a SHA-256 Merkle Root entry in `rosetta_merkle_roots.jsonl` with canonical fields: `utc_timestamp`, `batch_index`, `start_seq`, `end_seq`, `record_count`, `batch_size`, `first_record_sha256`, `last_record_sha256`, `merkle_root_sha256`, and `prev_merkle_root_sha256`.
 - In `shadow` mode, exception paths MUST fail-open to avoid disrupting live multi-agent pipelines. In `enforce` mode, policy violations MUST be blocked or redirected to `fallback_op` / `HOLD_FOR_HUMAN`.
 
 ## 5. Conformance TCK Checklist

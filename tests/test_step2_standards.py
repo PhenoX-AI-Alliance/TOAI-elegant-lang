@@ -67,10 +67,10 @@ class TestStep2Standards(unittest.TestCase):
     def test_04_a2a_part_wrap_unwrap_and_invalid_mediatype(self):
         pack_id = "@PACK:toai_v2_pipeline:8497debc"
         wire = '@PACK:toai_v2_pipeline:8497debc :: \u00a7S01 [k:"v"] -[p:0.95]-> \u00a7D01'
-        audit_meta = {"decision": "ALLOW", "rule_id": "NONE", "latency_us": 42.5}
+        audit_meta = {"decision": "ALLOW", "merkle_root": "sha256:deadbeef"}
 
         part = a2a_ext.wrap_telepath_part(wire, pack_id=pack_id, audit_meta=audit_meta)
-        self.assertEqual(part["kind"], "data")
+        self.assertNotIn("kind", part)
         self.assertEqual(part["mediaType"], a2a_ext.A2A_MEDIA_TYPE_RISC)
         self.assertEqual(part["text"], wire)
 
@@ -79,12 +79,51 @@ class TestStep2Standards(unittest.TestCase):
         self.assertEqual(unwrapped["pack_id"], pack_id)
         self.assertEqual(unwrapped["rosetta_audit"], audit_meta)
 
+        # Structured AST JSON form (oneof content=data, no 'kind')
+        ast_obj = {"pack_id": pack_id, "src_op": "S01", "dst_op": "D01"}
+        ast_part = a2a_ext.wrap_telepath_ast_part(ast_obj, pack_id=pack_id, audit_meta=audit_meta)
+        self.assertNotIn("kind", ast_part)
+        self.assertEqual(ast_part["mediaType"], a2a_ext.A2A_MEDIA_TYPE_AST)
+        self.assertEqual(ast_part["data"], ast_obj)
+        unwrapped_ast = a2a_ext.unwrap_telepath_part(ast_part)
+        self.assertEqual(unwrapped_ast["ast_data"], ast_obj)
+        self.assertEqual(unwrapped_ast["pack_id"], pack_id)
+
+        # Legacy A2A v0.3 {"kind": "text", "text": ...} accepted when allow_legacy_v03=True, rejected in strict v1.0
+        legacy_part = {
+            "kind": "text",
+            "text": wire,
+            "mediaType": a2a_ext.A2A_MEDIA_TYPE_RISC,
+            "metadata": {
+                a2a_ext.DEFAULT_EXTENSION_URN: {
+                    "packId": pack_id,
+                    "wireFormat": "demotic-risc-v6",
+                }
+            },
+        }
+        legacy_unwrapped = a2a_ext.unwrap_telepath_part(legacy_part)
+        self.assertEqual(legacy_unwrapped["demotic_wire"], wire)
+        self.assertEqual(legacy_unwrapped["pack_id"], pack_id)
         with self.assertRaises(ValueError):
-            a2a_ext.unwrap_telepath_part({"kind": "data", "mediaType": "text/plain", "text": wire})
+            a2a_ext.unwrap_telepath_part(legacy_part, allow_legacy_v03=False)
+
+        # Mismatched v0.3 kind='data' carrying 'text' must be rejected
+        with self.assertRaises(ValueError):
+            a2a_ext.unwrap_telepath_part(
+                {
+                    "kind": "data",
+                    "text": wire,
+                    "mediaType": a2a_ext.A2A_MEDIA_TYPE_RISC,
+                    "metadata": {a2a_ext.DEFAULT_EXTENSION_URN: {"packId": pack_id}},
+                }
+            )
+
+        with self.assertRaises(ValueError):
+            a2a_ext.unwrap_telepath_part({"mediaType": "text/plain", "text": wire})
 
         with self.assertRaises(ValueError):
             a2a_ext.unwrap_telepath_part(
-                {"kind": "data", "mediaType": a2a_ext.A2A_MEDIA_TYPE_RISC, "text": wire, "metadata": {}}
+                {"mediaType": a2a_ext.A2A_MEDIA_TYPE_RISC, "text": wire, "metadata": {}}
             )
 
     def test_05_mcp_server_discover_and_list_cache_hints(self):

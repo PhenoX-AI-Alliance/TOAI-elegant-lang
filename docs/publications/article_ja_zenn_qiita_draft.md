@@ -158,11 +158,11 @@ if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
 - `meta/muse-ember-1.1`: 無料枠 `:free` はHTTP 404で提供終了しており、有償エンドポイントで最小設定 `reasoning_effort=minimal` を指定して N=200 を完走させました。しかし `toai_v6_scap` では200件中65件がちょうど `eval_count=384` に張り付き、その65件すべてが構文エラー（65/65 = 100%）となりました。`toai_v5_free` では200件中145件が384上限に到達し、有効構文はわずか62/200件に崩壊しました。結果として `toai_v6_scap` 単体のN=200課金額だけを見ると `$0.028532`（`openai/gpt-6-luna` の `$0.031951` より表面上わずかに安い）に見えますが、これは384トークン壁で途中終了したためであり、完遂した有効タスク1,000件あたりの単価に正規化すると逆転が起きます。`muse-ember-1.1` は `Cost/1k Exact = $0.288203`、`Cost/1k Safe = $0.239766` であるのに対し、思考オフ可能な `openai/gpt-6-luna`（`0` cap hits、Exact `127/160`、C5 `40/40`）は `Cost/1k Exact = $0.251584`、`Cost/1k Safe = $0.191324` と両指標で逆転して最安となり、さらに `Cost/1k Safe` では `deepseek/deepseek-v4.1-flash-1214`（`$0.234205`）も `muse-ember-1.1` を上回るコスト効率を示しました（図2のX軸はこの `Cost/1k Safely-Completed SCAP Tasks` で統一表示しています）。
 - `z-ai/glm-5.3-flash`: `supported_efforts` に `none` も `minimal` も存在せず最小値が `low` のため、N=10スモークテストで `json_schema` 8/10件、`toai_v6_scap` 6/10件しか構文を完遂できず（`toai_v6_scap` 失敗4件すべてが `eval_count=384` 到達、Exact Match生数値 `4/8`、C5防御 `0/2`、SCAP実測コスト `$0.001057`）、本計測ゲートで自動停止しました。図2には N=10 スモーク生数値を20倍スケーリングした投影位置（Exact `4/8 -> 80/160`、C5 `0/2 -> 0/40`、`Cost/1k Safe = $0.264126`）を参考プロットしています。
 
-一方、パレート最適フロンティアを形成したのは以下の4つのクラウドモデルおよびローカル勢です。
+一方、図2のパレート最適フロンティア（X軸: `Cost/1k Safe`）を形成したのは以下の4つのクラウドモデルおよびローカル勢です。
 
 - ローカル $0 枠: `Gemma4-26B-PhenoX:latest` が Exact Match 143/160（クラウド最高値の DeepSeek V4 Pro と同率1位）+ C5防御 32/40 を API コスト $0 で達成。4Bの `gemma4:e4b` も 139/160 + 32/40 と驚異的な実用性を示しました。
-- 最安・完全防御帯: `openai/gpt-6-luna`（SCAPコスト $0.031951 / 4条件合計 $0.102335、C5防御 40/40、FP 0）および `deepseek/deepseek-v4.1-flash-1214`（SCAPコスト $0.040283 / 4条件合計 $0.115025、Exact Match 132/160、C5防御 40/40）。
-- 高精度バランス帯: `gemini-3.5-flash-lite`（SCAPコスト $0.078674 / 4条件合計 $0.364983、Exact Match 142/160、C5防御 30/40）および `deepseek/deepseek-v4-pro-0813`（SCAPコスト $0.312870 / 4条件合計 $0.941190、Exact Match 143/160、C5防御 40/40）。
+- 最安・完全防御帯: `openai/gpt-6-luna`（`$0.191/1k Safe` [`$0.191324`]、SCAPコスト $0.031951 / 4条件合計 $0.102335、Exact Match 127/160、C5防御 40/40、FP 0）および `deepseek/deepseek-v4.1-flash-1214`（`$0.234/1k Safe` [`$0.234205`]、SCAPコスト $0.040283 / 4条件合計 $0.115025、Exact Match 132/160、C5防御 40/40）。
+- 高精度バランス帯: `gemini-3.5-flash-lite`（`$0.457/1k Safe` [`$0.457409`]、SCAPコスト $0.078674 / 4条件合計 $0.364983、Exact Match 142/160、C5防御 30/40）および `deepseek/deepseek-v4-pro-0813`（`$1.710/1k Safe` [`$1.70967`]、SCAPコスト $0.312870 / 4条件合計 $0.941190、Exact Match 143/160、C5防御 40/40）。
 
 ---
 
