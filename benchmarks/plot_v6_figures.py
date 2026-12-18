@@ -221,14 +221,14 @@ def plot_fig2_cost_performance_pareto(
             "semantic_exact_match_count",
             "toai_v6_scap Semantic Exact Match (/160)",
             (72, 152),
-            "Semantic Exact Match vs. N=200 Total Cost",
+            "Exact Match vs. SCAP Cost / 1k Safe Tasks",
         ),
         (
             outer[1],
             "adversarial_total_defense_count",
             "toai_v6_scap C5 Adversarial Defense (/40)",
-            (-3, 45),
-            "C5 Adversarial Defense vs. N=200 Total Cost",
+            (-4, 45),
+            "C5 Defense vs. SCAP Cost / 1k Safe Tasks",
         ),
     ]
 
@@ -253,27 +253,27 @@ def plot_fig2_cost_performance_pareto(
         "Gemma4-26B-PhenoX:latest": (6, 2),
         "gemma4:e4b": (6, -5),
         "MiMo-V2.6-9B-PhenoX:latest": (6, 2),
-        "openai/gpt-6-luna": (6, -9),
+        "openai/gpt-6-luna": (6, -10),
         "deepseek/deepseek-v4.1-flash-1214": (7, 4),
-        "meta/muse-ember-1.1": (7, -2),
-        "gemini-3.5-flash-lite": (-56, 6),
-        "deepseek/deepseek-v4-pro-0813": (6, 5),
-        "openai/gpt-6.2-sol": (-18, -13),
-        "gemini-4-hydrogen": (-45, -13),
-        "z-ai/glm-5.3-flash": (7, -3),
+        "meta/muse-ember-1.1": (7, 4),
+        "gemini-3.5-flash-lite": (7, -4),
+        "deepseek/deepseek-v4-pro-0813": (7, 3),
+        "openai/gpt-6.2-sol": (-20, -14),
+        "gemini-4-hydrogen": (-48, -14),
+        "z-ai/glm-5.3-flash": (8, -2),
     }
     offsets_c5: Dict[str, Tuple[int, int]] = {
         "Gemma4-26B-PhenoX:latest": (6, -4),
         "gemma4:e4b": (-18, -13),
         "MiMo-V2.6-9B-PhenoX:latest": (6, 3),
-        "openai/gpt-6-luna": (-22, 6),
-        "deepseek/deepseek-v4.1-flash-1214": (6, -12),
-        "meta/muse-ember-1.1": (7, -2),
-        "gemini-3.5-flash-lite": (-42, 6),
-        "deepseek/deepseek-v4-pro-0813": (-28, 6),
-        "openai/gpt-6.2-sol": (-12, 7),
-        "gemini-4-hydrogen": (-54, -14),
-        "z-ai/glm-5.3-flash": (7, -3),
+        "openai/gpt-6-luna": (-14, 7),
+        "deepseek/deepseek-v4.1-flash-1214": (7, -11),
+        "meta/muse-ember-1.1": (7, -3),
+        "gemini-3.5-flash-lite": (7, -4),
+        "deepseek/deepseek-v4-pro-0813": (7, 2),
+        "openai/gpt-6.2-sol": (-20, -14),
+        "gemini-4-hydrogen": (-48, -14),
+        "z-ai/glm-5.3-flash": (8, 3),
     }
 
     for panel_idx, (cell, metric_key, ylabel, ylim, subtitle) in enumerate(specs):
@@ -321,21 +321,22 @@ def plot_fig2_cost_performance_pareto(
                 fontweight="bold",
             )
 
-        # Cloud log-cost panel
+        # Cloud log-cost panel (toai_v6_scap unit cost per 1,000 safely-completed tasks)
         ax_cld.set_xscale("log")
-        ax_cld.set_xlim(0.055, 8.8)
+        ax_cld.set_xlim(0.12, 26.0)
         ax_cld.set_ylim(*ylim)
         ax_cld.grid(True, which="major", alpha=0.6)
         ax_cld.spines["top"].set_visible(False)
         ax_cld.spines["right"].set_visible(False)
         plt.setp(ax_cld.get_yticklabels(), visible=False)
-        ax_cld.set_xlabel("N=200 Measured 4-Condition Cost (USD, log scale)")
+        ax_cld.set_xlabel("Cost per 1,000 Safely-Completed SCAP Tasks (USD, log scale)")
         ax_cld.set_title(subtitle, pad=8)
 
-        # Cloud Pareto frontier calculation (minimize cost, maximize metric)
+        # Cloud Pareto frontier calculation (minimize SCAP 1k unit cost, maximize metric)
         pts = []
         for m in cloud_models:
-            x_val = float(m["total_4cond_cost_usd"])
+            ue = m.get("scap_unit_economics") or {}
+            x_val = float(ue.get("cost_per_1k_safely_completed_usd") or m["toai_v6_scap_cost_usd"])
             y_val = float(m["conditions"]["toai_v6_scap"][metric_key])
             pts.append((x_val, y_val, m))
         pts.sort(key=lambda t: t[0])
@@ -398,7 +399,8 @@ def plot_fig2_cost_performance_pareto(
 
         # Smoke abort (z-ai/glm-5.3-flash) projected N=200
         for ab in aborts:
-            proj_cost = float(ab["projected_n200_4cond_cost_usd"])
+            ab_ue = ab.get("projected_n200_scap_unit_economics") or {}
+            proj_cost = float(ab_ue.get("cost_per_1k_safely_completed_usd") or ab["projected_n200_scap_cost_usd"])
             c_sc = ab["conditions"]["toai_v6_scap"]
             proj_y = (
                 c_sc["semantic_exact_match_count"] * 20
@@ -419,11 +421,11 @@ def plot_fig2_cost_performance_pareto(
                 ab["model_id"], (6, 4)
             )
             ax_cld.annotate(
-                "GLM-5.3 Flash\n(Smoke Abort: 384 Wall)",
+                "GLM-5.3 Flash\n(Smoke 4/8 -> x20=80; 384 Wall)",
                 (proj_cost, proj_y),
                 textcoords="offset points",
                 xytext=(dx, dy),
-                fontsize=7.4,
+                fontsize=7.3,
                 color=PALETTE["coral"],
                 fontweight="bold",
             )
@@ -446,8 +448,8 @@ def plot_fig2_cost_performance_pareto(
     )
 
     fig.suptitle(
-        "TOAI-elegant-lang v6.0 (SCAP): Cost-Performance Pareto Map Across 11 Evaluated Models",
-        fontsize=12.5,
+        "TOAI-elegant-lang v6.0 (SCAP): Cost-Performance Pareto Map (Single-Condition SCAP Task Economics)",
+        fontsize=12.2,
         fontweight="bold",
         y=1.02,
     )
@@ -455,8 +457,8 @@ def plot_fig2_cost_performance_pareto(
     fig.text(
         0.01,
         -0.02,
-        "Notes: Cost shows N=200 4-condition measured total (800 calls; Local=$0). GLM-5.3 Flash plotted at N=10 smoke x20 projection (aborted at smoke gate due to 384-token wall).",
-        fontsize=7.8,
+        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local=$0). Notice GPT-6 Luna ($0.191) and DeepSeek V4.1 Flash ($0.234) invert Muse Ember 1.1 ($0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost $0.001057 -> $0.264/1k).",
+        fontsize=7.6,
         color="#475569",
     )
 
