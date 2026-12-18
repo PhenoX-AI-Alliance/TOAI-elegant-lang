@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T19:14:50.652986",
+  "updated_at": "2026-12-18T19:28:53.414830",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -998,8 +998,8 @@
       "name": "CAUSAL_ENTROPY_OPTIMIZE",
       "expansion": "§DATA_TENSOR_CAUSAL_LATTICE > { §DATA_ENTROPY_PACK } => §LOGIC_ABDUCTIVE_PRUNE",
       "description": "Optimizes causal tensor lattices by packing information entropy and pruning redundant abductive logic. / 情報エントロピーの圧縮とアブダクション論理の不要枝刈りを通じて、因果テンソル格子を最適化します。",
-      "usage_count": 8,
-      "last_used_at": "2026-11-20T17:20:29.703155",
+      "usage_count": 9,
+      "last_used_at": "2026-12-18T19:23:27.178696",
       "v5_audited": true,
       "created_at": "2026-10-31T22:38:09.197485"
     },
@@ -28788,7 +28788,17 @@
       "v5_audited": true,
       "created_at": "2026-12-18T19:14:50.652666",
       "archived_at": "2026-12-18T19:14:50.652666"
+    },
+    "§X2876": {
+      "name": "CAUSAL_ISOLATION_GATE",
+      "expansion": "§PROTO_SANDBOX_ISOLATE > { §DATA_KL_CAUSAL_PRUNE } => §LOGIC_DEDUCTIVE_COLLAPSE_GATE",
+      "description": "Isolates the sandbox environment to prune causal divergence via KL divergence metrics, preventing deductive logic collapse under high entropy conditions. / サンドボックス環境を隔離してKL情報量に基づく因果プルーニングを実行し、高エントロピー条件下での論理的演繹破綻を防ぎます。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-18T19:28:53.414621",
+      "archived_at": "2026-12-18T19:28:53.414621"
     }
   },
-  "next_macro_seq": 2876
+  "next_macro_seq": 2877
 }
