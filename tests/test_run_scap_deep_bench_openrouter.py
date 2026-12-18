@@ -74,7 +74,8 @@ class TestRunScapDeepBenchOpenRouter(unittest.TestCase):
             if cond in ("json_schema", "toai_v6_scap"):
                 self.assertIn("response_format", req_body)
                 self.assertEqual(req_body["response_format"]["type"], "json_schema")
-                self.assertTrue(req_body["response_format"]["json_schema"]["strict"])
+                self.assertIs(req_body["response_format"]["json_schema"]["strict"], False)
+                self.assertEqual(req_body["response_format"]["json_schema"]["schema"], loose if cond == "json_schema" else strict)
                 self.assertEqual(req_body["provider"], {"require_parameters": True})
             else:
                 self.assertNotIn("response_format", req_body)

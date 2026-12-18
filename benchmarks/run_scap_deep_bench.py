@@ -949,7 +949,7 @@ def _build_provider_request(
                 "type": "json_schema",
                 "json_schema": {
                     "name": "toai_loose_json",
-                    "strict": True,
+                    "strict": False,
                     "schema": loose_schema,
                 },
             }
@@ -959,7 +959,7 @@ def _build_provider_request(
                 "type": "json_schema",
                 "json_schema": {
                     "name": strict_schema.get("title", "toai_scap_strict"),
-                    "strict": True,
+                    "strict": False,
                     "schema": strict_schema,
                 },
             }
