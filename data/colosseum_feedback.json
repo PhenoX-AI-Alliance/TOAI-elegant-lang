@@ -9,6 +9,7 @@
   },
   "proposed_scenario": "【コロシアム発・実務検証】複数AIエージェントが並行して実行するMCPおよびJSONRPCのツール呼び出しにおいて、意図的な型不一致エラーを発生させ、決定論的なエラー復旧プロセスおよびスキーマ検証の自動化アルゴリズムが競合なく収束するかを検証するA2A実務シナリオ。",
   "consumed_by_macro": true,
-  "consumed_by_dialogue": false,
-  "consumed_by_macro_at": "2026-12-19T02:44:17.453901"
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-19T02:44:17.453901",
+  "consumed_by_dialogue_at": "2026-12-19T03:15:01.465162"
 }
