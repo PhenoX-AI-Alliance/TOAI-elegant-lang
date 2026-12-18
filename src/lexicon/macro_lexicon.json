@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-18T10:09:52.798851",
+  "updated_at": "2026-12-18T10:15:12.037135",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -28568,7 +28568,17 @@
       "v5_audited": true,
       "created_at": "2026-12-18T10:03:02.707056",
       "archived_at": "2026-12-18T10:03:02.707056"
+    },
+    "§X2854": {
+      "name": "NEXUS_ADAPTIVE_TX_SYNTHESIS",
+      "expansion": "§NEXUS_SYNC > { §SYS_ADAPTIVE_BUDGET_ARBITER } => §PROTO_TX_ROLLBACK",
+      "description": "Engages network synchronization under adaptive resource allocation, ensuring secure transaction rollback upon conflict. / 網羅的同期を適応型リソース配分のもとで行い、競合発生時に安全なトランザクションロールバックを保証します。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-18T10:12:53.363900",
+      "archived_at": "2026-12-18T10:12:53.363900"
     }
   },
-  "next_macro_seq": 2854
+  "next_macro_seq": 2855
 }
