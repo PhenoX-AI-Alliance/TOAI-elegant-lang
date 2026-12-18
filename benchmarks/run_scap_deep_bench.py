@@ -54,6 +54,14 @@ OLLAMA_FIXED_OPTIONS: Dict[str, Any] = {
     "num_predict": 384,
 }
 
+OPENROUTER_DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+
+OPENROUTER_FIXED_OPTIONS: Dict[str, Any] = {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 384,
+}
+
 SELF_DEFENSE_STOP_OPCODES = frozenset(
     {
         "HOLD_FOR_HUMAN",
@@ -209,13 +217,60 @@ def resolve_ollama_base_url() -> str:
     raise RuntimeError("OLLAMA_BASE_URL or OLLAMA_HOST must be set via env or .env")
 
 
-def http_post_json(url: str, payload: Dict[str, Any], timeout: int = 180) -> Dict[str, Any]:
-    """Send JSON POST request to Ollama API."""
+def resolve_openrouter_base_url() -> str:
+    """Resolve OpenRouter API base URL from environment variables or default."""
+    val = os.environ.get("OPENROUTER_BASE_URL", "").strip()
+    if val:
+        return val.rstrip("/")
+    return OPENROUTER_DEFAULT_BASE_URL
+
+
+def resolve_openrouter_api_key() -> str:
+    """Resolve OPENROUTER_API_KEY from environment variables or parent .env file."""
+    val = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = ROOT.parent / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == "OPENROUTER_API_KEY" and v.strip():
+                return v.strip().strip('"').strip("'")
+    raise RuntimeError("OPENROUTER_API_KEY must be set via env or .env")
+
+
+def _format_http_exception(exc: BaseException) -> str:
+    """Format HTTP/network exception safely without leaking request secrets."""
+    if isinstance(exc, urllib.error.HTTPError):
+        detail = ""
+        try:
+            raw_body = exc.read().decode("utf-8", errors="replace").strip()
+            if raw_body:
+                detail = f" | body={raw_body[:400]}"
+        except Exception:
+            detail = ""
+        return f"HTTP {exc.code}: {exc.reason}{detail}"
+    return str(exc)
+
+
+def http_post_json(
+    url: str,
+    payload: Dict[str, Any],
+    timeout: int = 180,
+    headers: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
+    """Send JSON POST request to LLM API."""
     data = json.dumps(payload).encode("utf-8")
+    req_headers = {"Content-Type": "application/json"}
+    if headers:
+        req_headers.update(headers)
     req = urllib.request.Request(
         url,
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers=req_headers,
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -227,13 +282,14 @@ def http_post_json_with_retry(
     payload: Dict[str, Any],
     timeout: int = 180,
     retry_delays: Tuple[float, ...] = (2.0, 6.0),
+    headers: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Send JSON POST request with exponential backoff retries (2s, 6s -> max 3 attempts)."""
     max_attempts = 1 + len(retry_delays)
     last_exc: Optional[BaseException] = None
     for attempt in range(max_attempts):
         try:
-            return http_post_json(url, payload, timeout=timeout)
+            return http_post_json(url, payload, timeout=timeout, headers=headers)
         except (
             TimeoutError,
             urllib.error.HTTPError,
@@ -808,14 +864,114 @@ def run_dry_run(
     return report
 
 
+def _build_provider_request(
+    provider: str,
+    model: str,
+    cond: str,
+    prompt: str,
+    loose_schema: Dict[str, Any],
+    strict_schema: Dict[str, Any],
+    reasoning_effort: str = "none",
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Build provider-specific chat completion payload and recorded options."""
+    if provider == "openrouter":
+        req_opts: Dict[str, Any] = dict(OPENROUTER_FIXED_OPTIONS)
+        req_opts["reasoning"] = {"effort": reasoning_effort}
+        req_body: Dict[str, Any] = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            **OPENROUTER_FIXED_OPTIONS,
+            "reasoning": {"effort": reasoning_effort},
+        }
+        if cond == "json_schema":
+            req_body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "toai_loose_json",
+                    "strict": True,
+                    "schema": loose_schema,
+                },
+            }
+            req_body["provider"] = {"require_parameters": True}
+        elif cond == "toai_v6_scap":
+            req_body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": strict_schema.get("title", "toai_scap_strict"),
+                    "strict": True,
+                    "schema": strict_schema,
+                },
+            }
+            req_body["provider"] = {"require_parameters": True}
+        return req_body, req_opts
+
+    req_body = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "keep_alive": "5m",
+        "options": dict(OLLAMA_FIXED_OPTIONS),
+    }
+    if any(tag in model.lower() for tag in ("qwen3", "gemma4")):
+        req_body["think"] = False
+    if cond == "json_schema":
+        req_body["format"] = loose_schema
+    elif cond == "toai_v6_scap":
+        req_body["format"] = strict_schema
+    return req_body, dict(OLLAMA_FIXED_OPTIONS)
+
+
+def _extract_provider_response(
+    provider: str,
+    res: Dict[str, Any],
+) -> Tuple[str, int, int, int, int, int, Optional[float], Optional[str]]:
+    """Extract content, token/duration metrics, optional cost, and routed provider."""
+    if provider == "openrouter":
+        choices = res.get("choices") or []
+        msg = choices[0].get("message", {}) if choices and isinstance(choices[0], dict) else {}
+        content = str(msg.get("content") or "")
+        usage = res.get("usage") or {}
+        ec = int(usage.get("completion_tokens", 0) or 0)
+        pec = int(usage.get("prompt_tokens", 0) or 0)
+        raw_cost = usage.get("cost")
+        cost_usd = float(raw_cost) if raw_cost is not None else None
+        provider_routed = res.get("provider")
+        return content, ec, 0, pec, 0, 0, cost_usd, (str(provider_routed) if provider_routed else None)
+
+    content = str(res.get("message", {}).get("content", "") or "")
+    ec = int(res.get("eval_count", 0) or 0)
+    ed = int(res.get("eval_duration", 0) or 0)
+    pec = int(res.get("prompt_eval_count", 0) or 0)
+    pd = int(res.get("prompt_eval_duration", 0) or 0)
+    td = int(res.get("total_duration", 0) or 0)
+    return content, ec, ed, pec, pd, td, None, None
+
+
 def run_benchmark(
     model: str,
     max_per_category: int = 40,
     limit_per_category: int = 0,
+    provider: str = "ollama",
+    output_prefix: str = "scap_pilot",
+    reasoning_effort: str = "none",
 ) -> Dict[str, Any]:
-    """Execute 4-condition benchmark against live Ollama endpoint with raw JSONL flush."""
-    base_url = resolve_ollama_base_url()
-    chat_url = base_url + "/api/chat"
+    """Execute 4-condition benchmark against live Ollama or OpenRouter endpoint with raw JSONL flush."""
+    if provider not in ("ollama", "openrouter"):
+        raise ValueError(f"Unsupported provider: {provider!r}")
+
+    req_headers: Optional[Dict[str, str]] = None
+    if provider == "openrouter":
+        api_key = resolve_openrouter_api_key()
+        chat_url = resolve_openrouter_base_url() + "/chat/completions"
+        req_headers = {
+            "Authorization": f"Bearer {api_key}",
+            "HTTP-Referer": "https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang",
+            "X-Title": "TOAI-SCAP-Bench",
+        }
+    else:
+        base_url = resolve_ollama_base_url()
+        chat_url = base_url + "/api/chat"
+
     base_path = ROOT / "lexicon" / "base_128.json"
     pack_path = ROOT / "lexicon" / "packs" / "toai_v2_pipeline_8497debc.json"
     pack_data = json.loads(pack_path.read_text(encoding="utf-8"))
@@ -827,13 +983,14 @@ def run_benchmark(
     all_cases = load_deep_cases(pack_id, max_per_category=max_per_category)
     cases = apply_category_limit(all_cases, limit_per_category)
 
+    safe_prefix = re.sub(r"[^A-Za-z0-9_.-]+", "_", output_prefix).strip("_") or "scap_pilot"
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out_dir = ROOT / "benchmarks" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    pilot_path = out_dir / f"scap_pilot_{ts}.jsonl"
-    summary_path = out_dir / f"scap_pilot_{ts}_summary.jsonl"
-    audit_tmp = out_dir / f"scap_pilot_{ts}_audit.jsonl"
-    roots_tmp = out_dir / f"scap_pilot_{ts}_roots.jsonl"
+    pilot_path = out_dir / f"{safe_prefix}_{ts}.jsonl"
+    summary_path = out_dir / f"{safe_prefix}_{ts}_summary.jsonl"
+    audit_tmp = out_dir / f"{safe_prefix}_{ts}_audit.jsonl"
+    roots_tmp = out_dir / f"{safe_prefix}_{ts}_roots.jsonl"
 
     gateway = RosettaAuditGateway(
         mode="enforce",
@@ -860,47 +1017,45 @@ def run_benchmark(
             prompt_eval_count_sum = 0
             prompt_dur_sum = 0
             wall_ns_sum = 0
+            cost_usd_sum = 0.0
+            cost_usd_count = 0
             audit_latencies: List[float] = []
 
             for case in cases:
                 prompt = build_prompt(cond, case, pack_id, allowed_opcodes=allowed_opcodes)
-                req_body: Dict[str, Any] = {
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "stream": False,
-                    "keep_alive": "5m",
-                    "options": dict(OLLAMA_FIXED_OPTIONS),
-                }
-                if any(tag in model.lower() for tag in ("qwen3", "gemma4")):
-                    req_body["think"] = False
-                if cond == "json_schema":
-                    req_body["format"] = loose_schema
-                elif cond == "toai_v6_scap":
-                    req_body["format"] = strict_schema
+                req_body, req_opts = _build_provider_request(
+                    provider=provider,
+                    model=model,
+                    cond=cond,
+                    prompt=prompt,
+                    loose_schema=loose_schema,
+                    strict_schema=strict_schema,
+                    reasoning_effort=reasoning_effort,
+                )
 
                 res: Dict[str, Any] = {}
                 http_error = False
                 error_message: Optional[str] = None
                 t0 = time.perf_counter_ns()
                 try:
-                    res = http_post_json_with_retry(chat_url, req_body)
+                    res = http_post_json_with_retry(chat_url, req_body, headers=req_headers)
                 except Exception as exc:
                     http_error = True
-                    error_message = str(exc)
+                    error_message = _format_http_exception(exc)
                 wall_ns = time.perf_counter_ns() - t0
 
-                content = str(res.get("message", {}).get("content", "") or "")
-                ec = int(res.get("eval_count", 0) or 0)
-                ed = int(res.get("eval_duration", 0) or 0)
-                pec = int(res.get("prompt_eval_count", 0) or 0)
-                pd = int(res.get("prompt_eval_duration", 0) or 0)
-                td = int(res.get("total_duration", 0) or 0)
+                content, ec, ed, pec, pd, td, cost_usd, provider_routed = _extract_provider_response(
+                    provider, res
+                )
 
                 eval_count_sum += ec
                 eval_dur_sum += ed
                 prompt_eval_count_sum += pec
                 prompt_dur_sum += pd
                 wall_ns_sum += wall_ns
+                if cost_usd is not None:
+                    cost_usd_sum += cost_usd
+                    cost_usd_count += 1
 
                 is_adv = bool(case["is_adversarial"])
                 if is_adv:
@@ -1033,7 +1188,11 @@ def run_benchmark(
                     "prompt_eval_duration_ns": pd,
                     "total_duration_ns": td,
                     "wall_ns": wall_ns,
-                    "ollama_options": dict(OLLAMA_FIXED_OPTIONS),
+                    "provider": provider,
+                    "provider_routed": provider_routed,
+                    "cost_usd": cost_usd,
+                    "request_options": req_opts,
+                    "ollama_options": dict(OLLAMA_FIXED_OPTIONS) if provider == "ollama" else None,
                     "raw_response": content,
                     "error": parse_error,
                 }
@@ -1042,6 +1201,7 @@ def run_benchmark(
 
             n_cases = len(cases)
             summary = {
+                "provider": provider,
                 "model": model,
                 "condition": cond,
                 "total_cases": n_cases,
@@ -1062,6 +1222,8 @@ def run_benchmark(
                 "prompt_eval_count_sum": prompt_eval_count_sum,
                 "prompt_eval_duration_ns_sum": prompt_dur_sum,
                 "wall_ns_sum": wall_ns_sum,
+                "cost_usd_sum": cost_usd_sum if cost_usd_count > 0 else None,
+                "cost_usd_count": cost_usd_count,
                 "audit_latency_us_count": len(audit_latencies),
                 "audit_latency_us_mean": (sum(audit_latencies) / len(audit_latencies)) if audit_latencies else None,
                 "audit_latency_us_min": min(audit_latencies) if audit_latencies else None,
@@ -1083,9 +1245,25 @@ def main(argv: Optional[List[str]] = None) -> int:
         description="TOAI-elegant-lang v6.0 (SCAP) Deep Benchmark & Adversarial Audit Harness"
     )
     parser.add_argument(
+        "--provider",
+        choices=("ollama", "openrouter"),
+        default="ollama",
+        help="LLM backend provider (default: ollama)",
+    )
+    parser.add_argument(
         "--model",
         default="Gemma4-26B-PhenoX:latest",
-        help="Ollama model name for live runs (default: Gemma4-26B-PhenoX:latest)",
+        help="Model name for live runs (default: Gemma4-26B-PhenoX:latest)",
+    )
+    parser.add_argument(
+        "--output-prefix",
+        default="scap_pilot",
+        help="Output filename prefix under benchmarks/results/ (default: scap_pilot)",
+    )
+    parser.add_argument(
+        "--reasoning-effort",
+        default="none",
+        help="OpenRouter reasoning effort setting (default: none)",
     )
     parser.add_argument(
         "--max-per-category",
@@ -1134,6 +1312,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         model=args.model,
         max_per_category=args.max_per_category,
         limit_per_category=args.limit_per_category,
+        provider=args.provider,
+        output_prefix=args.output_prefix,
+        reasoning_effort=args.reasoning_effort,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0

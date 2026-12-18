@@ -9,6 +9,7 @@
   },
   "proposed_scenario": "【コロシアム発・実務検証】次期の対話テストでは、多数のエージェント間で高負荷なタスク委譲を同時に発生させ、リソース配分が競合した状況下におけるRESOURCE_CONFLICT_AUTO_RECOVERYマクロの動作検証と、システム全体の応答遅延抑制効果を実測するシナリオを実施する。",
   "consumed_by_macro": true,
-  "consumed_by_dialogue": false,
-  "consumed_by_macro_at": "2026-12-18T14:33:51.863651"
+  "consumed_by_dialogue": true,
+  "consumed_by_macro_at": "2026-12-18T14:33:51.863651",
+  "consumed_by_dialogue_at": "2026-12-18T15:23:09.120024"
 }
