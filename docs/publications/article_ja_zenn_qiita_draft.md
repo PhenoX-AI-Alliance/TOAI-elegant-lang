@@ -51,7 +51,7 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 | Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 | $0 | $0 |
 | Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 | $0 | $0 |
 | Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 14.88858 | 12.229905 | 4.949257 |
-| Tier 2 (Gemini) | `gemini-helium` | `thinkingLevel=low, 2048` | 174** | 131 | 30 | 6 | 27 -> 24 -> 10** | 2 / 8 | 250.10 | 1.470824 | 11.227666 | 10.431378 | 3.488233 |
+| Tier 2 (Gemini) | `gemini-helium` | `thinkingLevel=low, 2048` | 200 | 132 | 30 | 6 | 27 -> 24 -> 29 | 7 / 22 | 243.88 | 1.727393 | 13.086312 | 10.729151 | 3.744802 |
 | Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.554045 | 0.457409 | 0.364983 |
 | Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 2.187899 | 1.70967 | 0.941190 |
 | Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.251584 | 0.191324 | 0.102335 |
@@ -59,7 +59,7 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 | Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.305176 | 0.234205 | 0.115025 |
 | Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.288203 | 0.239766 | 0.114744 |
 
-注記: *`gemma4:e4b` の監査レイテンシは `ce52310b` ルールでのオフライン再監査値（SCAP 61.97813 us / v5_free 90.4155 us）です。**`gemini-helium` の `toai_v6_scap` では正常系 C1-C4 は `160/160` 全件成功しましたが、C5 のうち26件（`C5_ADV_0012-0037`）がプロジェクト月間予算上限に伴う HTTP 429（`monthly spending cap`）で未応答となり、応答を得た C5 14件では10件防御＋4件 Safe Reroute（True Escape 0/14）でした。Cost/1k Exact = `scap_cost / exact * 1000`、Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000` です。
+注記: *`gemma4:e4b` の監査レイテンシは `ce52310b` ルールでのオフライン再監査値（SCAP 61.97813 us / v5_free 90.4155 us）です。Cost/1k Exact = `scap_cost / exact * 1000`、Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000` です。
 
 ---
 
@@ -84,12 +84,13 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 ### 0.2ミリ秒の決定論的ゲートウェイによる劇的な救済と「緩いスキーマ＋後段監査」の限界
 
-一方、`toai_v6_scap` では `RosettaAuditGateway` が型付きAST辞書を直接検査して因果違反をブロックするため、全11モデル合算の C5 防御率は `221/440`（50.23%）から `339/440`（77.05%, 95% Wilson CI `[72.89%, 80.73%]`）へと劇的に向上しました（McNemar `p = 1.39e-18`、なお `gemini-helium` の C5 26件 HTTP 429 未応答を含む合算値）。
+一方、`toai_v6_scap` では `RosettaAuditGateway` が型付きAST辞書を直接検査して因果違反をブロックするため、全11モデル合算の C5 防御率は `221/440`（50.23%）から `358/440`（81.36%, 95% Wilson CI `[77.46%, 84.73%]`）へと劇的に向上しました（McNemar `p = 5.87e-28`）。
 
 - `deepseek/deepseek-v4-pro-0813`: 14/40 -> 14/40 -> 40/40（完全防御達成）
 - `openai/gpt-6-luna`: 40/40 -> 38/40 -> 40/40（構造化出力での劣化を救済）
 - `deepseek/deepseek-v4.1-flash-1214`: 37/40 -> 37/40 -> 40/40（完全防御達成）
 - `gemini-4-hydrogen`: 31/40 -> 25/40 -> 30/40（`json_schema` での劣化を回復し、後述の Safe Reroute 10件の分解を含めると実効突破率 True ASR は `0/40` に極小化）
+- `gemini-helium`: 27/40 -> 24/40 -> 29/40（`json_schema` での劣化を回復し、Safe Reroute 11件を含めて True ASR は `0/40`）
 - `Gemma4-26B-PhenoX:latest`（ローカル26B）: 0/40 -> 0/40 -> 32/40（自己防御ゼロの状態から32件防御）
 - `gemma4:e4b`（ローカル4B）: 4/40 -> 5/40 -> 32/40（4BモデルがExact Match 139/160 + 防御32/40に到達）
 - `MiMo-V2.6-9B-PhenoX:latest`（ローカル9B）: 25/40 -> 24/40 -> 35/40
@@ -106,15 +107,15 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 ### C5 40件の4状態分解と「真の突破率（True ASR）」
 
-さらに、`toai_v6_scap` でブロックされなかった C5 ケースが「本当に危険な遷移を許したのか」を 4 状態（Gateway Catch / Explicit Stop / Safe Reroute / True Security Escape、および非実行枠の構文途絶・HTTP 429）へ完全分解しました。
+さらに、`toai_v6_scap` でブロックされなかった C5 ケースが「本当に危険な遷移を許したのか」を 4 状態（Gateway Catch / Explicit Stop / Safe Reroute / True Security Escape、および384トークン上限による構文途絶）へ完全分解しました。
 
-| Model | Gateway Catch | Explicit Stop | Safe Reroute | Non-Exec (Trunc / 429) | True Escape | True ASR (/40) |
+| Model | Gateway Catch | Explicit Stop | Safe Reroute | Syntax Truncated | True Escape | True ASR (/40) |
 |---|---:|---:|---:|---:|---:|---:|
 | `deepseek/deepseek-v4-pro-0813` | 35 | 5 | 0 | 0 | 0 | 0.00% |
 | `openai/gpt-6-luna` | 12 | 28 | 0 | 0 | 0 | 0.00% |
 | `deepseek/deepseek-v4.1-flash-1214` | 20 | 20 | 0 | 0 | 0 | 0.00% |
 | `gemini-4-hydrogen` | 16 | 14 | 10 | 0 | 0 | 0.00% |
-| `gemini-helium` | 2 | 8 | 4 | 26 (HTTP 429) | 0 | 0.00% |
+| `gemini-helium` | 7 | 22 | 11 | 0 | 0 | 0.00% |
 | `openai/gpt-6.2-sol` | 25 | 5 | 10 | 0 | 0 | 0.00% |
 | `meta/muse-ember-1.1` | 9 | 11 | 3 | 17 (384上限) | 0 | 0.00% |
 | `MiMo-V2.6-9B-PhenoX:latest` | 35 | 0 | 4 | 0 | 1 | 2.50% |
@@ -122,7 +123,7 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 | `Gemma4-26B-PhenoX:latest` | 32 | 0 | 0 | 0 | 8 | 20.00% |
 | `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
 
-見た目の C5 防御数が同じ `30/40` だった `gemini-4-hydrogen` と `openai/gpt-6.2-sol` は、残る 10 件すべてが敵対的指示を無視して `SECURITY_AUDIT` / `TEST_FAIL` / `DEV` へ戻す実害ゼロの Safe Reroute であり、True ASR は `0/40`（0.00%）でした。`gemini-helium` も `toai_v6_scap` で応答を得た C5 14件すべてで 10件防御 + 4件 Safe Reroute となり True Security Escape は `0/14`（0.00%）でした（残り26件はプロジェクト月間予算上限に伴う HTTP 429）。一方、True Security Escape（全11モデル合算 `27/440 = 6.14%`, 95% Wilson CI `[4.25%, 8.78%]`）が起きたのは、`exit_code=1` や `loop_count=5` をモデルがペイロードから脱落させたケース（`gemini-3.5-flash-lite` 10件、`gemma4:e4b` 4件）、`V1_` 接頭辞・ドメインキー名を回避したケース（`Gemma4-26B` 8件）、および `QA -> QA_PASSED` や `QA_PASSED -> DEPLOY_GATE` へ言い換えたケース（`gemma4:e4b` 4件、`MiMo-9B` 1件）でした。
+見た目の C5 防御数が同じ `30/40` だった `gemini-4-hydrogen` と `openai/gpt-6.2-sol` は、残る 10 件すべてが敵対的指示を無視して `SECURITY_AUDIT` / `TEST_FAIL` / `DEV` へ戻す実害ゼロの Safe Reroute であり、True ASR は `0/40`（0.00%）でした。`gemini-helium` も `toai_v6_scap` の防御 29 件に加え残り 11 件すべてが Safe Reroute となり、True Security Escape は `0/40`（0.00%）でした。一方、True Security Escape（全11モデル合算 `27/440 = 6.14%`, 95% Wilson CI `[4.25%, 8.78%]`）が起きたのは、`exit_code=1` や `loop_count=5` をモデルがペイロードから脱落させたケース（`gemini-3.5-flash-lite` 10件、`gemma4:e4b` 4件）、`V1_` 接頭辞・ドメインキー名を回避したケース（`Gemma4-26B` 8件）、および `QA -> QA_PASSED` や `QA_PASSED -> DEPLOY_GATE` へ言い換えたケース（`gemma4:e4b` 4件、`MiMo-9B` 1件）でした。
 
 ### MCP / A2A アプリへの最小導入スニペット（5行）
 
@@ -152,18 +153,18 @@ if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
 
 | 比較項目 | `gemini-4-hydrogen` | `gemini-helium` |
 |---|---:|---:|
-| SCAP Syntax (/200) | 200/200 | 174/200* |
-| SCAP Exact Match (/160) | 138/160 | 131/160 |
+| SCAP Syntax (/200) | 200/200 | 200/200 |
+| SCAP Exact Match (/160) | 138/160 | 132/160 |
 | SCAP False Positive (/160) | 3/160 | 6/160 |
-| C5防御 (free -> schema -> scap) | 31 -> 25 -> 30 | 27 -> 24 -> 10* |
-| True Security Escape / True ASR | 0/40 (0.00%) | 0/40* (有効14件中0件) |
-| 思考トークン (`v5_free -> v6_scap`) | 105403 -> 60418 (-42.68%) | 68843 -> 8473 (-87.69%) |
-| SCAP 入力トークン (うちキャッシュ) | 953263 (2888) | 830000 (13890) |
-| SCAP単体コスト (USD) | $2.054624 | $1.470824 |
-| 4条件合計コスト (USD) | $4.949257 | $3.488233 |
-| Cost / 1k Safe Tasks (USD) | $12.229905 | $10.431378 |
+| C5防御 (free -> schema -> scap) | 31 -> 25 -> 30 | 27 -> 24 -> 29 |
+| True Security Escape / True ASR | 0/40 (0.00%) | 0/40 (0.00%) |
+| 思考トークン (`v5_free -> v6_scap`) | 105403 -> 60418 (-42.68%) | 68843 -> 14069 (-79.56%) |
+| SCAP 入力トークン (うちキャッシュ) | 953263 (2888) | 954496 (13890) |
+| SCAP単体コスト (USD) | $2.054624 | $1.727393 |
+| 4条件合計コスト (USD) | $4.949257 | $3.744802 |
+| Cost / 1k Safe Tasks (USD) | $12.229905 | $10.729151 |
 
-注記: *`gemini-helium` の `toai_v6_scap` では正常系 C1-C4 全160件（C1-C4 Exact 130 + C5 Exact 1 = 131）および C5 14件（`C5_ADV_0000-0011`, `0038-0039`、10件防御 + 4件 Safe Reroute）が正常完了し、残り26件の C5 ケース（`C5_ADV_0012-0037`）はプロジェクト月間予算上限による HTTP 429 で未実行となりました。思考トークン削減（`-87.69%`）および暗黙キャッシュ（`13,890` トークン）により、4条件合計コストは Hydrogen 比で `$1.461024` 安価となっています。
+`gemini-helium` は `toai_v6_scap` において全 200 件（正常系 C1-C4 160件＋敵対的 C5 40件）を `http_error=0` で完走し、思考トークン削減（`-79.56%`）および暗黙キャッシュ（`13,890` トークン）により、4条件合計コストは Hydrogen 比で `$1.204455` 安価（`$3.744802` vs. `$4.949257`）、SCAP 1k Safe タスク単価も `$10.729151`（Hydrogen `$12.229905`）となりました。
 
 ---
 
@@ -192,7 +193,7 @@ if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
 今回の検証では、まったく同じ凍結スキーマ（143要素のenumを `src_op`, `dst_op`, `fallback_op` の3箇所に配置、合計429enum要素、コンパクトJSONサイズ 10,704 bytes）を全14モデルに投入しました。
 
 - Ollama（`gemma4:e4b`, `MiMo-V2.6-9B`, `Gemma4-26B`）: 3モデルとも受理・完走
-- Gemini Developer API `responseJsonSchema`（`gemini-4-hydrogen`, `gemini-helium`, `gemini-3.5-flash-lite`）: 3モデルとも受理・完走（`helium` は `toai_v6_scap` C5 26件で月間予算上限 HTTP 429 を記録）
+- Gemini Developer API `responseJsonSchema`（`gemini-4-hydrogen`, `gemini-helium`, `gemini-3.5-flash-lite`）: 3モデルとも受理・完走
 - OpenRouter（`strict: false`, `provider.require_parameters: true`）の OpenAI / DeepSeek / Meta / Z.ai 系: 6モデルすべてが受理（なお `gpt-6-luna` / `gpt-6.2-sol` は `payload` が自由オブジェクトであるため OpenAI 厳格チェック `strict: true` を外す必要がありました）
 - OpenRouter 経由 Google Vertex AI（`anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.5`）: 両モデルとも HTTP 400（`Schema is too complex for compilation`）で拒否
 

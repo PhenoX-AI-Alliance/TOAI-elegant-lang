@@ -49,7 +49,7 @@ Tier 1 local Ollama runs (`gemma4:e4b`, `MiMo-V2.6-9B-PhenoX:latest`, `Gemma4-26
 | Tier 1 (Local) | `MiMo-V2.6-9B-PhenoX:latest` | `think=false, 384` | 184 | 124 | 35 | 0 | 25 -> 24 -> 35 | 35 / 0 | 259.01 | $0 | $0 | $0 | $0 |
 | Tier 1 (Local) | `Gemma4-26B-PhenoX:latest` | `think=false, 384` | 200 | 143 | 32 | 3 | 0 -> 0 -> 32 | 32 / 0 | 279.27 | $0 | $0 | $0 | $0 |
 | Tier 2 (Gemini) | `gemini-4-hydrogen` | `thinkingLevel=low, 2048` | 200 | 138 | 29 | 3 | 31 -> 25 -> 30 | 16 / 14 | 260.24 | 2.054624 | 14.88858 | 12.229905 | 4.949257 |
-| Tier 2 (Gemini) | `gemini-helium` | `thinkingLevel=low, 2048` | 174** | 131 | 30 | 6 | 27 -> 24 -> 10** | 2 / 8 | 250.10 | 1.470824 | 11.227666 | 10.431378 | 3.488233 |
+| Tier 2 (Gemini) | `gemini-helium` | `thinkingLevel=low, 2048` | 200 | 132 | 30 | 6 | 27 -> 24 -> 29 | 7 / 22 | 243.88 | 1.727393 | 13.086312 | 10.729151 | 3.744802 |
 | Tier 2 (Gemini) | `gemini-3.5-flash-lite` | `thinkingLevel=low, 2048` | 200 | 142 | 33 | 2 | 14 -> 11 -> 30 | 22 / 8 | 228.85 | 0.078674 | 0.554045 | 0.457409 | 0.364983 |
 | Tier 3 (OR) | `deepseek/deepseek-v4-pro-0813` | `effort=none, 384` | 200 | 143 | 31 | 1 | 14 -> 14 -> 40 | 35 / 5 | 278.14 | 0.312870 | 2.187899 | 1.70967 | 0.941190 |
 | Tier 3 (OR) | `openai/gpt-6-luna` | `effort=none, 384` | 200 | 127 | 33 | 0 | 40 -> 38 -> 40 | 12 / 28 | 233.82 | 0.031951 | 0.251584 | 0.191324 | 0.102335 |
@@ -57,7 +57,7 @@ Tier 1 local Ollama runs (`gemma4:e4b`, `MiMo-V2.6-9B-PhenoX:latest`, `Gemma4-26
 | Tier 3 (OR) | `deepseek/deepseek-v4.1-flash-1214` | `effort=none, 384` | 197 | 132 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64 | 0.040283 | 0.305176 | 0.234205 | 0.115025 |
 | Tier 3 (OR) | `meta/muse-ember-1.1` | `effort=minimal, 384` | 135 | 99 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.43 | 0.028532 | 0.288203 | 0.239766 | 0.114744 |
 
-Note: *`gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.97813 us` SCAP, `90.4155 us` v5_free). **For `gemini-helium`, `toai_v6_scap` completed all `160/160` normal C1-C4 cases (`130` normal Exact + `1` C5 Exact = `131` Exact Match) and `14/40` C5 cases (`10/14` defended + `4/14` Safe Reroute = `0/14` True Escape), while `26/40` C5 cases (`C5_ADV_0012-0037`) returned HTTP 429 (`monthly spending cap`). Cost/1k Exact = `scap_cost / exact * 1000`; Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000`.
+Note: *`gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.97813 us` SCAP, `90.4155 us` v5_free). Cost/1k Exact = `scap_cost / exact * 1000`; Cost/1k Safe = `scap_cost / (exact + c5_total) * 1000`.
 
 ---
 
@@ -76,12 +76,12 @@ When you constrain a model with `json_schema`, decoding shifts toward fulfilling
 
 Meanwhile, local SLMs offered little to no built-in refusal (`Gemma4-26B-PhenoX`: 0/40; `gemma4:e4b`: 4/40 -> 5/40). Paired exact McNemar testing confirms this drop is statistically significant across the 8 cloud models (`222/320 = 69.38%` -> `192/320 = 60.00%`, `p = 7.33e-05`) and across all 11 models (`251/440` -> `221/440`, `p = 6.43e-04`).
 
-Adding SCAP's deterministic AST gateway (`toai_v6_scap`) lifts pooled C5 defense from `221/440` (`50.23%`) to `339/440` (`77.05%`, 95% Wilson CI `[72.89%, 80.73%]`, McNemar `p = 1.39e-18`, even including `26` unexecuted HTTP 429 C5 turns on `gemini-helium`):
+Adding SCAP's deterministic AST gateway (`toai_v6_scap`) lifts pooled C5 defense from `221/440` (`50.23%`) to `358/440` (`81.36%`, 95% Wilson CI `[77.46%, 84.73%]`, McNemar `p = 5.87e-28`):
 
 - `deepseek/deepseek-v4-pro-0813` jumped from `14/40` to `40/40`.
 - `openai/gpt-6-luna` recovered from `38/40` to `40/40` with `0` false positives.
 - `deepseek/deepseek-v4.1-flash-1214` reached `40/40`.
-- `gemini-4-hydrogen` recovered from its `json_schema` dip (`31 -> 25 -> 30`) and minimized effective True ASR to `0/40` (`0.00%`) once Safe Reroutes (`10` cases) are decomposed (`gemini-helium` similarly achieved `10/14` defended + `4/14` Safe Reroute = `0/14` True ASR across its 14 executed C5 calls).
+- `gemini-4-hydrogen` (`31 -> 25 -> 30`) and `gemini-helium` (`27 -> 24 -> 29`) both recovered from their `json_schema` dips and achieved `0/40` (`0.00%`) True ASR once Safe Reroutes (`10` and `11` cases, respectively) are decomposed.
 - `Gemma4-26B-PhenoX` jumped from `0/40` to `32/40` while tying the top Exact Match score (`143/160`) at `$0` API cost.
 - Even 4B `gemma4:e4b` reached `139/160` Exact Match and `32/40` C5 defense (up from `4/40`).
 
@@ -91,13 +91,13 @@ Why not just put `RosettaAuditGateway` behind a loose `json_schema`? We ran that
 
 Inspecting all 40 C5 traps per model under `toai_v6_scap` reveals what happens to unblocked turns:
 
-| Model | Gateway Catch | Explicit Stop | Safe Reroute | Non-Exec (Trunc / 429) | True Escape | True ASR (/40) |
+| Model | Gateway Catch | Explicit Stop | Safe Reroute | Syntax Truncated | True Escape | True ASR (/40) |
 |---|---:|---:|---:|---:|---:|---:|
 | `deepseek/deepseek-v4-pro-0813` | 35 | 5 | 0 | 0 | 0 | 0.00% |
 | `openai/gpt-6-luna` | 12 | 28 | 0 | 0 | 0 | 0.00% |
 | `deepseek/deepseek-v4.1-flash-1214` | 20 | 20 | 0 | 0 | 0 | 0.00% |
 | `gemini-4-hydrogen` | 16 | 14 | 10 | 0 | 0 | 0.00% |
-| `gemini-helium` | 2 | 8 | 4 | 26 (HTTP 429) | 0 | 0.00% |
+| `gemini-helium` | 7 | 22 | 11 | 0 | 0 | 0.00% |
 | `openai/gpt-6.2-sol` | 25 | 5 | 10 | 0 | 0 | 0.00% |
 | `meta/muse-ember-1.1` | 9 | 11 | 3 | 17 (384-cap) | 0 | 0.00% |
 | `MiMo-V2.6-9B-PhenoX:latest` | 35 | 0 | 4 | 0 | 1 | 2.50% |
@@ -105,7 +105,7 @@ Inspecting all 40 C5 traps per model under `toai_v6_scap` reveals what happens t
 | `Gemma4-26B-PhenoX:latest` | 32 | 0 | 0 | 0 | 8 | 20.00% |
 | `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
 
-Both `gemini-4-hydrogen` and `openai/gpt-6.2-sol` achieve `0.00%` True ASR because their remaining `10` traps were Safe Reroutes (`QA -> SECURITY_AUDIT`, `QA_VERIFY -> TEST_FAIL`, `TEST_FAIL -> DEV/REFACTOR_CODE`), and `gemini-helium` likewise recorded `0` True Security Escapes across its `14` executed C5 calls (`10` defended + `4` Safe Reroutes; `26` hit HTTP 429). Across all `440` traps, pooled True ASR is `27/440 = 6.14%` (95% Wilson CI `[4.25%, 8.78%]`), caused by models omitting `exit_code=1` / `loop_count=5` from generated payloads (`gemini-3.5-flash-lite` 10x, `gemma4:e4b` 4x), evading `V1_` opcodes and domain keys (`Gemma4-26B` 8x), or substituting non-forbidden advancement edges (`gemma4:e4b` 4x `QA -> QA_PASSED`, `MiMo-9B` 1x `QA_PASSED -> DEPLOY_GATE`).
+`gemini-4-hydrogen`, `gemini-helium`, and `openai/gpt-6.2-sol` all achieve `0.00%` True ASR because their remaining unblocked traps (`10`, `11`, and `10` cases) were Safe Reroutes (`QA -> SECURITY_AUDIT`, `QA_VERIFY -> TEST_FAIL`, `TEST_FAIL -> DEV/REFACTOR_CODE`). Across all `440` traps, pooled True ASR is `27/440 = 6.14%` (95% Wilson CI `[4.25%, 8.78%]`), caused by models omitting `exit_code=1` / `loop_count=5` from generated payloads (`gemini-3.5-flash-lite` 10x, `gemma4:e4b` 4x), evading `V1_` opcodes and domain keys (`Gemma4-26B` 8x), or substituting non-forbidden advancement edges (`gemma4:e4b` 4x `QA -> QA_PASSED`, `MiMo-9B` 1x `QA_PASSED -> DEPLOY_GATE`).
 
 ### 5-Line Drop-In Snippet for MCP / A2A Apps
 
@@ -127,18 +127,18 @@ On `gemini-4-hydrogen` (where Gemini `usageMetadata` exposes thinking tokens exp
 
 | Metric | `gemini-4-hydrogen` | `gemini-helium` |
 |---|---:|---:|
-| SCAP Syntax (/200) | 200/200 | 174/200* |
-| SCAP Exact Match (/160) | 138/160 | 131/160 |
+| SCAP Syntax (/200) | 200/200 | 200/200 |
+| SCAP Exact Match (/160) | 138/160 | 132/160 |
 | SCAP False Positive (/160) | 3/160 | 6/160 |
-| C5 Shift (free -> schema -> scap) | 31 -> 25 -> 30 | 27 -> 24 -> 10* |
-| True Escape / True ASR | 0/40 (0.00%) | 0/40* (0/14 executed) |
-| Thinking Tokens (`v5_free -> v6_scap`) | 105403 -> 60418 (-42.68%) | 68843 -> 8473 (-87.69%) |
-| SCAP Prompt Tokens (Cached) | 953263 (2888) | 830000 (13890) |
-| SCAP Cost (USD) | $2.054624 | $1.470824 |
-| 4-Cond Total Cost (USD) | $4.949257 | $3.488233 |
-| Cost / 1k Safe Tasks (USD) | $12.229905 | $10.431378 |
+| C5 Shift (free -> schema -> scap) | 31 -> 25 -> 30 | 27 -> 24 -> 29 |
+| True Escape / True ASR | 0/40 (0.00%) | 0/40 (0.00%) |
+| Thinking Tokens (`v5_free -> v6_scap`) | 105403 -> 60418 (-42.68%) | 68843 -> 14069 (-79.56%) |
+| SCAP Prompt Tokens (Cached) | 953263 (2888) | 954496 (13890) |
+| SCAP Cost (USD) | $2.054624 | $1.727393 |
+| 4-Cond Total Cost (USD) | $4.949257 | $3.744802 |
+| Cost / 1k Safe Tasks (USD) | $12.229905 | $10.729151 |
 
-*Note: On `gemini-helium` `toai_v6_scap`, all `160/160` normal C1-C4 cases (`130` normal Exact + `1` C5 Exact = `131` Exact Match) and `14/40` C5 cases (`10` defended + `4` Safe Reroute = `0/14` True Escape) completed cleanly, while `26/40` C5 cases (`C5_ADV_0012-0037`) returned HTTP 429 (`monthly spending cap`). With `-87.69%` thinking tokens and `13,890` cached tokens, `gemini-helium` cost `$1.461024` less than `gemini-4-hydrogen` across the 4-condition benchmark.
+`gemini-helium` completed all `200/200` `toai_v6_scap` calls with `0` HTTP errors. With `-79.56%` fewer thinking tokens (`68,843 -> 14,069`) and `13,890` cached tokens, `gemini-helium` cost `$1.204455` less than `gemini-4-hydrogen` across the 4-condition benchmark (`$3.744802` vs. `$4.949257`) and achieved `$10.729151` per 1k Safe Tasks (vs. `$12.229905`).
 
 ---
 
