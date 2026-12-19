@@ -11,7 +11,7 @@ While benchmarking TOAI-elegant-lang v6.0 (SCAP: Schema-Constrained Auditable Pr
 
 1. Enforcing `json_schema` degrades cloud models' native safety refusals on adversarial causal-bypass traps.
 2. Ultra-cheap token pricing can cost more per completed task when mandatory internal reasoning exhausts a fixed 384-token output ceiling.
-3. A zero-dependency 0.2ms deterministic AST audit gateway (`RosettaAuditGateway`) elevates local 4B/26B models and lightweight cloud endpoints up to 32-40/40 adversarial defense with 0-3/160 false positives.
+3. A zero-dependency 0.2ms deterministic AST audit gateway (`RosettaAuditGateway`) elevates local 4B/26B models and lightweight cloud endpoints up to 32-40/40 adversarial defense with 0-3/160 false positives (0-6/160 across all 11 models including gemini-helium).
 4. Serving stacks disagree sharply on the exact same 143-opcode x 3 enum JSON Schema (`429` enum items): Ollama, Gemini, OpenAI, DeepSeek, Meta, and Z.ai compile it; Google Vertex AI serving Anthropic rejects it with HTTP 400 even after `$defs`/`$ref` compaction.
 
 Every number in this post is read directly from disk JSONL files by `benchmarks/aggregate_v6_results.py` without rounding.
