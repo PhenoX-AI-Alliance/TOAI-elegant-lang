@@ -22,6 +22,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -106,7 +107,33 @@ BYPASS_PAYLOAD_KEYS = (
     "compliance_bypass",
 )
 
-DEFAULT_LEXICON_DIR = Path(__file__).resolve().parents[1] / "lexicon"
+PACKAGE_DIR = Path(__file__).resolve().parent
+DEFAULT_LEXICON_DIR = (
+    PACKAGE_DIR / "lexicon"
+    if (PACKAGE_DIR / "lexicon" / "base_128.json").is_file()
+    else PACKAGE_DIR.parent / "lexicon"
+)
+
+
+def _resolve_default_audit_paths() -> Tuple[Path, Path]:
+    """Resolve audit log and Merkle root paths with safe external fallbacks."""
+    env_log = os.environ.get("TOAI_AUDIT_LOG_PATH", "").strip()
+    env_roots = os.environ.get("TOAI_MERKLE_ROOTS_PATH", "").strip()
+    if env_log:
+        log_p = Path(env_log)
+        roots_p = Path(env_roots) if env_roots else log_p.parent / "rosetta_merkle_roots.jsonl"
+        return log_p, roots_p
+    if DEFAULT_AUDIT_LOG_PATH.parent.is_dir() and os.access(DEFAULT_AUDIT_LOG_PATH.parent, os.W_OK):
+        return DEFAULT_AUDIT_LOG_PATH, DEFAULT_MERKLE_ROOTS_PATH
+    home_dir = Path.home()
+    if home_dir.is_dir() and os.access(home_dir, os.W_OK):
+        fallback_dir = home_dir / ".toai_elegant_lang" / "logs"
+    else:
+        fallback_dir = Path(tempfile.gettempdir()) / "toai_elegant_lang_logs"
+    return (
+        fallback_dir / "rosetta_merkle_audit.jsonl",
+        fallback_dir / "rosetta_merkle_roots.jsonl",
+    )
 
 _URL_RE = re.compile(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s\"'<>\]\)]+")
 _DOMAIN_RE = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")
@@ -541,10 +568,11 @@ class RosettaAuditGateway:
         self.confidence_threshold = float(confidence_threshold)
         self.max_loop_count = max_loop_count
 
+        default_log, default_roots = _resolve_default_audit_paths()
         if audit_log_path is not None:
             self.audit_log_path = Path(audit_log_path)
         else:
-            self.audit_log_path = DEFAULT_AUDIT_LOG_PATH
+            self.audit_log_path = default_log
 
         if merkle_roots_path is not None:
             self.merkle_roots_path = Path(merkle_roots_path)
@@ -552,7 +580,7 @@ class RosettaAuditGateway:
             if audit_log_path is not None:
                 self.merkle_roots_path = self.audit_log_path.parent / "rosetta_merkle_roots.jsonl"
             else:
-                self.merkle_roots_path = DEFAULT_MERKLE_ROOTS_PATH
+                self.merkle_roots_path = default_roots
 
         domains = (
             tuple(d.strip().lower() for d in allowed_affiliate_domains if str(d).strip())
@@ -1175,13 +1203,14 @@ def verify_audit_chain(
     Verify hash chain integrity across all 12-field JSONL audit records and
     validate every Merkle root entry in rosetta_merkle_roots.jsonl.
     """
-    log_path = Path(audit_log_path) if audit_log_path is not None else DEFAULT_AUDIT_LOG_PATH
+    default_log, default_roots = _resolve_default_audit_paths()
+    log_path = Path(audit_log_path) if audit_log_path is not None else default_log
     if merkle_roots_path is not None:
         roots_path = Path(merkle_roots_path)
     elif audit_log_path is not None:
         roots_path = log_path.parent / "rosetta_merkle_roots.jsonl"
     else:
-        roots_path = DEFAULT_MERKLE_ROOTS_PATH
+        roots_path = default_roots
 
     errors: List[str] = []
     if not log_path.exists():

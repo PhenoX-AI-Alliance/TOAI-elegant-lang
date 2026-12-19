@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phenox-ai-alliance.github.io/specs/telepath/v5.5/telepath_ast.schema.json",
+  "title": "TOAI-elegant-lang LL(1) Packet AST Schema",
+  "type": "object",
+  "required": ["type", "headers", "body"],
+  "properties": {
+    "type": { "const": "Packet" },
+    "headers": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "context": { "type": ["string", "null"] },
+    "body": { "$ref": "#/$defs/astNode" }
+  },
+  "$defs": {
+    "astNode": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["SymbolCall", "CausalTransition", "BinaryOp", "ScopeContains", "ScopeBlock", "Group"]
+        },
+        "symbols": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^§[A-Za-z0-9_]+$" }
+        },
+        "primary_symbol": { "type": "string" },
+        "payloads": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "op": { "type": "string" },
+        "raw_op": { "type": "string" },
+        "meta": { "type": "object" },
+        "left": { "$ref": "#/$defs/astNode" },
+        "right": { "$ref": "#/$defs/astNode" },
+        "body": { "$ref": "#/$defs/astNode" },
+        "attached_scope": { "$ref": "#/$defs/astNode" }
+      }
+    }
+  }
+}

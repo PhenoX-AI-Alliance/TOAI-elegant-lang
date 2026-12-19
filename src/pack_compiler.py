@@ -25,9 +25,18 @@ DOMAIN_SLOT_CAPACITY = 128
 SYMBOL_PATTERN = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$")
 DOMAIN_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BASE_128_PATH = REPO_ROOT / "lexicon" / "base_128.json"
-DEFAULT_PACKS_DIR = REPO_ROOT / "lexicon" / "packs"
+PACKAGE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = PACKAGE_DIR.parent
+DEFAULT_BASE_128_PATH = (
+    PACKAGE_DIR / "lexicon" / "base_128.json"
+    if (PACKAGE_DIR / "lexicon" / "base_128.json").is_file()
+    else REPO_ROOT / "lexicon" / "base_128.json"
+)
+DEFAULT_PACKS_DIR = (
+    PACKAGE_DIR / "lexicon" / "packs"
+    if (PACKAGE_DIR / "lexicon" / "packs").is_dir()
+    else REPO_ROOT / "lexicon" / "packs"
+)
 
 
 def validate_symbol_name(symbol: Any) -> str:

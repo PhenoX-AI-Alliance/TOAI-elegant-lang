@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.PhenoX-AI-Alliance/toai-elegant-lang",
-  "title": "TOAI-elegant-lang (Project Telepath v5.5)",
-  "description": "Zero-dependency Tri-Script RISC A2A & MCP wire protocol with LL(1) AST, HMAC attestation, and JIT micro-glossaries",
-  "version": "5.5.0",
+  "title": "TOAI-elegant-lang v6.0 (SCAP)",
+  "description": "Zero-dependency Schema-Constrained Auditable Protocol with 0.2ms Causal AST Audit Gateway, CFG Compiler, A2A v1.0 & MCP 2026-07-28 bindings",
+  "version": "6.0.0",
   "repository": {
     "url": "https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "toai-elegant-lang",
-      "version": "5.5.0",
+      "version": "6.0.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

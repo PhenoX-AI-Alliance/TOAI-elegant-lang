@@ -28,9 +28,21 @@ SYMBOL_PATTERN = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$")
 PACK_ID_PATTERN = re.compile(r"^@PACK:([a-z0-9][a-z0-9_-]*):([0-9a-f]{8})$")
 IDENT_KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*$")
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BASE_128_PATH = REPO_ROOT / "lexicon" / "base_128.json"
-DEFAULT_PACKS_DIR = REPO_ROOT / "lexicon" / "packs"
+PACKAGE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = PACKAGE_DIR.parent
+_PKG_LEXICON_DIR = PACKAGE_DIR / "lexicon"
+_REPO_LEXICON_DIR = REPO_ROOT / "lexicon"
+DEFAULT_BASE_128_PATH = (
+    _PKG_LEXICON_DIR / "base_128.json"
+    if (_PKG_LEXICON_DIR / "base_128.json").is_file()
+    else _REPO_LEXICON_DIR / "base_128.json"
+)
+DEFAULT_PACKS_DIR = (
+    _PKG_LEXICON_DIR / "packs"
+    if (_PKG_LEXICON_DIR / "packs").is_dir()
+    else _REPO_LEXICON_DIR / "packs"
+)
+DEFAULT_V2_PACK_PATH = DEFAULT_PACKS_DIR / "toai_v2_pipeline_8497debc.json"
 
 _REQUIRED_AST_KEYS = (
     "pack_id",
@@ -93,16 +105,34 @@ def _load_json_file(path: Path, label: str) -> Dict[str, Any]:
     return data
 
 
+def _resolve_input_file(
+    path_arg: Optional[Union[str, Path]],
+    default_path: Path,
+) -> Path:
+    """Resolve explicit path with safe package-bundled fallback for relative paths."""
+    if path_arg is None:
+        return default_path
+    candidate = Path(path_arg)
+    if candidate.is_file():
+        return candidate
+    if not candidate.is_absolute():
+        for root in (PACKAGE_DIR, REPO_ROOT):
+            bundled = root / candidate
+            if bundled.is_file():
+                return bundled
+    return candidate
+
+
 def _load_lexicon_context(
     base_path: Optional[Union[str, Path]],
-    pack_path: Union[str, Path],
+    pack_path: Optional[Union[str, Path]],
 ) -> Tuple[str, str, str, List[str]]:
     """
     Load Base-128 and Domain-128 pack files and return:
       (pack_id, domain, hex8, sorted_allowed_symbols)
     """
-    resolved_base = Path(base_path) if base_path is not None else DEFAULT_BASE_128_PATH
-    resolved_pack = Path(pack_path)
+    resolved_base = _resolve_input_file(base_path, DEFAULT_BASE_128_PATH)
+    resolved_pack = _resolve_input_file(pack_path, DEFAULT_V2_PACK_PATH)
 
     base_doc = _load_json_file(resolved_base, "Base-128 lexicon")
     pack_doc = _load_json_file(resolved_pack, "Domain-128 pack")
@@ -135,8 +165,8 @@ def _escape_gbnf_literal(text: str) -> str:
 
 
 def compile_gbnf(
-    base_path: Optional[Union[str, Path]],
-    pack_path: Union[str, Path],
+    base_path: Optional[Union[str, Path]] = None,
+    pack_path: Optional[Union[str, Path]] = None,
 ) -> str:
     """
     Compile Base-128 + Domain-128 into a deterministic llama.cpp GBNF grammar.
@@ -175,8 +205,8 @@ def compile_gbnf(
 
 
 def compile_ollama_schema(
-    base_path: Optional[Union[str, Path]],
-    pack_path: Union[str, Path],
+    base_path: Optional[Union[str, Path]] = None,
+    pack_path: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
     """
     Compile Base-128 + Domain-128 into an Ollama /api/chat Strict JSON Schema.
@@ -262,11 +292,13 @@ def _resolve_allowed_for_pack_id(
         raise ValueError(f"Invalid pack_id format: {pack_id!r}")
     domain, hex8 = match.group(1), match.group(2)
 
-    resolved_base = Path(base_path) if base_path is not None else DEFAULT_BASE_128_PATH
+    resolved_base = _resolve_input_file(base_path, DEFAULT_BASE_128_PATH)
     if pack_path is not None:
-        resolved_pack = Path(pack_path)
+        resolved_pack = _resolve_input_file(pack_path, DEFAULT_V2_PACK_PATH)
     else:
-        resolved_pack = DEFAULT_PACKS_DIR / f"{domain}_{hex8}.json"
+        pkg_pack = _PKG_LEXICON_DIR / "packs" / f"{domain}_{hex8}.json"
+        repo_pack = _REPO_LEXICON_DIR / "packs" / f"{domain}_{hex8}.json"
+        resolved_pack = pkg_pack if pkg_pack.is_file() else repo_pack
 
     if not resolved_pack.is_file():
         raise ValueError(f"Domain pack not found for pack_id {pack_id!r}: {resolved_pack}")

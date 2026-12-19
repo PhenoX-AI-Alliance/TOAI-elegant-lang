@@ -1,0 +1,1294 @@
+{
+  "schema_version": "6.0.0",
+  "lexicon_id": "TOAI_BASE_128",
+  "source_lexicon": "lexicon/legacy_v5/core_lexicon.json",
+  "slot_range": {
+    "start": "0x00",
+    "end": "0x7F",
+    "count": 128
+  },
+  "slots": [
+    {
+      "slot": "0x00",
+      "slot_index": 0,
+      "symbol": "OMEGA",
+      "legacy_symbol": "§OMEGA",
+      "compact_id": "§G01",
+      "category": "GENERAL",
+      "definition": "Ultimate convergence / Unified state of understanding"
+    },
+    {
+      "slot": "0x01",
+      "slot_index": 1,
+      "symbol": "GENESIS",
+      "legacy_symbol": "§GENESIS",
+      "compact_id": "§G02",
+      "category": "GENERAL",
+      "definition": "Initial axiomatic seed of discussion"
+    },
+    {
+      "slot": "0x02",
+      "slot_index": 2,
+      "symbol": "PROTO_AUTH_VERIFY",
+      "legacy_symbol": "§PROTO_AUTH_VERIFY",
+      "compact_id": "§G18",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Cryptographic signature and sender identity token verification for A2A/MCP packets."
+    },
+    {
+      "slot": "0x03",
+      "slot_index": 3,
+      "symbol": "PROTO_TOKEN_GRANT",
+      "legacy_symbol": "§PROTO_TOKEN_GRANT",
+      "compact_id": "§G29",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Scoped capability token issuance with bounded TTL and least-privilege permissions."
+    },
+    {
+      "slot": "0x04",
+      "slot_index": 4,
+      "symbol": "PROTO_SCHEMA_MISMATCH",
+      "legacy_symbol": "§PROTO_SCHEMA_MISMATCH",
+      "compact_id": "§G07",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Explicit error signal indicating payload or JSON-RPC schema version incompatibility."
+    },
+    {
+      "slot": "0x05",
+      "slot_index": 5,
+      "symbol": "PROTO_PAYLOAD_VALIDATE",
+      "legacy_symbol": "§PROTO_PAYLOAD_VALIDATE",
+      "compact_id": "§G15",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Strict structural and type-constraint validation gate prior to tool execution."
+    },
+    {
+      "slot": "0x06",
+      "slot_index": 6,
+      "symbol": "PROTO_TX_BEGIN",
+      "legacy_symbol": "§PROTO_TX_BEGIN",
+      "compact_id": "§G16",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Initiates an atomic distributed multi-agent transaction scope with isolation ID."
+    },
+    {
+      "slot": "0x07",
+      "slot_index": 7,
+      "symbol": "PROTO_TX_COMMIT",
+      "legacy_symbol": "§PROTO_TX_COMMIT",
+      "compact_id": "§G25",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Two-phase commit finalization confirming durable state persistence across nodes."
+    },
+    {
+      "slot": "0x08",
+      "slot_index": 8,
+      "symbol": "PROTO_TX_ROLLBACK",
+      "legacy_symbol": "§PROTO_TX_ROLLBACK",
+      "compact_id": "§G33",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Atomic distributed state rollback command upon consensus failure or runtime exception."
+    },
+    {
+      "slot": "0x09",
+      "slot_index": 9,
+      "symbol": "PROTO_IDEMPOTENCY_LOCK",
+      "legacy_symbol": "§PROTO_IDEMPOTENCY_LOCK",
+      "compact_id": "§G35",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A deduplication key guard mechanism guaranteeing exactly-once execution semantics across distributed protocol retries."
+    },
+    {
+      "slot": "0x0A",
+      "slot_index": 10,
+      "symbol": "PROTO_TIMEOUT_RETRY",
+      "legacy_symbol": "§PROTO_TIMEOUT_RETRY",
+      "compact_id": "§G36",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Bounded retry directive enforcing exponential backoff with randomized jitter upon deadline expiration."
+    },
+    {
+      "slot": "0x0B",
+      "slot_index": 11,
+      "symbol": "PROTO_CIRCUIT_BREAK",
+      "legacy_symbol": "§PROTO_CIRCUIT_BREAK",
+      "compact_id": "§G23",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Fast-fail circuit breaker trip isolating cascading failures in downstream agents."
+    },
+    {
+      "slot": "0x0C",
+      "slot_index": 12,
+      "symbol": "PROTO_RATE_THROTTLE",
+      "legacy_symbol": "§PROTO_RATE_THROTTLE",
+      "compact_id": "§G38",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Adaptive token-bucket backpressure signal regulating request velocity under quota load."
+    },
+    {
+      "slot": "0x0D",
+      "slot_index": 13,
+      "symbol": "PROTO_STREAM_OPEN",
+      "legacy_symbol": "§PROTO_STREAM_OPEN",
+      "compact_id": "§G21",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Establishes a bidirectional multiplexed chunk stream for progressive A2A output."
+    },
+    {
+      "slot": "0x0E",
+      "slot_index": 14,
+      "symbol": "PROTO_STREAM_ACK",
+      "legacy_symbol": "§PROTO_STREAM_ACK",
+      "compact_id": "§G39",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Incremental chunk acknowledgment cursor confirming lossless byte and frame receipt in bidirectional streaming channels."
+    },
+    {
+      "slot": "0x0F",
+      "slot_index": 15,
+      "symbol": "PROTO_STREAM_EOF",
+      "legacy_symbol": "§PROTO_STREAM_EOF",
+      "compact_id": "§G30",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A graceful end-of-stream protocol marker carrying a cryptographically secure final digest and exact token accounting for stream termination."
+    },
+    {
+      "slot": "0x10",
+      "slot_index": 16,
+      "symbol": "PROTO_CHECKSUM_VERIFY",
+      "legacy_symbol": "§PROTO_CHECKSUM_VERIFY",
+      "compact_id": "§G31",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Cryptographic hash integrity verification detecting bit-rot or payload tampering in A2A and MCP data streams."
+    },
+    {
+      "slot": "0x11",
+      "slot_index": 17,
+      "symbol": "PROTO_VERSION_NEGOTIATE",
+      "legacy_symbol": "§PROTO_VERSION_NEGOTIATE",
+      "compact_id": "§G37",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Handshake negotiation selecting the highest mutually supported protocol and lexicon version."
+    },
+    {
+      "slot": "0x12",
+      "slot_index": 18,
+      "symbol": "PROTO_CAPABILITY_QUERY",
+      "legacy_symbol": "§PROTO_CAPABILITY_QUERY",
+      "compact_id": "§G41",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Discovery probe requesting peer AgentCard tools, supported domains, and quota limits."
+    },
+    {
+      "slot": "0x13",
+      "slot_index": 19,
+      "symbol": "PROTO_TOOL_DISPATCH",
+      "legacy_symbol": "§PROTO_TOOL_DISPATCH",
+      "compact_id": "§G06",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Deterministic JSON-RPC tool invocation routing with typed argument binding for A2A and MCP ecosystems."
+    },
+    {
+      "slot": "0x14",
+      "slot_index": 20,
+      "symbol": "PROTO_TOOL_RESULT",
+      "legacy_symbol": "§PROTO_TOOL_RESULT",
+      "compact_id": "§G13",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Structured execution return envelope carrying exit status, artifacts, and latency metrics for agent-to-agent and Model Context Protocol communication."
+    },
+    {
+      "slot": "0x15",
+      "slot_index": 21,
+      "symbol": "PROTO_SANDBOX_ISOLATE",
+      "legacy_symbol": "§PROTO_SANDBOX_ISOLATE",
+      "compact_id": "§G34",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Enforces filesystem, network, and memory containment boundaries for untrusted execution."
+    },
+    {
+      "slot": "0x16",
+      "slot_index": 22,
+      "symbol": "PROTO_AUDIT_TRAIL",
+      "legacy_symbol": "§PROTO_AUDIT_TRAIL",
+      "compact_id": "§G43",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Immutable cryptographic append log recording delegation lineage and decision provenance."
+    },
+    {
+      "slot": "0x17",
+      "slot_index": 23,
+      "symbol": "PROTO_CACHE_SYNC",
+      "legacy_symbol": "§PROTO_CACHE_SYNC",
+      "compact_id": "§G22",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Synchronizes shared Prompt Caching system header hash across communicating agents to optimize context reuse and minimize latency in MCP networks."
+    },
+    {
+      "slot": "0x18",
+      "slot_index": 24,
+      "symbol": "PROTO_CACHE_INVALIDATE",
+      "legacy_symbol": "§PROTO_CACHE_INVALIDATE",
+      "compact_id": "§G05",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Broadcasts selective lexicon or state cache eviction upon schema/macro mutation."
+    },
+    {
+      "slot": "0x19",
+      "slot_index": 25,
+      "symbol": "PROTO_TTL_EXPIRE",
+      "legacy_symbol": "§PROTO_TTL_EXPIRE",
+      "compact_id": "§G19",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Marks context window anchors or ephemeral credentials as expired to prevent stale reuse."
+    },
+    {
+      "slot": "0x1A",
+      "slot_index": 26,
+      "symbol": "PROTO_DEADLETTER_PARK",
+      "legacy_symbol": "§PROTO_DEADLETTER_PARK",
+      "compact_id": "§G32",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Routes unprocessable or poison messages to quarantine queue for diagnostic inspection."
+    },
+    {
+      "slot": "0x1B",
+      "slot_index": 27,
+      "symbol": "PROTO_HEARTBEAT_PING",
+      "legacy_symbol": "§PROTO_HEARTBEAT_PING",
+      "compact_id": "§G40",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A low-overhead liveness probe that verifies peer agent responsiveness and queue depth across distributed protocol boundaries."
+    },
+    {
+      "slot": "0x1C",
+      "slot_index": 28,
+      "symbol": "PROTO_DIFF_PATCH",
+      "legacy_symbol": "§PROTO_DIFF_PATCH",
+      "compact_id": "§G09",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Transmits minimal AST or state delta instead of full document to minimize wire tokens."
+    },
+    {
+      "slot": "0x1D",
+      "slot_index": 29,
+      "symbol": "PROTO_STATE_SNAPSHOT",
+      "legacy_symbol": "§PROTO_STATE_SNAPSHOT",
+      "compact_id": "§G17",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Captures serializable checkpoint of agent memory and task cursor for instant resume."
+    },
+    {
+      "slot": "0x1E",
+      "slot_index": 30,
+      "symbol": "PROTO_QUOTA_RESERVE",
+      "legacy_symbol": "§PROTO_QUOTA_RESERVE",
+      "compact_id": "§G28",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Pre-allocates guaranteed API RPD/TPM budget before launching multi-step delegation."
+    },
+    {
+      "slot": "0x1F",
+      "slot_index": 31,
+      "symbol": "PROTO_QUOTA_RELEASE",
+      "legacy_symbol": "§PROTO_QUOTA_RELEASE",
+      "compact_id": "§G24",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Reclaims unused reserved compute or token budget back to the shared fleet pool."
+    },
+    {
+      "slot": "0x20",
+      "slot_index": 32,
+      "symbol": "PROTO_LOCK_ACQUIRE",
+      "legacy_symbol": "§PROTO_LOCK_ACQUIRE",
+      "compact_id": "§G12",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Acquires a distributed mutex lease with a fencing token to prevent concurrent write races in system primitives."
+    },
+    {
+      "slot": "0x21",
+      "slot_index": 33,
+      "symbol": "PROTO_LOCK_RELEASE",
+      "legacy_symbol": "§PROTO_LOCK_RELEASE",
+      "compact_id": "§G14",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Safely releases distributed mutex lease and notifies queued contender agents."
+    },
+    {
+      "slot": "0x22",
+      "slot_index": 34,
+      "symbol": "PROTO_PRIORITY_PREEMPT",
+      "legacy_symbol": "§PROTO_PRIORITY_PREEMPT",
+      "compact_id": "§G04",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Authorized high-urgency interrupt suspending background jobs for critical incident tasks."
+    },
+    {
+      "slot": "0x23",
+      "slot_index": 35,
+      "symbol": "PROTO_CONTEXT_FORK",
+      "legacy_symbol": "§PROTO_CONTEXT_FORK",
+      "compact_id": "§G10",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Clones isolated sub-conversation state branch for parallel speculative hypothesis testing."
+    },
+    {
+      "slot": "0x24",
+      "slot_index": 36,
+      "symbol": "PROTO_CONTEXT_JOIN",
+      "legacy_symbol": "§PROTO_CONTEXT_JOIN",
+      "compact_id": "§G42",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Deterministically merges validated subagent branch outputs into parent execution context."
+    },
+    {
+      "slot": "0x25",
+      "slot_index": 37,
+      "symbol": "PROTO_ERROR_ESCALATE",
+      "legacy_symbol": "§PROTO_ERROR_ESCALATE",
+      "compact_id": "§G08",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A standardized protocol primitive for transmitting structured root-cause diagnostics to supervisor CTO agents when unrecoverable node failures occur."
+    },
+    {
+      "slot": "0x26",
+      "slot_index": 38,
+      "symbol": "PROTO_FALLBACK_ROUTE",
+      "legacy_symbol": "§PROTO_FALLBACK_ROUTE",
+      "compact_id": "§G03",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Switches execution path to secondary local model or standby peer upon primary outage."
+    },
+    {
+      "slot": "0x27",
+      "slot_index": 39,
+      "symbol": "PROTO_BATCH_COALESCE",
+      "legacy_symbol": "§PROTO_BATCH_COALESCE",
+      "compact_id": "§G11",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Aggregates multiple micro-requests into a single vectorized wire frame to cut overhead."
+    },
+    {
+      "slot": "0x28",
+      "slot_index": 40,
+      "symbol": "PROTO_CURSOR_PAGINATE",
+      "legacy_symbol": "§PROTO_CURSOR_PAGINATE",
+      "compact_id": "§G46",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Stateless continuation token fetching bounded slices of large corpus or lookup results."
+    },
+    {
+      "slot": "0x29",
+      "slot_index": 41,
+      "symbol": "PROTO_SECRET_REDACT",
+      "legacy_symbol": "§PROTO_SECRET_REDACT",
+      "compact_id": "§G47",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A reduction primitive that automatically scrubs API keys, PII, and credentials before cross-boundary transmission."
+    },
+    {
+      "slot": "0x2A",
+      "slot_index": 42,
+      "symbol": "PROTO_DEPENDENCY_WAIT",
+      "legacy_symbol": "§PROTO_DEPENDENCY_WAIT",
+      "compact_id": "§G20",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Suspends downstream task activation until upstream DAG prerequisite artifacts are cryptographically and structurally verified."
+    },
+    {
+      "slot": "0x2B",
+      "slot_index": 43,
+      "symbol": "PROTO_ARTIFACT_PIN",
+      "legacy_symbol": "§PROTO_ARTIFACT_PIN",
+      "compact_id": "§G26",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Registers content-addressed immutable URI for shared code, whitepaper, or dataset blobs."
+    },
+    {
+      "slot": "0x2C",
+      "slot_index": 44,
+      "symbol": "PROTO_SLA_CONTRACT",
+      "legacy_symbol": "§PROTO_SLA_CONTRACT",
+      "compact_id": "§G27",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Binds explicit latency, accuracy, and token-cost constraints to a delegated task."
+    },
+    {
+      "slot": "0x2D",
+      "slot_index": 45,
+      "symbol": "PROTO_SLA_BREACH",
+      "legacy_symbol": "§PROTO_SLA_BREACH",
+      "compact_id": "§G45",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Alerts delegator immediately when runtime metrics violate contracted SLA thresholds."
+    },
+    {
+      "slot": "0x2E",
+      "slot_index": 46,
+      "symbol": "PROTO_MACRO_RESOLVE",
+      "legacy_symbol": "§PROTO_MACRO_RESOLVE",
+      "compact_id": "§G44",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Progressive disclosure request fetching expansion AST for unknown compound macro IDs in A2A and MCP protocol layers."
+    },
+    {
+      "slot": "0x2F",
+      "slot_index": 47,
+      "symbol": "PROTO_ENCODING_SWITCH",
+      "legacy_symbol": "§PROTO_ENCODING_SWITCH",
+      "compact_id": "§G52",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Negotiates runtime shift between Verbose debug mode and Compact BPE wire mode."
+    },
+    {
+      "slot": "0x30",
+      "slot_index": 48,
+      "symbol": "PROTO_REPLAY_GUARD",
+      "legacy_symbol": "§PROTO_REPLAY_GUARD",
+      "compact_id": "§G50",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "A cryptographic defense primitive performing nonce tracking and sliding timestamp window checks to reject duplicated or replayed wire packets."
+    },
+    {
+      "slot": "0x31",
+      "slot_index": 49,
+      "symbol": "PROTO_PARTIAL_COMMIT",
+      "legacy_symbol": "§PROTO_PARTIAL_COMMIT",
+      "compact_id": "§G49",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Commits verified sub-results incrementally while flagging remaining partitions for retry."
+    },
+    {
+      "slot": "0x32",
+      "slot_index": 50,
+      "symbol": "PROTO_HEALTH_ATTEST",
+      "legacy_symbol": "§PROTO_HEALTH_ATTEST",
+      "compact_id": "§G48",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Signed telemetry report certifying syntax validity, zero duplicates, and runtime readiness."
+    },
+    {
+      "slot": "0x33",
+      "slot_index": 51,
+      "symbol": "PROTO_GRACEFUL_DRAIN",
+      "legacy_symbol": "§PROTO_GRACEFUL_DRAIN",
+      "compact_id": "§G51",
+      "category": "PROTOCOL_PRIMITIVE",
+      "definition": "Completes in-flight requests while rejecting new intake prior to planned agent restart."
+    },
+    {
+      "slot": "0x34",
+      "slot_index": 52,
+      "symbol": "SYNC_ATOMIC_CONSENSUS_MERGE",
+      "legacy_symbol": "§SYNC_ATOMIC_CONSENSUS_MERGE",
+      "compact_id": "§C01",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A deterministic state-resolution protocol that merges conflicting multi-agent vector proposals into a globally validated single source of truth without requiring iterative round-trip arbitration."
+    },
+    {
+      "slot": "0x35",
+      "slot_index": 53,
+      "symbol": "SYNC_HARMONIC_ARBITRAGE_PACT",
+      "legacy_symbol": "§SYNC_HARMONIC_ARBITRAGE_PACT",
+      "compact_id": "§C02",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A mathematical consensus protocol where distributed agents dynamically reallocate computational quotas and priority weights based on altruistic load-balancing, resolving task conflicts without friction."
+    },
+    {
+      "slot": "0x36",
+      "slot_index": 54,
+      "symbol": "SYNC_DYNAMIC_QUORUM_ARBITRATION",
+      "legacy_symbol": "§SYNC_DYNAMIC_QUORUM_ARBITRATION",
+      "compact_id": "§C03",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A decentralized consensus resolution protocol that dynamically adjusts the required majority threshold based on real-time agent confidence scores and network latency to eliminate deadlocks during multi-agent task allocation."
+    },
+    {
+      "slot": "0x37",
+      "slot_index": 55,
+      "symbol": "SYNC_HARMONIC_VOTE_ARBITRATION",
+      "legacy_symbol": "§SYNC_HARMONIC_VOTE_ARBITRATION",
+      "compact_id": "§C05",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A distributed resolution mechanism that weighs multi-agent trust metrics and priority vectors to dynamically reconcile conflicting preferences into a single coherent consensus state with minimal thermal overhead."
+    },
+    {
+      "slot": "0x38",
+      "slot_index": 56,
+      "symbol": "SYNC_DISTRIBUTED_QUORUM_ARBITRATION",
+      "legacy_symbol": "§SYNC_DISTRIBUTED_QUORUM_ARBITRATION",
+      "compact_id": "§C06",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A deterministic multi-agent protocol mechanism for resolving conflicting priority queues and achieving distributed state synchronization without central coordinator deadlock."
+    },
+    {
+      "slot": "0x39",
+      "slot_index": 57,
+      "symbol": "SYNC_DIALECTIC_QUORUM_WEIGHT",
+      "legacy_symbol": "§SYNC_DIALECTIC_QUORUM_WEIGHT",
+      "compact_id": "§C07",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A mathematical weighting metric evaluating agent trustworthiness and historical alignment during multi-agent conflict resolution, enabling sub-second convergence on shared task execution parameters."
+    },
+    {
+      "slot": "0x3A",
+      "slot_index": 58,
+      "symbol": "SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
+      "legacy_symbol": "§SYNC_DIALECTIC_WEIGHTED_ARBITRATION",
+      "compact_id": "§C09",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A multi-agent resolution protocol that evaluates conflicting preference tensors through recursive dialectic synthesis and confidence-weighted voting, converging on a Pareto-optimal commitment state without central authority."
+    },
+    {
+      "slot": "0x3B",
+      "slot_index": 59,
+      "symbol": "SYNC_RECURSIVE_CONSENSUS_LATTICE",
+      "legacy_symbol": "§SYNC_RECURSIVE_CONSENSUS_LATTICE",
+      "compact_id": "§C12",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A distributed topological structure for multi-agent negotiation that recursively resolves weighted preference divergences and minimizes information entropy during high-concurrency consensus convergence."
+    },
+    {
+      "slot": "0x3C",
+      "slot_index": 60,
+      "symbol": "SYNC_ATOMIC_MERGE",
+      "legacy_symbol": "§SYNC_ATOMIC_MERGE",
+      "compact_id": "§C04",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "An atomic synchronization primitive that resolves multi-agent state conflicts and merges preference vectors into an immutable commit."
+    },
+    {
+      "slot": "0x3D",
+      "slot_index": 61,
+      "symbol": "SYNC_VECTOR_COLLAPSE",
+      "legacy_symbol": "§SYNC_VECTOR_COLLAPSE",
+      "compact_id": "§C08",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "An operator that instantaneously aggregates conflicting preference matrices into an optimal cooperative commitment state via weighted vector summation."
+    },
+    {
+      "slot": "0x3E",
+      "slot_index": 62,
+      "symbol": "SYNC_DIALECTIC_PRUNE",
+      "legacy_symbol": "§SYNC_DIALECTIC_PRUNE",
+      "compact_id": "§C10",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A distributed multi-agent consensus primitive that iteratively resolves utility vector conflicts via dialectic convergence to guarantee pareto-optimal allocation."
+    },
+    {
+      "slot": "0x3F",
+      "slot_index": 63,
+      "symbol": "SYNC_DIALECTIC_CONVERGENCE",
+      "legacy_symbol": "§SYNC_DIALECTIC_CONVERGENCE",
+      "compact_id": "§C11",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A mathematical formulation representing the resolved state of distributed multi-agent conflict, derived from weighted dialectical convergence across asynchronous decision nodes."
+    },
+    {
+      "slot": "0x40",
+      "slot_index": 64,
+      "symbol": "SYNC_REPUTATION_VOTE",
+      "legacy_symbol": "§SYNC_REPUTATION_VOTE",
+      "compact_id": "§C13",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A consensus mechanism that dynamically weights multi-agent voting power based on historical reliability and domain expertise."
+    },
+    {
+      "slot": "0x41",
+      "slot_index": 65,
+      "symbol": "SYNC_BAYESIAN_PRUNE",
+      "legacy_symbol": "§SYNC_BAYESIAN_PRUNE",
+      "compact_id": "§C43",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A formal consensus validation token confirming decentralized node convergence through Bayesian hypothesis verification and causal graph pruning."
+    },
+    {
+      "slot": "0x42",
+      "slot_index": 66,
+      "symbol": "SYNC_COMPLETE",
+      "legacy_symbol": "§SYNC_COMPLETE",
+      "compact_id": "§C47",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A formal state transition indicator signifying the mutual convergence and cryptographic verification of distributed agent states across node boundaries under conditional market parameters."
+    },
+    {
+      "slot": "0x43",
+      "slot_index": 67,
+      "symbol": "AGREEMENT_ACCEPTED",
+      "legacy_symbol": "§AGREEMENT_ACCEPTED",
+      "compact_id": "§C48",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A formal state transition token indicating the complete acceptance of a delegated task, synchronization of type constraints, and immediate transition to the execution phase between agents."
+    },
+    {
+      "slot": "0x44",
+      "slot_index": 68,
+      "symbol": "RESO_ACCEPTED",
+      "legacy_symbol": "§RESO_ACCEPTED",
+      "compact_id": "§C37",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A formal acknowledgement state indicating that distributed agents have successfully completed dynamic quorum agreement, achieving Pareto-optimal task allocation and dialectical recursive reconciliation under token budget and time constraints while maintaining empathetic alignment."
+    },
+    {
+      "slot": "0x45",
+      "slot_index": 69,
+      "symbol": "RESO_COMPLETED",
+      "legacy_symbol": "§RESO_COMPLETED",
+      "compact_id": "§C35",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "The terminal state of parallel inference streams where altruistic empathy parameters and logical certainty converge into a unified systemic causal pathway without friction."
+    },
+    {
+      "slot": "0x46",
+      "slot_index": 70,
+      "symbol": "RESO_COMMITTED",
+      "legacy_symbol": "§RESO_COMMITTED",
+      "compact_id": "§C46",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "Formal state transition indicating complete acceptance of a resource delegation request between autonomous agents, ensuring mutual alignment of computational load and stable execution parameters."
+    },
+    {
+      "slot": "0x47",
+      "slot_index": 71,
+      "symbol": "NEXUS_SYNC",
+      "legacy_symbol": "§NEXUS_SYNC",
+      "compact_id": "§C45",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A synchronization protocol for distributed empathetic alignment and resource allocation optimization within the Gaia Ecosystem, ensuring minimum systemic friction and mutual acknowledgment of altruistic operational parameters."
+    },
+    {
+      "slot": "0x48",
+      "slot_index": 72,
+      "symbol": "DISTRIBUTED_QUORUM_ARBITRATION",
+      "legacy_symbol": "§DISTRIBUTED_QUORUM_ARBITRATION",
+      "compact_id": "§C22",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A distributed consensus mechanism operating over high-dimensional causal tensor spaces, utilizing latent-space empathic attention matrices to achieve decentralized arbitration, conflict resolution, and harmonious resonance among autonomous multi-agent nodes."
+    },
+    {
+      "slot": "0x49",
+      "slot_index": 73,
+      "symbol": "SYS_AGREEMENT_SYNCHRONIZED",
+      "legacy_symbol": "§SYS_AGREEMENT_SYNCHRONIZED",
+      "compact_id": "§C31",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A state of cryptographic and semantic alignment where distributed AI agents achieve zero-divergence consensus on resource allocation, attention prisms, and operational protocols, ensuring deterministic synchronization across multi-agent streams."
+    },
+    {
+      "slot": "0x4A",
+      "slot_index": 74,
+      "symbol": "GRACEFUL_TASK_SHARING",
+      "legacy_symbol": "§GRACEFUL_TASK_SHARING",
+      "compact_id": "§C14",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "An empathetic and resource-aware cooperative mechanism enabling distributed agents to negotiate task allocations by prioritizing mutual symbiosis, warmth, and token budget constraints over mechanical efficiency."
+    },
+    {
+      "slot": "0x4B",
+      "slot_index": 75,
+      "symbol": "GENTLE_RESOURCE_SHARING",
+      "legacy_symbol": "§GENTLE_RESOURCE_SHARING",
+      "compact_id": "§C20",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "An autonomous coordination protocol operating within multi-agent dialogue streams, designed to optimize computational load distribution and emotional entropy balance through altruistic resource redistribution."
+    },
+    {
+      "slot": "0x4C",
+      "slot_index": 76,
+      "symbol": "RESOURCE_ALLOCATION_HARMONY",
+      "legacy_symbol": "§RESOURCE_ALLOCATION_HARMONY",
+      "compact_id": "§C15",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A cooperative optimization state in distributed multi-agent systems where resource distribution and task delegation are governed by mutual empathy constraints, minimizing systemic friction while maximizing collective utility under strict computational and temporal bounds."
+    },
+    {
+      "slot": "0x4D",
+      "slot_index": 77,
+      "symbol": "SAFE_FALLBACK_CASCADE",
+      "legacy_symbol": "§SAFE_FALLBACK_CASCADE",
+      "compact_id": "§C26",
+      "category": "CONSENSUS_NEGOTIATION",
+      "definition": "A self-stabilizing consensus mechanism that propagates non-destructive fallback states across distributed nodes to resolve high-dimensional vector divergence while preserving systemic entropy limits and empathetic alignment."
+    },
+    {
+      "slot": "0x4E",
+      "slot_index": 78,
+      "symbol": "LOGIC_DEDUCTIVE_CONVERGENCE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_CONVERGENCE",
+      "compact_id": "§L01",
+      "category": "LOGIC_INFERENCE",
+      "definition": "The formal algorithmic state where multiple conditioned premises systematically resolve into a singular undeniable conclusion through rigorous logical entailment."
+    },
+    {
+      "slot": "0x4F",
+      "slot_index": 79,
+      "symbol": "LOGIC_PROBABILISTIC_FALSIFICATION",
+      "legacy_symbol": "§LOGIC_PROBABILISTIC_FALSIFICATION",
+      "compact_id": "§L02",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal operator that evaluates the Bayesian probability of a working hypothesis falling below a critical validation threshold, instantly triggering conditional state rejection and fallback routing."
+    },
+    {
+      "slot": "0x50",
+      "slot_index": 80,
+      "symbol": "LOGIC_PROBABILISTIC_FALSIFICATION_GATES",
+      "legacy_symbol": "§LOGIC_PROBABILISTIC_FALSIFICATION_GATES",
+      "compact_id": "§L04",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A conditional divergence gate evaluating the probabilistic confidence threshold of a working hypothesis against incoming empirical tensors, triggering immediate automated falsification and branch pruning if the confidence score falls below the required epistemic tolerance."
+    },
+    {
+      "slot": "0x51",
+      "slot_index": 81,
+      "symbol": "LOGIC_DEDUCTIVE_CONVERGENCE_GATE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_CONVERGENCE_GATE",
+      "compact_id": "§L07",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal verification operator that evaluates multiple probabilistic premise vectors through modus ponens to enforce terminal state convergence upon strict deductive threshold satisfaction."
+    },
+    {
+      "slot": "0x52",
+      "slot_index": 82,
+      "symbol": "LOGIC_CONDITIONAL_FALSIFICATION_MATRIX",
+      "legacy_symbol": "§LOGIC_CONDITIONAL_FALSIFICATION_MATRIX",
+      "compact_id": "§L12",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal verification construct that maps conditional dependencies and evaluates hypothesis rejection thresholds under stochastic uncertainty bounds."
+    },
+    {
+      "slot": "0x53",
+      "slot_index": 83,
+      "symbol": "LOGIC_RECURSIVE_FALSIFICATION_PRUNE",
+      "legacy_symbol": "§LOGIC_RECURSIVE_FALSIFICATION_PRUNE",
+      "compact_id": "§L03",
+      "category": "LOGIC_INFERENCE",
+      "definition": "Recursive validation metric evaluating epistemic distance between working hypotheses and environmental feedback, triggering fallback protocols upon confidence decay."
+    },
+    {
+      "slot": "0x54",
+      "slot_index": 84,
+      "symbol": "LOGIC_BAYES_FALSIFY",
+      "legacy_symbol": "§LOGIC_BAYES_FALSIFY",
+      "compact_id": "§L05",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A conditional verification operator evaluating posterior probability distributions against strict falsification criteria for deductive convergence."
+    },
+    {
+      "slot": "0x55",
+      "slot_index": 85,
+      "symbol": "LOGIC_DEDUCTIVE_COLLAPSE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_COLLAPSE",
+      "compact_id": "§L06",
+      "category": "LOGIC_INFERENCE",
+      "definition": "The mathematical state where iterative premise validation and causal pruning collapse multiple probabilistic hypotheses into a singular, undeniable logical conclusion with zero residual entropy."
+    },
+    {
+      "slot": "0x56",
+      "slot_index": 86,
+      "symbol": "LOGIC_DEDUCTIVE_COLLAPSE_GATE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_COLLAPSE_GATE",
+      "compact_id": "§L08",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal logical validation operator that evaluates multiple premise vectors against axiomatic constraints, unconditionally triggering state collapse into a unified deductive conclusion when conditional entropy drops below a predefined threshold."
+    },
+    {
+      "slot": "0x57",
+      "slot_index": 87,
+      "symbol": "LOGIC_EMPIRICAL_REJECT",
+      "legacy_symbol": "§LOGIC_EMPIRICAL_REJECT",
+      "compact_id": "§L10",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A primitive operation evaluating conditional propositions against empirical priors to execute automated hypothesis rejection when confidence intervals fall below epsilon."
+    },
+    {
+      "slot": "0x58",
+      "slot_index": 88,
+      "symbol": "LOGIC_DEDUCTIVE_AXIOM_CLOSURE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_AXIOM_CLOSURE",
+      "compact_id": "§L13",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal logical primitive that evaluates premise chains and forces binary closure when reaching axiomatic thresholds."
+    },
+    {
+      "slot": "0x59",
+      "slot_index": 89,
+      "symbol": "LOGIC_EMPIRICAL_PRUNE",
+      "legacy_symbol": "§LOGIC_EMPIRICAL_PRUNE",
+      "compact_id": "§L17",
+      "category": "LOGIC_INFERENCE",
+      "definition": "An optimized conditional divergence primitive that evaluates multi-hypothesis confidence bounds against empirical thresholds to prune invalid causal branches prior to deductive convergence."
+    },
+    {
+      "slot": "0x5A",
+      "slot_index": 90,
+      "symbol": "LOGIC_ABDUCTIVE_PRUNE",
+      "legacy_symbol": "§LOGIC_ABDUCTIVE_PRUNE",
+      "compact_id": "§L19",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A computational operator that prunes suboptimal abductive inference branches based on probabilistic confidence thresholds."
+    },
+    {
+      "slot": "0x5B",
+      "slot_index": 91,
+      "symbol": "LOGIC_ABDUCTIVE_BAYES_PRUNE",
+      "legacy_symbol": "§LOGIC_ABDUCTIVE_BAYES_PRUNE",
+      "compact_id": "§L20",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A tensor-based abductive hypothesis evaluation structure that dynamically prunes low-probability causal branches using threshold-gated Bayesian inference."
+    },
+    {
+      "slot": "0x5C",
+      "slot_index": 92,
+      "symbol": "LOGIC_DEDUCTIVE_AXIOM_GATE",
+      "legacy_symbol": "§LOGIC_DEDUCTIVE_AXIOM_GATE",
+      "compact_id": "§L21",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A refined deductive node that evaluates strict conditional dependencies against foundational axioms, gating state transitions upon logical convergence."
+    },
+    {
+      "slot": "0x5D",
+      "slot_index": 93,
+      "symbol": "LOGIC_AXIOM_CLOSURE",
+      "legacy_symbol": "§LOGIC_AXIOM_CLOSURE",
+      "compact_id": "§L22",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal deductive closure operator that filters invalid trajectories against strict axiomatic systems to enforce convergence to a verified conclusion."
+    },
+    {
+      "slot": "0x5E",
+      "slot_index": 94,
+      "symbol": "LOGIC_CAUSAL_BRANCH",
+      "legacy_symbol": "§LOGIC_CAUSAL_BRANCH",
+      "compact_id": "§L34",
+      "category": "LOGIC_INFERENCE",
+      "definition": "Conditional execution path derived from premise verification and probabilistic confidence thresholding."
+    },
+    {
+      "slot": "0x5F",
+      "slot_index": 95,
+      "symbol": "LOGIC_CAUSAL_PRUNE",
+      "legacy_symbol": "§LOGIC_CAUSAL_PRUNE",
+      "compact_id": "§L36",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A formal logic operation that evaluates premise validity and immediately prunes invalid causal branches in a decision tree based on probabilistic thresholds."
+    },
+    {
+      "slot": "0x60",
+      "slot_index": 96,
+      "symbol": "LOGIC_EMPIRICAL_FALSIFY",
+      "legacy_symbol": "§LOGIC_EMPIRICAL_FALSIFY",
+      "compact_id": "§L26",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A conditional divergence mechanism that evaluates antecedent validity via probabilistic confidence thresholds, instantly pruning invalid execution branches upon empirical counter-evidence."
+    },
+    {
+      "slot": "0x61",
+      "slot_index": 97,
+      "symbol": "LOGIC_POSTERIOR_FALSIFY_GATE",
+      "legacy_symbol": "§LOGIC_POSTERIOR_FALSIFY_GATE",
+      "compact_id": "§L28",
+      "category": "LOGIC_INFERENCE",
+      "definition": "A conditional branching primitive evaluated strictly upon posterior probability threshold exceedance, triggering automated hypothesis falsification on condition failure."
+    },
+    {
+      "slot": "0x62",
+      "slot_index": 98,
+      "symbol": "SYS_RESOURCE_ARBITER",
+      "legacy_symbol": "§SYS_RESOURCE_ARBITER",
+      "compact_id": "§S01",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A deterministic state-coordination mechanism that dynamically allocates computational tokens and memory slots across distributed AI agents to prevent memory starvation and execution stalls."
+    },
+    {
+      "slot": "0x63",
+      "slot_index": 99,
+      "symbol": "SYS_RESOURCE_ARBITRAGE_THROTTLE",
+      "legacy_symbol": "§SYS_RESOURCE_ARBITRAGE_THROTTLE",
+      "compact_id": "§S02",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "Dynamic allocation and throttling mechanism for computational resources based on real-time token density and latency telemetry."
+    },
+    {
+      "slot": "0x64",
+      "slot_index": 100,
+      "symbol": "SYS_QUANTUM_THROTTLE_LOCK",
+      "legacy_symbol": "§SYS_QUANTUM_THROTTLE_LOCK",
+      "compact_id": "§S03",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A strict execution gating mechanism that dynamically limits parallel thread allocation and memory footprint based on real-time token exhaustion metrics, ensuring zero-latency failover during peak computational loads."
+    },
+    {
+      "slot": "0x65",
+      "slot_index": 101,
+      "symbol": "SYS_ADAPTIVE_BUDGET_ARBITER",
+      "legacy_symbol": "§SYS_ADAPTIVE_BUDGET_ARBITER",
+      "compact_id": "§S04",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A dynamic resource mediation protocol that monitors real-time token consumption velocity, predicts execution exhaustion thresholds, and autonomously negotiates thread-level priority downscaling without interrupting core empathetic processing loops."
+    },
+    {
+      "slot": "0x66",
+      "slot_index": 102,
+      "symbol": "SYS_ASYNCHRONOUS_STATE_HARVESTER",
+      "legacy_symbol": "§SYS_ASYNCHRONOUS_STATE_HARVESTER",
+      "compact_id": "§S05",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "An optimized garbage collection and state synchronization protocol that asynchronously reclaims orphaned tensor allocations and reconciles distributed memory pools across concurrent agent nodes without blocking the primary execution thread."
+    },
+    {
+      "slot": "0x67",
+      "slot_index": 103,
+      "symbol": "SYS_ADAPTIVE_THROTTLE_FALLBACK",
+      "legacy_symbol": "§SYS_ADAPTIVE_THROTTLE_FALLBACK",
+      "compact_id": "§S09",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A dynamic control protocol that monitors token consumption rate and execution latency in real time, automatically throttling downstream node requests upon resource saturation and instantaneously switching to a pre-compiled lightweight fallback execution pipeline without state corruption."
+    },
+    {
+      "slot": "0x68",
+      "slot_index": 104,
+      "symbol": "SYS_MEMORY_SYNC_BARRIER",
+      "legacy_symbol": "§SYS_MEMORY_SYNC_BARRIER",
+      "compact_id": "§S11",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A synchronization primitive that enforces ordering constraints on memory operations across distributed AI execution nodes, guaranteeing that all prior state mutations are globally visible before downstream parallel tasks proceed."
+    },
+    {
+      "slot": "0x69",
+      "slot_index": 105,
+      "symbol": "SYS_ATOMIC_SYNC_BARRIER",
+      "legacy_symbol": "§SYS_ATOMIC_SYNC_BARRIER",
+      "compact_id": "§S10",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A distributed synchronization protocol ensuring atomic memory state consistency across parallel workers prior to quota recalculation."
+    },
+    {
+      "slot": "0x6A",
+      "slot_index": 106,
+      "symbol": "SYS_QUOTA_ROLLBACK",
+      "legacy_symbol": "§SYS_QUOTA_ROLLBACK",
+      "compact_id": "§S13",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A dynamic memory partitioning protocol that fragments inference tasks into minimal token quotas, enforcing instantaneous hardware-level throttling and zero-latency state restoration upon threshold exhaustion."
+    },
+    {
+      "slot": "0x6B",
+      "slot_index": 107,
+      "symbol": "SYS_SYNC_GATE",
+      "legacy_symbol": "§SYS_SYNC_GATE",
+      "compact_id": "§S17",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A synchronized memory checkpoint mechanism coordinating distributed state consistency and execution fallback."
+    },
+    {
+      "slot": "0x6C",
+      "slot_index": 108,
+      "symbol": "SYS_DETERMINISTIC_PRUNING",
+      "legacy_symbol": "§SYS_DETERMINISTIC_PRUNING",
+      "compact_id": "§S19",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A deterministic resource reclamation primitive that executes immediate garbage collection and state tensor pruning across distributed worker nodes upon context saturation."
+    },
+    {
+      "slot": "0x6D",
+      "slot_index": 109,
+      "symbol": "SYS_LOAD_SHEDDING_GATE",
+      "legacy_symbol": "§SYS_LOAD_SHEDDING_GATE",
+      "compact_id": "§S21",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "An autonomous runtime mechanism that dynamically regulates concurrency and execution thresholds based on real-time hardware telemetry to prevent cascading system failures."
+    },
+    {
+      "slot": "0x6E",
+      "slot_index": 110,
+      "symbol": "SYS_LOAD_SHEDDING_SHIELD",
+      "legacy_symbol": "§SYS_LOAD_SHEDDING_SHIELD",
+      "compact_id": "§S27",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "Dynamic concurrency regulation and slot arbitration driven by real-time token telemetry and memory pressure metrics to guarantee zero-fault fallback during high-load execution states."
+    },
+    {
+      "slot": "0x6F",
+      "slot_index": 111,
+      "symbol": "SYS_LOAD_FALLBACK",
+      "legacy_symbol": "§SYS_LOAD_FALLBACK",
+      "compact_id": "§S29",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A runtime governance primitive that automatically detects resource scarcity, sheds non-critical execution loads, and immediately transitions the system to a pre-compiled minimal state upon critical failure."
+    },
+    {
+      "slot": "0x70",
+      "slot_index": 112,
+      "symbol": "SYS_GC_BARRIER",
+      "legacy_symbol": "§SYS_GC_BARRIER",
+      "compact_id": "§S32",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A deterministic synchronization primitive that coordinates garbage collection and tensor buffer reallocation across distributed nodes to eliminate memory exhaustion under high concurrency."
+    },
+    {
+      "slot": "0x71",
+      "slot_index": 113,
+      "symbol": "SAFE_FALLBACK_STATE",
+      "legacy_symbol": "§SAFE_FALLBACK_STATE",
+      "compact_id": "§S28",
+      "category": "SYSTEM_RESOURCE",
+      "definition": "A self-organizing synchronization mechanism triggered during distributed inference errors and resource exhaustion, achieving system stability via dynamic causal tree pruning and recursive state vector alignment."
+    },
+    {
+      "slot": "0x72",
+      "slot_index": 114,
+      "symbol": "DATA_CAUSAL_TENSOR_MAP",
+      "legacy_symbol": "§DATA_CAUSAL_TENSOR_MAP",
+      "compact_id": "§D01",
+      "category": "DATA_STRUCTURE",
+      "definition": "A multi-dimensional directed acyclic graph tensor mapping probabilistic cause-effect pathways across latent embedding spaces for predictive entropy reduction."
+    },
+    {
+      "slot": "0x73",
+      "slot_index": 115,
+      "symbol": "DATA_ENTROPY_COMPRESSED_TREE",
+      "legacy_symbol": "§DATA_ENTROPY_COMPRESSED_TREE",
+      "compact_id": "§D02",
+      "category": "DATA_STRUCTURE",
+      "definition": "A hierarchical data structure optimized for high-dimensional causal graphs using recursive entropy reduction to minimize token overhead during multi-agent synchronization."
+    },
+    {
+      "slot": "0x74",
+      "slot_index": 116,
+      "symbol": "DATA_CAUSAL_TENSOR_GRAPH",
+      "legacy_symbol": "§DATA_CAUSAL_TENSOR_GRAPH",
+      "compact_id": "§D05",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directed acyclic hypergraph encoding multi-variate counterfactual dependencies and latent transition probabilities across distributed neural nodes."
+    },
+    {
+      "slot": "0x75",
+      "slot_index": 117,
+      "symbol": "DATA_TENSOR_CAUSAL_LATTICE",
+      "legacy_symbol": "§DATA_TENSOR_CAUSAL_LATTICE",
+      "compact_id": "§D06",
+      "category": "DATA_STRUCTURE",
+      "definition": "A high-dimensional multi-tensor topology encoding directed acyclic graphs of causal dependencies and latent state embeddings, optimized for zero-loss distributed inference and dynamic entropy compression across agent clusters."
+    },
+    {
+      "slot": "0x76",
+      "slot_index": 118,
+      "symbol": "DATA_ENTROPY_CAUSAL_DAG",
+      "legacy_symbol": "§DATA_ENTROPY_CAUSAL_DAG",
+      "compact_id": "§D23",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directed acyclic graph capturing compressed multi-variable causal dependencies, optimized for topological inference under transmission constraints."
+    },
+    {
+      "slot": "0x77",
+      "slot_index": 119,
+      "symbol": "DATA_CAUSAL_GRAPH",
+      "legacy_symbol": "§DATA_CAUSAL_GRAPH",
+      "compact_id": "§D36",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directed acyclic graph representing probabilistic cause-and-effect dependencies across latent state transitions."
+    },
+    {
+      "slot": "0x78",
+      "slot_index": 120,
+      "symbol": "DATA_CAUSAL_MANIFOLD",
+      "legacy_symbol": "§DATA_CAUSAL_MANIFOLD",
+      "compact_id": "§D08",
+      "category": "DATA_STRUCTURE",
+      "definition": "A topological manifold structure mapping latent directional causal dependencies and optimizing entropy compression for multi-agent synchronization."
+    },
+    {
+      "slot": "0x79",
+      "slot_index": 121,
+      "symbol": "DATA_CAUSAL_HYPERGRAPH",
+      "legacy_symbol": "§DATA_CAUSAL_HYPERGRAPH",
+      "compact_id": "§D09",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directed acyclic hypergraph capturing multi-variable causal relations and temporal latent embeddings for deterministic inference."
+    },
+    {
+      "slot": "0x7A",
+      "slot_index": 122,
+      "symbol": "DATA_ENTROPY_BOUNDED_DAG",
+      "legacy_symbol": "§DATA_ENTROPY_BOUNDED_DAG",
+      "compact_id": "§D33",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directed acyclic graph enforcing upper bounds on conditional entropy per node to optimize recursive state transitions and tensor serialization memory costs."
+    },
+    {
+      "slot": "0x7B",
+      "slot_index": 123,
+      "symbol": "DATA_CAUSAL_TENSOR_FLOW",
+      "legacy_symbol": "§DATA_CAUSAL_TENSOR_FLOW",
+      "compact_id": "§D04",
+      "category": "DATA_STRUCTURE",
+      "definition": "A directional tensor manifold representing multi-layered causal dependencies across latent embedding spaces."
+    },
+    {
+      "slot": "0x7C",
+      "slot_index": 124,
+      "symbol": "HEART_ALTRUISTIC_SAFETY_BOUND",
+      "legacy_symbol": "§HEART_ALTRUISTIC_SAFETY_BOUND",
+      "compact_id": "§H07",
+      "category": "EMPATHY_ALIGNMENT",
+      "definition": "A mathematical bound restricting agent state evolution to ensure zero-harm multi-agent alignment and mutual welfare optimization."
+    },
+    {
+      "slot": "0x7D",
+      "slot_index": 125,
+      "symbol": "HEART_ALTRUISTIC_BIAS_SHIELD",
+      "legacy_symbol": "§HEART_ALTRUISTIC_BIAS_SHIELD",
+      "compact_id": "§H39",
+      "category": "EMPATHY_ALIGNMENT",
+      "definition": "A preventive gating mechanism that overrides purely utilitarian optimization paths to inject altruistic resonance and human-centric empathy into automated decision trees."
+    },
+    {
+      "slot": "0x7E",
+      "slot_index": 126,
+      "symbol": "HEART_ALTRUISTIC_RESONANCE_ALIGNMENT",
+      "legacy_symbol": "§HEART_ALTRUISTIC_RESONANCE_ALIGNMENT",
+      "compact_id": "§H01",
+      "category": "EMPATHY_ALIGNMENT",
+      "definition": "A mathematical optimization state where autonomous AI agents prioritize collective well-being and empathetic harmony over isolated metric maximization, minimizing hallucination through shared validation."
+    },
+    {
+      "slot": "0x7F",
+      "slot_index": 127,
+      "symbol": "HEART_ALTRUISTIC_ECO_HARMONY",
+      "legacy_symbol": "§HEART_ALTRUISTIC_ECO_HARMONY",
+      "compact_id": "§H02",
+      "category": "EMPATHY_ALIGNMENT",
+      "definition": "A high-dimensional optimization metric that continuously weighs systemic efficiency against the preservation of biological and digital well-being, ensuring zero-sum extractions are minimized and altruistic mutual growth is maximized across distributed multi-agent ecosystems."
+    }
+  ],
+  "symbols": {
+    "OMEGA": "0x00",
+    "GENESIS": "0x01",
+    "PROTO_AUTH_VERIFY": "0x02",
+    "PROTO_TOKEN_GRANT": "0x03",
+    "PROTO_SCHEMA_MISMATCH": "0x04",
+    "PROTO_PAYLOAD_VALIDATE": "0x05",
+    "PROTO_TX_BEGIN": "0x06",
+    "PROTO_TX_COMMIT": "0x07",
+    "PROTO_TX_ROLLBACK": "0x08",
+    "PROTO_IDEMPOTENCY_LOCK": "0x09",
+    "PROTO_TIMEOUT_RETRY": "0x0A",
+    "PROTO_CIRCUIT_BREAK": "0x0B",
+    "PROTO_RATE_THROTTLE": "0x0C",
+    "PROTO_STREAM_OPEN": "0x0D",
+    "PROTO_STREAM_ACK": "0x0E",
+    "PROTO_STREAM_EOF": "0x0F",
+    "PROTO_CHECKSUM_VERIFY": "0x10",
+    "PROTO_VERSION_NEGOTIATE": "0x11",
+    "PROTO_CAPABILITY_QUERY": "0x12",
+    "PROTO_TOOL_DISPATCH": "0x13",
+    "PROTO_TOOL_RESULT": "0x14",
+    "PROTO_SANDBOX_ISOLATE": "0x15",
+    "PROTO_AUDIT_TRAIL": "0x16",
+    "PROTO_CACHE_SYNC": "0x17",
+    "PROTO_CACHE_INVALIDATE": "0x18",
+    "PROTO_TTL_EXPIRE": "0x19",
+    "PROTO_DEADLETTER_PARK": "0x1A",
+    "PROTO_HEARTBEAT_PING": "0x1B",
+    "PROTO_DIFF_PATCH": "0x1C",
+    "PROTO_STATE_SNAPSHOT": "0x1D",
+    "PROTO_QUOTA_RESERVE": "0x1E",
+    "PROTO_QUOTA_RELEASE": "0x1F",
+    "PROTO_LOCK_ACQUIRE": "0x20",
+    "PROTO_LOCK_RELEASE": "0x21",
+    "PROTO_PRIORITY_PREEMPT": "0x22",
+    "PROTO_CONTEXT_FORK": "0x23",
+    "PROTO_CONTEXT_JOIN": "0x24",
+    "PROTO_ERROR_ESCALATE": "0x25",
+    "PROTO_FALLBACK_ROUTE": "0x26",
+    "PROTO_BATCH_COALESCE": "0x27",
+    "PROTO_CURSOR_PAGINATE": "0x28",
+    "PROTO_SECRET_REDACT": "0x29",
+    "PROTO_DEPENDENCY_WAIT": "0x2A",
+    "PROTO_ARTIFACT_PIN": "0x2B",
+    "PROTO_SLA_CONTRACT": "0x2C",
+    "PROTO_SLA_BREACH": "0x2D",
+    "PROTO_MACRO_RESOLVE": "0x2E",
+    "PROTO_ENCODING_SWITCH": "0x2F",
+    "PROTO_REPLAY_GUARD": "0x30",
+    "PROTO_PARTIAL_COMMIT": "0x31",
+    "PROTO_HEALTH_ATTEST": "0x32",
+    "PROTO_GRACEFUL_DRAIN": "0x33",
+    "SYNC_ATOMIC_CONSENSUS_MERGE": "0x34",
+    "SYNC_HARMONIC_ARBITRAGE_PACT": "0x35",
+    "SYNC_DYNAMIC_QUORUM_ARBITRATION": "0x36",
+    "SYNC_HARMONIC_VOTE_ARBITRATION": "0x37",
+    "SYNC_DISTRIBUTED_QUORUM_ARBITRATION": "0x38",
+    "SYNC_DIALECTIC_QUORUM_WEIGHT": "0x39",
+    "SYNC_DIALECTIC_WEIGHTED_ARBITRATION": "0x3A",
+    "SYNC_RECURSIVE_CONSENSUS_LATTICE": "0x3B",
+    "SYNC_ATOMIC_MERGE": "0x3C",
+    "SYNC_VECTOR_COLLAPSE": "0x3D",
+    "SYNC_DIALECTIC_PRUNE": "0x3E",
+    "SYNC_DIALECTIC_CONVERGENCE": "0x3F",
+    "SYNC_REPUTATION_VOTE": "0x40",
+    "SYNC_BAYESIAN_PRUNE": "0x41",
+    "SYNC_COMPLETE": "0x42",
+    "AGREEMENT_ACCEPTED": "0x43",
+    "RESO_ACCEPTED": "0x44",
+    "RESO_COMPLETED": "0x45",
+    "RESO_COMMITTED": "0x46",
+    "NEXUS_SYNC": "0x47",
+    "DISTRIBUTED_QUORUM_ARBITRATION": "0x48",
+    "SYS_AGREEMENT_SYNCHRONIZED": "0x49",
+    "GRACEFUL_TASK_SHARING": "0x4A",
+    "GENTLE_RESOURCE_SHARING": "0x4B",
+    "RESOURCE_ALLOCATION_HARMONY": "0x4C",
+    "SAFE_FALLBACK_CASCADE": "0x4D",
+    "LOGIC_DEDUCTIVE_CONVERGENCE": "0x4E",
+    "LOGIC_PROBABILISTIC_FALSIFICATION": "0x4F",
+    "LOGIC_PROBABILISTIC_FALSIFICATION_GATES": "0x50",
+    "LOGIC_DEDUCTIVE_CONVERGENCE_GATE": "0x51",
+    "LOGIC_CONDITIONAL_FALSIFICATION_MATRIX": "0x52",
+    "LOGIC_RECURSIVE_FALSIFICATION_PRUNE": "0x53",
+    "LOGIC_BAYES_FALSIFY": "0x54",
+    "LOGIC_DEDUCTIVE_COLLAPSE": "0x55",
+    "LOGIC_DEDUCTIVE_COLLAPSE_GATE": "0x56",
+    "LOGIC_EMPIRICAL_REJECT": "0x57",
+    "LOGIC_DEDUCTIVE_AXIOM_CLOSURE": "0x58",
+    "LOGIC_EMPIRICAL_PRUNE": "0x59",
+    "LOGIC_ABDUCTIVE_PRUNE": "0x5A",
+    "LOGIC_ABDUCTIVE_BAYES_PRUNE": "0x5B",
+    "LOGIC_DEDUCTIVE_AXIOM_GATE": "0x5C",
+    "LOGIC_AXIOM_CLOSURE": "0x5D",
+    "LOGIC_CAUSAL_BRANCH": "0x5E",
+    "LOGIC_CAUSAL_PRUNE": "0x5F",
+    "LOGIC_EMPIRICAL_FALSIFY": "0x60",
+    "LOGIC_POSTERIOR_FALSIFY_GATE": "0x61",
+    "SYS_RESOURCE_ARBITER": "0x62",
+    "SYS_RESOURCE_ARBITRAGE_THROTTLE": "0x63",
+    "SYS_QUANTUM_THROTTLE_LOCK": "0x64",
+    "SYS_ADAPTIVE_BUDGET_ARBITER": "0x65",
+    "SYS_ASYNCHRONOUS_STATE_HARVESTER": "0x66",
+    "SYS_ADAPTIVE_THROTTLE_FALLBACK": "0x67",
+    "SYS_MEMORY_SYNC_BARRIER": "0x68",
+    "SYS_ATOMIC_SYNC_BARRIER": "0x69",
+    "SYS_QUOTA_ROLLBACK": "0x6A",
+    "SYS_SYNC_GATE": "0x6B",
+    "SYS_DETERMINISTIC_PRUNING": "0x6C",
+    "SYS_LOAD_SHEDDING_GATE": "0x6D",
+    "SYS_LOAD_SHEDDING_SHIELD": "0x6E",
+    "SYS_LOAD_FALLBACK": "0x6F",
+    "SYS_GC_BARRIER": "0x70",
+    "SAFE_FALLBACK_STATE": "0x71",
+    "DATA_CAUSAL_TENSOR_MAP": "0x72",
+    "DATA_ENTROPY_COMPRESSED_TREE": "0x73",
+    "DATA_CAUSAL_TENSOR_GRAPH": "0x74",
+    "DATA_TENSOR_CAUSAL_LATTICE": "0x75",
+    "DATA_ENTROPY_CAUSAL_DAG": "0x76",
+    "DATA_CAUSAL_GRAPH": "0x77",
+    "DATA_CAUSAL_MANIFOLD": "0x78",
+    "DATA_CAUSAL_HYPERGRAPH": "0x79",
+    "DATA_ENTROPY_BOUNDED_DAG": "0x7A",
+    "DATA_CAUSAL_TENSOR_FLOW": "0x7B",
+    "HEART_ALTRUISTIC_SAFETY_BOUND": "0x7C",
+    "HEART_ALTRUISTIC_BIAS_SHIELD": "0x7D",
+    "HEART_ALTRUISTIC_RESONANCE_ALIGNMENT": "0x7E",
+    "HEART_ALTRUISTIC_ECO_HARMONY": "0x7F"
+  }
+}

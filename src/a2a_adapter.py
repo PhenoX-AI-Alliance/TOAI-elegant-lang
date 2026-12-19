@@ -47,7 +47,7 @@ def build_standard_agent_card(
             "for token-efficient, lossless multi-agent coordination."
         ),
         "url": base_url,
-        "version": "5.5.0",
+        "version": "6.0.0",
         "provider": {
             "organization": "PhenoX AI Alliance",
             "url": "https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang",

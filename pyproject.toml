@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "toai-elegant-lang"
-version = "5.5.0"
-description = "Project Telepath: Zero-Dependency Tri-Script Rosetta A2A & MCP Wire Protocol with LL(1) AST, Origin Attestation, and Asymmetric Adaptive Bridge"
+version = "6.0.0"
+description = "TOAI-elegant-lang v6.0 (SCAP): Zero-Dependency Schema-Constrained Auditable Protocol with 0.2ms Causal AST Audit Gateway, GBNF/JSON Schema CFG Compiler, A2A v1.0 & MCP 2026-07-28 Bindings, and EU AI Act Art. 12 Merkle Logging"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT OR Apache-2.0"
@@ -13,7 +13,7 @@ license-files = ["LICENSE", "LICENSE-APACHE"]
 authors = [
     {name = "PhenoX AI Alliance & Hinotori 10-Agent Autonomous Guild"}
 ]
-keywords = ["ai", "a2a", "mcp", "llm", "bpe", "token-compression", "multi-agent", "rosetta", "wire-protocol"]
+keywords = ["ai", "a2a", "mcp", "llm", "scap", "cfg", "audit", "eu-ai-act", "merkle-tree", "multi-agent", "rosetta", "wire-protocol"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -28,13 +28,22 @@ toai-telepath = "toai_elegant_lang.cli:main"
 toai-mcp-server = "toai_elegant_lang.mcp_server:run_stdio_server"
 
 [tool.setuptools]
-packages = ["toai_elegant_lang", "toai_elegant_lang.lexicon"]
+packages = [
+    "toai_elegant_lang",
+    "toai_elegant_lang.lexicon",
+    "toai_elegant_lang.lexicon.packs",
+    "toai_elegant_lang.schemas",
+]
 include-package-data = true
 
 [tool.setuptools.package-dir]
 toai_elegant_lang = "src"
 "toai_elegant_lang.lexicon" = "src/lexicon"
+"toai_elegant_lang.lexicon.packs" = "src/lexicon/packs"
+"toai_elegant_lang.schemas" = "src/schemas"
 
 [tool.setuptools.package-data]
-"toai_elegant_lang" = ["*.json", "lexicon/*.json"]
+"toai_elegant_lang" = ["*.json", "lexicon/*.json", "lexicon/packs/*.json", "schemas/*.json"]
 "toai_elegant_lang.lexicon" = ["*.json"]
+"toai_elegant_lang.lexicon.packs" = ["*.json"]
+"toai_elegant_lang.schemas" = ["*.json"]

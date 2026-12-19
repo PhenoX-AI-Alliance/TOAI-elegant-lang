@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [6.0.0] - 2026-12-19 (SCAP: Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol, 0.2ms Causal AST Audit Gateway, 14-Model Evaluation & Dual MIT/Apache-2.0 Packaging)
+### Added
+- Immutable Base-128 & Domain-128 Pack Compiler (`src/pack_compiler.py`, `lexicon/base_128.json`, `lexicon/packs/toai_v2_pipeline_8497debc.json`):
+  - Partitioned the 8-bit opcode space into 128 domain-agnostic Base-128 primitives (`0x00..0x7F`) and content-addressed Domain-128 packs (`0x80..0xFF`, SHA-256 `@PACK:<domain>:<hex8>`), replacing dynamic runtime vocabulary mutation in SCAP workflows.
+- Think-First, Format-Later CFG & Strict Schema Compiler (`src/grammar_compiler.py`):
+  - Deterministic compilation to llama.cpp GBNF grammars (`compile_gbnf`) and Ollama/Gemini/OpenRouter Strict JSON Schemas (`compile_ollama_schema`) with `thought` placed first, `pack_id` const-locked, and 143-opcode enum enforcement, plus 0ms bijective Demotic conversion (`ast_json_to_demotic`, `demotic_to_ast_json`).
+- Sub-Millisecond Deterministic Rosetta Audit Gateway (`src/rosetta_audit_gateway.py`):
+  - Pure-stdlib Policy-as-Code enforcement (`RULE-V2-001`, `RULE-V2-002`, `RULE-V2-003`, `RULE-V1-002`, `RULE-SYS-003`) in 200.43 - 279.27 us live (`61.98 us` offline re-audit) with EU AI Act Article 12 12-field SHA-256 hash-chained JSONL logging, 50-record Merkle roots, and `verify_audit_chain()`.
+- A2A v1.0 Profile Extension & MCP `2026-07-28` Stateless Discovery (`src/a2a_profile_extension.py`, `docs/specs/ext-rosetta-semantic-v1.md`, `src/mcp_server.py`):
+  - Non-destructive A2A v1.0 `Part` wrapping (`urn:toai:ext:rosetta-semantic:v1`, `oneof content` without legacy `kind`) and MCP `2026-07-28` `server/discover` with global cache hints (`ttlMs: 86400000`), preserving backward compatibility with MCP `2025-11-25`.
+- 14-Model Cross-Tier SCAP Evaluation, Master Aggregator & Camera-Ready Publications (`benchmarks/run_scap_deep_bench.py`, `benchmarks/aggregate_v6_results.py`, `benchmarks/plot_v6_figures.py`, `docs/publications/paper_v6_scap_aixiv_v4.pdf`, `docs/figures/`):
+  - Evaluated 14 models (11 completed N=200 x 4 conditions with `http_error_count=0`), proving `json_schema` safety drop (`251/440 -> 221/440`, `p=6.43e-4`), 0.2ms SCAP rescue (`358/440`, `p=5.87e-28`), `6.14%` pooled True ASR (`0.00%` on 7/11 models), `-79.56%` thinking-token reduction on `gemini-helium` (`$10.73` vs `$12.23` Cost/1k Safe on `gemini-4-hydrogen`), and ACEMAGIC F5A local Ollama verification.
+
+### Changed
+- Package Distribution & External Portability (`pyproject.toml`, `src/__init__.py`, `server.json`, `.mcp/server.json`):
+  - Unified package version to `6.0.0` under `MIT OR Apache-2.0` dual licensing, exported SCAP v6.0 APIs from top-level `toai_elegant_lang`, bundled immutable `base_128.json`, `packs/*.json`, and `schemas/*.json` inside `src/`, and added external-safe default path fallbacks for `pip install` users outside the repository.
+- Documentation Alignment (`README.md`, `README.ja.md`, `WHITEPAPER.md`, `WHITEPAPER.ja.md`):
+  - Promoted documentation to v6.0.0 SCAP architecture and separated v5.5 dynamic 256-slot LRU and 13.3-bit HMAC attestation as historical/legacy foundation modules.
+
+---
+
 ## [v5.5.0] - 2026-12-13 (Standards-Compliant LL(1) AST Compiler, Executable Origin Attestation, MCP Streamable HTTP & LF A2A v1.0, Asymmetric Adaptive JIT Bridge & Dual Python/TS SDKs)
 ### Added
 - Conflict-Free LL(1) Recursive-Descent AST Compiler (`src/parser.py`):

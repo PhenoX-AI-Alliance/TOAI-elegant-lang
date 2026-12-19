@@ -1,6 +1,6 @@
 """
-TOAI-elegant-lang (Project Telepath v5.5) Official Python SDK
-=============================================================
+TOAI-elegant-lang v6.0.0 (SCAP: Schema-Constrained Auditable Protocol) Python SDK
+===================================================================================
 Canonical namespace: `import toai_elegant_lang`
 Backwards-compatible repository alias: `from src.codec import ElegantCodec`
 """
@@ -46,6 +46,35 @@ from a2a_adapter import (  # noqa: E402
     TELEPATH_MIME_TYPE,
     build_standard_agent_card,
 )
+from a2a_profile_extension import (  # noqa: E402
+    A2A_MEDIA_TYPE_AST,
+    A2A_MEDIA_TYPE_RISC,
+    DEFAULT_EXTENSION_URN,
+    build_agent_card_extension,
+    get_extension_uri,
+    negotiate_a2a_extension,
+    unwrap_telepath_part,
+    wrap_telepath_ast_part,
+    wrap_telepath_part,
+)
+from grammar_compiler import (  # noqa: E402
+    ast_json_to_demotic,
+    compile_gbnf,
+    compile_ollama_schema,
+    demotic_to_ast_json,
+)
+from pack_compiler import (  # noqa: E402
+    compile_domain_pack,
+    load_base_128_symbols,
+)
+from rosetta_audit_gateway import (  # noqa: E402
+    AUDIT_RECORD_FIELDS,
+    RosettaAuditGateway,
+    check_causal_skip_and_oov,
+    compute_merkle_root,
+    load_default_allowed_opcodes,
+    verify_audit_chain,
+)
 from schema_compiler import (  # noqa: E402
     TelepathSchemaCompiler,
     build_reference_enterprise_mcp_suite,
@@ -53,7 +82,7 @@ from schema_compiler import (  # noqa: E402
     run_enterprise_mcp_bloat_benchmark,
 )
 
-__version__ = "5.5.0"
+__version__ = "6.0.0"
 
 __all__ = [
     "__version__",
@@ -79,6 +108,27 @@ __all__ = [
     "TELEPATH_EXTENSION_URI",
     "TELEPATH_MIME_TYPE",
     "build_standard_agent_card",
+    "A2A_MEDIA_TYPE_RISC",
+    "A2A_MEDIA_TYPE_AST",
+    "DEFAULT_EXTENSION_URN",
+    "get_extension_uri",
+    "build_agent_card_extension",
+    "negotiate_a2a_extension",
+    "wrap_telepath_part",
+    "wrap_telepath_ast_part",
+    "unwrap_telepath_part",
+    "compile_gbnf",
+    "compile_ollama_schema",
+    "ast_json_to_demotic",
+    "demotic_to_ast_json",
+    "compile_domain_pack",
+    "load_base_128_symbols",
+    "AUDIT_RECORD_FIELDS",
+    "RosettaAuditGateway",
+    "load_default_allowed_opcodes",
+    "check_causal_skip_and_oov",
+    "compute_merkle_root",
+    "verify_audit_chain",
     "TelepathSchemaCompiler",
     "normalize_input_schemas",
     "build_reference_enterprise_mcp_suite",

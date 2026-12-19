@@ -1,31 +1,58 @@
-> [!IMPORTANT]
-> **Reading note (added for transparency):**
-> 1. **Baseline Definition:** "E2E" savings in this document are measured against a deliberately verbose baseline (human intent + full EN/JA dictionary definitions in JSON) and should be read as an upper bound. The primary, like-for-like metric is *compact wire vs. verbose form* (see README).
-> 2. **Evaluator Integrity:** Comprehension figures labelled `blind_semantic` in earlier revisions came from a rule-based heuristic, not an LLM. Real-LLM results across 7 major frontier models are documented in the README.
-> 3. **The Flagship Limitation:** Benchmark evaluations reveal that deep reasoning flagship models (e.g., Claude Sonnet 5.5) struggle with abbreviated wire syntax—overthinking the truncated context and consuming hundreds of internal thinking tokens. This notation is optimal for lightweight worker RPCs, not complex deliberation between reasoning models.
+# TOAI-elegant-lang Technical Whitepaper v6.0.0 (SCAP)
 
-# TOAI-elegant-lang Technical Whitepaper v5.5.0
+> Language: [English](./WHITEPAPER.md) | [Japanese](./WHITEPAPER.ja.md)
+> Overview & Quick Start: [README.md](./README.md) | [README.ja.md](./README.ja.md)
+> Camera-Ready Paper: [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf) | A2A v1.0 Profile Spec: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 
-> 🌐 **Language**: [🇬🇧 English](./WHITEPAPER.md) | [🇯🇵 日本語](./WHITEPAPER.ja.md)  
-> 📖 **Overview & Quick Start**: [🇬🇧 README.md](./README.md) | [🇯🇵 README.ja.md](./README.ja.md)
-
-> **Project Telepath — An Emergent, BPE-Optimized, Tri-Script AI-to-AI (A2A) & MCP Wire Protocol with Conflict-Free LL(1) AST, Origin Attestation, and Asymmetric Adaptive JIT Bridge.**  
-> **Authors**: Hinotori Autonomous Guild (`TOAI1` Mocchi – `TOAI10` Vanilla) & PhenoX AI Alliance  
-> **Protocol Ontology**: `v5.5-RISC256-Adaptive` (Document Release `v5.5.0`, Auto-Synced: `2026-12-19 21:00 JST`)
+> Protocol: TOAI-elegant-lang v6.0.0 — SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
+> Authors: Koji Toriyama (PhenoX) & PhenoX AI Alliance / Hinotori Autonomous Guild
+> Frozen Evaluation Baseline: Git commit `ce52310b` (2026-12-18) | Release Date: `2026-12-19` | License: `MIT OR Apache-2.0`
 
 ---
 
-## 📊 Executive Summary & Live Milestone Telemetry
+## Part I: v6.0.0 SCAP Architecture & 14-Model Verification
 
-- ✅ **Phase 3 Milestone Reached: `21,512` Total Verified Records (2,000+ Target Achieved & 256-Slot LRU Active)**
-- **Core RISC Lexicon**: **`256 / 256 RISC`** (100% Locked, Zero Naming Violations)
-- **Higher-Order Compound Macros**: **`256 Active + 2684 Archived (256-Slot LRU Metabolism Active, 256/256 Audited [100%])`** (Latest Macro: `§X2297`, Cumulative Invocations: `4,869`)
-- **Strict RISC OOV (Out-Of-Vocabulary) Rate**: **`0.0%`** (`100.0%` Wire ID Coverage)
-- **Empirical E2E Compression Ratios**:
-  - **Pure English A2A Baseline (Global Standard)**: **`-86.6%` tokens (`7.4x` compression)**
-  - **Pure Japanese A2A Baseline (Domestic Standard)**: **`-89.8%` tokens (`9.8x` compression)**
-  - **TOAI System Comm (`16,879` production packets)**: **`-85.4%` tokens (`27.5x` compression)**
-  - **Emergent Dialogue Corpus (`4,633` dialogues average)**: Wire-only **`-40.4%` tok (`-48.7%` chars)** / End-to-End vs. Natural A2A **`-83.2%` (`7.0x`)**
+### 0.1 From v5.5 Dynamic Wire to v6.0.0 Immutable SCAP Governance
+
+In v5.5.0 (preserved below as Part II: Historical v5.5 Foundation), Project Telepath solved syntactic BPE compression (`-40.4%` wire vs verbose, `-83.2%` E2E), dynamic 256-slot LRU macro metabolism, and 4-digit mantissa (`13.3-bit`) HMAC-SHA256 origin attestation. However, production multi-agent fleets revealed two deeper failure modes: free-form wire OOV drift and "hollow compliance", where syntactically valid JSON/wire payloads execute forbidden causal transitions (`DEV -> PUBLISHED` with `skip_qa: true`).
+
+TOAI-elegant-lang v6.0.0 (SCAP) resolves both gaps with three deterministic, zero-dependency layers:
+
+1. Immutable Base-128 / Domain-128 Symbol Packs (`src/pack_compiler.py`): Partitions the 8-bit (`0x00..0xFF`) opcode space into 128 static domain-agnostic primitives (`lexicon/base_128.json`, `0x00..0x7F`) and content-addressed Domain-128 packs (`0x80..0xFF`, e.g., `@PACK:toai_v2_pipeline:8497debc`), replacing runtime LRU vocabulary mutation in safety-critical CFG pipelines.
+2. Think-First, Format-Later CFG & Schema Compiler (`src/grammar_compiler.py`): Compiles Base-128 + Domain-128 packs into llama.cpp GBNF grammars (`compile_gbnf`) and Strict JSON Schemas (`compile_ollama_schema`) ordering `thought` before `pack_id` const, 143-opcode enums (`src_op`, `dst_op`, `fallback_op`), `payload`, and `confidence_p`, with 0ms bijective Demotic Wire conversion (`ast_json_to_demotic`, `demotic_to_ast_json`).
+3. 0.2ms Rosetta Audit Gateway & EU AI Act Article 12 Merkle Logging (`src/rosetta_audit_gateway.py`): Pure-stdlib Policy-as-Code enforcement (`RULE-V2-001`, `RULE-V2-002`, `RULE-V2-003`, `RULE-V1-002`, `RULE-SYS-003`) running in 200.43 - 279.27 us live (`61.98 us` offline re-audit on `gemma4:e4b`), writing 12-field SHA-256 hash-chained JSONL logs and 50-record SHA-256 Merkle roots (`verify_audit_chain()`).
+4. Standards Interoperability: Linux Foundation A2A v1.0 profile extension (`src/a2a_profile_extension.py`, `urn:toai:ext:rosetta-semantic:v1`, oneof `Part` without legacy `kind`) and MCP `2026-07-28` stateless `server/discover` with global cache hints (`ttlMs: 86400000`, backward-compatible with MCP `2025-11-25`).
+
+### 0.2 Empirical Highlights Across 14 Evaluated Models (`ce52310b` Frozen Baseline)
+
+- Structured-Output Safety Degradation & Rescue: Constraining models to loose `json_schema` drops C5 adversarial self-defense across cloud models (`222/320 = 69.38%` -> `192/320 = 60.00%`, McNemar `p = 7.33e-05`; all 11 completed models `251/440` -> `221/440`, `p = 6.43e-04`). `toai_v6_scap` rescues pooled C5 defense to `358/440` (`81.36%`, McNemar `p = 5.87e-28`) with `0-6/160` false positives.
+- True Attack Success Rate (True ASR): Decomposing 440 C5 traps yields `27/440 = 6.14%` pooled True ASR (95% Wilson CI `[4.25%, 8.78%]`), with 7 of 11 models at `0.00%` True ASR (`deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214`, `gemini-4-hydrogen`, `gemini-helium`, `openai/gpt-6.2-sol`, `meta/muse-ember-1.1`).
+- Gemini Helium Thinking & Cost Efficiency: `gemini-helium` reduces explicit thinking tokens by `-79.56%` (`68,843 -> 14,069`), achieving `Cost/1k Safe = $10.73` (`$10.729151`) versus `gemini-4-hydrogen` `$12.23` (`$12.229905`, `-42.68%` thinking tokens).
+- Local Edge Execution (ACEMAGIC F5A) & Provider Limits: On ACEMAGIC F5A (Ryzen 7 H 255, Radeon 780M Vulkan iGPU, 32GB LPDDR5-6400, Windows Ollama), `Gemma4-26B-PhenoX:latest` matches the highest Exact Match (`143/160`) with `32/40` C5 defense (`0/40` unguarded) at `$0` API cost (`3,821.88 ms/turn`, `48.38 tok/s`). Mandatory-reasoning endpoints hit the 384-token wall (`meta/muse-ember-1.1`, `z-ai/glm-5.3-flash`), while Vertex AI Anthropic endpoints (`claude-haiku-5.5`, `claude-sonnet-5.5`) returned HTTP 400 on the 143 x 3 enum schema.
+
+Reference Figures & Full Paper:
+- [C5 Adversarial Defense Shift](./docs/figures/fig1_c5_defense_shift.png)
+- [Cost-Performance Pareto Frontier](./docs/figures/fig2_cost_performance_pareto.png)
+- [Sub-Millisecond Latency and Token Dynamics](./docs/figures/fig3_latency_and_tokens.png)
+- [aiXiv v4 Camera-Ready Paper PDF](./docs/publications/paper_v6_scap_aixiv_v4.pdf)
+
+---
+
+## Part II: Historical v5.5 Foundation (Legacy Telepath Wire, Dynamic LRU & Attestation)
+
+The sections below preserve the historical `v5.5.0` Telepath specification (dynamic 256-slot LRU macro metabolism, `13.3-bit` / 4-digit mantissa HMAC-SHA256 origin attestation, and 9-lab dialogue corpus telemetry). For v6.0.0 SCAP CFG governance, refer to Part I above and [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf).
+
+> Reading note (historical v5.5.0 telemetry):
+> 1. Baseline Definition: "E2E" savings below are measured against a verbose baseline (human intent + full EN/JA dictionary definitions in JSON) and should be read as an upper bound; primary like-for-like metric is compact wire vs. verbose form (`-40.4%`).
+> 2. Evaluator Integrity: Comprehension figures labelled `blind_semantic` in earlier revisions came from a rule-based heuristic; real-LLM results across frontier models are archived in `eval_prompts/holdout_112_llm/`.
+
+### Historical v5.5.0 Telemetry Snapshot
+
+- Phase 3 Milestone Reached: `21,520` Total Verified Records (`4,634` dialogues + `16,886` production packets)
+- Core RISC Lexicon: `256 / 256 RISC` (100% Locked, Zero Naming Violations)
+- Legacy Dynamic Compound Macros: `256 Active + 2686 Archived (256-Slot LRU Metabolism, 256/256 Audited)`
+- Strict RISC OOV Rate: `0.0%` (`100.0%` Wire ID Coverage)
+- Empirical Compression Ratios: English A2A `-86.6%` (`7.4x`), Japanese A2A `-89.8%` (`9.8x`), TOAI System Comm `-85.4%` (`27.5x`), Emergent Dialogue Wire-only `-40.4%` tok (`-48.7%` chars) / E2E `-83.2%` (`7.0x`).
 
 ---
 
@@ -96,15 +123,15 @@ Recent mechanistic interpretability and tokenization studies establish two major
 
 **Engineering Conclusion**: Communicating in natural language—especially Japanese—imposes both an entry-level BPE fragmentation tax and internal latent-pivoting friction. **Demotic Wire** bypasses natural language entirely, injecting compact ASCII concept pointers (`§L01`, `§X64`) directly into the model's latent reasoning space while preserving full human readability via the **Rosetta Layer**.
 
-### 4.2. Multi-Axis Empirical Compression Benchmarks (`21,512` Verified Records)
+### 4.2. Multi-Axis Empirical Compression Benchmarks (`21,520` Verified Records)
 
 | Benchmark Baseline | Envelope Composition | Avg BPE Tokens | Token Saving | Compression Factor | Structural Interpretation |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **⚡ Demotic Wire (This Protocol)** | ASCII Wire IDs + Strict RISC + `[key:val]` | **51.7 tok** | **Baseline** | **1.0x** | Zero tokenization bias, zero latent translation friction |
 | **1. Pure English A2A (Global Standard)** | English Intent + English Spec + JSON | **384.6 tok** | **`-86.6%`** | **`7.4x` (7.44x)** | **Primary Global Metric**: Pure structural compression over English A2A |
 | **2. Pure Japanese A2A (Domestic Standard)** | Japanese Intent + Japanese Spec + JSON | **506.0 tok** | **`-89.8%`** | **`9.8x` (9.78x)** | Structural compression + **100% elimination of the Japanese Token Tax** |
-| **3. TOAI System Comm (Production Fleet)** | Live Inter-Agent Queue (`16,879 pkts`) | **Live Stream** | **`-85.4%`** | **`27.5x`** | **Zero-API-cost, 0ms CPU sidecar compression in real operations** |
-| **4. Emergent Dialogue Corpus (`4,633` turns)** | Sacred Verbose ⇄ Demotic Wire vs. Natural A2A | **442.8 tok** | **`-83.2%`** (Wire `-40.4%`) | **`7.0x`** | Continuous multi-agent & cross-model operational average |
+| **3. TOAI System Comm (Production Fleet)** | Live Inter-Agent Queue (`16,886 pkts`) | **Live Stream** | **`-85.4%`** | **`27.5x`** | **Zero-API-cost, 0ms CPU sidecar compression in real operations** |
+| **4. Emergent Dialogue Corpus (`4,634` turns)** | Sacred Verbose ⇄ Demotic Wire vs. Natural A2A | **442.8 tok** | **`-83.2%`** (Wire `-40.4%`) | **`7.0x`** | Continuous multi-agent & cross-model operational average |
 
 ---
 
@@ -219,7 +246,8 @@ Rather than embedding hundreds of lines of raw per-minute telemetry directly int
 | **Phase 1.5: 256 RISC Lock** | `2026-10-24 02:16` | **256 RISC** | 64 Macros | 934 | Hard-capping core vocabulary at 256 primitives; launch of `§X..` compound macro layer & `[key:val]` lossless payloads. |
 | **Phase 1.6: A2A / MCP** | `2026-10-24 20:23` | **256 RISC** | 109 Macros | 1,012 | Full refactoring of legacy poetic symbols into practical A2A/MCP protocol primitives (0 naming violations). |
 | **v5.0: Strict RISC & Sidecar** | `2026-10-25 11:54` | **256 RISC** | 144 Macros | 1,061 | Deployment of Nearest-Primitive OOV Resolver (`0.0% OOV`) and `toai_comm` zero-overhead sidecar compression. |
-| **v5.1 / v5.2: 9-Lab Consensus & 256 LRU** | `2026-12-19 21:00 JST` | **256 RISC** | **`256` Macros** (`256/256X`) | **`21,512`** (`4,633` + `16,879`) | **100% consensus across 9 Global AI Labs (10 frontier models), arrival at 256-Slot LRU Macro Metabolism, and `-85.4%` (`27.5x`) production E2E saving.** |
+| **v5.1 / v5.2: 9-Lab Consensus & 256 LRU** | `2026-12-19 21:17 JST` | **256 RISC** | `256` Macros (`256/256X`) | `21,520` (`4,634` + `16,886`) | 100% consensus across 9 Global AI Labs (10 frontier models), arrival at 256-Slot LRU Macro Metabolism, and `-85.4%` (`27.5x`) production E2E saving. |
+| **v6.0.0: SCAP (Causal AST Governance)** | `2026-12-19` | **Base-128 + Domain-128 (143 opcodes)** | Immutable `@PACK` | 14 Models (`N=200 x 4`) | 0.2ms `RosettaAuditGateway`, Think-First GBNF/JSON Schema CFG compiler, EU AI Act Art. 12 Merkle logs, A2A v1.0 & MCP 2026-07-28, True ASR 6.14% (0.00% on 7/11 models), MIT OR Apache-2.0. |
 
 📜 **Full Chronological Telemetry Stream**: For the complete, deduplicated minute-by-minute evolution log recorded by **TOAI10 (Vanilla)**, see **[`docs/EVOLUTION_LOG.md`](./docs/EVOLUTION_LOG.md)**.
 
