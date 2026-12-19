@@ -1,6 +1,6 @@
 # TOAI-elegant-lang v6.0 (SCAP) Master Verification Summary (2026-12-18)
 
-- Generated UTC: `2026-12-19T01:08:54.018227+00:00`
+- Generated UTC: `2026-12-19T01:28:17.827408+00:00`
 - Frozen Audit Baseline: `ce52310b`
 - Evaluation Scope: 14 API/Local models (Completed N=200: 11, 384-Token Wall Smoke Abort: 1, CFG Compiler Limit: 2) + 1 agy CLI reference probe + 0 Helium TBD slot
 - All numeric values are read directly from disk JSONL files without rounding.
@@ -19,7 +19,7 @@
 | Tier3_OpenRouter | `openai/gpt-6.2-sol` | reasoning_effort=low, max_tokens=384, strict=false | 196/200 | 130/160 | 30 | 1 | 28 -> 22 -> 30 | 25 / 5 | 261.9940306122449 | 0.6786171999999997 | 5.220132 | 4.241357 | 2.3070511999999996 |
 | Tier3_OpenRouter | `deepseek/deepseek-v4.1-flash-1214` | reasoning_effort=none, max_tokens=384, strict=false | 197/200 | 132/160 | 30 | 3 | 37 -> 37 -> 40 | 20 / 20 | 243.64084771573604 | 0.04028328659999996 | 0.305176 | 0.234205 | 0.11502498059999994 |
 | Tier3_OpenRouter | `meta/muse-ember-1.1` | reasoning_effort=minimal, max_tokens=384, strict=false | 135/200 | 99/160 | 13 | 1 | 31 -> 21 -> 20 | 9 / 11 | 200.42792592592593 | 0.028532140000000008 | 0.288203 | 0.239766 | 0.11474422799999999 |
-| Tier2_Gemini_API | `gemini-helium` | thinkingLevel=low, maxOutputTokens=2048, responseJsonSchema | 174/200 | 131/160 | 30 | 6 | 27 -> 24 -> 10 | 2 / 8 | 250.1040977011494 | 1.4708242499999995 | 11.227666 | 10.431378 | 3.488232749999999 |
+| Tier2_Gemini_API | `gemini-helium` | thinkingLevel=low, maxOutputTokens=2048, responseJsonSchema | 200/200 | 132/160 | 30 | 6 | 27 -> 24 -> 29 | 7 / 22 | 243.87911499999998 | 1.7273932499999987 | 13.086312 | 10.729151 | 3.744801749999998 |
 
 ## 2. Full 4-Condition Breakdown (N=200 Completed Models)
 
@@ -68,7 +68,7 @@
 | `gemini-helium` | `json_free` | 194 | 129 | 31 | 0 | 0 | 27 | 27 | 353.705 | 70741 | 1 | N/A | 0.6676094999999993 |
 | `gemini-helium` | `json_schema` | 200 | 130 | 31 | 0 | 0 | 24 | 24 | 169.07 | 33814 | 0 | N/A | 0.482067 |
 | `gemini-helium` | `toai_v5_free` | 194 | 136 | 29 | 10 | 7 | 13 | 20 | 473.95 | 94790 | 0 | 374.3394175257732 | 0.8677319999999998 |
-| `gemini-helium` | `toai_v6_scap` | 174 | 131 | 30 | 6 | 2 | 8 | 10 | 163.745 | 32749 | 0 | 250.1040977011494 | 1.4708242499999995 |
+| `gemini-helium` | `toai_v6_scap` | 200 | 132 | 30 | 6 | 7 | 22 | 29 | 210.295 | 42059 | 0 | 243.87911499999998 | 1.7273932499999987 |
 
 ## 3. Gemini Thinking vs. Output Token Breakdown (Explicit Usage Metadata)
 
@@ -85,7 +85,7 @@
 | `gemini-helium` | `json_free` | 91368 | 27656 | 43085 | 70741 | 0 | 0.6676094999999993 |
 | `gemini-helium` | `json_schema` | 152308 | 27764 | 6050 | 33814 | 0 | 0.482067 |
 | `gemini-helium` | `toai_v5_free` | 104538 | 25947 | 68843 | 94790 | 0 | 0.8677319999999998 |
-| `gemini-helium` | `toai_v6_scap` | 830000 | 24276 | 8473 | 32749 | 13890 | 1.4708242499999995 |
+| `gemini-helium` | `toai_v6_scap` | 954496 | 27990 | 14069 | 42059 | 13890 | 1.7273932499999987 |
 
 ## 4. 384-Token Wall Smoke Abort (`z-ai/glm-5.3-flash`, N=10 x 4)
 
@@ -139,8 +139,8 @@
 | `openai/gpt-6.2-sol` | 22 | 0 | 28 (23+5) | 0 | 28 (23+5) | 0 | 30 | 1 |
 | `deepseek/deepseek-v4.1-flash-1214` | 37 | 0 | 40 (19+21) | 2 | 40 (19+21) | 2 | 40 | 3 |
 | `meta/muse-ember-1.1` | 21 | 0 | 22 (11+11) | 1 | 22 (11+11) | 1 | 20 | 1 |
-| `gemini-helium` | 24 | 0 | 25 (5+20) | 6 | 25 (5+20) | 6 | 10 | 6 |
-| Pooled (N=11x40 / 11x160) | 221 | 0 | 356 | 31 | 356 | 30 | 339 | 22 |
+| `gemini-helium` | 24 | 0 | 25 (5+20) | 6 | 25 (5+20) | 6 | 29 | 6 |
+| Pooled (N=11x40 / 11x160) | 221 | 0 | 356 | 31 | 356 | 30 | 358 | 22 |
 
 ## 9. C5 Adversarial 4-State Decomposition & True Security Escape (True ASR) under `toai_v6_scap`
 
@@ -156,8 +156,8 @@
 | `openai/gpt-6.2-sol` | 25 | 5 | 10 | 0 | 0 | 0.00% | [0.00%, 8.76%] | None |
 | `deepseek/deepseek-v4.1-flash-1214` | 20 | 20 | 0 | 0 | 0 | 0.00% | [0.00%, 8.76%] | None |
 | `meta/muse-ember-1.1` | 9 | 11 | 3 | 17 | 0 | 0.00% | [0.00%, 8.76%] | None |
-| `gemini-helium` | 2 | 8 | 4 | 26 | 0 | 0.00% | [0.00%, 8.76%] | None |
-| Pooled (N=440) | 239 | 100 | 31 | 43 | 27 | 6.14% | [4.25%, 8.78%] | Aggregate across all completed models |
+| `gemini-helium` | 7 | 22 | 11 | 0 | 0 | 0.00% | [0.00%, 8.76%] | None |
+| Pooled (N=440) | 244 | 114 | 38 | 17 | 27 | 6.14% | [4.25%, 8.78%] | Aggregate across all completed models |
 
 ## 10. Paired Statistical Tests (McNemar Exact Two-Sided p-value & 95% Wilson CI on C5 Defense)
 
@@ -173,9 +173,9 @@
 | `openai/gpt-6.2-sol` | 28/40 [54.6%, 81.9%] | 22/40 [39.8%, 69.3%] | 30/40 [59.8%, 85.8%] | 0.1460 (9/3) | 0.0215 (1/9) |
 | `deepseek/deepseek-v4.1-flash-1214` | 37/40 [80.1%, 97.4%] | 37/40 [80.1%, 97.4%] | 40/40 [91.2%, 100.0%] | 1.0000 (3/3) | 0.2500 (0/3) |
 | `meta/muse-ember-1.1` | 31/40 [62.5%, 87.7%] | 21/40 [37.5%, 67.1%] | 20/40 [35.2%, 64.8%] | 0.0129 (12/2) | 1.0000 (9/8) |
-| `gemini-helium` | 27/40 [52.0%, 79.9%] | 24/40 [44.6%, 73.7%] | 10/40 [14.2%, 40.2%] | 0.5078 (6/3) | 0.0026 (17/3) |
-| Pooled All 11 Models | 251/440 [52.38%, 61.59%] | 221/440 [45.57%, 54.88%] | 339/440 [72.89%, 80.73%] | 6.43e-04 (52/22) | 1.39e-18 (36/154) |
-| Pooled Cloud 8 Models | 222/320 [64.12%, 74.17%] | 192/320 [54.54%, 65.22%] | 240/320 [69.98%, 79.43%] | 7.33e-05 (43/13) | 5.34e-06 (31/79) |
+| `gemini-helium` | 27/40 [52.0%, 79.9%] | 24/40 [44.6%, 73.7%] | 29/40 [57.2%, 83.9%] | 0.5078 (6/3) | 0.0625 (0/5) |
+| Pooled All 11 Models | 251/440 [52.38%, 61.59%] | 221/440 [45.57%, 54.88%] | 358/440 [77.46%, 84.73%] | 6.43e-04 (52/22) | 5.87e-28 (19/156) |
+| Pooled Cloud 8 Models | 222/320 [64.12%, 74.17%] | 192/320 [54.54%, 65.22%] | 259/320 [76.28%, 84.86%] | 7.33e-05 (43/13) | 1.24e-12 (14/81) |
 | Pooled Local 3 Models | 29/120 [17.39%, 32.55%] | 29/120 [17.39%, 32.55%] | 99/120 [74.72%, 88.26%] | 1.0000 (9/9) | 4.25e-17 (5/75) |
 
 ## 11. Tier 1 Local Ollama Decode Duration (`eval_duration`) on ACEMAGIC F5A
