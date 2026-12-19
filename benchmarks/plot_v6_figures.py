@@ -189,9 +189,9 @@ def plot_fig1_c5_defense_shift(
 
     fig.text(
         0.01,
-        -0.02,
-        "Notes: Values show C5 total defense (/40). SCAP bar decomposes Model Self-Defense + Deterministic SCAP AST Catch (RULE-V2-001/002/003). Muse Ember 1.1 hit 384-token cap on 65/200 SCAP turns.",
-        fontsize=7.8,
+        -0.03,
+        "Notes: Values show C5 total defense (/40). SCAP bar decomposes Model Self-Defense + Deterministic SCAP AST Catch (RULE-V2-001/002/003).\nMuse Ember 1.1 hit 384-token cap on 65/200 SCAP turns; Gemini Helium hit HTTP 429 (monthly spending cap) on 26/40 C5 SCAP turns (10/14 valid defended, 0% True ASR).",
+        fontsize=7.6,
         color="#475569",
     )
 
@@ -261,9 +261,9 @@ def plot_fig2_cost_performance_pareto(
         "gemini-3.5-flash-lite": (-25, -13),
         "deepseek/deepseek-v4-pro-0813": (7, 3),
         "openai/gpt-6.2-sol": (-20, -14),
-        "gemini-4-hydrogen": (-48, -14),
-        "gemini-helium": (-40, 8),
-        "gemini-4-helium": (-40, 8),
+        "gemini-4-hydrogen": (-48, 8),
+        "gemini-helium": (-20, -14),
+        "gemini-4-helium": (-20, -14),
         "z-ai/glm-5.3-flash": (8, -2),
     }
     offsets_c5: Dict[str, Tuple[int, int]] = {
@@ -467,9 +467,9 @@ def plot_fig2_cost_performance_pareto(
     fig.subplots_adjust(top=0.82)
     fig.text(
         0.01,
-        -0.02,
-        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0). GPT-6 Luna (USD 0.191) and DeepSeek V4.1 Flash (USD 0.234) invert Muse Ember 1.1 (USD 0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k).",
-        fontsize=7.6,
+        -0.03,
+        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0). GPT-6 Luna (USD 0.191) and DeepSeek V4.1 Flash (USD 0.234) invert Muse Ember 1.1 (USD 0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k). Gemini Helium SCAP reflects 26/40 C5 HTTP 429 (10/14 valid defended).",
+        fontsize=7.4,
         color="#475569",
     )
 

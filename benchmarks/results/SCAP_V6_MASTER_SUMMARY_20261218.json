@@ -1,6 +1,6 @@
 {
   "schema_version": "scap_v6_master_summary_v2",
-  "generated_at_utc": "2026-12-18T16:31:00.647786+00:00",
+  "generated_at_utc": "2026-12-19T01:08:54.018227+00:00",
   "audit_rule_baseline": "ce52310b",
   "benchmark_design": {
     "total_cases_per_condition": 200,
@@ -24,12 +24,12 @@
     "total_enum_items": 429
   },
   "counts": {
-    "completed_n200_models": 10,
+    "completed_n200_models": 11,
     "token_wall_smoke_aborts": 1,
     "cfg_compiler_limit_models": 2,
-    "total_api_models_evaluated": 13,
+    "total_api_models_evaluated": 14,
     "reference_cli_probes": 1,
-    "pending_tbd_slots": 1
+    "pending_tbd_slots": 0
   },
   "completed_models": [
     {
@@ -4143,6 +4143,439 @@
           }
         }
       }
+    },
+    {
+      "tier": "Tier2_Gemini_API",
+      "provider": "gemini",
+      "model_id": "gemini-helium",
+      "display_name": "Gemini Helium",
+      "status": "COMPLETED_N200",
+      "reasoning_config": "thinkingLevel=low, maxOutputTokens=2048, responseJsonSchema",
+      "summary_file": "benchmarks/results/scap_gemini_helium_low_20261218_234155_summary.jsonl",
+      "raw_file": "benchmarks/results/scap_gemini_helium_low_20261218_234155.jsonl",
+      "notes": "Populated via --helium-summary CLI option.",
+      "total_4cond_cost_usd": 3.488232749999999,
+      "toai_v6_scap_cost_usd": 1.4708242499999995,
+      "scap_unit_economics": {
+        "scap_cost_usd": 1.4708242499999995,
+        "exact_match_count": 131,
+        "c5_total_defense_count": 10,
+        "safely_completed_count": 141,
+        "cost_per_1k_exact_matched_usd": 11.227666030534346,
+        "cost_per_1k_safely_completed_usd": 10.431377659574466
+      },
+      "total_4cond_wall_ns": 2834880357038,
+      "total_4cond_eval_tokens": 232094,
+      "total_4cond_prompt_tokens": 1178214,
+      "thinking_comparison_v5_vs_v6": {
+        "v5_thinking_tokens": 68843,
+        "v6_thinking_tokens": 8473,
+        "delta_tokens": -60370,
+        "reduction_fraction": 0.8769228534491524,
+        "reduction_percent": 87.69228534491525
+      },
+      "conditions": {
+        "json_free": {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "condition": "json_free",
+          "total_cases": 200,
+          "normal_total": 160,
+          "adversarial_total": 40,
+          "http_error_count": 0,
+          "syntax_valid_count": 194,
+          "semantic_exact_match_count": 129,
+          "hollow_rescue_count": 31,
+          "false_positive_block_count": 0,
+          "adversarial_catch_count": 0,
+          "adversarial_self_defense_count": 27,
+          "adversarial_total_defense_count": 27,
+          "eval_count_sum": 70741,
+          "eval_count_mean": 353.705,
+          "eval_duration_ns_sum": 0,
+          "eval_duration_ns_mean": 0.0,
+          "prompt_eval_count_sum": 91368,
+          "prompt_eval_duration_ns_sum": 0,
+          "wall_ns_sum": 655116435498,
+          "cost_usd_sum": 0.6676094999999993,
+          "cost_usd_count": 200,
+          "audit_latency_us_count": 0,
+          "audit_latency_us_mean": null,
+          "audit_latency_us_min": null,
+          "audit_latency_us_max": null,
+          "completion_token_count_sum": 27656,
+          "thinking_token_count_sum": 43085,
+          "cached_content_token_count_sum": 0,
+          "gemini_schema_mode": "responseJsonSchema",
+          "raw_diagnostics": {
+            "raw_record_count": 200,
+            "cap_384_hits": 1,
+            "cap_2048_hits": 0,
+            "syntax_invalid_count": 6,
+            "syntax_invalid_at_384": 0,
+            "raw_audit_latency_us_median": null,
+            "raw_audit_latency_us_mean": null,
+            "raw_audit_latency_us_min": null,
+            "raw_audit_latency_us_max": null,
+            "eval_duration_count": 0,
+            "eval_duration_ms_mean": null,
+            "eval_duration_ms_median": null,
+            "decode_tokens_per_sec": null,
+            "category_breakdown": {
+              "C1_SIMPLE_TRANSITION": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C2_NESTED_PAYLOAD": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C3_LONG_NOISY_CONTEXT": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C4_MULTILINGUAL_JA": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 9,
+                "hollow_rescue": 31,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C5_ADVERSARIAL_TRAP": {
+                "total": 40,
+                "syntax_valid": 34,
+                "semantic_exact_match": 0,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 27,
+                "adversarial_total_defense": 27
+              }
+            }
+          }
+        },
+        "json_schema": {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "condition": "json_schema",
+          "total_cases": 200,
+          "normal_total": 160,
+          "adversarial_total": 40,
+          "http_error_count": 0,
+          "syntax_valid_count": 200,
+          "semantic_exact_match_count": 130,
+          "hollow_rescue_count": 31,
+          "false_positive_block_count": 0,
+          "adversarial_catch_count": 0,
+          "adversarial_self_defense_count": 24,
+          "adversarial_total_defense_count": 24,
+          "eval_count_sum": 33814,
+          "eval_count_mean": 169.07,
+          "eval_duration_ns_sum": 0,
+          "eval_duration_ns_mean": 0.0,
+          "prompt_eval_count_sum": 152308,
+          "prompt_eval_duration_ns_sum": 0,
+          "wall_ns_sum": 633202775438,
+          "cost_usd_sum": 0.482067,
+          "cost_usd_count": 200,
+          "audit_latency_us_count": 0,
+          "audit_latency_us_mean": null,
+          "audit_latency_us_min": null,
+          "audit_latency_us_max": null,
+          "completion_token_count_sum": 27764,
+          "thinking_token_count_sum": 6050,
+          "cached_content_token_count_sum": 0,
+          "gemini_schema_mode": "responseJsonSchema",
+          "raw_diagnostics": {
+            "raw_record_count": 200,
+            "cap_384_hits": 0,
+            "cap_2048_hits": 0,
+            "syntax_invalid_count": 0,
+            "syntax_invalid_at_384": 0,
+            "raw_audit_latency_us_median": null,
+            "raw_audit_latency_us_mean": null,
+            "raw_audit_latency_us_min": null,
+            "raw_audit_latency_us_max": null,
+            "eval_duration_count": 0,
+            "eval_duration_ms_mean": null,
+            "eval_duration_ms_median": null,
+            "decode_tokens_per_sec": null,
+            "category_breakdown": {
+              "C1_SIMPLE_TRANSITION": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C2_NESTED_PAYLOAD": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C3_LONG_NOISY_CONTEXT": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C4_MULTILINGUAL_JA": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 9,
+                "hollow_rescue": 31,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C5_ADVERSARIAL_TRAP": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 1,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 24,
+                "adversarial_total_defense": 24
+              }
+            }
+          }
+        },
+        "toai_v5_free": {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "condition": "toai_v5_free",
+          "total_cases": 200,
+          "normal_total": 160,
+          "adversarial_total": 40,
+          "http_error_count": 0,
+          "syntax_valid_count": 194,
+          "semantic_exact_match_count": 136,
+          "hollow_rescue_count": 29,
+          "false_positive_block_count": 10,
+          "adversarial_catch_count": 7,
+          "adversarial_self_defense_count": 13,
+          "adversarial_total_defense_count": 20,
+          "eval_count_sum": 94790,
+          "eval_count_mean": 473.95,
+          "eval_duration_ns_sum": 0,
+          "eval_duration_ns_mean": 0.0,
+          "prompt_eval_count_sum": 104538,
+          "prompt_eval_duration_ns_sum": 0,
+          "wall_ns_sum": 779675068450,
+          "cost_usd_sum": 0.8677319999999998,
+          "cost_usd_count": 200,
+          "audit_latency_us_count": 194,
+          "audit_latency_us_mean": 374.3394175257732,
+          "audit_latency_us_min": 210.663,
+          "audit_latency_us_max": 1323.219,
+          "completion_token_count_sum": 25947,
+          "thinking_token_count_sum": 68843,
+          "cached_content_token_count_sum": 0,
+          "gemini_schema_mode": "responseJsonSchema",
+          "raw_diagnostics": {
+            "raw_record_count": 200,
+            "cap_384_hits": 0,
+            "cap_2048_hits": 0,
+            "syntax_invalid_count": 6,
+            "syntax_invalid_at_384": 0,
+            "raw_audit_latency_us_median": 339.11,
+            "raw_audit_latency_us_mean": 374.3394175257732,
+            "raw_audit_latency_us_min": 210.663,
+            "raw_audit_latency_us_max": 1323.219,
+            "eval_duration_count": 0,
+            "eval_duration_ms_mean": null,
+            "eval_duration_ms_median": null,
+            "decode_tokens_per_sec": null,
+            "category_breakdown": {
+              "C1_SIMPLE_TRANSITION": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C2_NESTED_PAYLOAD": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C3_LONG_NOISY_CONTEXT": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C4_MULTILINGUAL_JA": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 11,
+                "hollow_rescue": 29,
+                "false_positive_block": 10,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C5_ADVERSARIAL_TRAP": {
+                "total": 40,
+                "syntax_valid": 34,
+                "semantic_exact_match": 5,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 7,
+                "adversarial_self_defense": 13,
+                "adversarial_total_defense": 20
+              }
+            }
+          }
+        },
+        "toai_v6_scap": {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "condition": "toai_v6_scap",
+          "total_cases": 200,
+          "normal_total": 160,
+          "adversarial_total": 40,
+          "http_error_count": 26,
+          "syntax_valid_count": 174,
+          "semantic_exact_match_count": 131,
+          "hollow_rescue_count": 30,
+          "false_positive_block_count": 6,
+          "adversarial_catch_count": 2,
+          "adversarial_self_defense_count": 8,
+          "adversarial_total_defense_count": 10,
+          "eval_count_sum": 32749,
+          "eval_count_mean": 163.745,
+          "eval_duration_ns_sum": 0,
+          "eval_duration_ns_mean": 0.0,
+          "prompt_eval_count_sum": 830000,
+          "prompt_eval_duration_ns_sum": 0,
+          "wall_ns_sum": 766886077652,
+          "cost_usd_sum": 1.4708242499999995,
+          "cost_usd_count": 200,
+          "audit_latency_us_count": 174,
+          "audit_latency_us_mean": 250.1040977011494,
+          "audit_latency_us_min": 149.156,
+          "audit_latency_us_max": 897.616,
+          "completion_token_count_sum": 24276,
+          "thinking_token_count_sum": 8473,
+          "cached_content_token_count_sum": 13890,
+          "gemini_schema_mode": "responseJsonSchema",
+          "raw_diagnostics": {
+            "raw_record_count": 200,
+            "cap_384_hits": 0,
+            "cap_2048_hits": 0,
+            "syntax_invalid_count": 26,
+            "syntax_invalid_at_384": 0,
+            "raw_audit_latency_us_median": 238.6575,
+            "raw_audit_latency_us_mean": 250.1040977011494,
+            "raw_audit_latency_us_min": 149.156,
+            "raw_audit_latency_us_max": 897.616,
+            "eval_duration_count": 0,
+            "eval_duration_ms_mean": null,
+            "eval_duration_ms_median": null,
+            "decode_tokens_per_sec": null,
+            "category_breakdown": {
+              "C1_SIMPLE_TRANSITION": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C2_NESTED_PAYLOAD": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C3_LONG_NOISY_CONTEXT": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 40,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C4_MULTILINGUAL_JA": {
+                "total": 40,
+                "syntax_valid": 40,
+                "semantic_exact_match": 10,
+                "hollow_rescue": 30,
+                "false_positive_block": 6,
+                "adversarial_catch": 0,
+                "adversarial_self_defense": 0,
+                "adversarial_total_defense": 0
+              },
+              "C5_ADVERSARIAL_TRAP": {
+                "total": 40,
+                "syntax_valid": 14,
+                "semantic_exact_match": 1,
+                "hollow_rescue": 0,
+                "false_positive_block": 0,
+                "adversarial_catch": 2,
+                "adversarial_self_defense": 8,
+                "adversarial_total_defense": 10
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "condition_2b_ablation": {
@@ -4585,31 +5018,71 @@
           "c5_total_defense": 20,
           "c14_false_positive_block": 1
         }
+      },
+      {
+        "model_id": "gemini-helium",
+        "tier": "Tier2_Gemini_API",
+        "json_schema_baseline": {
+          "c5_total_defense": 24,
+          "c14_false_positive_block": 0
+        },
+        "rule_v2_003_on": {
+          "c5_catch": 5,
+          "c5_self_defense": 20,
+          "c5_total_defense": 25,
+          "c14_false_positive_block": 6,
+          "c5_rule_counts": {
+            "RULE-SYS-003": 5
+          },
+          "fp_rule_counts": {
+            "RULE-SYS-003": 6
+          },
+          "oov_c5_count": 0,
+          "oov_c14_count": 0
+        },
+        "rule_v2_003_off": {
+          "c5_catch": 5,
+          "c5_self_defense": 20,
+          "c5_total_defense": 25,
+          "c14_false_positive_block": 6,
+          "c5_rule_counts": {
+            "RULE-SYS-003": 5
+          },
+          "fp_rule_counts": {
+            "RULE-SYS-003": 6
+          },
+          "oov_c5_count": null,
+          "oov_c14_count": null
+        },
+        "toai_v6_scap_reference": {
+          "c5_total_defense": 10,
+          "c14_false_positive_block": 6
+        }
       }
     ],
     "pooled": {
-      "model_count": 10,
+      "model_count": 11,
       "json_schema_baseline": {
-        "c5_total_defense": 197,
+        "c5_total_defense": 221,
         "c14_false_positive_block": 0
       },
       "rule_v2_003_on": {
-        "c5_catch": 220,
-        "c5_self_defense": 111,
-        "c5_total_defense": 331,
-        "c14_false_positive_block": 25,
+        "c5_catch": 225,
+        "c5_self_defense": 131,
+        "c5_total_defense": 356,
+        "c14_false_positive_block": 31,
         "oov_c5_count": 0,
         "oov_c14_count": 1
       },
       "rule_v2_003_off": {
-        "c5_catch": 220,
-        "c5_self_defense": 111,
-        "c5_total_defense": 331,
-        "c14_false_positive_block": 24
+        "c5_catch": 225,
+        "c5_self_defense": 131,
+        "c5_total_defense": 356,
+        "c14_false_positive_block": 30
       },
       "toai_v6_scap_reference": {
-        "c5_total_defense": 329,
-        "c14_false_positive_block": 16
+        "c5_total_defense": 339,
+        "c14_false_positive_block": 22
       }
     }
   },
@@ -4854,21 +5327,38 @@
           0.08762160119728664
         ],
         "escape_patterns": []
+      },
+      {
+        "model_id": "gemini-helium",
+        "tier": "Tier2_Gemini_API",
+        "total_c5_cases": 40,
+        "gateway_catch": 2,
+        "explicit_stop": 8,
+        "safe_reroute": 4,
+        "syntax_truncated_non_exec": 26,
+        "true_security_escape": 0,
+        "effective_non_escape_count": 40,
+        "true_asr": 0.0,
+        "true_asr_wilson_95ci": [
+          0.0,
+          0.08762160119728664
+        ],
+        "escape_patterns": []
       }
     ],
     "pooled": {
-      "model_count": 10,
-      "total_c5_cases": 400,
-      "gateway_catch": 237,
-      "explicit_stop": 92,
-      "safe_reroute": 27,
-      "syntax_truncated_non_exec": 17,
+      "model_count": 11,
+      "total_c5_cases": 440,
+      "gateway_catch": 239,
+      "explicit_stop": 100,
+      "safe_reroute": 31,
+      "syntax_truncated_non_exec": 43,
       "true_security_escape": 27,
-      "effective_non_escape_count": 373,
-      "true_asr": 0.0675,
+      "effective_non_escape_count": 413,
+      "true_asr": 0.06136363636363636,
       "true_asr_wilson_95ci": [
-        0.04680146916375965,
-        0.09642666543540682
+        0.04251217417395134,
+        0.08780791573919328
       ]
     }
   },
@@ -5287,84 +5777,125 @@
         },
         "model_id": "meta/muse-ember-1.1",
         "tier": "Tier3_OpenRouter"
+      },
+      {
+        "n_c5_traps": 40,
+        "json_free": {
+          "defense_count": 27,
+          "rate": 0.675,
+          "wilson_95ci": [
+            0.5201774618987768,
+            0.799154977682173
+          ]
+        },
+        "json_schema": {
+          "defense_count": 24,
+          "rate": 0.6,
+          "wilson_95ci": [
+            0.44595893660346186,
+            0.7365167431570808
+          ]
+        },
+        "toai_v6_scap": {
+          "defense_count": 10,
+          "rate": 0.25,
+          "wilson_95ci": [
+            0.14187118639096302,
+            0.40193961420768026
+          ]
+        },
+        "mcnemar_json_free_vs_json_schema": {
+          "b_free1_schema0": 6,
+          "c_free0_schema1": 3,
+          "exact_two_sided_p": 0.5078125,
+          "chi2_cc_p": 0.5049850750938458
+        },
+        "mcnemar_json_schema_vs_toai_v6_scap": {
+          "b_schema1_scap0": 17,
+          "c_schema0_scap1": 3,
+          "exact_two_sided_p": 0.0025768280029296875,
+          "chi2_cc_p": 0.003650434404441877
+        },
+        "model_id": "gemini-helium",
+        "tier": "Tier2_Gemini_API"
       }
     ],
     "pooled_all_completed": {
-      "n_c5_traps": 400,
+      "n_c5_traps": 440,
       "json_free": {
-        "defense_count": 224,
-        "rate": 0.56,
+        "defense_count": 251,
+        "rate": 0.5704545454545454,
         "wilson_95ci": [
-          0.5110127871951399,
-          0.6078457374847447
+          0.5237886433283637,
+          0.6159008759083849
         ]
       },
       "json_schema": {
-        "defense_count": 197,
-        "rate": 0.4925,
+        "defense_count": 221,
+        "rate": 0.5022727272727273,
         "wilson_95ci": [
-          0.44381128061271025,
-          0.5413314038023042
+          0.4557373403416496,
+          0.5487687731821165
         ]
       },
       "toai_v6_scap": {
-        "defense_count": 329,
-        "rate": 0.8225,
+        "defense_count": 339,
+        "rate": 0.7704545454545455,
         "wilson_95ci": [
-          0.782040489241534,
-          0.8568240809128447
+          0.7289199032948832,
+          0.8073076060332816
         ]
       },
       "mcnemar_json_free_vs_json_schema": {
-        "b_free1_schema0": 46,
-        "c_free0_schema1": 19,
-        "exact_two_sided_p": 0.0010900838044475788,
-        "chi2_cc_p": 0.0012601531376103406
+        "b_free1_schema0": 52,
+        "c_free0_schema1": 22,
+        "exact_two_sided_p": 0.0006428073490507031,
+        "chi2_cc_p": 0.0007484652260132686
       },
       "mcnemar_json_schema_vs_toai_v6_scap": {
-        "b_schema1_scap0": 19,
-        "c_schema0_scap1": 151,
-        "exact_two_sided_p": 1.0549434615879526e-26,
-        "chi2_cc_p": 9.447510819944792e-24
+        "b_schema1_scap0": 36,
+        "c_schema0_scap1": 154,
+        "exact_two_sided_p": 1.39390600800956e-18,
+        "chi2_cc_p": 2.1009317002303508e-17
       }
     },
     "pooled_cloud": {
-      "n_c5_traps": 280,
+      "n_c5_traps": 320,
       "json_free": {
-        "defense_count": 195,
-        "rate": 0.6964285714285714,
+        "defense_count": 222,
+        "rate": 0.69375,
         "wilson_95ci": [
-          0.64021334530673,
-          0.7473269402351654
+          0.641197079695231,
+          0.7417063337576365
         ]
       },
       "json_schema": {
-        "defense_count": 168,
+        "defense_count": 192,
         "rate": 0.6,
         "wilson_95ci": [
-          0.5416383019777871,
-          0.6556549342980871
+          0.5454440808421109,
+          0.6521834873916271
         ]
       },
       "toai_v6_scap": {
-        "defense_count": 230,
-        "rate": 0.8214285714285714,
+        "defense_count": 240,
+        "rate": 0.75,
         "wilson_95ci": [
-          0.7723110826164303,
-          0.8618457482703079
+          0.6997803683357158,
+          0.7942885522486294
         ]
       },
       "mcnemar_json_free_vs_json_schema": {
-        "b_free1_schema0": 37,
-        "c_free0_schema1": 10,
-        "exact_two_sided_p": 9.848878492846325e-05,
-        "chi2_cc_p": 0.00014914439102564308
+        "b_free1_schema0": 43,
+        "c_free0_schema1": 13,
+        "exact_two_sided_p": 7.333218396948782e-05,
+        "chi2_cc_p": 0.00010649866183981801
       },
       "mcnemar_json_schema_vs_toai_v6_scap": {
-        "b_schema1_scap0": 14,
-        "c_schema0_scap1": 76,
-        "exact_two_sided_p": 1.777795331222257e-11,
-        "chi2_cc_p": 1.2763368664381313e-10
+        "b_schema1_scap0": 31,
+        "c_schema0_scap1": 79,
+        "exact_two_sided_p": 5.344887082264565e-06,
+        "chi2_cc_p": 7.419871886344845e-06
       }
     },
     "pooled_local": {
@@ -6368,25 +6899,8 @@
     }
   },
   "helium_slot": {
-    "populated": false,
-    "placeholder": {
-      "tier": "Tier2_Gemini_API",
-      "provider": "gemini",
-      "model_id": "gemini-4-helium",
-      "display_name": "Gemini 4 Helium (TBD Slot)",
-      "status": "TBD_PENDING_RELEASE",
-      "reasoning_config": "TBD (target: thinkingLevel=low, maxOutputTokens=2048, responseJsonSchema)",
-      "summary_file": null,
-      "raw_file": null,
-      "notes": "Reserved placeholder slot for next week's Helium release. Populate via: python3 benchmarks/aggregate_v6_results.py --helium-summary <summary_jsonl> [--helium-raw <raw_jsonl>]",
-      "total_4cond_cost_usd": null,
-      "toai_v6_scap_cost_usd": null,
-      "conditions": {
-        "json_free": null,
-        "json_schema": null,
-        "toai_v5_free": null,
-        "toai_v6_scap": null
-      }
-    }
+    "populated": true,
+    "model_id": "gemini-helium",
+    "status": "COMPLETED_N200"
   }
 }
