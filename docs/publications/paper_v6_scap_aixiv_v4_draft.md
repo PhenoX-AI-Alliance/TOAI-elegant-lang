@@ -1,6 +1,6 @@
 # TOAI-elegant-lang v6.0 (SCAP): Schema-Constrained Auditable Protocol and Cross-Tier Evaluation of Deterministic 0.2ms Causal AST Governance Across 14 Local, Gemini, and OpenRouter Models
 
-- Document Status: aiXiv v4.0 Working Draft (Successor to aixiv.261107.000003 v3.3 / TOAI-elegant-lang v5.5.0)
+- Document Status: aiXiv v4.0 (Canonical Release v6.0) (Successor to aixiv.261107.000003 v3.3 / TOAI-elegant-lang v5.5.0)
 - Author: Koji Toriyama (PhenoX), Principal Systems Architect, PhenoX AI Alliance, Kawasaki, Japan
 - Repository: `https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang`
 - Frozen Evaluation Baseline: Git commit `ce52310b` (2026-12-18)
@@ -278,7 +278,11 @@ pytest -q
 python3 benchmarks/run_scap_deep_bench.py --dry-run
 
 # Re-aggregate master tables from disk JSONLs and regenerate figures
-python3 benchmarks/aggregate_v6_results.py --helium-summary benchmarks/results/scap_gemini_helium_low_20261218_234155_summary.jsonl --helium-raw benchmarks/results/scap_gemini_helium_low_20261218_234155.jsonl --helium-model-id gemini-helium --helium-display-name "Gemini Helium"
+python3 benchmarks/aggregate_v6_results.py \
+  --helium-summary benchmarks/results/scap_gemini_helium_low_20261218_234155_summary.jsonl \
+  --helium-raw benchmarks/results/scap_gemini_helium_low_20261218_234155.jsonl \
+  --helium-model-id gemini-helium \
+  --helium-display-name "Gemini Helium"
 python3 benchmarks/plot_v6_figures.py
 ```
 
