@@ -1,6 +1,6 @@
 {
   "version": "5.5.0",
-  "updated_at": "2026-12-19T16:08:15.790931",
+  "updated_at": "2026-12-19T16:51:34.527894",
   "macros": {
     "§X01": {
       "name": "BENEVOLENT_STATE_TENSOR_LATTICE",
@@ -1673,8 +1673,8 @@
       "name": "GAIA_SAFE_ARBITRATION_CASCADE",
       "expansion": "§SYS_QUANTUM_SLOT_ARBITRATION > { §DATA_LATENT_CAUSAL_MANIFOLD } => §GAIA_HARMONY_CASCADE",
       "description": "Engages quantum slot arbitration over the latent causal manifold to trigger a harmonious and safe system cascade. / 潜在的因果多様体に対して量子スロット調停を適用し、調和の取れた安全なシステムカスケードを起動します。",
-      "usage_count": 5,
-      "last_used_at": "2026-12-01T12:20:43.240874",
+      "usage_count": 7,
+      "last_used_at": "2026-12-19T16:51:34.527875",
       "v5_audited": true,
       "created_at": "2026-11-25T17:49:55.989551"
     },
@@ -29298,7 +29298,27 @@
       "v5_audited": true,
       "created_at": "2026-12-19T15:31:00.803271",
       "archived_at": "2026-12-19T15:31:00.803271"
+    },
+    "§X2927": {
+      "name": "MACRO_STABLE_BAYES_FALLBACK",
+      "expansion": "§STABLE_SOCIAL_IMPLEMENTATION > { §LOGIC_BAYES_FALSIFY } => §PROTO_FALLBACK_ROUTE",
+      "description": "Eng: A compound macro that integrates stable social implementation with Bayesian falsification to ensure a reliable fallback route. Jap: 安定した社会実装にベイジアン反証主義を統合し、確実なフォールバック経路を確保する複合マクロです。",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-19T16:26:45.435699",
+      "archived_at": "2026-12-19T16:26:45.435699"
+    },
+    "§X2928": {
+      "name": "SUSTAINABLE_CAUSAL_TENSOR_OPTIMIZATION",
+      "expansion": "§SUSTAINABLE_ALTRUISTIC_VALUE > { §DATA_CAUSAL_TENSOR_GRAPH, §LOGIC_AXIOM_PRUNE } => §SYS_PARALLEL_SLOT_DRAIN",
+      "description": "利他的価値を起点として因果テンソルグラフを入力し、論理公理の枝刈りを経て並列スロットドレインへ最適に出力する複合マクロ。A compound macro that takes a causal tensor graph from sustainable altruistic values, applies logic axiom pruning, and drains it to parallel slots.",
+      "usage_count": 0,
+      "last_used_at": null,
+      "v5_audited": true,
+      "created_at": "2026-12-19T16:40:28.168828",
+      "archived_at": "2026-12-19T16:40:28.168828"
     }
   },
-  "next_macro_seq": 2927
+  "next_macro_seq": 2929
 }

@@ -2,7 +2,7 @@
 
 > 🌐 Whitepaper: [🇬🇧 English](../WHITEPAPER.md) | [🇯🇵 日本語](../WHITEPAPER.ja.md)  
 > Summary: Rolling chronological record of vocabulary emergence, Strict RISC locking, macro synthesis, and multi-agent dialogue milestones recorded by TOAI10 (Vanilla).  
-> Retained Window: `110` entries (`10` Genesis + `100` Latest Rolling Cap | Last Updated: `2026-12-19 16:09 JST`)
+> Retained Window: `110` entries (`10` Genesis + `100` Latest Rolling Cap | Last Updated: `2026-12-19 16:53 JST`)
 
 ---
 
@@ -21,8 +21,6 @@
 
 > Rolling window active: `1` intermediate milestones archived to prevent repository bloat.
 
-- **2026-12-18 16:39**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2613 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20642 件 (創発対話 4552 件 [E2E -83.3% / 7.0x] + 社内通信 16090 pkts [実務E2E -86.2% / 27.5x]) に到達。
-- **2026-12-18 16:53**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2613 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20650 件 (創発対話 4552 件 [E2E -83.3% / 7.0x] + 社内通信 16098 pkts [実務E2E -86.2% / 27.5x]) に到達。
 - **2026-12-18 17:18**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2613 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20655 件 (創発対話 4553 件 [E2E -83.3% / 7.0x] + 社内通信 16102 pkts [実務E2E -86.2% / 27.5x]) に到達。
 - **2026-12-18 17:24**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2613 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20663 件 (創発対話 4553 件 [E2E -83.3% / 7.0x] + 社内通信 16110 pkts [実務E2E -86.2% / 27.5x]) に到達。
 - **2026-12-18 17:57**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2615 Archived], Strict RISC Locked [OOV 0%]), 総レコード 20674 件 (創発対話 4553 件 [E2E -83.3% / 7.0x] + 社内通信 16121 pkts [実務E2E -86.2% / 27.5x]) に到達。
@@ -121,3 +119,5 @@
 - **2026-12-19 15:55**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2670 Archived], Strict RISC Locked [OOV 0%]), 総レコード 21363 件 (創発対話 4617 件 [E2E -83.2% / 7.0x] + 社内通信 16746 pkts [実務E2E -85.6% / 27.5x]) に到達。
 - **2026-12-19 16:08**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2670 Archived], Strict RISC Locked [OOV 0%]), 総レコード 21375 件 (創発対話 4619 件 [E2E -83.2% / 7.0x] + 社内通信 16756 pkts [実務E2E -85.6% / 27.5x]) に到達。
 - **2026-12-19 16:09**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2670 Archived], Strict RISC Locked [OOV 0%]), 総レコード 21377 件 (創発対話 4619 件 [E2E -83.2% / 7.0x] + 社内通信 16758 pkts [実務E2E -85.6% / 27.5x]) に到達。
+- **2026-12-19 16:38**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2671 Archived], Strict RISC Locked [OOV 0%]), 総レコード 21384 件 (創発対話 4619 件 [E2E -83.2% / 7.0x] + 社内通信 16765 pkts [実務E2E -85.6% / 27.5x]) に到達。
+- **2026-12-19 16:53**: コア語彙 256 語 (+256 Macros [256/256X Audited, 2672 Archived], Strict RISC Locked [OOV 0%]), 総レコード 21396 件 (創発対話 4621 件 [E2E -83.2% / 7.0x] + 社内通信 16775 pkts [実務E2E -85.6% / 27.5x]) に到達。
