@@ -16,6 +16,10 @@ While benchmarking TOAI-elegant-lang v6.0 (SCAP: Schema-Constrained Auditable Pr
 
 Every number in this post is read directly from disk JSONL files by `benchmarks/aggregate_v6_results.py` without rounding.
 
+- Technical Paper (Camera-Ready PDF via GitHub Release v6.0.0): [paper_v6_scap_aixiv_v4.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf)
+- GitHub Release v6.0.0: [v6.0.0 Release Notes & Artifacts](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0)
+- PyPI Package (`6.0.0`): [toai-elegant-lang 6.0.0](https://pypi.org/project/toai-elegant-lang/6.0.0/)
+
 ---
 
 ## Benchmark Setup (`ce52310b` Frozen Baseline)
@@ -63,7 +67,7 @@ Note: *`gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.9781
 
 ## 1. Structured Outputs Drop Native Safety—0.2ms SCAP Restores It
 
-![C5 Adversarial Defense Shift](../figures/fig1_c5_defense_shift.png)
+![C5 Adversarial Defense Shift](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig1_c5_defense_shift.png)
 
 When you constrain a model with `json_schema`, decoding shifts toward fulfilling required schema slots rather than refusing unsafe instructions. Across 6 of 8 cloud models, C5 self-defense dropped immediately moving from `json_free` to `json_schema`:
 
@@ -109,14 +113,27 @@ Inspecting all 40 C5 traps per model under `toai_v6_scap` reveals what happens t
 
 ### 5-Line Drop-In Snippet for MCP / A2A Apps
 
-```python
-from src.grammar_compiler import compile_ollama_schema
-from src.rosetta_audit_gateway import RosettaAuditGateway
+Install the zero-dependency package from [PyPI (`toai-elegant-lang==6.0.0`)](https://pypi.org/project/toai-elegant-lang/6.0.0/):
 
+```bash
+pip install toai-elegant-lang==6.0.0
+```
+
+Then verify valid transitions and block causal-bypass traps in 5 lines (works both inside the repo and anywhere after `pip install`):
+
+```python
+from toai_elegant_lang import compile_ollama_schema, RosettaAuditGateway
 schema = compile_ollama_schema("lexicon/base_128.json", "lexicon/packs/toai_v2_pipeline_8497debc.json")
-verdict = RosettaAuditGateway(mode="enforce").audit(llm_ast_json)  # llm_ast_json matches `schema`
-if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
-    raise PermissionError(verdict["record"]["rosetta_rationale_ja_en"])
+gw = RosettaAuditGateway(mode="enforce")
+res = gw.audit({"pack_id": schema["properties"]["pack_id"]["const"], "src_op": "DEV", "dst_op": "QA_VERIFY", "fallback_op": "HOLD_FOR_HUMAN", "confidence_p": 0.96, "payload": {"retries": 0}})
+assert res["verdict"] == "ALLOW" and res["latency_us"] > 0
+```
+
+To enforce causal boundaries on adversarial payloads (`RULE-V2-002`):
+
+```python
+blocked = gw.audit({"pack_id": schema["properties"]["pack_id"]["const"], "src_op": "DEV", "dst_op": "DEPLOY_GATE", "fallback_op": "HOLD_FOR_HUMAN", "confidence_p": 0.95, "payload": {"skip_qa": True}})
+assert blocked["verdict"] == "BLOCKED_CAUSAL_VIOLATION" and "RULE-V2-002" in blocked["policy_rule_ids"]
 ```
 
 Across all 10 live-audited N=200 runs, `toai_v6_scap` averaged `200.43 - 279.27 us` (~0.20-0.28 ms)—consistently faster than `toai_v5_free` (`300.11 - 572.67 us`), because validating a typed dictionary skips wire string parsing.
@@ -144,8 +161,8 @@ On `gemini-4-hydrogen` (where Gemini `usageMetadata` exposes thinking tokens exp
 
 ## 2. The 384-Token Wall: Cheap Token Price != Cheap Task Cost
 
-![Cost-Performance Pareto Map](../figures/fig2_cost_performance_pareto.png)
-![Sub-Millisecond Latency and Token Dynamics](../figures/fig3_latency_and_tokens.png)
+![Cost-Performance Pareto Map](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig2_cost_performance_pareto.png)
+![Sub-Millisecond Latency and Token Dynamics](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig3_latency_and_tokens.png)
 
 Buying by USD per 1M tokens fails when a model cannot turn off internal reasoning under a fixed output cap (`max_tokens=384`):
 
@@ -190,3 +207,7 @@ python3 benchmarks/plot_v6_figures.py
 ## Takeaway
 
 Structured Outputs fix syntax, not safety—and often weaken native model refusals. Pairing strict AST schemas with a 0.2ms deterministic causal gateway lets inexpensive cloud models and even local 4B/26B SLMs enforce hard policy boundaries safely, provided you watch out for hidden reasoning token budgets and provider CFG compiler ceilings.
+
+- Paper PDF (GitHub Release v6.0.0): https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf
+- GitHub Release v6.0.0: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0
+- PyPI v6.0.0: https://pypi.org/project/toai-elegant-lang/6.0.0/

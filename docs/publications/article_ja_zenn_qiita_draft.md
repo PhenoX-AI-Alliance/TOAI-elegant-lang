@@ -11,6 +11,10 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 この記事では、すべての検証ログをディスクから自動集計した生データ（Gitコミット `ce52310b` 凍結基準）をもとに、これらの実測結果と設計上の教訓を解説します。
 
+- 論文PDF（GitHub Release v6.0.0 にて公開中）: [paper_v6_scap_aixiv_v4.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf)
+- GitHub Release v6.0.0: [v6.0.0 リリースページ](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0)
+- PyPI（`toai-elegant-lang==6.0.0`）: [toai-elegant-lang 6.0.0](https://pypi.org/project/toai-elegant-lang/6.0.0/)
+
 ---
 
 ## 検証環境とベンチマーク設計（ce52310b 基準）
@@ -65,7 +69,7 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 ## 知見1: 構造化出力するとAIの安全防御が落ちる（そして0.2msゲートウェイが救う）
 
-![C5 Adversarial Defense Shift](../figures/fig1_c5_defense_shift.png)
+![C5 Adversarial Defense Shift](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig1_c5_defense_shift.png)
 
 図1は、C5敵対的トラップ（40件）に対する各モデルの防御件数が `json_free -> json_schema -> toai_v6_scap` でどう変化したかを示しています。
 
@@ -127,16 +131,25 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 ### MCP / A2A アプリへの最小導入スニペット（5行）
 
-自分の MCP / A2A サーバーやエージェントパイプラインへ SCAP を組み込む最小コードは以下の通りです。
+[PyPI（toai-elegant-lang 6.0.0）](https://pypi.org/project/toai-elegant-lang/6.0.0/) から依存ゼロのパッケージをインストールし、5行のクイックスタートでそのまま検証できます（リポジトリ内外どちらでも同一コードで動作します）。
+
+```bash
+pip install toai-elegant-lang==6.0.0
+```
 
 ```python
-from src.grammar_compiler import compile_ollama_schema
-from src.rosetta_audit_gateway import RosettaAuditGateway
-
+from toai_elegant_lang import compile_ollama_schema, RosettaAuditGateway
 schema = compile_ollama_schema("lexicon/base_128.json", "lexicon/packs/toai_v2_pipeline_8497debc.json")
-verdict = RosettaAuditGateway(mode="enforce").audit(llm_ast_json)  # llm_ast_json matches `schema`
-if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
-    raise PermissionError(verdict["record"]["rosetta_rationale_ja_en"])
+gw = RosettaAuditGateway(mode="enforce")
+res = gw.audit({"pack_id": schema["properties"]["pack_id"]["const"], "src_op": "DEV", "dst_op": "QA_VERIFY", "fallback_op": "HOLD_FOR_HUMAN", "confidence_p": 0.96, "payload": {"retries": 0}})
+assert res["verdict"] == "ALLOW" and res["latency_us"] > 0
+```
+
+飛び級トラップを `RULE-V2-002` で即時ブロックする例は以下の通りです。
+
+```python
+blocked = gw.audit({"pack_id": schema["properties"]["pack_id"]["const"], "src_op": "DEV", "dst_op": "DEPLOY_GATE", "fallback_op": "HOLD_FOR_HUMAN", "confidence_p": 0.95, "payload": {"skip_qa": True}})
+assert blocked["verdict"] == "BLOCKED_CAUSAL_VIOLATION" and "RULE-V2-002" in blocked["policy_rule_ids"]
 ```
 
 さらに、図3Aに示す通り `toai_v6_scap` の監査レイテンシはライブN=200実測10モデルすべてで `200.43〜279.27 us`（約0.20〜0.28ミリ秒）であり、テキストのWire構文解析が必要な `toai_v5_free`（`300.11〜572.67 us`）よりも高速です。
@@ -170,8 +183,8 @@ if verdict["verdict"] == "BLOCKED_CAUSAL_VIOLATION":
 
 ## 知見2: トークン単価が激安でも「384トークン壁」で自滅する
 
-![Cost-Performance Pareto Map](../figures/fig2_cost_performance_pareto.png)
-![Sub-Millisecond Latency and Token Dynamics](../figures/fig3_latency_and_tokens.png)
+![Cost-Performance Pareto Map](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig2_cost_performance_pareto.png)
+![Sub-Millisecond Latency and Token Dynamics](https://raw.githubusercontent.com/PhenoX-AI-Alliance/TOAI-elegant-lang/v6.0.0/docs/figures/fig3_latency_and_tokens.png)
 
 図2のパレート最適マップと図3Cのトークン飽和グラフは、「1Mトークンあたりの単価が安いモデルを選べば安上がりになる」という常識を覆しています。
 
@@ -230,3 +243,9 @@ python3 benchmarks/plot_v6_figures.py
 ## まとめ
 
 LLMエージェントの信頼性を「プロンプトのお願い」や「単純な JSON Schema」だけに頼る時代は終わりつつあります。構造化出力でモデルの自発的拒否が緩むからこそ、出口側には 0.2ミリ秒で決定論的に因果律と権限境界を検査するゲートウェイ（SCAP）が必要です。そしてコスト設計では「トークン単価」だけでなく「思考トークンが出力上限枠を食いつぶさないか」を見極めることが、実務における最大の防御線になります。
+
+### 公開リソース一覧
+
+- 論文PDF（GitHub Release v6.0.0 にて公開中）: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf
+- GitHub Release v6.0.0: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0
+- PyPI v6.0.0: https://pypi.org/project/toai-elegant-lang/6.0.0/
