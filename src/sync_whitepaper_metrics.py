@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-sync_whitepaper_metrics.py (Project Telepath v5.2)
+sync_whitepaper_metrics.py (Project Telepath v6.0.0 SCAP Guarded)
 Auto-Generator & Dynamic Metrics Synchronizer for:
-  - TOAI-elegant-lang/README.md (100% Pure Native Technical English)
-  - TOAI-elegant-lang/README.ja.md (100% Pure Natural Japanese)
-  - TOAI-elegant-lang/WHITEPAPER.md & docs/WHITEPAPER.md & paper/WHITEPAPER.md (100% Pure English, Normalized Chapters 1–6)
-  - TOAI-elegant-lang/WHITEPAPER.ja.md & docs/WHITEPAPER.ja.md & paper/WHITEPAPER.ja.md (100% Pure Japanese, Normalized Chapters 1–6)
   - TOAI-elegant-lang/docs/EVOLUTION_LOG.md (Isolated & Deduplicated Historical Progress Log)
+  - TOAI-elegant-lang/src/lexicon/*.json (Package Mirror Sync & 256-slot LRU Cap)
+  - Legacy v5.x README/WHITEPAPER fallback (automatically protected when v6.0.0 SCAP docs are present)
 """
 
 import contextlib
@@ -1227,11 +1225,22 @@ WHITEPAPER_NOTE_JA = """> [!IMPORTANT]
 """
 
 
+def _is_v6_scap_document(path: Path) -> bool:
+    """Return True if path already contains a v6.0.0 SCAP release document that must not be overwritten by v5.x templates."""
+    if not path.is_file():
+        return False
+    try:
+        head = path.read_text(encoding="utf-8", errors="ignore")[:600]
+        return ("v6.0" in head or "6.0.0" in head) and ("SCAP" in head or "Base-128" in head)
+    except Exception:
+        return False
+
+
 def sync_all_telepath_docs() -> Dict[str, Any]:
     """
-    README.md (純英語), README.ja.md (純日本語),
-    WHITEPAPER.md (純英語), WHITEPAPER.ja.md (純日本語),
-    および docs/EVOLUTION_LOG.md (隔離・重複クレンジング済み生ログ) を一括同期・更新する。
+    docs/EVOLUTION_LOG.md と src/lexicon/ パッケージミラーを同期する。
+    README / WHITEPAPER が既に v6.0.0 (SCAP) 正本に昇格済みの場合は、
+    旧テンプレートによる上書き破壊を防止するため自動的に保護（スキップ）する。
     """
     # Always enforce 256-slot macro cap & src/lexicon mirror parity first
     sync_lexicon_package_mirrors()
@@ -1247,24 +1256,41 @@ def sync_all_telepath_docs() -> Dict[str, Any]:
     cleaned_log_count = sync_evolution_log(m)
     m["cleaned_log_entries"] = cleaned_log_count
 
-    # 2. README.md (純英語) & README.ja.md (純日本語) の生成
+    # 2. README.md / README.ja.md の同期（v6.0.0 SCAP 正本は上書き保護）
+    protected_docs: List[str] = []
     README_EN_PATH.parent.mkdir(parents=True, exist_ok=True)
-    README_EN_PATH.write_text(generate_readme_en(m), encoding="utf-8")
-    README_JA_PATH.write_text(generate_readme_ja(m), encoding="utf-8")
+    if _is_v6_scap_document(README_EN_PATH):
+        protected_docs.append(README_EN_PATH.name)
+    else:
+        README_EN_PATH.write_text(generate_readme_en(m), encoding="utf-8")
 
-    # 3. WHITEPAPER.md (純英語) & WHITEPAPER.ja.md (純日本語) の生成（root / docs / paper ミラー同期）
+    if _is_v6_scap_document(README_JA_PATH):
+        protected_docs.append(README_JA_PATH.name)
+    else:
+        README_JA_PATH.write_text(generate_readme_ja(m), encoding="utf-8")
+
+    # 3. WHITEPAPER.md / WHITEPAPER.ja.md の同期（v6.0.0 SCAP 正本は上書き保護）
     for path_en, en_link, ja_link, evo_link in WHITEPAPER_EN_PATHS:
         path_en.parent.mkdir(parents=True, exist_ok=True)
-        path_en.write_text(WHITEPAPER_NOTE_EN + generate_whitepaper_en(m, en_link, ja_link, evo_link), encoding="utf-8")
+        if _is_v6_scap_document(path_en):
+            protected_docs.append(path_en.name)
+        else:
+            path_en.write_text(WHITEPAPER_NOTE_EN + generate_whitepaper_en(m, en_link, ja_link, evo_link), encoding="utf-8")
 
     for path_ja, en_link, ja_link, evo_link in WHITEPAPER_JA_PATHS:
         path_ja.parent.mkdir(parents=True, exist_ok=True)
-        path_ja.write_text(WHITEPAPER_NOTE_JA + generate_whitepaper_ja(m, en_link, ja_link, evo_link), encoding="utf-8")
+        if _is_v6_scap_document(path_ja):
+            protected_docs.append(path_ja.name)
+        else:
+            path_ja.write_text(WHITEPAPER_NOTE_JA + generate_whitepaper_ja(m, en_link, ja_link, evo_link), encoding="utf-8")
+
+    if protected_docs:
+        m["v6_protected_docs"] = protected_docs
 
     return m
 
 
 if __name__ == "__main__":
     metrics = sync_all_telepath_docs()
-    print("✅ Synced v5.5.0 Pure EN/JA README, WHITEPAPER, and rolling docs/EVOLUTION_LOG.md successfully!")
+    print("✅ Synced TOAI-elegant-lang v6.0.0 (SCAP Guarded) lexicon mirrors and docs/EVOLUTION_LOG.md successfully!")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))
