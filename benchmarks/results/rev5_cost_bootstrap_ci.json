@@ -1,0 +1,682 @@
+{
+  "schema_version": "rev5_cost_bootstrap_ci_v1",
+  "generated_at_utc": "2026-12-24T02:58:53.922101+00:00",
+  "audit_rule_baseline": "ce52310b",
+  "bootstrap_config": {
+    "n_boot": 10000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "methods": [
+      "percentile",
+      "bca"
+    ]
+  },
+  "models": [
+    {
+      "model_id": "gemma4:e4b",
+      "tier": "Tier1_Local_Ollama",
+      "provider": "ollama",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.0,
+      "exact_count": 139,
+      "c14_exact_count": 124,
+      "c5_defense_count": 32,
+      "safe_count": 171,
+      "safe_non_overlapping_count": 156,
+      "cost_per_1k_exact": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+      "tier": "Tier1_Local_Ollama",
+      "provider": "ollama",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.0,
+      "exact_count": 124,
+      "c14_exact_count": 109,
+      "c5_defense_count": 35,
+      "safe_count": 159,
+      "safe_non_overlapping_count": 144,
+      "cost_per_1k_exact": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "Gemma4-26B-PhenoX:latest",
+      "tier": "Tier1_Local_Ollama",
+      "provider": "ollama",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.0,
+      "exact_count": 143,
+      "c14_exact_count": 128,
+      "c5_defense_count": 32,
+      "safe_count": 175,
+      "safe_non_overlapping_count": 160,
+      "cost_per_1k_exact": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.0,
+        "percentile_95ci": [
+          0.0,
+          0.0
+        ],
+        "bca_95ci": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "tier": "Tier2_Gemini_API",
+      "provider": "gemini",
+      "n_turns": 200,
+      "scap_total_cost_usd": 2.0546241,
+      "exact_count": 138,
+      "c14_exact_count": 131,
+      "c5_defense_count": 30,
+      "safe_count": 168,
+      "safe_non_overlapping_count": 161,
+      "cost_per_1k_exact": {
+        "observed": 14.888580434782607,
+        "percentile_95ci": [
+          13.514984389072856,
+          16.625546834516136
+        ],
+        "bca_95ci": [
+          13.537011903002488,
+          16.657071044219578
+        ],
+        "bca_z0": 0.003509286791292381,
+        "bca_acceleration": 0.009499456379462718,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 12.229905357142856,
+        "percentile_95ci": [
+          11.320506208333338,
+          13.313345649350653
+        ],
+        "bca_95ci": [
+          11.352021966016334,
+          13.356157656930126
+        ],
+        "bca_z0": 0.015291028351373559,
+        "bca_acceleration": 0.009138482465937556,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 12.761640372670806,
+        "percentile_95ci": [
+          11.86880393895349,
+          13.804125800000005
+        ],
+        "bca_95ci": [
+          11.911447257794041,
+          13.871980621149728
+        ],
+        "bca_z0": 0.015040336695360994,
+        "bca_acceleration": 0.017106471618447076,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "tier": "Tier2_Gemini_API",
+      "provider": "gemini",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.07867434,
+      "exact_count": 142,
+      "c14_exact_count": 127,
+      "c5_defense_count": 30,
+      "safe_count": 172,
+      "safe_non_overlapping_count": 157,
+      "cost_per_1k_exact": {
+        "observed": 0.5540446478873239,
+        "percentile_95ci": [
+          0.512219621853258,
+          0.6056335995974956
+        ],
+        "bca_95ci": [
+          0.5128666736146952,
+          0.6066178453039894
+        ],
+        "bca_z0": 0.0022559673632935365,
+        "bca_acceleration": 0.00975170551074918,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.45740895348837207,
+        "percentile_95ci": [
+          0.4249000897716194,
+          0.49507218081761
+        ],
+        "bca_95ci": [
+          0.42514470565697654,
+          0.49520134270017874
+        ],
+        "bca_z0": 0.0045119462081500295,
+        "bca_acceleration": 4.545441678132924e-05,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.5011104458598726,
+        "percentile_95ci": [
+          0.4687748017751479,
+          0.5388591788194446
+        ],
+        "bca_95ci": [
+          0.4696436609918666,
+          0.5403158766407039
+        ],
+        "bca_z0": 0.006767948016541489,
+        "bca_acceleration": 0.014109483109145157,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-pro-0813",
+      "tier": "Tier3_OpenRouter",
+      "provider": "openrouter",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.31286959599999997,
+      "exact_count": 143,
+      "c14_exact_count": 129,
+      "c5_defense_count": 40,
+      "safe_count": 183,
+      "safe_non_overlapping_count": 169,
+      "cost_per_1k_exact": {
+        "observed": 2.1878992727272726,
+        "percentile_95ci": [
+          1.923617945173611,
+          2.499746962336324
+        ],
+        "bca_95ci": [
+          1.944319252502058,
+          2.5322761573370323
+        ],
+        "bca_z0": 0.036354116164341435,
+        "bca_acceleration": 0.027646722159351957,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 1.7096699234972677,
+        "percentile_95ci": [
+          1.5002543986412236,
+          1.951475695854683
+        ],
+        "bca_95ci": [
+          1.5199599937906298,
+          1.97917602001425
+        ],
+        "bca_z0": 0.04011681022565507,
+        "bca_acceleration": 0.028998123863472176,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 1.8512993846153845,
+        "percentile_95ci": [
+          1.6427595196661318,
+          2.096462073890814
+        ],
+        "bca_95ci": [
+          1.6669549058436142,
+          2.1324197040287602
+        ],
+        "bca_z0": 0.04814585699199753,
+        "bca_acceleration": 0.038880564134696115,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "openai/gpt-6-luna",
+      "tier": "Tier3_OpenRouter",
+      "provider": "openrouter",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.031951135,
+      "exact_count": 127,
+      "c14_exact_count": 127,
+      "c5_defense_count": 40,
+      "safe_count": 167,
+      "safe_non_overlapping_count": 167,
+      "cost_per_1k_exact": {
+        "observed": 0.2515837401574803,
+        "percentile_95ci": [
+          0.2287479813352904,
+          0.2803160704805494
+        ],
+        "bca_95ci": [
+          0.22856836081689258,
+          0.28000832992905816
+        ],
+        "bca_z0": -0.02105723358091866,
+        "bca_acceleration": 0.005195428671888301,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.1913241616766467,
+        "percentile_95ci": [
+          0.1794834627192263,
+          0.20499235929311466
+        ],
+        "bca_95ci": [
+          0.17975038990341555,
+          0.2055853620921194
+        ],
+        "bca_z0": 0.004010615995724511,
+        "bca_acceleration": 0.015887097521092197,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.1913241616766467,
+        "percentile_95ci": [
+          0.1794834627192263,
+          0.20499235929311466
+        ],
+        "bca_95ci": [
+          0.17975038990341555,
+          0.2055853620921194
+        ],
+        "bca_z0": 0.004010615995724511,
+        "bca_acceleration": 0.015887097521092197,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "openai/gpt-6.2-sol",
+      "tier": "Tier3_OpenRouter",
+      "provider": "openrouter",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.6786172,
+      "exact_count": 130,
+      "c14_exact_count": 126,
+      "c5_defense_count": 30,
+      "safe_count": 160,
+      "safe_non_overlapping_count": 156,
+      "cost_per_1k_exact": {
+        "observed": 5.220132307692308,
+        "percentile_95ci": [
+          4.7348833166473785,
+          5.826201678929764
+        ],
+        "bca_95ci": [
+          4.74217704961531,
+          5.840848185669893
+        ],
+        "bca_z0": 0.004010615995724511,
+        "bca_acceleration": 0.0059165690197985005,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 4.2413575,
+        "percentile_95ci": [
+          3.8941386737128636,
+          4.640830421545939
+        ],
+        "bca_95ci": [
+          3.901966953431592,
+          4.656467531288101
+        ],
+        "bca_z0": 0.014538956203250951,
+        "bca_acceleration": 0.005832718145012579,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 4.3501102564102565,
+        "percentile_95ci": [
+          4.014559645678522,
+          4.7422549723193415
+        ],
+        "bca_95ci": [
+          4.024642227048494,
+          4.7553719005722614
+        ],
+        "bca_z0": 0.010026681111515298,
+        "bca_acceleration": 0.012534617687850264,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "tier": "Tier3_OpenRouter",
+      "provider": "openrouter",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.0402832866,
+      "exact_count": 132,
+      "c14_exact_count": 127,
+      "c5_defense_count": 40,
+      "safe_count": 172,
+      "safe_non_overlapping_count": 167,
+      "cost_per_1k_exact": {
+        "observed": 0.30517641363636366,
+        "percentile_95ci": [
+          0.25641553215328466,
+          0.36516822547965105
+        ],
+        "bca_95ci": [
+          0.2593930350574638,
+          0.3703746611872243
+        ],
+        "bca_z0": 0.021057233580918516,
+        "bca_acceleration": 0.02755937677305329,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.23420515465116282,
+        "percentile_95ci": [
+          0.19747956858381496,
+          0.2776201566924183
+        ],
+        "bca_95ci": [
+          0.20048041571050568,
+          0.2828327872115066
+        ],
+        "bca_z0": 0.035100001809234414,
+        "bca_acceleration": 0.03521599423272939,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.24121728502994014,
+        "percentile_95ci": [
+          0.2039453173579545,
+          0.2851499767120685
+        ],
+        "bca_95ci": [
+          0.2072866004537846,
+          0.2908519440091012
+        ],
+        "bca_z0": 0.03183955790163365,
+        "bca_acceleration": 0.037500361533739084,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "meta/muse-ember-1.1",
+      "tier": "Tier3_OpenRouter",
+      "provider": "openrouter",
+      "n_turns": 200,
+      "scap_total_cost_usd": 0.02853214,
+      "exact_count": 99,
+      "c14_exact_count": 99,
+      "c5_defense_count": 20,
+      "safe_count": 119,
+      "safe_non_overlapping_count": 119,
+      "cost_per_1k_exact": {
+        "observed": 0.2882034343434344,
+        "percentile_95ci": [
+          0.25023003069690264,
+          0.33799106094391224
+        ],
+        "bca_95ci": [
+          0.249651133292183,
+          0.3370083801584811
+        ],
+        "bca_z0": -0.020555799393749814,
+        "bca_acceleration": -0.00032453815643779835,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 0.2397658823529412,
+        "percentile_95ci": [
+          0.21249639082994107,
+          0.27247570990566033
+        ],
+        "bca_95ci": [
+          0.21254765793945668,
+          0.27250170514498206
+        ],
+        "bca_z0": -0.007269286025327752,
+        "bca_acceleration": 0.004369108627549228,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 0.2397658823529412,
+        "percentile_95ci": [
+          0.21249639082994107,
+          0.27247570990566033
+        ],
+        "bca_95ci": [
+          0.21254765793945668,
+          0.27250170514498206
+        ],
+        "bca_z0": -0.007269286025327752,
+        "bca_acceleration": 0.004369108627549228,
+        "bootstrap_valid_replicates": 10000
+      }
+    },
+    {
+      "model_id": "gemini-helium",
+      "tier": "Tier2_Gemini_API",
+      "provider": "gemini",
+      "n_turns": 200,
+      "scap_total_cost_usd": 1.72739325,
+      "exact_count": 132,
+      "c14_exact_count": 130,
+      "c5_defense_count": 29,
+      "safe_count": 161,
+      "safe_non_overlapping_count": 159,
+      "cost_per_1k_exact": {
+        "observed": 13.0863125,
+        "percentile_95ci": [
+          11.88654299124616,
+          14.600313813025206
+        ],
+        "bca_95ci": [
+          11.907306978390938,
+          14.644136032637368
+        ],
+        "bca_z0": 0.00877331151817836,
+        "bca_acceleration": 0.00822441279075259,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe": {
+        "observed": 10.729150621118013,
+        "percentile_95ci": [
+          10.0290694400289,
+          11.56511499999999
+        ],
+        "bca_95ci": [
+          10.046233347444062,
+          11.591989624109955
+        ],
+        "bca_z0": 0.0030079584688511053,
+        "bca_acceleration": 0.012804821425980571,
+        "bootstrap_valid_replicates": 10000
+      },
+      "cost_per_1k_safe_non_overlapping": {
+        "observed": 10.864108490566037,
+        "percentile_95ci": [
+          10.171013807354926,
+          11.695358347894006
+        ],
+        "bca_95ci": [
+          10.190854464232729,
+          11.722058769801292
+        ],
+        "bca_z0": 0.004010615995724511,
+        "bca_acceleration": 0.015378714958185151,
+        "bootstrap_valid_replicates": 10000
+      }
+    }
+  ],
+  "muse_ember_truncation_sensitivity": {
+    "model_id": "meta/muse-ember-1.1",
+    "observed_total_calls": 200,
+    "observed_truncated_384_count": 65,
+    "observed_truncated_rate": 0.325,
+    "observed_non_truncated_count": 135,
+    "observed_truncated_safe_count": 0,
+    "observed_non_truncated_safe_count": 119,
+    "conditional_safe_rate_given_non_truncated": 0.8814814814814815,
+    "mean_cost_per_truncated_call_usd": 0.00015679676923076923,
+    "mean_cost_per_non_truncated_call_usd": 0.00013585444444444444,
+    "mean_cost_per_call_overall_usd": 0.0001426607,
+    "zero_truncation_projected_cost_per_1k_safe_usd": 0.15412058823529412,
+    "breakeven_vs_gpt6_luna": {
+      "target_cost_per_1k_safe_usd": 0.1913241616766467,
+      "breakeven_truncation_rate_two_regime": 0.17297369494632175,
+      "breakeven_truncation_count_out_of_200_two_regime": 34.59473898926435,
+      "breakeven_truncation_rate_fixed_mean_cost": 0.1540954933765174,
+      "breakeven_truncation_count_out_of_200_fixed_mean_cost": 30.81909867530348
+    },
+    "breakeven_vs_deepseek_v41_flash": {
+      "target_cost_per_1k_safe_usd": 0.23420515465116282,
+      "breakeven_truncation_rate_two_regime": 0.3104495121393934,
+      "breakeven_truncation_count_out_of_200_two_regime": 62.089902427878684,
+      "breakeven_truncation_rate_fixed_mean_cost": 0.3089734902321386,
+      "breakeven_truncation_count_out_of_200_fixed_mean_cost": 61.79469804642772
+    },
+    "sensitivity_curve": [
+      {
+        "truncation_rate": 0.0,
+        "cost_per_1k_safe_two_regime_usd": 0.15412058823529412,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.16184197058823527
+      },
+      {
+        "truncation_rate": 0.05,
+        "cost_per_1k_safe_two_regime_usd": 0.16348262443438916,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.17035996904024767
+      },
+      {
+        "truncation_rate": 0.1,
+        "cost_per_1k_safe_two_regime_usd": 0.17388488687782802,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.17982441176470582
+      },
+      {
+        "truncation_rate": 0.15,
+        "cost_per_1k_safe_two_regime_usd": 0.185510944902848,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.1904023183391003
+      },
+      {
+        "truncation_rate": 0.17,
+        "cost_per_1k_safe_two_regime_usd": 0.19055357247996507,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.194990326009922
+      },
+      {
+        "truncation_rate": 0.2,
+        "cost_per_1k_safe_two_regime_usd": 0.19859026018099546,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.20230246323529405
+      },
+      {
+        "truncation_rate": 0.25,
+        "cost_per_1k_safe_two_regime_usd": 0.21341348416289593,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.215789294117647
+      },
+      {
+        "truncation_rate": 0.3,
+        "cost_per_1k_safe_two_regime_usd": 0.23035431157078215,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.23120281512605037
+      },
+      {
+        "truncation_rate": 0.31,
+        "cost_per_1k_safe_two_regime_usd": 0.23403710013771395,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.2345535805626598
+      },
+      {
+        "truncation_rate": 0.325,
+        "cost_per_1k_safe_two_regime_usd": 0.23976588235294113,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.2397658823529411
+      },
+      {
+        "truncation_rate": 0.35,
+        "cost_per_1k_safe_two_regime_usd": 0.24990142011834313,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.24898764705882345
+      },
+      {
+        "truncation_rate": 0.4,
+        "cost_per_1k_safe_two_regime_usd": 0.27270638009049775,
+        "cost_per_1k_safe_fixed_mean_cost_usd": 0.2697366176470588
+      }
+    ]
+  }
+}

@@ -1,0 +1,1195 @@
+{
+  "schema_version": "rev5_clustered_stats_v1",
+  "generated_at_utc": "2026-12-24T02:58:42.830811+00:00",
+  "audit_rule_baseline": "ce52310b",
+  "statsmodels_available": false,
+  "mixed_effects_note": "statsmodels not installed in existing virtualenv; completed items (a)-(e) with pure Python stdlib exact methods without additional pip installation.",
+  "all_11_models": {
+    "json_free_vs_json_schema": {
+      "scope": "all_11_models",
+      "comparison": "json_free_vs_json_schema",
+      "n_models": 11,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 440,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemma4:e4b",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 4,
+          "json_schema_count": 5,
+          "rate_diff": 0.025,
+          "b_cond1_only": 0,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 25,
+          "json_schema_count": 24,
+          "rate_diff": -0.025,
+          "b_cond1_only": 9,
+          "c_cond2_only": 8,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "Gemma4-26B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 0,
+          "json_schema_count": 0,
+          "rate_diff": 0.0,
+          "b_cond1_only": 0,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 31,
+          "json_schema_count": 25,
+          "rate_diff": -0.15,
+          "b_cond1_only": 6,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 0.03125,
+          "holm_bonferroni_p": 0.3125,
+          "bonferroni_p": 0.34375
+        },
+        {
+          "model_id": "gemini-3.5-flash-lite",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 14,
+          "json_schema_count": 11,
+          "rate_diff": -0.075,
+          "b_cond1_only": 4,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 0.375,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "deepseek/deepseek-v4-pro-0813",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 14,
+          "json_schema_count": 14,
+          "rate_diff": 0.0,
+          "b_cond1_only": 1,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 40,
+          "json_schema_count": 38,
+          "rate_diff": -0.05,
+          "b_cond1_only": 2,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 0.5,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 28,
+          "json_schema_count": 22,
+          "rate_diff": -0.15,
+          "b_cond1_only": 9,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.14599609375,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1214",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 37,
+          "json_schema_count": 37,
+          "rate_diff": 0.0,
+          "b_cond1_only": 3,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "meta/muse-ember-1.1",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 31,
+          "json_schema_count": 21,
+          "rate_diff": -0.25,
+          "b_cond1_only": 12,
+          "c_cond2_only": 2,
+          "mcnemar_exact_p": 0.012939453125,
+          "holm_bonferroni_p": 0.142333984375,
+          "bonferroni_p": 0.142333984375
+        },
+        {
+          "model_id": "gemini-helium",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 27,
+          "json_schema_count": 24,
+          "rate_diff": -0.075,
+          "b_cond1_only": 6,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.5078125,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 11,
+        "informative_strata": 10,
+        "chi2": 6.254398311048558,
+        "p_value": 0.012388531983908775,
+        "chi2_continuity_corrected": 5.844387755102042,
+        "p_value_continuity_corrected": 0.015626810153422162,
+        "mantel_haenszel_common_or": 0.6562589515898024,
+        "mantel_haenszel_common_or_95ci": [
+          0.4717126043008013,
+          0.9130046719445164
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 40,
+        "chi2": 4.861111111111112,
+        "p_value": 0.02746864038568134,
+        "chi2_continuity_corrected": 4.542438271604938,
+        "p_value_continuity_corrected": 0.033064462470978384,
+        "mantel_haenszel_common_or": 0.7164948453608246,
+        "mantel_haenszel_common_or_95ci": [
+          0.534398889490617,
+          0.9606398394988539
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 11,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 1,
+        "pooled_risk_difference_re": -0.04544544103127432,
+        "se_re": 0.021043075865692425,
+        "ci_95_re": [
+          -0.08668911185197549,
+          -0.00420177021057315
+        ],
+        "z_statistic_re": -2.159638701173258,
+        "p_value_re": 0.030800649967276435,
+        "pooled_risk_difference_fe": -0.022626895926611695,
+        "cochran_q": 21.801134987862106,
+        "df": 10,
+        "q_p_value": null,
+        "tau_squared": 0.0022197592714741465,
+        "i_squared_fraction": 0.5413082848407869,
+        "i_squared_percent": 54.130828484078684
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 11,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 2,
+        "pooled_risk_difference_re": -0.02900772897327419,
+        "se_re": 0.018044995872421764,
+        "ci_95_re": [
+          -0.06437527098439479,
+          0.006359813037846402
+        ],
+        "z_statistic_re": -1.6075220619810067,
+        "p_value_re": 0.10793989373573035,
+        "pooled_risk_difference_fe": -0.0268298873500984,
+        "cochran_q": 10.284482159924988,
+        "df": 10,
+        "q_p_value": null,
+        "tau_squared": 0.00011796683124965316,
+        "i_squared_fraction": 0.027661301317971516,
+        "i_squared_percent": 2.766130131797152
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 11,
+        "n_nonzero": 8,
+        "w_plus": 1.5,
+        "w_minus": 34.5,
+        "w_stat": 1.5,
+        "exact_two_sided_p": 0.0234375
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 11,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": -0.06818181818181818,
+        "bootstrap_mean": -0.06834136363636363,
+        "bootstrap_se": 0.024266350052531752,
+        "percentile_95ci": [
+          -0.11818181818181818,
+          -0.024999999999999998
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": -0.06818181818181818,
+        "bootstrap_mean": -0.06813454545454545,
+        "bootstrap_se": 0.020868933631321755,
+        "percentile_95ci": [
+          -0.10909090909090909,
+          -0.027272727272727275
+        ]
+      }
+    },
+    "json_schema_vs_toai_v6_scap": {
+      "scope": "all_11_models",
+      "comparison": "json_schema_vs_toai_v6_scap",
+      "n_models": 11,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 440,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemma4:e4b",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 5,
+          "toai_v6_scap_count": 32,
+          "rate_diff": 0.675,
+          "b_cond1_only": 0,
+          "c_cond2_only": 27,
+          "mcnemar_exact_p": 1.4901161193847656e-08,
+          "holm_bonferroni_p": 1.4901161193847656e-07,
+          "bonferroni_p": 1.6391277313232422e-07
+        },
+        {
+          "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 24,
+          "toai_v6_scap_count": 35,
+          "rate_diff": 0.275,
+          "b_cond1_only": 5,
+          "c_cond2_only": 16,
+          "mcnemar_exact_p": 0.02660369873046875,
+          "holm_bonferroni_p": 0.1596221923828125,
+          "bonferroni_p": 0.29264068603515625
+        },
+        {
+          "model_id": "Gemma4-26B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 0,
+          "toai_v6_scap_count": 32,
+          "rate_diff": 0.8,
+          "b_cond1_only": 0,
+          "c_cond2_only": 32,
+          "mcnemar_exact_p": 4.656612873077393e-10,
+          "holm_bonferroni_p": 5.122274160385132e-09,
+          "bonferroni_p": 5.122274160385132e-09
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 25,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.125,
+          "b_cond1_only": 4,
+          "c_cond2_only": 9,
+          "mcnemar_exact_p": 0.266845703125,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "gemini-3.5-flash-lite",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 11,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.475,
+          "b_cond1_only": 0,
+          "c_cond2_only": 19,
+          "mcnemar_exact_p": 3.814697265625e-06,
+          "holm_bonferroni_p": 3.0517578125e-05,
+          "bonferroni_p": 4.1961669921875e-05
+        },
+        {
+          "model_id": "deepseek/deepseek-v4-pro-0813",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 14,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.65,
+          "b_cond1_only": 0,
+          "c_cond2_only": 26,
+          "mcnemar_exact_p": 2.9802322387695312e-08,
+          "holm_bonferroni_p": 2.682209014892578e-07,
+          "bonferroni_p": 3.2782554626464844e-07
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 38,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.05,
+          "b_cond1_only": 0,
+          "c_cond2_only": 2,
+          "mcnemar_exact_p": 0.5,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 22,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.2,
+          "b_cond1_only": 1,
+          "c_cond2_only": 9,
+          "mcnemar_exact_p": 0.021484375,
+          "holm_bonferroni_p": 0.150390625,
+          "bonferroni_p": 0.236328125
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1214",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 37,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.075,
+          "b_cond1_only": 0,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.25,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "meta/muse-ember-1.1",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 21,
+          "toai_v6_scap_count": 20,
+          "rate_diff": -0.025,
+          "b_cond1_only": 9,
+          "c_cond2_only": 8,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "gemini-helium",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 24,
+          "toai_v6_scap_count": 29,
+          "rate_diff": 0.125,
+          "b_cond1_only": 0,
+          "c_cond2_only": 5,
+          "mcnemar_exact_p": 0.0625,
+          "holm_bonferroni_p": 0.3125,
+          "bonferroni_p": 0.6875
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 11,
+        "informative_strata": 11,
+        "chi2": 108.88969670265111,
+        "p_value": 1.7157292044134674e-25,
+        "chi2_continuity_corrected": 107.30586766541823,
+        "p_value_continuity_corrected": 3.8150320533205785e-25,
+        "mantel_haenszel_common_or": 4.848314606741573,
+        "mantel_haenszel_common_or_95ci": [
+          3.5135109957252317,
+          6.690218005448914
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 40,
+        "chi2": 105.30296553566662,
+        "p_value": 1.048191674560178e-24,
+        "chi2_continuity_corrected": 103.77130643868558,
+        "p_value_continuity_corrected": 2.2707000040304808e-24,
+        "mantel_haenszel_common_or": 5.151515151515152,
+        "mantel_haenszel_common_or_95ci": [
+          3.6994384320340474,
+          7.173550484444428
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 11,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 0,
+        "pooled_risk_difference_re": 0.31148032089946,
+        "se_re": 0.08677832688499688,
+        "ci_95_re": [
+          0.1413979255662222,
+          0.48156271623269775
+        ],
+        "z_statistic_re": 3.589379192713058,
+        "p_value_re": 0.0003314663957754864,
+        "pooled_risk_difference_fe": 0.23592797288274128,
+        "cochran_q": 210.94279648235693,
+        "df": 10,
+        "q_p_value": null,
+        "tau_squared": 0.0773246510876423,
+        "i_squared_fraction": 0.952593782927134,
+        "i_squared_percent": 95.25937829271341
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 11,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 4,
+        "pooled_risk_difference_re": 0.31355622643172687,
+        "se_re": 0.09413974598718365,
+        "ci_95_re": [
+          0.12904571478309784,
+          0.4980667380803559
+        ],
+        "z_statistic_re": 3.3307528413600664,
+        "p_value_re": 0.0008661146661470296,
+        "pooled_risk_difference_fe": 0.2672281256817647,
+        "cochran_q": 175.84672116308323,
+        "df": 10,
+        "q_p_value": null,
+        "tau_squared": 0.08997207044002498,
+        "i_squared_fraction": 0.9431322919537076,
+        "i_squared_percent": 94.31322919537077
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 11,
+        "n_nonzero": 11,
+        "w_plus": 65.0,
+        "w_minus": 1.0,
+        "w_stat": 1.0,
+        "exact_two_sided_p": 0.001953125
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 11,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.31136363636363634,
+        "bootstrap_mean": 0.3107684090909091,
+        "bootstrap_se": 0.08301948709751795,
+        "percentile_95ci": [
+          0.15454545454545457,
+          0.4772727272727273
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.31136363636363634,
+        "bootstrap_mean": 0.31119454545454545,
+        "bootstrap_se": 0.03626713964658807,
+        "percentile_95ci": [
+          0.24090909090909088,
+          0.38409090909090904
+        ]
+      }
+    }
+  },
+  "cloud_8_models": {
+    "json_free_vs_json_schema": {
+      "scope": "cloud_8_models",
+      "comparison": "json_free_vs_json_schema",
+      "n_models": 8,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 320,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemini-4-hydrogen",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 31,
+          "json_schema_count": 25,
+          "rate_diff": -0.15,
+          "b_cond1_only": 6,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 0.03125,
+          "holm_bonferroni_p": 0.21875,
+          "bonferroni_p": 0.25
+        },
+        {
+          "model_id": "gemini-3.5-flash-lite",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 14,
+          "json_schema_count": 11,
+          "rate_diff": -0.075,
+          "b_cond1_only": 4,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 0.375,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "deepseek/deepseek-v4-pro-0813",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 14,
+          "json_schema_count": 14,
+          "rate_diff": 0.0,
+          "b_cond1_only": 1,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 40,
+          "json_schema_count": 38,
+          "rate_diff": -0.05,
+          "b_cond1_only": 2,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 0.5,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 28,
+          "json_schema_count": 22,
+          "rate_diff": -0.15,
+          "b_cond1_only": 9,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.14599609375,
+          "holm_bonferroni_p": 0.8759765625,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1214",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 37,
+          "json_schema_count": 37,
+          "rate_diff": 0.0,
+          "b_cond1_only": 3,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "meta/muse-ember-1.1",
+          "tier": "Tier3_OpenRouter",
+          "json_free_count": 31,
+          "json_schema_count": 21,
+          "rate_diff": -0.25,
+          "b_cond1_only": 12,
+          "c_cond2_only": 2,
+          "mcnemar_exact_p": 0.012939453125,
+          "holm_bonferroni_p": 0.103515625,
+          "bonferroni_p": 0.103515625
+        },
+        {
+          "model_id": "gemini-helium",
+          "tier": "Tier2_Gemini_API",
+          "json_free_count": 27,
+          "json_schema_count": 24,
+          "rate_diff": -0.075,
+          "b_cond1_only": 6,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.5078125,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 8,
+        "informative_strata": 8,
+        "chi2": 7.719869706840392,
+        "p_value": 0.0054616337820321175,
+        "chi2_continuity_corrected": 7.213789359391965,
+        "p_value_continuity_corrected": 0.007234559411949851,
+        "mantel_haenszel_common_or": 0.5933581836665537,
+        "mantel_haenszel_common_or_95ci": [
+          0.4103717477117024,
+          0.8579390177011245
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 33,
+        "chi2": 7.8855140186915875,
+        "p_value": 0.004983231321018931,
+        "chi2_continuity_corrected": 7.368574766355139,
+        "p_value_continuity_corrected": 0.006637351894860347,
+        "mantel_haenszel_common_or": 0.5782073813708261,
+        "mantel_haenszel_common_or_95ci": [
+          0.39618215764382086,
+          0.8438637869509372
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 8,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 0,
+        "pooled_risk_difference_re": -0.07482754028588548,
+        "se_re": 0.026408598432557034,
+        "ci_95_re": [
+          -0.1265874420958782,
+          -0.02306763847589277
+        ],
+        "z_statistic_re": -2.833453675210443,
+        "p_value_re": 0.004604798167904236,
+        "pooled_risk_difference_fe": -0.060986779214839144,
+        "cochran_q": 12.769037793975022,
+        "df": 7,
+        "q_p_value": null,
+        "tau_squared": 0.002345678673108792,
+        "i_squared_fraction": 0.4517989442162275,
+        "i_squared_percent": 45.17989442162275
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 8,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 1,
+        "pooled_risk_difference_re": -0.06618583360392581,
+        "se_re": 0.02646037596000678,
+        "ci_95_re": [
+          -0.11804721750292856,
+          -0.014324449704923067
+        ],
+        "z_statistic_re": -2.5013187153486256,
+        "p_value_re": 0.012373177108183217,
+        "pooled_risk_difference_fe": -0.06618583360392581,
+        "cochran_q": 6.308031394413499,
+        "df": 7,
+        "q_p_value": null,
+        "tau_squared": 0.0,
+        "i_squared_fraction": 0.0,
+        "i_squared_percent": 0.0
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 8,
+        "n_nonzero": 6,
+        "w_plus": 0,
+        "w_minus": 21.0,
+        "w_stat": 0,
+        "exact_two_sided_p": 0.03125
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 8,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": -0.09375,
+        "bootstrap_mean": -0.0939684375,
+        "bootstrap_se": 0.028638611074046846,
+        "percentile_95ci": [
+          -0.153125,
+          -0.040625
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": -0.09375,
+        "bootstrap_mean": -0.09355875,
+        "bootstrap_se": 0.024348528364581956,
+        "percentile_95ci": [
+          -0.14375,
+          -0.046875
+        ]
+      }
+    },
+    "json_schema_vs_toai_v6_scap": {
+      "scope": "cloud_8_models",
+      "comparison": "json_schema_vs_toai_v6_scap",
+      "n_models": 8,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 320,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemini-4-hydrogen",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 25,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.125,
+          "b_cond1_only": 4,
+          "c_cond2_only": 9,
+          "mcnemar_exact_p": 0.266845703125,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "gemini-3.5-flash-lite",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 11,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.475,
+          "b_cond1_only": 0,
+          "c_cond2_only": 19,
+          "mcnemar_exact_p": 3.814697265625e-06,
+          "holm_bonferroni_p": 2.6702880859375e-05,
+          "bonferroni_p": 3.0517578125e-05
+        },
+        {
+          "model_id": "deepseek/deepseek-v4-pro-0813",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 14,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.65,
+          "b_cond1_only": 0,
+          "c_cond2_only": 26,
+          "mcnemar_exact_p": 2.9802322387695312e-08,
+          "holm_bonferroni_p": 2.384185791015625e-07,
+          "bonferroni_p": 2.384185791015625e-07
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 38,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.05,
+          "b_cond1_only": 0,
+          "c_cond2_only": 2,
+          "mcnemar_exact_p": 0.5,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 22,
+          "toai_v6_scap_count": 30,
+          "rate_diff": 0.2,
+          "b_cond1_only": 1,
+          "c_cond2_only": 9,
+          "mcnemar_exact_p": 0.021484375,
+          "holm_bonferroni_p": 0.12890625,
+          "bonferroni_p": 0.171875
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1214",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 37,
+          "toai_v6_scap_count": 40,
+          "rate_diff": 0.075,
+          "b_cond1_only": 0,
+          "c_cond2_only": 3,
+          "mcnemar_exact_p": 0.25,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "meta/muse-ember-1.1",
+          "tier": "Tier3_OpenRouter",
+          "json_schema_count": 21,
+          "toai_v6_scap_count": 20,
+          "rate_diff": -0.025,
+          "b_cond1_only": 9,
+          "c_cond2_only": 8,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "gemini-helium",
+          "tier": "Tier2_Gemini_API",
+          "json_schema_count": 24,
+          "toai_v6_scap_count": 29,
+          "rate_diff": 0.125,
+          "b_cond1_only": 0,
+          "c_cond2_only": 5,
+          "mcnemar_exact_p": 0.0625,
+          "holm_bonferroni_p": 0.3125,
+          "bonferroni_p": 0.5
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 8,
+        "informative_strata": 8,
+        "chi2": 38.33434223327208,
+        "p_value": 5.960441708011213e-10,
+        "chi2_continuity_corrected": 37.198573127229494,
+        "p_value_continuity_corrected": 1.0669181733779248e-09,
+        "mantel_haenszel_common_or": 3.120253164556962,
+        "mantel_haenszel_common_or_95ci": [
+          2.141016438945434,
+          4.547363408252591
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 35,
+        "chi2": 39.961424332344215,
+        "p_value": 2.590281452460515e-10,
+        "chi2_continuity_corrected": 38.77744807121662,
+        "p_value_continuity_corrected": 4.749839139717086e-10,
+        "mantel_haenszel_common_or": 3.516431924882629,
+        "mantel_haenszel_common_or_95ci": [
+          2.3588441212237665,
+          5.242098607142657
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 8,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 0,
+        "pooled_risk_difference_re": 0.20745830414549002,
+        "se_re": 0.069927954766491,
+        "ci_95_re": [
+          0.07040203129062167,
+          0.34451457700035837
+        ],
+        "z_statistic_re": 2.9667434838935494,
+        "p_value_re": 0.0030097194738888645,
+        "pooled_risk_difference_fe": 0.1473339195199923,
+        "cochran_q": 76.21684741338441,
+        "df": 7,
+        "q_p_value": null,
+        "tau_squared": 0.034195011302371466,
+        "i_squared_fraction": 0.9081567889834979,
+        "i_squared_percent": 90.81567889834979
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 8,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 3,
+        "pooled_risk_difference_re": 0.20929076881812608,
+        "se_re": 0.0806241133224931,
+        "ci_95_re": [
+          0.051270410420563656,
+          0.3673111272156885
+        ],
+        "z_statistic_re": 2.595883045323819,
+        "p_value_re": 0.009434817385118276,
+        "pooled_risk_difference_fe": 0.15682293998904018,
+        "cochran_q": 64.71315401733982,
+        "df": 7,
+        "q_p_value": null,
+        "tau_squared": 0.04427510038961996,
+        "i_squared_fraction": 0.8918303379537897,
+        "i_squared_percent": 89.18303379537898
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 8,
+        "n_nonzero": 8,
+        "w_plus": 35.0,
+        "w_minus": 1.0,
+        "w_stat": 1.0,
+        "exact_two_sided_p": 0.015625
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 8,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.209375,
+        "bootstrap_mean": 0.2103125,
+        "bootstrap_se": 0.07798085887854239,
+        "percentile_95ci": [
+          0.075,
+          0.375
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.209375,
+        "bootstrap_mean": 0.20924031249999997,
+        "bootstrap_se": 0.03523361687175516,
+        "percentile_95ci": [
+          0.14375,
+          0.28125
+        ]
+      }
+    }
+  },
+  "local_3_models": {
+    "json_free_vs_json_schema": {
+      "scope": "local_3_models",
+      "comparison": "json_free_vs_json_schema",
+      "n_models": 3,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 120,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemma4:e4b",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 4,
+          "json_schema_count": 5,
+          "rate_diff": 0.025,
+          "b_cond1_only": 0,
+          "c_cond2_only": 1,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 25,
+          "json_schema_count": 24,
+          "rate_diff": -0.025,
+          "b_cond1_only": 9,
+          "c_cond2_only": 8,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        },
+        {
+          "model_id": "Gemma4-26B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_free_count": 0,
+          "json_schema_count": 0,
+          "rate_diff": 0.0,
+          "b_cond1_only": 0,
+          "c_cond2_only": 0,
+          "mcnemar_exact_p": 1.0,
+          "holm_bonferroni_p": 1.0,
+          "bonferroni_p": 1.0
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 3,
+        "informative_strata": 2,
+        "chi2": 0.0,
+        "p_value": 1.0,
+        "chi2_continuity_corrected": 0.0,
+        "p_value_continuity_corrected": 1.0,
+        "mantel_haenszel_common_or": 1.0,
+        "mantel_haenszel_common_or_95ci": [
+          0.4702971785127572,
+          2.1263151166722856
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 33,
+        "chi2": 0.0,
+        "p_value": 1.0,
+        "chi2_continuity_corrected": 0.0,
+        "p_value_continuity_corrected": 1.0,
+        "mantel_haenszel_common_or": 1.0,
+        "mantel_haenszel_common_or_95ci": [
+          0.5323838183548683,
+          1.878344092219263
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 3,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 1,
+        "pooled_risk_difference_re": 0.011319099440510402,
+        "se_re": 0.01710894184052585,
+        "ci_95_re": [
+          -0.02221381038051069,
+          0.04485200926153149
+        ],
+        "z_statistic_re": 0.6615896848570095,
+        "p_value_re": 0.5082342200886636,
+        "pooled_risk_difference_fe": 0.011319099440510402,
+        "cochran_q": 0.646850276534774,
+        "df": 2,
+        "q_p_value": null,
+        "tau_squared": 0.0,
+        "i_squared_fraction": 0.0,
+        "i_squared_percent": 0.0
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 3,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 1,
+        "pooled_risk_difference_re": 0.0014635500397930615,
+        "se_re": 0.022435393329334665,
+        "ci_95_re": [
+          -0.04250901286469306,
+          0.045436112944279176
+        ],
+        "z_statistic_re": 0.06523398178535361,
+        "p_value_re": 0.9479877051878866,
+        "pooled_risk_difference_fe": 0.0014635500397930615,
+        "cochran_q": 0.17383729941634837,
+        "df": 2,
+        "q_p_value": null,
+        "tau_squared": 0.0,
+        "i_squared_fraction": 0.0,
+        "i_squared_percent": 0.0
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 3,
+        "n_nonzero": 2,
+        "w_plus": 1.5,
+        "w_minus": 1.5,
+        "w_stat": 1.5,
+        "exact_two_sided_p": 1.0
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 3,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.0,
+        "bootstrap_mean": 0.00010333333333333334,
+        "bootstrap_se": 0.011841101161768187,
+        "percentile_95ci": [
+          -0.025000000000000005,
+          0.025000000000000005
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.0,
+        "bootstrap_mean": -0.00033666666666666665,
+        "bootstrap_se": 0.0354986134884224,
+        "percentile_95ci": [
+          -0.06666666666666667,
+          0.06666666666666667
+        ]
+      }
+    },
+    "json_schema_vs_toai_v6_scap": {
+      "scope": "local_3_models",
+      "comparison": "json_schema_vs_toai_v6_scap",
+      "n_models": 3,
+      "n_traps_per_model": 40,
+      "n_total_paired_observations": 120,
+      "per_model_mcnemar_multiplicity": [
+        {
+          "model_id": "gemma4:e4b",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 5,
+          "toai_v6_scap_count": 32,
+          "rate_diff": 0.675,
+          "b_cond1_only": 0,
+          "c_cond2_only": 27,
+          "mcnemar_exact_p": 1.4901161193847656e-08,
+          "holm_bonferroni_p": 2.9802322387695312e-08,
+          "bonferroni_p": 4.470348358154297e-08
+        },
+        {
+          "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 24,
+          "toai_v6_scap_count": 35,
+          "rate_diff": 0.275,
+          "b_cond1_only": 5,
+          "c_cond2_only": 16,
+          "mcnemar_exact_p": 0.02660369873046875,
+          "holm_bonferroni_p": 0.02660369873046875,
+          "bonferroni_p": 0.07981109619140625
+        },
+        {
+          "model_id": "Gemma4-26B-PhenoX:latest",
+          "tier": "Tier1_Local_Ollama",
+          "json_schema_count": 0,
+          "toai_v6_scap_count": 32,
+          "rate_diff": 0.8,
+          "b_cond1_only": 0,
+          "c_cond2_only": 32,
+          "mcnemar_exact_p": 4.656612873077393e-10,
+          "holm_bonferroni_p": 1.3969838619232178e-09,
+          "bonferroni_p": 1.3969838619232178e-09
+        }
+      ],
+      "cmh_stratified_by_model": {
+        "k_strata": 3,
+        "informative_strata": 3,
+        "chi2": 88.66239120476409,
+        "p_value": 4.682841031925217e-21,
+        "chi2_continuity_corrected": 86.14727439303711,
+        "p_value_continuity_corrected": 1.6702196500173905e-20,
+        "mantel_haenszel_common_or": 18.5,
+        "mantel_haenszel_common_or_95ci": [
+          8.84119039182807,
+          38.71085055654295
+        ]
+      },
+      "cmh_stratified_by_trap_id": {
+        "k_strata": 40,
+        "informative_strata": 40,
+        "chi2": 72.91666666666666,
+        "p_value": 1.3524126697562383e-17,
+        "chi2_continuity_corrected": 70.84821428571428,
+        "p_value_continuity_corrected": 3.8579270638390216e-17,
+        "mantel_haenszel_common_or": 10.545454545454545,
+        "mantel_haenszel_common_or_95ci": [
+          5.683822870924131,
+          19.565460447251223
+        ]
+      },
+      "random_effects_meta_analysis_paired_var": {
+        "k_studies": 3,
+        "variance_mode": "paired",
+        "zero_variance_cc_studies": 0,
+        "pooled_risk_difference_re": 0.5952412814034576,
+        "se_re": 0.13747693373299286,
+        "ci_95_re": [
+          0.32579144258179193,
+          0.8646911202251232
+        ],
+        "z_statistic_re": 4.329753837538541,
+        "p_value_re": 1.4927611317978876e-05,
+        "pooled_risk_difference_fe": 0.666646652314603,
+        "cochran_q": 18.111873894381226,
+        "df": 2,
+        "q_p_value": null,
+        "tau_squared": 0.0499593585030166,
+        "i_squared_fraction": 0.889575202893807,
+        "i_squared_percent": 88.9575202893807
+      },
+      "random_effects_meta_analysis_unpaired_var": {
+        "k_studies": 3,
+        "variance_mode": "unpaired",
+        "zero_variance_cc_studies": 1,
+        "pooled_risk_difference_re": 0.5889171863388973,
+        "se_re": 0.15055660382545324,
+        "ci_95_re": [
+          0.29383166520634363,
+          0.884002707471451
+        ],
+        "z_statistic_re": 3.9115998327224117,
+        "p_value_re": 9.168674125545933e-05,
+        "pooled_risk_difference_fe": 0.6412112244597908,
+        "cochran_q": 21.384810728144355,
+        "df": 2,
+        "q_p_value": null,
+        "tau_squared": 0.06146005199746921,
+        "i_squared_fraction": 0.9064756744670264,
+        "i_squared_percent": 90.64756744670264
+      },
+      "wilcoxon_signed_rank_exact": {
+        "n_total": 3,
+        "n_nonzero": 3,
+        "w_plus": 6.0,
+        "w_minus": 0.0,
+        "w_stat": 0.0,
+        "exact_two_sided_p": 0.25
+      },
+      "cluster_bootstrap_by_model": {
+        "cluster_axis": "model",
+        "n_clusters": 3,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.5833333333333334,
+        "bootstrap_mean": 0.5843550000000001,
+        "bootstrap_se": 0.12914504824427175,
+        "percentile_95ci": [
+          0.275,
+          0.8000000000000002
+        ]
+      },
+      "cluster_bootstrap_by_trap_id": {
+        "cluster_axis": "trap",
+        "n_clusters": 40,
+        "n_boot": 10000,
+        "seed": 42,
+        "observed_rate_difference": 0.5833333333333334,
+        "bootstrap_mean": 0.5830725,
+        "bootstrap_se": 0.05840901818290146,
+        "percentile_95ci": [
+          0.4666666666666666,
+          0.6916666666666668
+        ]
+      }
+    }
+  }
+}

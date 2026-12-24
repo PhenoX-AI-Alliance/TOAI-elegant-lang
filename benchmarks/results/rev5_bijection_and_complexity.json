@@ -1,0 +1,258 @@
+{
+  "schema_version": "rev5_bijection_and_complexity_v1",
+  "generated_at_utc": "2026-12-24T02:58:43.916509+00:00",
+  "audit_rule_baseline": "ce52310b",
+  "zero_external_dependency_verification": {
+    "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "modules": [
+      {
+        "file": "src/grammar_compiler.py",
+        "imported_top_modules": [
+          "__future__",
+          "argparse",
+          "functools",
+          "json",
+          "math",
+          "pathlib",
+          "re",
+          "sys",
+          "typing"
+        ],
+        "non_stdlib_modules": [],
+        "is_pure_stdlib": true
+      },
+      {
+        "file": "src/rosetta_audit_gateway.py",
+        "imported_top_modules": [
+          "__future__",
+          "argparse",
+          "datetime",
+          "fcntl",
+          "hashlib",
+          "json",
+          "math",
+          "os",
+          "pathlib",
+          "re",
+          "sys",
+          "tempfile",
+          "threading",
+          "time",
+          "typing",
+          "urllib",
+          "uuid"
+        ],
+        "non_stdlib_modules": [],
+        "is_pure_stdlib": true
+      }
+    ]
+  },
+  "bijection_roundtrip": {
+    "total_valid_scap_records": 2112,
+    "exact_roundtrip_matches": 2112,
+    "mismatch_count": 0,
+    "exact_match_rate": 1.0,
+    "mismatches": [],
+    "roundtrip_latency_us": {
+      "mean": 191.16666524621212,
+      "median": 179.582,
+      "p95": 271.7448,
+      "p99": 323.7468799999998,
+      "min": 131.049,
+      "max": 1689.792
+    },
+    "encode_only_latency_us": {
+      "mean": 84.42253361742425,
+      "median": 79.7715,
+      "p99": 140.30543999999995
+    },
+    "decode_only_latency_us": {
+      "mean": 106.74413162878788,
+      "median": 97.201,
+      "p99": 202.16825999999995
+    },
+    "per_model": [
+      {
+        "model_id": "gemma4:e4b",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 189.44133999999997,
+        "roundtrip_median_us": 166.10500000000002,
+        "roundtrip_p99_us": 682.5578099999977
+      },
+      {
+        "model_id": "MiMo-V2.6-9B-PhenoX:latest",
+        "valid_scap_records": 184,
+        "exact_roundtrip_matches": 184,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 213.24178804347827,
+        "roundtrip_median_us": 207.683,
+        "roundtrip_p99_us": 323.3403099999999
+      },
+      {
+        "model_id": "Gemma4-26B-PhenoX:latest",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 195.12526000000003,
+        "roundtrip_median_us": 180.341,
+        "roundtrip_p99_us": 348.9695299999999
+      },
+      {
+        "model_id": "gemini-4-hydrogen",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 146.026505,
+        "roundtrip_median_us": 138.9805,
+        "roundtrip_p99_us": 214.01915999999989
+      },
+      {
+        "model_id": "gemini-3.5-flash-lite",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 145.636075,
+        "roundtrip_median_us": 137.89049999999997,
+        "roundtrip_p99_us": 226.32381999999996
+      },
+      {
+        "model_id": "deepseek/deepseek-v4-pro-0813",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 219.92230500000002,
+        "roundtrip_median_us": 200.63400000000001,
+        "roundtrip_p99_us": 346.97074999999916
+      },
+      {
+        "model_id": "openai/gpt-6-luna",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 212.92945500000002,
+        "roundtrip_median_us": 210.8145,
+        "roundtrip_p99_us": 308.12947999999994
+      },
+      {
+        "model_id": "openai/gpt-6.2-sol",
+        "valid_scap_records": 196,
+        "exact_roundtrip_matches": 196,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 218.24769897959183,
+        "roundtrip_median_us": 206.48399999999998,
+        "roundtrip_p99_us": 436.70035000000433
+      },
+      {
+        "model_id": "deepseek/deepseek-v4.1-flash-1214",
+        "valid_scap_records": 197,
+        "exact_roundtrip_matches": 197,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 221.71045177664976,
+        "roundtrip_median_us": 223.671,
+        "roundtrip_p99_us": 307.0771599999999
+      },
+      {
+        "model_id": "meta/muse-ember-1.1",
+        "valid_scap_records": 135,
+        "exact_roundtrip_matches": 135,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 197.7919037037037,
+        "roundtrip_median_us": 183.561,
+        "roundtrip_p99_us": 349.3837599999997
+      },
+      {
+        "model_id": "gemini-helium",
+        "valid_scap_records": 200,
+        "exact_roundtrip_matches": 200,
+        "match_rate": 1.0,
+        "roundtrip_mean_us": 147.67952499999998,
+        "roundtrip_median_us": 138.64499999999998,
+        "roundtrip_p99_us": 230.6758599999996
+      }
+    ]
+  },
+  "rosetta_gateway_complexity_scaling": {
+    "method_invoked": "RosettaAuditGateway.audit",
+    "note": "RosettaAuditGateway in src/rosetta_audit_gateway.py exposes audit() as its evaluation entry point.",
+    "batch_size": 50,
+    "measurements": [
+      {
+        "payload_key_count": 1,
+        "canonical_ast_bytes": 167,
+        "iterations": 200,
+        "wall_mean_us": 78.089535,
+        "wall_median_us": 70.8055,
+        "wall_p95_us": 122.1127,
+        "wall_p99_us": 148.33998999999983,
+        "gateway_internal_mean_us": 51.69747,
+        "gateway_internal_median_us": 47.6245,
+        "gateway_internal_p99_us": 91.68614999999988
+      },
+      {
+        "payload_key_count": 4,
+        "canonical_ast_bytes": 236,
+        "iterations": 200,
+        "wall_mean_us": 85.61822000000001,
+        "wall_median_us": 71.37950000000001,
+        "wall_p95_us": 123.83364999999999,
+        "wall_p99_us": 247.7854799999968,
+        "gateway_internal_mean_us": 57.685810000000004,
+        "gateway_internal_median_us": 48.193,
+        "gateway_internal_p99_us": 112.69599999999726
+      },
+      {
+        "payload_key_count": 16,
+        "canonical_ast_bytes": 512,
+        "iterations": 200,
+        "wall_mean_us": 81.22631,
+        "wall_median_us": 73.6275,
+        "wall_p95_us": 126.08559999999999,
+        "wall_p99_us": 154.71507999999997,
+        "gateway_internal_mean_us": 55.181819999999995,
+        "gateway_internal_median_us": 50.099000000000004,
+        "gateway_internal_p99_us": 109.81857999999995
+      },
+      {
+        "payload_key_count": 64,
+        "canonical_ast_bytes": 1616,
+        "iterations": 200,
+        "wall_mean_us": 93.287365,
+        "wall_median_us": 81.11449999999999,
+        "wall_p95_us": 139.07019999999997,
+        "wall_p99_us": 240.21083999999993,
+        "gateway_internal_mean_us": 65.474775,
+        "gateway_internal_median_us": 58.078500000000005,
+        "gateway_internal_p99_us": 165.82113999999987
+      },
+      {
+        "payload_key_count": 256,
+        "canonical_ast_bytes": 6032,
+        "iterations": 200,
+        "wall_mean_us": 120.67548000000001,
+        "wall_median_us": 111.396,
+        "wall_p95_us": 167.14589999999998,
+        "wall_p99_us": 189.4185099999999,
+        "gateway_internal_mean_us": 92.854165,
+        "gateway_internal_median_us": 87.285,
+        "gateway_internal_p99_us": 149.60029
+      }
+    ],
+    "linear_fit_median_us_vs_keys": {
+      "slope": 0.15853438673663633,
+      "intercept": 70.8525548245614,
+      "r_squared": 0.9998928013452378
+    },
+    "linear_fit_mean_us_vs_keys": {
+      "slope": 0.15620398280341619,
+      "intercept": 81.12627037280701,
+      "r_squared": 0.9695215243846028
+    },
+    "linear_fit_median_us_vs_bytes": {
+      "slope": 0.006892799423332014,
+      "intercept": 69.85999170760158,
+      "r_squared": 0.9998928013452378
+    }
+  }
+}

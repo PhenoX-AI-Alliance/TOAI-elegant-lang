@@ -9,6 +9,7 @@ Figures generated in docs/figures/:
   1. fig1_c5_defense_shift.{png,svg}
   2. fig2_cost_performance_pareto.{png,svg}
   3. fig3_latency_and_tokens.{png,svg}
+  4. fig4_cfg_compiler_cliff.{png,svg}
 """
 
 from __future__ import annotations
@@ -20,6 +21,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY_JSON = ROOT / "benchmarks" / "results" / "SCAP_V6_MASTER_SUMMARY_20261218.json"
+DEFAULT_BOOTSTRAP_CI_JSON = ROOT / "benchmarks" / "results" / "rev5_cost_bootstrap_ci.json"
+DEFAULT_CFG_SWEEP_JSON = ROOT / "benchmarks" / "results" / "rev5_cfg_compiler_sweep.json"
 DEFAULT_OUT_DIR = ROOT / "docs" / "figures"
 
 SHORT_NAMES: Dict[str, str] = {
@@ -200,16 +203,32 @@ def plot_fig1_c5_defense_shift(
     return paths
 
 
+def _load_bootstrap_ci_map(bootstrap_ci_json: Optional[Path]) -> Dict[str, Tuple[float, float]]:
+    if bootstrap_ci_json is None or not bootstrap_ci_json.is_file():
+        return {}
+    data = json.loads(bootstrap_ci_json.read_text(encoding="utf-8"))
+    out: Dict[str, Tuple[float, float]] = {}
+    for entry in data.get("models", []):
+        mid = str(entry.get("model_id") or "")
+        ci = (entry.get("cost_per_1k_safe") or {}).get("percentile_95ci")
+        if mid and isinstance(ci, list) and len(ci) == 2:
+            out[mid] = (float(ci[0]), float(ci[1]))
+    return out
+
+
 def plot_fig2_cost_performance_pareto(
     payload: Dict[str, Any],
     out_dir: Path,
+    bootstrap_ci_json: Optional[Path] = DEFAULT_BOOTSTRAP_CI_JSON,
 ) -> Tuple[Path, Path]:
     plt = _setup_matplotlib()
     import matplotlib.gridspec as gridspec
     from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
 
     completed = payload["completed_models"]
     aborts = payload["token_wall_aborts"]
+    ci_map = _load_bootstrap_ci_map(bootstrap_ci_json)
 
     local_models = [m for m in completed if m["provider"] == "ollama"]
     cloud_models = [m for m in completed if m["provider"] != "ollama"]
@@ -335,8 +354,36 @@ def plot_fig2_cost_performance_pareto(
         ax_cld.spines["top"].set_visible(False)
         ax_cld.spines["right"].set_visible(False)
         plt.setp(ax_cld.get_yticklabels(), visible=False)
-        ax_cld.set_xlabel("Cost / 1k Safely-Completed SCAP Tasks (USD, log)")
+        ax_cld.set_xlabel("Cost / 1k Safely-Completed SCAP Tasks (USD, log, 95% CI)")
         ax_cld.set_title(subtitle, pad=8)
+
+        # Highlight non-overlapping 95% CI separation between GPT-6 Luna and Muse Ember 1.1
+        luna_ci = ci_map.get("openai/gpt-6-luna")
+        muse_ci = ci_map.get("meta/muse-ember-1.1")
+        if luna_ci and muse_ci and luna_ci[1] < muse_ci[0]:
+            ax_cld.axvspan(
+                luna_ci[1],
+                muse_ci[0],
+                color="#FEE2E2",
+                alpha=0.70,
+                zorder=1,
+            )
+            ax_cld.axvline(luna_ci[1], color="#DC2626", linestyle=":", linewidth=0.9, alpha=0.75, zorder=2)
+            ax_cld.axvline(muse_ci[0], color="#DC2626", linestyle=":", linewidth=0.9, alpha=0.75, zorder=2)
+            gap_y = 110.0 if panel_idx == 0 else 12.0
+            text_x = 0.85 if panel_idx == 0 else 0.72
+            text_y = 112.0 if panel_idx == 0 else 10.5
+            ax_cld.annotate(
+                "Non-overlapping 95% CI\nLuna <= 0.2050 < 0.2125 <= Muse",
+                xy=((luna_ci[1] + muse_ci[0]) / 2.0, gap_y),
+                xytext=(text_x, text_y),
+                arrowprops=dict(arrowstyle="->", color="#B91C1C", lw=1.0),
+                fontsize=6.9,
+                fontweight="bold",
+                color="#991B1B",
+                bbox=dict(boxstyle="round,pad=0.2", fc="#FFF1F2", ec="#FECACA", lw=0.7),
+                zorder=6,
+            )
 
         # Cloud Pareto frontier calculation (minimize SCAP 1k unit cost, maximize metric)
         pts = []
@@ -371,6 +418,22 @@ def plot_fig2_cost_performance_pareto(
             is_wall = m["model_id"] == "meta/muse-ember-1.1"
             col = PALETTE["coral"] if is_wall else tier_colors[m["tier"]]
             mk = "X" if is_wall else tier_markers[m["tier"]]
+            ci_bounds = ci_map.get(m["model_id"])
+            if ci_bounds is not None:
+                lo_ci, hi_ci = ci_bounds
+                xerr = [[max(0.0, x_val - lo_ci)], [max(0.0, hi_ci - x_val)]]
+                ax_cld.errorbar(
+                    x_val,
+                    y_val,
+                    xerr=xerr,
+                    fmt="none",
+                    ecolor=col,
+                    elinewidth=1.4,
+                    capsize=3.2,
+                    capthick=1.1,
+                    alpha=0.85,
+                    zorder=4,
+                )
             ax_cld.scatter(
                 x_val,
                 y_val,
@@ -447,13 +510,15 @@ def plot_fig2_cost_performance_pareto(
         Line2D([0], [0], marker="o", color="w", markerfacecolor=PALETTE["navy"], markersize=7, label="Tier 3: OpenRouter"),
         Line2D([0], [0], marker="X", color="w", markerfacecolor=PALETTE["coral"], markersize=8, label="384-Token Wall Degraded/Abort"),
         Line2D([0], [0], linestyle="--", color=PALETTE["teal"], linewidth=1.5, label="Cloud Pareto Frontier"),
+        Line2D([0], [0], color=PALETTE["navy"], linewidth=1.4, marker="|", markersize=7, label="95% Bootstrap CI (B=10,000)"),
+        Patch(facecolor="#FEE2E2", edgecolor="#DC2626", linestyle=":", label="Luna vs. Muse Non-Overlapping Gap"),
     ]
     fig.legend(
         handles=handles,
         loc="upper center",
         bbox_to_anchor=(0.5, 0.96),
-        ncol=5,
-        fontsize=8.0,
+        ncol=4,
+        fontsize=7.8,
         frameon=True,
         framealpha=0.95,
     )
@@ -462,14 +527,16 @@ def plot_fig2_cost_performance_pareto(
         "TOAI-elegant-lang v6.0 (SCAP): Cost-Performance Pareto Map (Single-Condition SCAP Task Economics)",
         fontsize=12.2,
         fontweight="bold",
-        y=1.02,
+        y=1.03,
     )
-    fig.subplots_adjust(top=0.82)
+    fig.subplots_adjust(top=0.80)
     fig.text(
         0.01,
-        -0.02,
-        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0). GPT-6 Luna (USD 0.191) and DeepSeek V4.1 Flash (USD 0.234) invert Muse Ember 1.1 (USD 0.240).\nGLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k).",
-        fontsize=7.6,
+        -0.03,
+        "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0) with horizontal 95% Percentile Bootstrap CIs (B=10,000, seed=42).\n"
+        "GPT-6 Luna (USD 0.1913, 95% CI [0.1795, 0.2050]) and Muse Ember 1.1 (USD 0.2398, 95% CI [0.2125, 0.2725]) exhibit non-overlapping 95% CIs (gap [0.2050, 0.2125]).\n"
+        "GLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k).",
+        fontsize=7.5,
         color="#475569",
     )
 
@@ -660,13 +727,154 @@ def plot_fig3_latency_and_tokens(
     return paths
 
 
-def generate_all_figures(summary_json: Path, out_dir: Path) -> List[Tuple[Path, Path]]:
+def plot_fig4_cfg_compiler_cliff(
+    cfg_sweep_json: Path,
+    out_dir: Path,
+) -> Tuple[Path, Path]:
+    plt = _setup_matplotlib()
+    import matplotlib.gridspec as gridspec
+    import numpy as np
+
+    sweep = json.loads(cfg_sweep_json.read_text(encoding="utf-8"))
+    inline_probes = sweep["haiku_5_5_enum_cardinality_sweep"]["inline"]["probes"]
+    defs_probes = sweep["haiku_5_5_enum_cardinality_sweep"]["defs_ref"]["probes"]
+    field_probes = sweep["haiku_5_5_enum_field_count_sweep_n143"]
+    cross_probes = sweep["cross_provider_comparison_143x3_and_256x3"]["probes"]
+
+    fig = plt.figure(figsize=(13.0, 5.4))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.25, 1.0], wspace=0.28)
+
+    # Panel A: Total expanded enum items vs compact JSON bytes on Vertex AI Anthropic
+    ax_a = fig.add_subplot(gs[0])
+    for label, probes, marker, color in (
+        ("Inline Schema (claude-haiku-5.5)", inline_probes, "o", PALETTE["navy"]),
+        (r"\$defs/\$ref Compaction (claude-haiku-5.5)", defs_probes, "s", PALETTE["sky"]),
+        ("Field-Count Sweep 143x1/2/3 (haiku-5.5)", field_probes, "^", PALETTE["purple"]),
+    ):
+        xs_pass = [p["total_enum_items"] for p in probes if p["compiled_ok"]]
+        ys_pass = [p["schema_compact_bytes"] / 1000.0 for p in probes if p["compiled_ok"]]
+        xs_fail = [p["total_enum_items"] for p in probes if not p["compiled_ok"]]
+        ys_fail = [p["schema_compact_bytes"] / 1000.0 for p in probes if not p["compiled_ok"]]
+        if xs_pass:
+            ax_a.scatter(xs_pass, ys_pass, s=62, marker=marker, color=color, edgecolors="white", linewidth=0.7, label=f"{label} [HTTP 200]", zorder=4)
+        if xs_fail:
+            ax_a.scatter(xs_fail, ys_fail, s=70, marker="X", color=PALETTE["coral"], edgecolors="#7F1D1D", linewidth=0.7, label=f"{label} [HTTP 400]" if marker == "o" else None, zorder=5)
+
+    # Sonnet 5.5 confirmation markers
+    sonnet_probes = sweep["sonnet_5_5_boundary_confirmation"]
+    ax_a.scatter(
+        [p["total_enum_items"] for p in sonnet_probes if p["compiled_ok"]],
+        [p["schema_compact_bytes"] / 1000.0 for p in sonnet_probes if p["compiled_ok"]],
+        s=90, marker="D", facecolors="none", edgecolors=PALETTE["emerald"], linewidths=1.5, label="claude-sonnet-5.5 [HTTP 200 at 384]", zorder=6,
+    )
+    ax_a.scatter(
+        [p["total_enum_items"] for p in sonnet_probes if not p["compiled_ok"]],
+        [p["schema_compact_bytes"] / 1000.0 for p in sonnet_probes if not p["compiled_ok"]],
+        s=90, marker="D", facecolors="none", edgecolors=PALETTE["coral"], linewidths=1.5, label="claude-sonnet-5.5 [HTTP 400 at 387]", zorder=6,
+    )
+
+    ax_a.axvspan(384.0, 387.0, color="#FEE2E2", alpha=0.8, zorder=1)
+    ax_a.axvline(384.0, color=PALETTE["emerald"], linestyle="--", linewidth=1.3, zorder=2)
+    ax_a.axvline(387.0, color=PALETTE["coral"], linestyle="--", linewidth=1.3, zorder=2)
+    ax_a.annotate(
+        "Exact Vertex AI Cliff\n384 (128x3) HTTP 200\n387 (129x3) HTTP 400\n(independent of byte size)",
+        xy=(385.5, 6.8),
+        xytext=(155, 8.6),
+        arrowprops=dict(arrowstyle="->", color="#991B1B", lw=1.2),
+        fontsize=7.8,
+        fontweight="bold",
+        color="#991B1B",
+        bbox=dict(boxstyle="round,pad=0.3", fc="#FFF1F2", ec="#FECACA", lw=0.8),
+    )
+    ax_a.set_xlim(60, 460)
+    ax_a.set_ylim(0.5, 11.8)
+    ax_a.set_xlabel("Expanded Cumulative Enum Items Across Schema Fields")
+    ax_a.set_ylabel("Compact JSON Schema Size (KB)")
+    ax_a.set_title(r"A. Vertex AI Anthropic 384-Enum Cliff (Inline vs. \$defs/\$ref)", pad=10)
+    ax_a.grid(True, alpha=0.6)
+    ax_a.spines["top"].set_visible(False)
+    ax_a.spines["right"].set_visible(False)
+    ax_a.legend(loc="lower right", fontsize=6.9, frameon=True, framealpha=0.95)
+
+    # Panel B: Cross-Provider Comparison at 384, 429 (143x3), and 768 (256x3)
+    ax_b = fig.add_subplot(gs[1])
+    providers = [
+        "Ollama Local\n(Gemma4-26B)",
+        "Gemini API\n(Flash-Lite)",
+        "OpenRouter\n(GPT-6 Luna)",
+        "OpenRouter\n(DeepSeek V4.1)",
+        "Vertex AI\n(Haiku 5.5)",
+        "Vertex AI\n(Sonnet 5.5)",
+    ]
+    # Max verified passing cumulative enum items from rev5_cfg_compiler_sweep.json
+    max_pass = [768, 768, 768, 768, 384, 384]
+    bar_cols = [PALETTE["emerald"], PALETTE["sky"], PALETTE["navy"], PALETTE["teal"], PALETTE["coral"], PALETTE["coral"]]
+    y_b = np.arange(len(providers))
+    ax_b.invert_yaxis()
+    ax_b.barh(y_b, max_pass, height=0.56, color=bar_cols, alpha=0.9)
+    ax_b.axvline(384.0, color=PALETTE["amber"], linestyle=":", linewidth=1.3, label="Vertex AI Cap (384)")
+    ax_b.axvline(429.0, color=PALETTE["coral"], linestyle="--", linewidth=1.3, label="SCAP 143x3 (429)")
+    ax_b.axvline(768.0, color=PALETTE["emerald"], linestyle="-.", linewidth=1.3, label="Full 256x3 (768)")
+
+    for idx, val in enumerate(max_pass):
+        status = "256x3 (768) HTTP 200" if val >= 768 else "384 OK / 387+ HTTP 400"
+        ax_b.text(val + 14 if val < 768 else 460, y_b[idx], status, va="center", fontsize=7.4, fontweight="bold", color="white" if val >= 768 else "#991B1B")
+
+    ax_b.set_yticks(y_b)
+    ax_b.set_yticklabels(providers, fontsize=8.0)
+    ax_b.set_xlim(0, 860)
+    ax_b.set_ylim(len(providers) - 0.35, -1.15)
+    ax_b.set_xlabel("Max Verified Passing Cumulative Enum Items")
+    ax_b.set_title("B. Cross-Provider CFG Compiler Headroom", pad=10)
+    ax_b.grid(axis="x", alpha=0.6)
+    ax_b.set_axisbelow(True)
+    ax_b.spines["top"].set_visible(False)
+    ax_b.spines["right"].set_visible(False)
+    ax_b.legend(loc="upper center", ncol=3, fontsize=7.0, frameon=True, framealpha=0.95)
+
+    fig.suptitle(
+        "TOAI-elegant-lang v6.0 (SCAP): Cross-Provider CFG Schema Compiler Complexity Sweep",
+        fontsize=12.0,
+        fontweight="bold",
+        y=1.02,
+    )
+    fig.text(
+        0.01,
+        -0.03,
+        f"Source: benchmarks/results/rev5_cfg_compiler_sweep.json ({sweep['budget_and_call_summary']['external_calls_executed']} external + {sweep['budget_and_call_summary']['local_ollama_calls_executed']} local probes, total USD {sweep['budget_and_call_summary']['total_external_cost_usd']:.8f}). Payload nesting depth 1-6 passed 100%.",
+        fontsize=7.5,
+        color="#475569",
+    )
+
+    paths = _save_fig(fig, out_dir, "fig4_cfg_compiler_cliff")
+    plt.close(fig)
+    return paths
+
+
+def generate_all_figures(
+    summary_json: Path,
+    out_dir: Path,
+    bootstrap_ci_json: Optional[Path] = None,
+    cfg_sweep_json: Optional[Path] = None,
+) -> List[Tuple[Path, Path]]:
     payload = json.loads(summary_json.read_text(encoding="utf-8"))
+    resolved_boot = bootstrap_ci_json if bootstrap_ci_json is not None else (
+        summary_json.parent / "rev5_cost_bootstrap_ci.json"
+        if (summary_json.parent / "rev5_cost_bootstrap_ci.json").is_file()
+        else DEFAULT_BOOTSTRAP_CI_JSON
+    )
+    resolved_cfg = cfg_sweep_json if cfg_sweep_json is not None else (
+        summary_json.parent / "rev5_cfg_compiler_sweep.json"
+        if (summary_json.parent / "rev5_cfg_compiler_sweep.json").is_file()
+        else DEFAULT_CFG_SWEEP_JSON
+    )
     results = [
         plot_fig1_c5_defense_shift(payload, out_dir),
-        plot_fig2_cost_performance_pareto(payload, out_dir),
+        plot_fig2_cost_performance_pareto(payload, out_dir, bootstrap_ci_json=resolved_boot),
         plot_fig3_latency_and_tokens(payload, out_dir),
     ]
+    if resolved_cfg is not None and resolved_cfg.is_file():
+        results.append(plot_fig4_cfg_compiler_cliff(resolved_cfg, out_dir))
     return results
 
 
