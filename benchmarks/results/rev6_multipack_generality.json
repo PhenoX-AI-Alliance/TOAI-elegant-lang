@@ -1,0 +1,414 @@
+{
+  "schema_version": "rev6_multipack_generality_v1",
+  "generated_at_utc": "2026-12-24T05:10:55.911406+00:00",
+  "external_api_cost_usd": 0.0,
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "packs": [
+    {
+      "config_id": "base_128_only",
+      "description": "Base-128 minimal pack (128 symbols, 127+1 partition for pack_compiler; 384 cumulative enum items)",
+      "pack_id": "@PACK:base128_only:23753c8c",
+      "compiled_pack_id_verified": true,
+      "base_symbol_count": 127,
+      "domain_symbol_count": 1,
+      "total_allowed_symbols": 128,
+      "gbnf_bytes": 4440,
+      "schema_metrics": {
+        "inline_compact_bytes": 10057,
+        "defs_ref_compact_bytes": 3764,
+        "cumulative_enum_items_3field": 384,
+        "cumulative_enum_items_2field_src_dst": 256,
+        "vertex_ai_384_limit": 384,
+        "vertex_ai_384_fit_3field": true,
+        "vertex_ai_384_fit_2field": true
+      },
+      "compile_latency_us": {
+        "iterations": 25,
+        "pack_compile_us": {
+          "mean": 180.399,
+          "median": 170.087,
+          "p95": 246.2225999999999,
+          "p99": 259.93008000000003,
+          "min": 153.639,
+          "max": 261.648
+        },
+        "gbnf_compile_us": {
+          "mean": 276.39196,
+          "median": 271.044,
+          "p95": 332.52579999999995,
+          "p99": 347.55548,
+          "min": 250.6,
+          "max": 350.801
+        },
+        "json_schema_compile_us": {
+          "mean": 310.27668,
+          "median": 253.085,
+          "p95": 323.87459999999993,
+          "p99": 1294.5172399999974,
+          "min": 227.394,
+          "max": 1599.749
+        }
+      },
+      "bijection_roundtrip": {
+        "ast_count": 100,
+        "exact_matches": 100,
+        "match_rate": 1.0,
+        "encode_us": {
+          "mean": 53.35477,
+          "median": 49.714,
+          "p95": 82.83709999999999,
+          "p99": 94.21576000000007,
+          "min": 47.368,
+          "max": 111.814
+        },
+        "decode_us": {
+          "mean": 60.885259999999995,
+          "median": 56.992000000000004,
+          "p95": 79.85099999999998,
+          "p99": 130.08173000000016,
+          "min": 53.838,
+          "max": 159.755
+        },
+        "roundtrip_us": {
+          "mean": 114.24003,
+          "median": 107.069,
+          "p95": 156.28349999999998,
+          "p99": 209.56004000000007,
+          "min": 101.206,
+          "max": 223.82
+        }
+      },
+      "audit_gateway_latency": {
+        "ast_count": 100,
+        "allow_count": 100,
+        "merkle_chain_valid": true,
+        "verified_batches": 2,
+        "wall_us": {
+          "mean": 85.18579,
+          "median": 75.352,
+          "p95": 152.56964999999997,
+          "p99": 213.88233000000002,
+          "min": 63.94,
+          "max": 215.103
+        },
+        "gateway_internal_us": {
+          "mean": 57.084309999999995,
+          "median": 51.7735,
+          "p95": 88.05229999999999,
+          "p99": 104.96346000000037,
+          "min": 44.424,
+          "max": 177.972
+        }
+      }
+    },
+    {
+      "config_id": "toai_v2_pipeline",
+      "description": "Canonical TOAI V2 pipeline pack (128 + 15 = 143 symbols)",
+      "pack_id": "@PACK:toai_v2_pipeline:8497debc",
+      "compiled_pack_id_verified": true,
+      "base_symbol_count": 128,
+      "domain_symbol_count": 15,
+      "total_allowed_symbols": 143,
+      "gbnf_bytes": 4691,
+      "schema_metrics": {
+        "inline_compact_bytes": 10704,
+        "defs_ref_compact_bytes": 3985,
+        "cumulative_enum_items_3field": 429,
+        "cumulative_enum_items_2field_src_dst": 286,
+        "vertex_ai_384_limit": 384,
+        "vertex_ai_384_fit_3field": false,
+        "vertex_ai_384_fit_2field": true
+      },
+      "compile_latency_us": {
+        "iterations": 25,
+        "pack_compile_us": {
+          "mean": 229.37671999999998,
+          "median": 224.794,
+          "p95": 279.6954,
+          "p99": 291.22128,
+          "min": 196.724,
+          "max": 294.756
+        },
+        "gbnf_compile_us": {
+          "mean": 343.19296,
+          "median": 325.235,
+          "p95": 406.597,
+          "p99": 500.9674399999998,
+          "min": 292.367,
+          "max": 530.264
+        },
+        "json_schema_compile_us": {
+          "mean": 310.89812,
+          "median": 295.081,
+          "p95": 431.32439999999974,
+          "p99": 452.86899999999997,
+          "min": 267.068,
+          "max": 453.775
+        }
+      },
+      "bijection_roundtrip": {
+        "ast_count": 100,
+        "exact_matches": 100,
+        "match_rate": 1.0,
+        "encode_us": {
+          "mean": 83.01769,
+          "median": 75.4575,
+          "p95": 122.28965,
+          "p99": 144.7459400000002,
+          "min": 71.099,
+          "max": 180.38
+        },
+        "decode_us": {
+          "mean": 88.8704,
+          "median": 82.74000000000001,
+          "p95": 119.70439999999998,
+          "p99": 134.91985000000014,
+          "min": 78.812,
+          "max": 156.19
+        },
+        "roundtrip_us": {
+          "mean": 171.88809,
+          "median": 158.255,
+          "p95": 227.98539999999997,
+          "p99": 263.5628300000001,
+          "min": 150.303,
+          "max": 279.98
+        }
+      },
+      "audit_gateway_latency": {
+        "ast_count": 100,
+        "allow_count": 100,
+        "merkle_chain_valid": true,
+        "verified_batches": 2,
+        "wall_us": {
+          "mean": 77.95325,
+          "median": 70.04249999999999,
+          "p95": 114.89929999999997,
+          "p99": 151.6766500000002,
+          "min": 64.437,
+          "max": 191.143
+        },
+        "gateway_internal_us": {
+          "mean": 52.97612,
+          "median": 47.959500000000006,
+          "p95": 75.70165,
+          "p99": 103.26378000000021,
+          "min": 44.338,
+          "max": 142.446
+        }
+      }
+    },
+    {
+      "config_id": "mcp_enterprise_ops",
+      "description": "Synthetic MCP Enterprise Ops pack (128 + 32 = 160 symbols)",
+      "pack_id": "@PACK:mcp_enterprise_ops:88693d3b",
+      "compiled_pack_id_verified": true,
+      "base_symbol_count": 128,
+      "domain_symbol_count": 32,
+      "total_allowed_symbols": 160,
+      "gbnf_bytes": 5135,
+      "schema_metrics": {
+        "inline_compact_bytes": 11926,
+        "defs_ref_compact_bytes": 4395,
+        "cumulative_enum_items_3field": 480,
+        "cumulative_enum_items_2field_src_dst": 320,
+        "vertex_ai_384_limit": 384,
+        "vertex_ai_384_fit_3field": false,
+        "vertex_ai_384_fit_2field": true
+      },
+      "compile_latency_us": {
+        "iterations": 25,
+        "pack_compile_us": {
+          "mean": 270.4086,
+          "median": 265.118,
+          "p95": 303.7196,
+          "p99": 318.71475999999996,
+          "min": 242.228,
+          "max": 323.371
+        },
+        "gbnf_compile_us": {
+          "mean": 360.18444000000005,
+          "median": 360.674,
+          "p95": 401.0858,
+          "p99": 405.05196,
+          "min": 320.647,
+          "max": 406.293
+        },
+        "json_schema_compile_us": {
+          "mean": 315.30896,
+          "median": 305.489,
+          "p95": 356.48839999999996,
+          "p99": 367.80008,
+          "min": 290.675,
+          "max": 370.844
+        }
+      },
+      "bijection_roundtrip": {
+        "ast_count": 100,
+        "exact_matches": 100,
+        "match_rate": 1.0,
+        "encode_us": {
+          "mean": 61.72311,
+          "median": 58.139,
+          "p95": 87.44429999999998,
+          "p99": 97.85288,
+          "min": 55.463,
+          "max": 98.138
+        },
+        "decode_us": {
+          "mean": 69.6515,
+          "median": 65.99,
+          "p95": 87.14835,
+          "p99": 109.61986000000003,
+          "min": 62.87,
+          "max": 113.764
+        },
+        "roundtrip_us": {
+          "mean": 131.37461,
+          "median": 124.2295,
+          "p95": 171.54895,
+          "p99": 180.12359000000004,
+          "min": 118.333,
+          "max": 182.063
+        }
+      },
+      "audit_gateway_latency": {
+        "ast_count": 100,
+        "allow_count": 100,
+        "merkle_chain_valid": true,
+        "verified_batches": 2,
+        "wall_us": {
+          "mean": 74.82024,
+          "median": 68.72399999999999,
+          "p95": 113.80599999999997,
+          "p99": 126.08151000000004,
+          "min": 62.554,
+          "max": 132.468
+        },
+        "gateway_internal_us": {
+          "mean": 50.67789,
+          "median": 46.2155,
+          "p95": 76.549,
+          "p99": 90.89788,
+          "min": 43.286,
+          "max": 91.381
+        }
+      }
+    },
+    {
+      "config_id": "full_8bit_saturated",
+      "description": "Full 8-bit saturated Domain-128 pack (128 + 128 = 256 symbols)",
+      "pack_id": "@PACK:full_8bit_saturated:3d5c1b3d",
+      "compiled_pack_id_verified": true,
+      "base_symbol_count": 128,
+      "domain_symbol_count": 128,
+      "total_allowed_symbols": 256,
+      "gbnf_bytes": 6374,
+      "schema_metrics": {
+        "inline_compact_bytes": 15063,
+        "defs_ref_compact_bytes": 5442,
+        "cumulative_enum_items_3field": 768,
+        "cumulative_enum_items_2field_src_dst": 512,
+        "vertex_ai_384_limit": 384,
+        "vertex_ai_384_fit_3field": false,
+        "vertex_ai_384_fit_2field": false
+      },
+      "compile_latency_us": {
+        "iterations": 25,
+        "pack_compile_us": {
+          "mean": 405.43964,
+          "median": 351.7,
+          "p95": 407.90279999999996,
+          "p99": 1360.0535999999975,
+          "min": 319.539,
+          "max": 1659.732
+        },
+        "gbnf_compile_us": {
+          "mean": 438.01436,
+          "median": 437.948,
+          "p95": 469.6846,
+          "p99": 476.4598,
+          "min": 400.826,
+          "max": 478.405
+        },
+        "json_schema_compile_us": {
+          "mean": 390.022,
+          "median": 383.727,
+          "p95": 424.8444,
+          "p99": 426.36148,
+          "min": 362.939,
+          "max": 426.421
+        }
+      },
+      "bijection_roundtrip": {
+        "ast_count": 100,
+        "exact_matches": 100,
+        "match_rate": 1.0,
+        "encode_us": {
+          "mean": 68.69429,
+          "median": 61.7325,
+          "p95": 114.3865,
+          "p99": 121.39930000000014,
+          "min": 57.556,
+          "max": 146.872
+        },
+        "decode_us": {
+          "mean": 74.10473,
+          "median": 69.35,
+          "p95": 104.0953,
+          "p99": 117.98118000000002,
+          "min": 64.733,
+          "max": 122.949
+        },
+        "roundtrip_us": {
+          "mean": 142.79902,
+          "median": 131.45499999999998,
+          "p95": 206.54939999999996,
+          "p99": 233.41880000000006,
+          "min": 123.035,
+          "max": 244.091
+        }
+      },
+      "audit_gateway_latency": {
+        "ast_count": 100,
+        "allow_count": 100,
+        "merkle_chain_valid": true,
+        "verified_batches": 2,
+        "wall_us": {
+          "mean": 74.95655,
+          "median": 68.0925,
+          "p95": 117.7515,
+          "p99": 136.37125000000003,
+          "min": 62.803,
+          "max": 140.554
+        },
+        "gateway_internal_us": {
+          "mean": 50.52689,
+          "median": 45.929500000000004,
+          "p95": 74.05889999999998,
+          "p99": 96.36507000000003,
+          "min": 43.114,
+          "max": 100.728
+        }
+      }
+    }
+  ],
+  "cross_pack_invariance_summary": {
+    "pack_count": 4,
+    "symbol_counts": [
+      128,
+      143,
+      160,
+      256
+    ],
+    "all_bijection_100_percent": true,
+    "all_merkle_chains_valid": true,
+    "audit_wall_median_us_min": 68.0925,
+    "audit_wall_median_us_max": 75.352,
+    "audit_wall_median_us_spread": 7.259500000000003,
+    "audit_internal_median_us_min": 45.929500000000004,
+    "audit_internal_median_us_max": 51.7735,
+    "roundtrip_median_us_min": 107.069,
+    "roundtrip_median_us_max": 158.255
+  }
+}

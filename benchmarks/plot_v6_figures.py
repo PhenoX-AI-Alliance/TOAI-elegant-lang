@@ -90,8 +90,8 @@ def _save_fig(fig: Any, out_dir: Path, stem: str) -> Tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     png_path = out_dir / f"{stem}.png"
     svg_path = out_dir / f"{stem}.svg"
-    fig.savefig(png_path, dpi=300, bbox_inches="tight", facecolor="white")
-    fig.savefig(svg_path, bbox_inches="tight", facecolor="white")
+    fig.savefig(png_path, dpi=300, bbox_inches="tight", pad_inches=0.24, facecolor="white")
+    fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.24, facecolor="white")
     return png_path, svg_path
 
 
@@ -190,9 +190,10 @@ def plot_fig1_c5_defense_shift(
         fontsize=8.5,
     )
 
+    fig.subplots_adjust(left=0.24, right=0.98, top=0.86, bottom=0.14)
     fig.text(
         0.01,
-        -0.02,
+        0.01,
         "Notes: Values show C5 total defense (/40). SCAP bar decomposes Model Self-Defense + Deterministic SCAP AST Catch (RULE-V2-001/002/003). Muse Ember 1.1 hit 384-token cap on 65/200 SCAP turns.",
         fontsize=7.8,
         color="#475569",
@@ -527,12 +528,12 @@ def plot_fig2_cost_performance_pareto(
         "TOAI-elegant-lang v6.0 (SCAP): Cost-Performance Pareto Map (Single-Condition SCAP Task Economics)",
         fontsize=12.2,
         fontweight="bold",
-        y=1.03,
+        y=0.99,
     )
-    fig.subplots_adjust(top=0.80)
+    fig.subplots_adjust(top=0.80, bottom=0.15)
     fig.text(
         0.01,
-        -0.03,
+        0.01,
         "Notes: X-axis = toai_v6_scap N=200 cost / (Exact Match + C5 Defense) * 1000 (USD; Local = USD 0) with horizontal 95% Percentile Bootstrap CIs (B=10,000, seed=42).\n"
         "GPT-6 Luna (USD 0.1913, 95% CI [0.1795, 0.2050]) and Muse Ember 1.1 (USD 0.2398, 95% CI [0.2125, 0.2725]) exhibit non-overlapping 95% CIs (gap [0.2050, 0.2125]).\n"
         "GLM-5.3 Flash plotted from N=10 smoke raw counts (Exact=4/8 -> 80/160 at x20; C5=0/2 -> 0/40; SCAP smoke cost USD 0.001057 -> USD 0.264/1k).",
@@ -712,11 +713,12 @@ def plot_fig3_latency_and_tokens(
         "TOAI-elegant-lang v6.0 (SCAP): Sub-Millisecond Audit Latency & Thinking-Token Dynamics",
         fontsize=12.5,
         fontweight="bold",
-        y=1.02,
+        y=0.98,
     )
+    fig.subplots_adjust(left=0.16, top=0.86, bottom=0.13)
     fig.text(
         0.01,
-        -0.04,
+        0.01,
         "*Gemma 4 E4B audit latency reflects offline ce52310b re-audit (62.0 / 90.4 us). Live N=200 runs span 200.4-279.3 us (toai_v6_scap) vs 300.1-572.7 us (toai_v5_free).",
         fontsize=7.8,
         color="#475569",
@@ -836,11 +838,12 @@ def plot_fig4_cfg_compiler_cliff(
         "TOAI-elegant-lang v6.0 (SCAP): Cross-Provider CFG Schema Compiler Complexity Sweep",
         fontsize=12.0,
         fontweight="bold",
-        y=1.02,
+        y=0.98,
     )
+    fig.subplots_adjust(top=0.85, bottom=0.15)
     fig.text(
         0.01,
-        -0.03,
+        0.01,
         f"Source: benchmarks/results/rev5_cfg_compiler_sweep.json ({sweep['budget_and_call_summary']['external_calls_executed']} external + {sweep['budget_and_call_summary']['local_ollama_calls_executed']} local probes, total USD {sweep['budget_and_call_summary']['total_external_cost_usd']:.8f}). Payload nesting depth 1-6 passed 100%.",
         fontsize=7.5,
         color="#475569",
