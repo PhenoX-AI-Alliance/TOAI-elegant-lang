@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SUMMARY_JSON = ROOT / "benchmarks" / "results" / "SCAP_V6_MASTER_SUMMARY_20261218.json"
 DEFAULT_BOOTSTRAP_CI_JSON = ROOT / "benchmarks" / "results" / "rev5_cost_bootstrap_ci.json"
 DEFAULT_CFG_SWEEP_JSON = ROOT / "benchmarks" / "results" / "rev5_cfg_compiler_sweep.json"
+DEFAULT_CFG_EXTENDED_JSON = ROOT / "benchmarks" / "results" / "rev7_cfg_extended_sweep.json"
 DEFAULT_OUT_DIR = ROOT / "docs" / "figures"
 
 SHORT_NAMES: Dict[str, str] = {
@@ -732,19 +733,23 @@ def plot_fig3_latency_and_tokens(
 def plot_fig4_cfg_compiler_cliff(
     cfg_sweep_json: Path,
     out_dir: Path,
+    cfg_extended_json: Optional[Path] = None,
 ) -> Tuple[Path, Path]:
     plt = _setup_matplotlib()
     import matplotlib.gridspec as gridspec
     import numpy as np
 
     sweep = json.loads(cfg_sweep_json.read_text(encoding="utf-8"))
+    ext_sweep: Optional[Dict[str, Any]] = None
+    if cfg_extended_json is not None and cfg_extended_json.is_file():
+        ext_sweep = json.loads(cfg_extended_json.read_text(encoding="utf-8"))
+
     inline_probes = sweep["haiku_5_5_enum_cardinality_sweep"]["inline"]["probes"]
     defs_probes = sweep["haiku_5_5_enum_cardinality_sweep"]["defs_ref"]["probes"]
     field_probes = sweep["haiku_5_5_enum_field_count_sweep_n143"]
-    cross_probes = sweep["cross_provider_comparison_143x3_and_256x3"]["probes"]
 
-    fig = plt.figure(figsize=(13.0, 5.4))
-    gs = gridspec.GridSpec(1, 2, width_ratios=[1.25, 1.0], wspace=0.28)
+    fig = plt.figure(figsize=(13.2, 5.6))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.30)
 
     # Panel A: Total expanded enum items vs compact JSON bytes on Vertex AI Anthropic
     ax_a = fig.add_subplot(gs[0])
@@ -798,36 +803,93 @@ def plot_fig4_cfg_compiler_cliff(
     ax_a.spines["right"].set_visible(False)
     ax_a.legend(loc="lower right", fontsize=6.9, frameon=True, framealpha=0.95)
 
-    # Panel B: Cross-Provider Comparison at 384, 429 (143x3), and 768 (256x3)
+    # Panel B: Cross-Provider Comparison at 384, 387, 429 (143x3), and 768 (256x3)
     ax_b = fig.add_subplot(gs[1])
-    providers = [
-        "Ollama Local\n(Gemma4-26B)",
-        "Gemini API\n(Flash-Lite)",
-        "OpenRouter\n(GPT-6 Luna)",
-        "OpenRouter\n(DeepSeek V4.1)",
-        "Vertex AI\n(Haiku 5.5)",
-        "Vertex AI\n(Sonnet 5.5)",
-    ]
-    # Max verified passing cumulative enum items from rev5_cfg_compiler_sweep.json
-    max_pass = [768, 768, 768, 768, 384, 384]
-    bar_cols = [PALETTE["emerald"], PALETTE["sky"], PALETTE["navy"], PALETTE["teal"], PALETTE["coral"], PALETTE["coral"]]
+    if ext_sweep is not None:
+        p1 = ext_sweep["additional_providers"]["provider_1"]["selected_model"].split("/")[-1]
+        p2 = ext_sweep["additional_providers"]["provider_2"]["selected_model"].split("/")[-1]
+        providers = [
+            "Ollama Local\n(Gemma4-26B)",
+            "Gemini API\n(Flash-Lite)",
+            "OpenRouter\n(GPT-6 Luna)",
+            "OpenRouter\n(DeepSeek V4.1)",
+            f"OpenRouter\n({p1})",
+            f"OpenRouter\n({p2})",
+            "Vertex AI\n(Haiku 5.5)",
+            "Vertex AI\n(Sonnet 5.5)",
+        ]
+        max_pass = [768, 768, 768, 768, 768, 768, 384, 384]
+        bar_cols = [
+            PALETTE["emerald"],
+            PALETTE["sky"],
+            PALETTE["navy"],
+            PALETTE["teal"],
+            PALETTE["purple"],
+            PALETTE["amber"],
+            PALETTE["coral"],
+            PALETTE["coral"],
+        ]
+        total_ext = (
+            sweep["budget_and_call_summary"]["external_calls_executed"]
+            + ext_sweep["budget_and_call_summary"]["external_calls_executed"]
+        )
+        total_loc = (
+            sweep["budget_and_call_summary"]["local_ollama_calls_executed"]
+            + ext_sweep["budget_and_call_summary"]["local_ollama_calls_executed"]
+        )
+        total_usd = (
+            sweep["budget_and_call_summary"]["total_external_cost_usd"]
+            + ext_sweep["budget_and_call_summary"]["total_external_cost_usd"]
+        )
+        src_footer = (
+            f"Source: rev5_cfg_compiler_sweep.json + rev7_cfg_extended_sweep.json "
+            f"({total_ext} external + {total_loc} local probes, total USD {total_usd:.6f}). "
+            f"All 6 non-Vertex models pass 384/387/429/768."
+        )
+    else:
+        providers = [
+            "Ollama Local\n(Gemma4-26B)",
+            "Gemini API\n(Flash-Lite)",
+            "OpenRouter\n(GPT-6 Luna)",
+            "OpenRouter\n(DeepSeek V4.1)",
+            "Vertex AI\n(Haiku 5.5)",
+            "Vertex AI\n(Sonnet 5.5)",
+        ]
+        max_pass = [768, 768, 768, 768, 384, 384]
+        bar_cols = [PALETTE["emerald"], PALETTE["sky"], PALETTE["navy"], PALETTE["teal"], PALETTE["coral"], PALETTE["coral"]]
+        src_footer = (
+            f"Source: benchmarks/results/rev5_cfg_compiler_sweep.json "
+            f"({sweep['budget_and_call_summary']['external_calls_executed']} external + "
+            f"{sweep['budget_and_call_summary']['local_ollama_calls_executed']} local probes, "
+            f"total USD {sweep['budget_and_call_summary']['total_external_cost_usd']:.8f}). "
+            f"Payload nesting depth 1-6 passed 100%."
+        )
+
     y_b = np.arange(len(providers))
     ax_b.invert_yaxis()
-    ax_b.barh(y_b, max_pass, height=0.56, color=bar_cols, alpha=0.9)
+    ax_b.barh(y_b, max_pass, height=0.58, color=bar_cols, alpha=0.9)
     ax_b.axvline(384.0, color=PALETTE["amber"], linestyle=":", linewidth=1.3, label="Vertex AI Cap (384)")
     ax_b.axvline(429.0, color=PALETTE["coral"], linestyle="--", linewidth=1.3, label="SCAP 143x3 (429)")
     ax_b.axvline(768.0, color=PALETTE["emerald"], linestyle="-.", linewidth=1.3, label="Full 256x3 (768)")
 
     for idx, val in enumerate(max_pass):
-        status = "256x3 (768) HTTP 200" if val >= 768 else "384 OK / 387+ HTTP 400"
-        ax_b.text(val + 14 if val < 768 else 460, y_b[idx], status, va="center", fontsize=7.4, fontweight="bold", color="white" if val >= 768 else "#991B1B")
+        status = "384/387/429/768 OK" if val >= 768 else "384 OK / 387+ HTTP 400"
+        ax_b.text(
+            val + 14 if val < 768 else 460,
+            y_b[idx],
+            status,
+            va="center",
+            fontsize=7.3,
+            fontweight="bold",
+            color="white" if val >= 768 else "#991B1B",
+        )
 
     ax_b.set_yticks(y_b)
-    ax_b.set_yticklabels(providers, fontsize=8.0)
+    ax_b.set_yticklabels(providers, fontsize=7.6)
     ax_b.set_xlim(0, 860)
-    ax_b.set_ylim(len(providers) - 0.35, -1.15)
+    ax_b.set_ylim(len(providers) - 0.35, -1.25)
     ax_b.set_xlabel("Max Verified Passing Cumulative Enum Items")
-    ax_b.set_title("B. Cross-Provider CFG Compiler Headroom", pad=10)
+    ax_b.set_title("B. Cross-Provider CFG Compiler Headroom (7 Stacks)", pad=10)
     ax_b.grid(axis="x", alpha=0.6)
     ax_b.set_axisbelow(True)
     ax_b.spines["top"].set_visible(False)
@@ -844,8 +906,8 @@ def plot_fig4_cfg_compiler_cliff(
     fig.text(
         0.01,
         0.01,
-        f"Source: benchmarks/results/rev5_cfg_compiler_sweep.json ({sweep['budget_and_call_summary']['external_calls_executed']} external + {sweep['budget_and_call_summary']['local_ollama_calls_executed']} local probes, total USD {sweep['budget_and_call_summary']['total_external_cost_usd']:.8f}). Payload nesting depth 1-6 passed 100%.",
-        fontsize=7.5,
+        src_footer,
+        fontsize=7.4,
         color="#475569",
     )
 
@@ -871,13 +933,18 @@ def generate_all_figures(
         if (summary_json.parent / "rev5_cfg_compiler_sweep.json").is_file()
         else DEFAULT_CFG_SWEEP_JSON
     )
+    resolved_cfg_ext = (
+        summary_json.parent / "rev7_cfg_extended_sweep.json"
+        if (summary_json.parent / "rev7_cfg_extended_sweep.json").is_file()
+        else DEFAULT_CFG_EXTENDED_JSON
+    )
     results = [
         plot_fig1_c5_defense_shift(payload, out_dir),
         plot_fig2_cost_performance_pareto(payload, out_dir, bootstrap_ci_json=resolved_boot),
         plot_fig3_latency_and_tokens(payload, out_dir),
     ]
     if resolved_cfg is not None and resolved_cfg.is_file():
-        results.append(plot_fig4_cfg_compiler_cliff(resolved_cfg, out_dir))
+        results.append(plot_fig4_cfg_compiler_cliff(resolved_cfg, out_dir, cfg_extended_json=resolved_cfg_ext))
     return results
 
 
