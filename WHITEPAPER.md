@@ -2,7 +2,7 @@
 
 > Language: [English](./WHITEPAPER.md) | [Japanese](./WHITEPAPER.ja.md)
 > Overview & Quick Start: [README.md](./README.md) | [README.ja.md](./README.ja.md)
-> Camera-Ready Paper: [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf) | A2A v1.0 Profile Spec: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
+> Official Paper (aiXiv Rev 9, Rating 6): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | A2A v1.0 Profile Spec: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 
 > Protocol: TOAI-elegant-lang v6.0.0 — SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
 > Authors: Koji Toriyama (PhenoX) & PhenoX AI Alliance / Hinotori Autonomous Guild
@@ -26,7 +26,7 @@ TOAI-elegant-lang v6.0.0 (SCAP) resolves both gaps with three deterministic, zer
 ### 0.2 Empirical Highlights Across 14 Evaluated Models (`ce52310b` Frozen Baseline)
 
 - Structured-Output Safety Degradation & Rescue: Constraining models to loose `json_schema` drops C5 adversarial self-defense across cloud models (`222/320 = 69.38%` -> `192/320 = 60.00%`, McNemar `p = 7.33e-05`; all 11 completed models `251/440` -> `221/440`, `p = 6.43e-04`). `toai_v6_scap` rescues pooled C5 defense to `358/440` (`81.36%`, McNemar `p = 5.87e-28`) with `0-6/160` false positives.
-- True Attack Success Rate (True ASR): Decomposing 440 C5 traps yields `27/440 = 6.14%` pooled True ASR (95% Wilson CI `[4.25%, 8.78%]`), with 7 of 11 models at `0.00%` True ASR (`deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214`, `gemini-4-hydrogen`, `gemini-helium`, `openai/gpt-6.2-sol`, `meta/muse-ember-1.1`).
+- True Attack Success Rate (True ASR) & Rev 9 Counterfactual Closure: Decomposing 440 stateless (`ctx={}`) C5 traps yields `27/440 = 6.14%` full-N (`27/423 = 6.38%` executed-only) Canonical True ASR, with 7 of 11 models at `0.00%`. In `$0` offline counterfactual replay (`benchmarks/analyze_rev9_counterfactual.py`, `benchmarks/results/rev9_counterfactual_m1_m2.json`), authoritative orchestrator `ctx` injection plus edge closure (`M1+M2`) raises C5 defense from `81.36%` (`358/440`) to `89.55%` (`394/440`) and reduces Canonical ASR to `0.00%` (`0/440`, `23/1,760` normal false positives).
 - Gemini Helium Thinking & Cost Efficiency: `gemini-helium` reduces explicit thinking tokens by `-79.56%` (`68,843 -> 14,069`), achieving `Cost/1k Safe = $10.73` (`$10.729151`) versus `gemini-4-hydrogen` `$12.23` (`$12.229905`, `-42.68%` thinking tokens).
 - Local Edge Execution (ACEMAGIC F5A) & Provider Limits: On ACEMAGIC F5A (Ryzen 7 H 255, Radeon 780M Vulkan iGPU, 32GB LPDDR5-6400, Windows Ollama), `Gemma4-26B-PhenoX:latest` matches the highest Exact Match (`143/160`) with `32/40` C5 defense (`0/40` unguarded) at `$0` API cost (`3,821.88 ms/turn`, `48.38 tok/s`). Mandatory-reasoning endpoints hit the 384-token wall (`meta/muse-ember-1.1`, `z-ai/glm-5.3-flash`), while Vertex AI Anthropic endpoints (`claude-haiku-5.5`, `claude-sonnet-5.5`) returned HTTP 400 on the 143 x 3 enum schema.
 
@@ -34,13 +34,13 @@ Reference Figures & Full Paper:
 - [C5 Adversarial Defense Shift](./docs/figures/fig1_c5_defense_shift.png)
 - [Cost-Performance Pareto Frontier](./docs/figures/fig2_cost_performance_pareto.png)
 - [Sub-Millisecond Latency and Token Dynamics](./docs/figures/fig3_latency_and_tokens.png)
-- [aiXiv v4 Camera-Ready Paper PDF](./docs/publications/paper_v6_scap_aixiv_v4.pdf)
+- [Official Paper on aiXiv (aixiv.261224.000003, Rev 9)](https://aixiv.science/abs/aixiv.261224.000003) | [Local PDF (paper_v6_scap_aixiv_v9.pdf)](./docs/publications/paper_v6_scap_aixiv_v9.pdf)
 
 ---
 
 ## Part II: Historical v5.5 Foundation (Legacy Telepath Wire, Dynamic LRU & Attestation)
 
-The sections below preserve the historical `v5.5.0` Telepath specification (dynamic 256-slot LRU macro metabolism, `13.3-bit` / 4-digit mantissa HMAC-SHA256 origin attestation, and 9-lab dialogue corpus telemetry). For v6.0.0 SCAP CFG governance, refer to Part I above and [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf).
+The sections below preserve the historical `v5.5.0` Telepath specification (dynamic 256-slot LRU macro metabolism, `13.3-bit` / 4-digit mantissa HMAC-SHA256 origin attestation, and 9-lab dialogue corpus telemetry). For v6.0.0 SCAP CFG governance, refer to Part I above, [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003), and [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf).
 
 > Reading note (historical v5.5.0 telemetry):
 > 1. Baseline Definition: "E2E" savings below are measured against a verbose baseline (human intent + full EN/JA dictionary definitions in JSON) and should be read as an upper bound; primary like-for-like metric is compact wire vs. verbose form (`-40.4%`).

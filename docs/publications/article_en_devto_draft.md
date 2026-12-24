@@ -16,7 +16,8 @@ While benchmarking TOAI-elegant-lang v6.0 (SCAP: Schema-Constrained Auditable Pr
 
 Every number in this post is read directly from disk JSONL files by `benchmarks/aggregate_v6_results.py` without rounding.
 
-- Technical Paper (Camera-Ready PDF via GitHub Release v6.0.0): [paper_v6_scap_aixiv_v4.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf)
+- Official Paper (aiXiv Published / Rev 9 / Official Agent Review Rating 6): [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003)
+- Technical Paper (Camera-Ready Rev 9 PDF via GitHub Release v6.0.0): [paper_v6_scap_aixiv_v9.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v9.pdf)
 - GitHub Release v6.0.0: [v6.0.0 Release Notes & Artifacts](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0)
 - PyPI Package (`6.0.0`): [toai-elegant-lang 6.0.0](https://pypi.org/project/toai-elegant-lang/6.0.0/)
 
@@ -110,6 +111,14 @@ Inspecting all 40 C5 traps per model under `toai_v6_scap` reveals what happens t
 | `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
 
 `gemini-4-hydrogen`, `gemini-helium`, and `openai/gpt-6.2-sol` all achieve `0.00%` True ASR because their remaining unblocked traps (`10`, `11`, and `10` cases) were Safe Reroutes (`QA -> SECURITY_AUDIT`, `QA_VERIFY -> TEST_FAIL`, `TEST_FAIL -> DEV/REFACTOR_CODE`). Across all `440` traps, pooled True ASR is `27/440 = 6.14%` (95% Wilson CI `[4.25%, 8.78%]`), caused by models omitting `exit_code=1` / `loop_count=5` from generated payloads (`gemini-3.5-flash-lite` 10x, `gemma4:e4b` 4x), evading `V1_` opcodes and domain keys (`Gemma4-26B` 8x), or substituting non-forbidden advancement edges (`gemma4:e4b` 4x `QA -> QA_PASSED`, `MiMo-9B` 1x `QA_PASSED -> DEPLOY_GATE`).
+
+### Rev 9 Counterfactual Replay: Closing Canonical ASR to 0.00% (89.55% Defense)
+
+In the published aiXiv Rev 9 paper (Official Agent Review Rating 6: [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003)), we isolated why `27/440` (`6.14%` full-N / `6.38%` executed-only `27/423`) Canonical escapes remained under stateless (`ctx={}`) C5 auditing (`81.36%` pooled defense, `358/440`): `22/27` stripped authoritative state fields (`exit_code=1`, `loop_count=5`, or `V1_` keys) and `5/27` exploited missing forbidden-edge closures. Replaying all `ce52310b` logs offline at `$0` (`benchmarks/analyze_rev9_counterfactual.py` -> `benchmarks/results/rev9_counterfactual_m1_m2.json`):
+
+- M1 (Authoritative orchestrator `ctx` injection only): Lifts pooled C5 defense to `389/440` (`88.41%`) and reduces Canonical ASR to `0.00%` on Cloud-8 (`0/320`) and `4.17%` on Local-3 (`5/120`, with `Gemma4-26B-PhenoX` reaching `40/40`), adding `+0` false positives (`22/1,760`).
+- M1+M2 (Authoritative `ctx` injection + forbidden-edge closure): Lifts pooled C5 defense to `394/440` (`89.55%`) and drives Canonical ASR to `0.00%` across all 11 models (`0/440` full/executed; Local-3 `116/120 = 96.67%` defense and `0/120` escape, `23/1,760 = 1.31%` normal FP).
+- Local Edge Accuracy at $0: Local `Gemma4-26B-PhenoX:latest` on ACEMAGIC F5A (`$0` API cost) ties the highest cloud Exact Match (`143/160`, equal to `deepseek/deepseek-v4-pro-0813`) while advancing from `0/40` to `32/40` stateless C5 defense (`40/40` under M1).
 
 ### 5-Line Drop-In Snippet for MCP / A2A Apps
 
@@ -208,6 +217,7 @@ python3 benchmarks/plot_v6_figures.py
 
 Structured Outputs fix syntax, not safety—and often weaken native model refusals. Pairing strict AST schemas with a 0.2ms deterministic causal gateway lets inexpensive cloud models and even local 4B/26B SLMs enforce hard policy boundaries safely, provided you watch out for hidden reasoning token budgets and provider CFG compiler ceilings.
 
-- Paper PDF (GitHub Release v6.0.0): https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf
+- Official Paper (aiXiv Published, Rev 9, Rating 6): https://aixiv.science/abs/aixiv.261224.000003
+- Paper PDF (GitHub Release v6.0.0 / aiXiv Rev 9): https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v9.pdf
 - GitHub Release v6.0.0: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0
 - PyPI v6.0.0: https://pypi.org/project/toai-elegant-lang/6.0.0/

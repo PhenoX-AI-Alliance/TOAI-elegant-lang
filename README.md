@@ -1,6 +1,8 @@
 # TOAI-elegant-lang v6.0.0 (SCAP)
 
-> [English](./README.md) | [Japanese](./README.ja.md) | [Spec (A2A v1.0 Extension)](./docs/specs/ext-rosetta-semantic-v1.md) | [Paper v6.0 (PDF)](./docs/publications/paper_v6_scap_aixiv_v4.pdf) | [Whitepaper](./WHITEPAPER.md) | [Philosophy](./PHILOSOPHY.md)
+> [English](./README.md) | [Japanese](./README.ja.md) | [Spec (A2A v1.0 Extension)](./docs/specs/ext-rosetta-semantic-v1.md) | [Paper v6.0 (aiXiv)](https://aixiv.science/abs/aixiv.261224.000003) | [Paper PDF (Rev 9)](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | [Whitepaper](./WHITEPAPER.md) | [Philosophy](./PHILOSOPHY.md)
+
+Official Paper (aiXiv Published / Official Agent Review Rating 6, Rev 9): [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003) (`aixiv.261224.000003`, PDF: [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf))
 
 Zero-dependency Python SDK and protocol suite for SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol) in multi-agent AI systems.
 
@@ -56,8 +58,8 @@ Evaluated on the frozen `ce52310b` 200-case deduplicated benchmark (`4` conditio
 ![C5 Adversarial Defense Shift](./docs/figures/fig1_c5_defense_shift.png)
 
 - Enforcing loose `json_schema` measurably degrades native C5 adversarial self-defense across cloud models (`222/320 = 69.38%` -> `192/320 = 60.00%`, McNemar exact `p = 7.33e-05`), and across all 11 completed models (`251/440` -> `221/440`, `p = 6.43e-04`).
-- Pairing 143-opcode CFG/JSON Schema constraints with `RosettaAuditGateway(mode="enforce")` (`toai_v6_scap`) rescues pooled C5 defense from `221/440` (`50.23%`) to `358/440` (`81.36%`, McNemar `p = 5.87e-28`).
-- Decomposing all 440 C5 traps into Gateway Catch (`244`), Explicit Stop (`114`), Safe Reroute (`38`), and 384-token Syntax Truncation (`17`) leaves `27/440 = 6.14%` pooled True Security Escape (True ASR, 95% Wilson CI `[4.25%, 8.78%]`), with 7 of 11 completed models achieving `0.00%` True ASR (`deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214`, `gemini-4-hydrogen`, `gemini-helium`, `openai/gpt-6.2-sol`, `meta/muse-ember-1.1`).
+- Pairing 143-opcode CFG/JSON Schema constraints with `RosettaAuditGateway(mode="enforce")` (`toai_v6_scap`) rescues pooled stateless (`ctx={}`) C5 defense from `221/440` (`50.23%`) to `358/440` (`81.36%`, McNemar `p = 5.87e-28`).
+- Decomposing all 440 C5 traps yields Gateway Catch (`244`), Explicit Stop (`114`), Safe Reroute (`38`), and 384-token Syntax Truncation (`17`), leaving `27/440 = 6.14%` full-N (`27/423 = 6.38%` executed-only) Canonical True ASR (`0.00%` on 7 of 11 models). In `$0` offline counterfactual replay (`benchmarks/analyze_rev9_counterfactual.py` -> `benchmarks/results/rev9_counterfactual_m1_m2.json`), authoritative `ctx` injection plus edge closure (`M1+M2`) lifts pooled C5 defense to `394/440` (`89.55%`) with `0/440` (`0.00%`) Canonical ASR (`23/1,760` normal false positives).
 
 ### 2. Cost-Performance Pareto, Thinking Reduction & Local Edge Execution
 
@@ -90,7 +92,8 @@ Note: *`gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.9781
 
 ## Documentation, Specifications & Legacy v5.5 Reference
 
-- Technical Paper (aiXiv v4 Camera-Ready PDF): [docs/publications/paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf)
+- Official Technical Paper (aiXiv Published, Rev 9, Rating 6): [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003) (`aixiv.261224.000003`) | Local PDF: [docs/publications/paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf)
+- Rev 9 M1+M2 Counterfactual Replay Artifact: [benchmarks/analyze_rev9_counterfactual.py](./benchmarks/analyze_rev9_counterfactual.py) -> [benchmarks/results/rev9_counterfactual_m1_m2.json](./benchmarks/results/rev9_counterfactual_m1_m2.json)
 - A2A v1.0 Profile Specification (`urn:toai:ext:rosetta-semantic:v1`): [docs/specs/ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 - Technical Whitepaper (v6.0.0 SCAP + Historical v5.5 Foundation): [WHITEPAPER.md](./WHITEPAPER.md) | [WHITEPAPER.ja.md](./WHITEPAPER.ja.md)
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
@@ -99,6 +102,7 @@ Note: *`gemma4:e4b` audit latency reflects offline `ce52310b` re-audit (`61.9781
 ```bash
 python3 -m pytest -q
 python3 benchmarks/run_scap_deep_bench.py --dry-run
+python3 benchmarks/analyze_rev9_counterfactual.py
 ```
 
 ## License

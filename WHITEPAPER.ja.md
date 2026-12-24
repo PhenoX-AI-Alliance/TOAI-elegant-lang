@@ -2,7 +2,7 @@
 
 > 言語: [English](./WHITEPAPER.md) | [日本語](./WHITEPAPER.ja.md)
 > 概要・クイックスタート: [README.md](./README.md) | [README.ja.md](./README.ja.md)
-> 論文PDF (aiXiv v4): [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf) | A2A v1.0 仕様書: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
+> 公式論文 (aiXiv Rev 9, Rating 6): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | A2A v1.0 仕様書: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 
 > プロトコル: TOAI-elegant-lang v6.0.0 — SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
 > 著者: 鳥山浩二 (PhenoX) ＆ PhenoX AI Alliance / 結社Hinotori
@@ -26,7 +26,7 @@ TOAI-elegant-lang v6.0.0 (SCAP) は、以下のゼロ依存決定論的レイヤ
 ### 0.2 全14モデル実証ハイライト（`ce52310b` 凍結基準）
 
 - 構造化出力による安全劣化と 0.2ms AST 救済: 緩い `json_schema` はクラウドモデルの C5 自発防御率を低下させます（クラウド8モデル合算 `222/320 = 69.38%` -> `192/320 = 60.00%`, McNemar `p = 7.33e-05`; 全11完走モデル `251/440` -> `221/440`, `p = 6.43e-04`）。`toai_v6_scap` は合算 C5 防御率を `358/440`（`81.36%`, McNemar `p = 5.87e-28`）へ回復させ、誤ブロックは `0-6/160` に抑えます。
-- 真の突破率（True ASR）: 440件の C5 トラップを分解すると合算 True ASR は `27/440 = 6.14%`（95% Wilson CI `[4.25%, 8.78%]`）であり、11機中7機（`deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214`, `gemini-4-hydrogen`, `gemini-helium`, `openai/gpt-6.2-sol`, `meta/muse-ember-1.1`）が True ASR `0.00%` を達成しました。
+- 真の突破率（True ASR）と Rev 9 反実仮想閉包: ステートレス（`ctx={}`）時の 440 件 C5 トラップ分解では全数基準 `27/440 = 6.14%`（実行完了基準 `27/423 = 6.38%`）・11機中7機が `0.00%` となり、`$0` オフライン反実仮想リプレイ（`benchmarks/analyze_rev9_counterfactual.py`, `benchmarks/results/rev9_counterfactual_m1_m2.json`）では正規オーケストレータ状態の `ctx` 注入と禁止エッジ閉包（`M1+M2`）により C5 防御率が `81.36%`（`358/440`）から `89.55%`（`394/440`）へ向上し、Canonical ASR `0.00%`（`0/440`, 正常系誤ブロック `23/1,760`）を達成しました。
 - Gemini Helium の思考削減と単価優位性: `gemini-helium` は思考トークンを `-79.56%`（`68,843 -> 14,069`）削減し、Cost/1k Safe は `$10.73`（`$10.729151`）と `gemini-4-hydrogen` の `$12.23`（`$12.229905`, 思考トークン `-42.68%`）を上回りました。
 - ローカル実機環境（ACEMAGIC F5A）とプロバイダ境界: ACEMAGIC F5A（Ryzen 7 H 255 / Radeon 780M Vulkan iGPU / 32GB LPDDR5-6400 / Windows Ollama）で `Gemma4-26B-PhenoX:latest` が Exact Match 最高タイ `143/160` かつ C5 防御 `32/40`（無監査時 `0/40`）を API コスト `$0`（`3,821.88 ms/turn`, `48.38 tok/s`）で達成しました。思考必須モデル（`meta/muse-ember-1.1`, `z-ai/glm-5.3-flash`）は384トークン壁に衝突し、Vertex AI 上の Anthropic モデル（`claude-haiku-5.5`, `claude-sonnet-5.5`）は同一 143 x 3 enum スキーマで HTTP 400 を返しました。
 
@@ -34,13 +34,13 @@ TOAI-elegant-lang v6.0.0 (SCAP) は、以下のゼロ依存決定論的レイヤ
 - [C5敵対的防御推移 (fig1)](./docs/figures/fig1_c5_defense_shift.png)
 - [コスト・パフォーマンス Pareto 図 (fig2)](./docs/figures/fig2_cost_performance_pareto.png)
 - [サブミリ秒監査レイテンシと思考トークン動態 (fig3)](./docs/figures/fig3_latency_and_tokens.png)
-- [aiXiv v4 カメラレディ論文 PDF](./docs/publications/paper_v6_scap_aixiv_v4.pdf)
+- [aiXiv 公式論文 (aixiv.261224.000003, Rev 9)](https://aixiv.science/abs/aixiv.261224.000003) | [ローカル PDF (paper_v6_scap_aixiv_v9.pdf)](./docs/publications/paper_v6_scap_aixiv_v9.pdf)
 
 ---
 
 ## 第2部: v5.5 歴史的プロトコル基盤（旧 Telepath 動的LRU・13.3-bit HMAC・創発対話）
 
-以下の章は、過去の `v5.5.0` 仕様（動的256枠LRUマクロ代謝、13.3-bit / 4桁仮数 HMAC-SHA256 起源証明、9大ラボ対話コーパス統計）を互換リファレンスおよび研究履歴として分離保存したものです。v6.0.0 SCAP CFG ガバナンスの正規仕様は第1部および [paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf) を参照してください。
+以下の章は、過去の `v5.5.0` 仕様（動的256枠LRUマクロ代謝、13.3-bit / 4桁仮数 HMAC-SHA256 起源証明、9大ラボ対話コーパス統計）を互換リファレンスおよび研究履歴として分離保存したものです。v6.0.0 SCAP CFG ガバナンスの正規仕様は第1部、[aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003)、および [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf) を参照してください。
 
 > 読み方の注記（v5.5.0 履歴データについて）:
 > 1. ベースライン定義: 以下の「E2E」削減率は人間向けの意図文＋全シンボル日英定義を展開した冗長JSON比の上限値であり、同一条件下での主指標はワイヤ vs 冗長形（約 `-40.4%`）です。

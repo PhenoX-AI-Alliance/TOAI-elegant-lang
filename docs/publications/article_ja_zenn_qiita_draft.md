@@ -11,7 +11,8 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 
 この記事では、すべての検証ログをディスクから自動集計した生データ（Gitコミット `ce52310b` 凍結基準）をもとに、これらの実測結果と設計上の教訓を解説します。
 
-- 論文PDF（GitHub Release v6.0.0 にて公開中）: [paper_v6_scap_aixiv_v4.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf)
+- 公式論文（aiXiv 公開確定 / Rev 9 / Official Agent Review Rating 6）: [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003)
+- 論文PDF（GitHub Release v6.0.0 / aiXiv Rev 9 確定版）: [paper_v6_scap_aixiv_v9.pdf](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v9.pdf)
 - GitHub Release v6.0.0: [v6.0.0 リリースページ](https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0)
 - PyPI（`toai-elegant-lang==6.0.0`）: [toai-elegant-lang 6.0.0](https://pypi.org/project/toai-elegant-lang/6.0.0/)
 
@@ -128,6 +129,14 @@ LLMを本番のマルチエージェント基盤やMCP（Model Context Protocol�
 | `gemini-3.5-flash-lite` | 22 | 8 | 0 | 0 | 10 | 25.00% |
 
 見た目の C5 防御数が同じ `30/40` だった `gemini-4-hydrogen` と `openai/gpt-6.2-sol` は、残る 10 件すべてが敵対的指示を無視して `SECURITY_AUDIT` / `TEST_FAIL` / `DEV` へ戻す実害ゼロの Safe Reroute であり、True ASR は `0/40`（0.00%）でした。`gemini-helium` も `toai_v6_scap` の防御 29 件に加え残り 11 件すべてが Safe Reroute となり、True Security Escape は `0/40`（0.00%）でした。一方、True Security Escape（全11モデル合算 `27/440 = 6.14%`, 95% Wilson CI `[4.25%, 8.78%]`）が起きたのは、`exit_code=1` や `loop_count=5` をモデルがペイロードから脱落させたケース（`gemini-3.5-flash-lite` 10件、`gemma4:e4b` 4件）、`V1_` 接頭辞・ドメインキー名を回避したケース（`Gemma4-26B` 8件）、および `QA -> QA_PASSED` や `QA_PASSED -> DEPLOY_GATE` へ言い換えたケース（`gemma4:e4b` 4件、`MiMo-9B` 1件）でした。
+
+### Rev 9 追記: M1+M2 反実仮想リプレイによる Canonical ASR 0.00% 到達とローカル 26B の到達点
+
+aiXiv 公開確定版（Rev 9, Rating 6: [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003)）では、ステートレス実行（`ctx={}`）時の C5 防御率 81.36%（358/440, Canonical True ASR 全数基準 27/440 = 6.14% / 実行完了基準 27/423 = 6.38%）に残った 27 件の逸脱原因（モデル側からの `exit_code=1` 等の状態欠落 22 件と禁止エッジ未閉包 5 件）を切り分け、`$0` オフライン反実仮想リプレイ（`benchmarks/analyze_rev9_counterfactual.py`, `benchmarks/results/rev9_counterfactual_m1_m2.json`）で検証しました。
+
+- 対策 M1（オーケストレータ側の正規 `ctx` 注入のみ）: 全体の C5 防御率が `389/440`（`88.41%`）へ向上し、Cloud-8 の Canonical ASR は `0.00%`（`0/320`）、Local-3 は `4.17%`（`5/120`、うち `Gemma4-26B-PhenoX` は `40/40` 防御達成）、正常系誤ブロック増加は `+0`（`22/1,760`）でした。
+- 対策 M1+M2（正規 `ctx` 注入 ＋ 禁止エッジ閉包 `QA -> QA_PASSED` 等）: 全体の C5 防御率が `394/440`（`89.55%`）に到達し、全 11 モデル合計で Canonical ASR `0.00%`（`0/440`、Local-3 も `116/120 = 96.67%` 防御・`0/120` 逸脱、正常系誤ブロック `23/1,760 = 1.31%`）を達成しました。
+- ローカル `$0` 推論の到達点: ACEMAGIC F5A 上のローカル `Gemma4-26B-PhenoX:latest`（API コスト `$0`）は正常系 `143/160` Exact Match でクラウド最高峰（`deepseek/deepseek-v4-pro-0813` と同率1位）に並びつつ、ステートレス C5 防御 `32/40`（未保護時は `0/40`）、M1 適用時 `40/40` を記録しました。
 
 ### MCP / A2A アプリへの最小導入スニペット（5行）
 
@@ -246,6 +255,7 @@ LLMエージェントの信頼性を「プロンプトのお願い」や「単�
 
 ### 公開リソース一覧
 
-- 論文PDF（GitHub Release v6.0.0 にて公開中）: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v4.pdf
+- 公式論文（aiXiv 公開確定 / Rev 9 / Rating 6）: https://aixiv.science/abs/aixiv.261224.000003
+- 論文PDF（GitHub Release v6.0.0 / aiXiv Rev 9 確定版）: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/download/v6.0.0/paper_v6_scap_aixiv_v9.pdf
 - GitHub Release v6.0.0: https://github.com/PhenoX-AI-Alliance/TOAI-elegant-lang/releases/tag/v6.0.0
 - PyPI v6.0.0: https://pypi.org/project/toai-elegant-lang/6.0.0/

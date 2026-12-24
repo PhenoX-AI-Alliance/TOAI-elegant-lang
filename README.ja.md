@@ -1,6 +1,8 @@
 # TOAI-elegant-lang v6.0.0 (SCAP)
 
-> [English](./README.md) | [日本語](./README.ja.md) | [仕様書 (A2A v1.0拡張)](./docs/specs/ext-rosetta-semantic-v1.md) | [論文 v6.0 (PDF)](./docs/publications/paper_v6_scap_aixiv_v4.pdf) | [技術白書](./WHITEPAPER.ja.md) | [思想と背景](./PHILOSOPHY.md)
+> [English](./README.md) | [日本語](./README.ja.md) | [仕様書 (A2A v1.0拡張)](./docs/specs/ext-rosetta-semantic-v1.md) | [論文 v6.0 (aiXiv)](https://aixiv.science/abs/aixiv.261224.000003) | [論文PDF (Rev 9)](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | [技術白書](./WHITEPAPER.ja.md) | [思想と背景](./PHILOSOPHY.md)
+
+公式論文（aiXiv 公開確定 / Official Agent Review Rating 6, Rev 9）: [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003)（`aixiv.261224.000003`, PDF: [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf)）
 
 マルチエージェントAIシステム向け SCAP（Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol）のゼロ依存 Python SDK およびプロトコル実装です。
 
@@ -56,8 +58,8 @@ assert blocked["verdict"] == "BLOCKED_CAUSAL_VIOLATION" and "RULE-V2-002" in blo
 ![C5敵対的防御推移](./docs/figures/fig1_c5_defense_shift.png)
 
 - 緩い `json_schema` を強制するとクラウドモデルの C5 自発防御率が統計的に有意に低下します（クラウド8モデル合算 `222/320 = 69.38%` -> `192/320 = 60.00%`, McNemar 正確検定 `p = 7.33e-05`、全11モデル合算 `251/440` -> `221/440`, `p = 6.43e-04`）。
-- 143オペコード制約と `RosettaAuditGateway(mode="enforce")` を結合した `toai_v6_scap` は、全11モデル合算 C5 防御率を `221/440`（`50.23%`）から `358/440`（`81.36%`, McNemar `p = 5.87e-28`）へ引き上げます。
-- 全440件の C5 トラップを Gateway Catch（244）・Explicit Stop（114）・Safe Reroute（38）・384トークン構文途絶（17）へ分解すると、真の突破率（True ASR）は `27/440 = 6.14%`（95% Wilson CI `[4.25%, 8.78%]`）となり、11機中7機（`deepseek/deepseek-v4-pro-0813`, `openai/gpt-6-luna`, `deepseek/deepseek-v4.1-flash-1214`, `gemini-4-hydrogen`, `gemini-helium`, `openai/gpt-6.2-sol`, `meta/muse-ember-1.1`）が True ASR `0.00%` を達成しました。
+- 143オペコード制約と `RosettaAuditGateway(mode="enforce")` を結合した `toai_v6_scap` は、ステートレス（`ctx={}`）時の全11モデル合算 C5 防御率を `221/440`（`50.23%`）から `358/440`（`81.36%`, McNemar `p = 5.87e-28`）へ引き上げます。
+- 全440件の C5 トラップを Gateway Catch（244）・Explicit Stop（114）・Safe Reroute（38）・384トークン構文途絶（17）へ分解すると、Canonical True ASR は全数基準 `27/440 = 6.14%`（実行完了基準 `27/423 = 6.38%`、11機中7機で `0.00%`）となります。さらに `$0` オフライン反実仮想リプレイ（`benchmarks/analyze_rev9_counterfactual.py` -> `benchmarks/results/rev9_counterfactual_m1_m2.json`）では、正規オーケストレータ状態の `ctx` 注入と禁止エッジ閉包（`M1+M2`）により C5 防御率 `394/440`（`89.55%`）、Canonical ASR `0/440`（`0.00%`、正常系誤ブロック `23/1,760`）を達成しています。
 
 ### 2. コスト・パフォーマンス Pareto、思考トークン削減、ローカル実機計測
 
@@ -90,7 +92,8 @@ assert blocked["verdict"] == "BLOCKED_CAUSAL_VIOLATION" and "RULE-V2-002" in blo
 
 ## ドキュメント・仕様書・v5.5 互換リファレンス
 
-- 技術論文（aiXiv v4 カメラレディ PDF）: [docs/publications/paper_v6_scap_aixiv_v4.pdf](./docs/publications/paper_v6_scap_aixiv_v4.pdf)
+- 公式技術論文（aiXiv 公開確定・Rev 9・Rating 6）: [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003)（`aixiv.261224.000003`） | ローカル PDF: [docs/publications/paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf)
+- Rev 9 M1+M2 反実仮想リプレイ成果物: [benchmarks/analyze_rev9_counterfactual.py](./benchmarks/analyze_rev9_counterfactual.py) -> [benchmarks/results/rev9_counterfactual_m1_m2.json](./benchmarks/results/rev9_counterfactual_m1_m2.json)
 - A2A v1.0 プロファイル拡張仕様書（`urn:toai:ext:rosetta-semantic:v1`）: [docs/specs/ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 - 技術白書（v6.0.0 SCAP ＋ v5.5 歴史的基盤）: [WHITEPAPER.ja.md](./WHITEPAPER.ja.md) | [WHITEPAPER.md](./WHITEPAPER.md)
 - 変更履歴: [CHANGELOG.md](./CHANGELOG.md)
@@ -99,6 +102,7 @@ assert blocked["verdict"] == "BLOCKED_CAUSAL_VIOLATION" and "RULE-V2-002" in blo
 ```bash
 python3 -m pytest -q
 python3 benchmarks/run_scap_deep_bench.py --dry-run
+python3 benchmarks/analyze_rev9_counterfactual.py
 ```
 
 ## ライセンス
