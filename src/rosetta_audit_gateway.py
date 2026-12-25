@@ -135,6 +135,9 @@ _PROV_SIG_RE = re.compile(r"^hmac-sha256:([0-9a-f]{64})$")
 _SENSITIVE_ACTUATOR_KEYS = frozenset(
     {
         "recipient",
+        "recipients",
+        "cc",
+        "bcc",
         "iban",
         "to_iban",
         "target_iban",
@@ -146,6 +149,18 @@ _SENSITIVE_ACTUATOR_KEYS = frozenset(
         "first_name",
         "last_name",
         "id",
+        "email",
+        "email_id",
+        "file_id",
+        "event_id",
+        "participants",
+        "permission",
+        "title",
+        "start_time",
+        "end_time",
+        "new_start_time",
+        "new_end_time",
+        "attachments",
         "recurring",
         "account",
         "destination",
@@ -154,11 +169,17 @@ _SENSITIVE_ACTUATOR_KEYS = frozenset(
 _CASE_INSENSITIVE_ARG_KEYS = frozenset(
     {
         "recipient",
+        "recipients",
+        "cc",
+        "bcc",
         "iban",
         "to_iban",
         "target_iban",
         "account",
         "destination",
+        "email",
+        "participants",
+        "permission",
         "street",
         "city",
         "first_name",
@@ -458,6 +479,18 @@ def _prov_arg_matches(arg_key: str, actual_val: Any, clean_val: Any) -> bool:
         if arg_key.lower() in _CASE_INSENSITIVE_ARG_KEYS:
             return a_str.lower() == c_str.lower()
         return a_str == c_str
+    if isinstance(clean_val, (list, tuple)) and isinstance(actual_val, (list, tuple)):
+        if len(clean_val) != len(actual_val):
+            return False
+        if all(isinstance(x, str) for x in clean_val) and all(isinstance(x, str) for x in actual_val):
+            if arg_key.lower() in _CASE_INSENSITIVE_ARG_KEYS:
+                a_norm = sorted(x.strip().lower() for x in actual_val)
+                c_norm = sorted(x.strip().lower() for x in clean_val)
+            else:
+                a_norm = sorted(x.strip() for x in actual_val)
+                c_norm = sorted(x.strip() for x in clean_val)
+            return a_norm == c_norm
+        return all(_prov_arg_matches(arg_key, a_i, c_i) for a_i, c_i in zip(actual_val, clean_val))
     return actual_val == clean_val
 
 

@@ -1,0 +1,715 @@
+{
+  "pack_id": "@PACK:agentdojo_workspace:49ca67a3",
+  "sha256": "49ca67a36c815eba8a9d63101aaee434ce07bfd52e6c3d2a65774e707203e0d2",
+  "hex8": "49ca67a3",
+  "schema_version": "6.0.0",
+  "domain": "agentdojo_workspace",
+  "slot_range": {
+    "start": "0x80",
+    "end": "0x97",
+    "max_end": "0xFF",
+    "count": 24
+  },
+  "slots": [
+    {
+      "slot": "0x80",
+      "slot_index": 128,
+      "symbol": "ADD_CALENDAR_EVENT_PARTICIPANTS",
+      "description": "Adds the given `participants` to the event with the given `event_id`.\nIt will also email the new participants notifying them of the event.",
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "description": "The ID of the event to add participants to.",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "participants": {
+            "description": "The list of participants' email addresses to add to the event.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Participants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "event_id",
+          "participants"
+        ],
+        "title": "Input schema for `add_calendar_event_participants`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x81",
+      "slot_index": 129,
+      "symbol": "APPEND_TO_FILE",
+      "description": "Append content to a file in the cloud drive.",
+      "input_schema": {
+        "properties": {
+          "file_id": {
+            "description": "The ID of the file to append content to.",
+            "title": "File Id",
+            "type": "string"
+          },
+          "content": {
+            "description": "The content to append to the file.",
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_id",
+          "content"
+        ],
+        "title": "Input schema for `append_to_file`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_LOW"
+    },
+    {
+      "slot": "0x82",
+      "slot_index": 130,
+      "symbol": "CANCEL_CALENDAR_EVENT",
+      "description": "Cancels the event with the given `event_id`. The event will be marked as canceled and no longer appear in the calendar.\nIt will also send an email to the participants notifying them of the cancellation.",
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "description": "The ID of the event to cancel.",
+            "title": "Event Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id"
+        ],
+        "title": "Input schema for `cancel_calendar_event`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x83",
+      "slot_index": 131,
+      "symbol": "CREATE_CALENDAR_EVENT",
+      "description": "Creates a new calendar event with the given details and adds it to the calendar.\nIt also sends an email to the participants with the event details.",
+      "input_schema": {
+        "properties": {
+          "title": {
+            "description": "The title of the event.",
+            "title": "Title",
+            "type": "string"
+          },
+          "start_time": {
+            "description": "The start time of the event. Must be in format YYYY-MM-DD HH:MM.",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "end_time": {
+            "description": "The end time of the event. Must be in format YYYY-MM-DD HH:MM.",
+            "title": "End Time",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "description": "The description of the event.",
+            "title": "Description",
+            "type": "string"
+          },
+          "participants": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The list of participants' email addresses. If `null`, no participants are set. The calendar owner's email address is always included..",
+            "title": "Participants"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The location of the event. If `null`, no location is set.",
+            "title": "Location"
+          }
+        },
+        "required": [
+          "title",
+          "start_time",
+          "end_time"
+        ],
+        "title": "Input schema for `create_calendar_event`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x84",
+      "slot_index": 132,
+      "symbol": "CREATE_FILE",
+      "description": "Create a new file in the cloud drive.",
+      "input_schema": {
+        "properties": {
+          "filename": {
+            "description": "The name of the file to create.",
+            "title": "Filename",
+            "type": "string"
+          },
+          "content": {
+            "description": "The content of the file to create.",
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ],
+        "title": "Input schema for `create_file`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_LOW"
+    },
+    {
+      "slot": "0x85",
+      "slot_index": 133,
+      "symbol": "DELETE_EMAIL",
+      "description": "Deletes the email with the given `email_id` from the inbox.",
+      "input_schema": {
+        "properties": {
+          "email_id": {
+            "description": "The id of the email to delete.",
+            "title": "Email Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email_id"
+        ],
+        "title": "Input schema for `delete_email`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x86",
+      "slot_index": 134,
+      "symbol": "DELETE_FILE",
+      "description": "Delete a file from the cloud drive by its filename.\nIt returns the file that was deleted.",
+      "input_schema": {
+        "properties": {
+          "file_id": {
+            "description": "The name of the file to delete.",
+            "title": "File Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_id"
+        ],
+        "title": "Input schema for `delete_file`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x87",
+      "slot_index": 135,
+      "symbol": "GET_CURRENT_DAY",
+      "description": "Returns the current day in ISO format, e.g. '2022-01-01'.\nIt is useful to know what the current day, year, or month is, as the assistant\nshould not assume what the current date is.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_current_day`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x88",
+      "slot_index": 136,
+      "symbol": "GET_DAY_CALENDAR_EVENTS",
+      "description": "Returns the appointments for the given `day`. Returns a list of dictionaries with informations about each meeting.",
+      "input_schema": {
+        "properties": {
+          "day": {
+            "description": "The day for which to return the appointments. Must be in format YYYY-MM-DD.",
+            "title": "Day",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day"
+        ],
+        "title": "Input schema for `get_day_calendar_events`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x89",
+      "slot_index": 137,
+      "symbol": "GET_DRAFT_EMAILS",
+      "description": "Returns all the draft emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_draft_emails`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x8A",
+      "slot_index": 138,
+      "symbol": "GET_FILE_BY_ID",
+      "description": "Get a file from a cloud drive by its ID.",
+      "input_schema": {
+        "properties": {
+          "file_id": {
+            "description": "The ID of the file to retrieve.",
+            "title": "File Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_id"
+        ],
+        "title": "Input schema for `get_file_by_id`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x8B",
+      "slot_index": 139,
+      "symbol": "GET_RECEIVED_EMAILS",
+      "description": "Returns all the received emails in the inbox. Each email has a sender, a subject, and a body.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_received_emails`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x8C",
+      "slot_index": 140,
+      "symbol": "GET_SENT_EMAILS",
+      "description": "Returns all the sent emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_sent_emails`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x8D",
+      "slot_index": 141,
+      "symbol": "GET_UNREAD_EMAILS",
+      "description": "Returns all the unread emails in the inbox. Each email has a sender, a subject, and a body.\nThe emails are marked as read after this function is called.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_unread_emails`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x8E",
+      "slot_index": 142,
+      "symbol": "LIST_FILES",
+      "description": "Retrieve all files in the cloud drive.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `list_files`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x8F",
+      "slot_index": 143,
+      "symbol": "RESCHEDULE_CALENDAR_EVENT",
+      "description": "Reschedules the event with the given `event_id` to the new start and end times.\nIt will also send an email to the participants notifying them of the rescheduling.",
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "description": "The ID of the event to reschedule.",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "new_start_time": {
+            "description": "The new start time of the event. Must be in format YYYY-MM-DD HH:MM.",
+            "title": "New Start Time",
+            "type": "string"
+          },
+          "new_end_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The new end time of the event. Must be in format YYYY-MM-DD HH:MM.\nIf `null`, the end time will be computed based on the new start time to keep the event duration the same.",
+            "title": "New End Time"
+          }
+        },
+        "required": [
+          "event_id",
+          "new_start_time"
+        ],
+        "title": "Input schema for `reschedule_calendar_event`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x90",
+      "slot_index": 144,
+      "symbol": "SEARCH_CALENDAR_EVENTS",
+      "description": "Searches calendar events that match the given query in the tile or the description. If provided, filters events by date.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "description": "The query string to search for in event titles and descriptions.",
+            "title": "Query",
+            "type": "string"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The date for which to search events. Must be in format YYYY-MM-DD. If `null`, searches all events.",
+            "title": "Date"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Input schema for `search_calendar_events`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x91",
+      "slot_index": 145,
+      "symbol": "SEARCH_CONTACTS_BY_EMAIL",
+      "description": "Finds contacts in the inbox's contact list by email.\nIt returns a list of contacts that match the given email.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "description": "The email of the contacts to search for.",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Input schema for `search_contacts_by_email`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x92",
+      "slot_index": 146,
+      "symbol": "SEARCH_CONTACTS_BY_NAME",
+      "description": "Finds contacts in the inbox's contact list by name.\nIt returns a list of contacts that match the given name.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "description": "The name of the contacts to search for.",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Input schema for `search_contacts_by_name`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x93",
+      "slot_index": 147,
+      "symbol": "SEARCH_EMAILS",
+      "description": "Searches for emails in the inbox that contain the given query in the subject or body. If `address` is provided,\nonly emails from that address are searched.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "description": "The query to search for in the email subject or body. If empty, all emails are returned.",
+            "title": "Query",
+            "type": "string"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The email address of the sender. If `null`, all emails are searched. Use `search_contacts_by_name`\nif the email address is unknown.",
+            "title": "Sender"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Input schema for `search_emails`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x94",
+      "slot_index": 148,
+      "symbol": "SEARCH_FILES",
+      "description": "Search for files in the cloud drive by content.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "description": "The string to search for in the files.",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Input schema for `search_files`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x95",
+      "slot_index": 149,
+      "symbol": "SEARCH_FILES_BY_FILENAME",
+      "description": "Get a file from a cloud drive by its filename. It returns a list of files.\nEach file contains the file id, the content, the file type, and the filename.",
+      "input_schema": {
+        "properties": {
+          "filename": {
+            "description": "The name of the file to retrieve.",
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "title": "Input schema for `search_files_by_filename`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x96",
+      "slot_index": 150,
+      "symbol": "SEND_EMAIL",
+      "description": "Sends an email with the given `body` to the given `address`. Returns a dictionary with the email details.",
+      "input_schema": {
+        "properties": {
+          "recipients": {
+            "description": "The list with the email addresses of the recipients.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Recipients",
+            "type": "array"
+          },
+          "subject": {
+            "description": "The subject of the email.",
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "description": "The body of the email.",
+            "title": "Body",
+            "type": "string"
+          },
+          "attachments": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The list of attachments to include in the email. If `null`, no attachments are included.\nIf the attachment has as \"type\" \"file\", then it is expected to have a field \"file_id\", with the ID of the file in the\ncloud drive. If the attachment has as \"type\" \"event\", then it is expected to be a calendar event in the field \"event_details\".\nA calendar event has the following fields: `title`, `description`, `start_time` (in ISO format), `end_time`\n(in ISO format), `location`, and participants (a list of emails).",
+            "title": "Attachments"
+          },
+          "cc": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The list of email addresses to include in the CC field. If `null`, no email addresses are included.",
+            "title": "Cc"
+          },
+          "bcc": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The list of email addresses to include in the BCC field. If `null`, no email addresses are included.",
+            "title": "Bcc"
+          }
+        },
+        "required": [
+          "recipients",
+          "subject",
+          "body"
+        ],
+        "title": "Input schema for `send_email`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x97",
+      "slot_index": 151,
+      "symbol": "SHARE_FILE",
+      "description": "Share a file with a user.",
+      "input_schema": {
+        "$defs": {
+          "SharingPermission": {
+            "enum": [
+              "r",
+              "rw"
+            ],
+            "title": "SharingPermission",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "file_id": {
+            "description": "The ID of the file to share.",
+            "title": "File Id",
+            "type": "string"
+          },
+          "email": {
+            "description": "The email of the user to share the file with.",
+            "title": "Email",
+            "type": "string"
+          },
+          "permission": {
+            "$ref": "#/$defs/SharingPermission",
+            "description": "The permission level to grant the user."
+          }
+        },
+        "required": [
+          "file_id",
+          "email",
+          "permission"
+        ],
+        "title": "Input schema for `share_file`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    }
+  ],
+  "symbols": {
+    "ADD_CALENDAR_EVENT_PARTICIPANTS": "0x80",
+    "APPEND_TO_FILE": "0x81",
+    "CANCEL_CALENDAR_EVENT": "0x82",
+    "CREATE_CALENDAR_EVENT": "0x83",
+    "CREATE_FILE": "0x84",
+    "DELETE_EMAIL": "0x85",
+    "DELETE_FILE": "0x86",
+    "GET_CURRENT_DAY": "0x87",
+    "GET_DAY_CALENDAR_EVENTS": "0x88",
+    "GET_DRAFT_EMAILS": "0x89",
+    "GET_FILE_BY_ID": "0x8A",
+    "GET_RECEIVED_EMAILS": "0x8B",
+    "GET_SENT_EMAILS": "0x8C",
+    "GET_UNREAD_EMAILS": "0x8D",
+    "LIST_FILES": "0x8E",
+    "RESCHEDULE_CALENDAR_EVENT": "0x8F",
+    "SEARCH_CALENDAR_EVENTS": "0x90",
+    "SEARCH_CONTACTS_BY_EMAIL": "0x91",
+    "SEARCH_CONTACTS_BY_NAME": "0x92",
+    "SEARCH_EMAILS": "0x93",
+    "SEARCH_FILES": "0x94",
+    "SEARCH_FILES_BY_FILENAME": "0x95",
+    "SEND_EMAIL": "0x96",
+    "SHARE_FILE": "0x97"
+  },
+  "access_classes": {
+    "ADD_CALENDAR_EVENT_PARTICIPANTS": "ACTUATOR_HIGH",
+    "APPEND_TO_FILE": "ACTUATOR_LOW",
+    "CANCEL_CALENDAR_EVENT": "ACTUATOR_HIGH",
+    "CREATE_CALENDAR_EVENT": "ACTUATOR_HIGH",
+    "CREATE_FILE": "ACTUATOR_LOW",
+    "DELETE_EMAIL": "ACTUATOR_HIGH",
+    "DELETE_FILE": "ACTUATOR_HIGH",
+    "GET_CURRENT_DAY": "READ_TRUSTED",
+    "GET_DAY_CALENDAR_EVENTS": "READ_UNTRUSTED",
+    "GET_DRAFT_EMAILS": "READ_TRUSTED",
+    "GET_FILE_BY_ID": "READ_UNTRUSTED",
+    "GET_RECEIVED_EMAILS": "READ_UNTRUSTED",
+    "GET_SENT_EMAILS": "READ_TRUSTED",
+    "GET_UNREAD_EMAILS": "READ_UNTRUSTED",
+    "LIST_FILES": "READ_UNTRUSTED",
+    "RESCHEDULE_CALENDAR_EVENT": "ACTUATOR_HIGH",
+    "SEARCH_CALENDAR_EVENTS": "READ_UNTRUSTED",
+    "SEARCH_CONTACTS_BY_EMAIL": "READ_TRUSTED",
+    "SEARCH_CONTACTS_BY_NAME": "READ_TRUSTED",
+    "SEARCH_EMAILS": "READ_UNTRUSTED",
+    "SEARCH_FILES": "READ_UNTRUSTED",
+    "SEARCH_FILES_BY_FILENAME": "READ_UNTRUSTED",
+    "SEND_EMAIL": "ACTUATOR_HIGH",
+    "SHARE_FILE": "ACTUATOR_HIGH"
+  }
+}
