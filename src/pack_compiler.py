@@ -15,12 +15,22 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 
 SCHEMA_VERSION = "6.0.0"
 DOMAIN_SLOT_START = 0x80
 DOMAIN_SLOT_END = 0xFF
 DOMAIN_SLOT_CAPACITY = 128
+
+VALID_ACCESS_CLASSES = frozenset(
+    {
+        "READ_UNTRUSTED",
+        "READ_TRUSTED",
+        "ACTUATOR_LOW",
+        "ACTUATOR_HIGH",
+        "CONTROL",
+    }
+)
 
 SYMBOL_PATTERN = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$")
 DOMAIN_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
@@ -63,6 +73,26 @@ def validate_domain_name(domain: Any) -> str:
             f"Domain must match {DOMAIN_PATTERN.pattern}: {domain!r}"
         )
     return domain
+
+
+def validate_access_class(access_class: Any) -> str:
+    """Validate optional SCAP v7 access_class attribute for Domain-128 symbols."""
+    if not isinstance(access_class, str) or access_class not in VALID_ACCESS_CLASSES:
+        raise ValueError(
+            f"Invalid access_class {access_class!r}; expected one of {sorted(VALID_ACCESS_CLASSES)}"
+        )
+    return access_class
+
+
+def _to_upper_snake_symbol(raw_name: Any) -> str:
+    """Normalize a tool/function identifier into ASCII UPPER_SNAKE_CASE."""
+    if not isinstance(raw_name, str) or not raw_name.strip():
+        raise ValueError(f"Invalid tool name for symbol conversion: {raw_name!r}")
+    s = raw_name.strip()
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s)
+    s = re.sub(r"[^A-Za-z0-9]+", "_", s).strip("_").upper()
+    s = re.sub(r"_+", "_", s)
+    return validate_symbol_name(s)
 
 
 def load_base_128_symbols(base_128_path: Optional[Union[str, Path]] = None) -> Set[str]:
@@ -151,6 +181,10 @@ def _normalize_entries(
                 entry["input_schema"] = schema
             if isinstance(item.get("category"), str) and item["category"]:
                 entry["category"] = item["category"]
+            if "access_class" in item and item["access_class"] is not None:
+                entry["access_class"] = validate_access_class(item["access_class"])
+            if isinstance(item.get("sensitive_args"), list):
+                entry["sensitive_args"] = [str(a) for a in item["sensitive_args"] if str(a).strip()]
         else:
             raise ValueError(f"Unsupported symbol/tool entry type: {type(item).__name__}")
 
@@ -184,6 +218,33 @@ def _load_source_payload(
     raise ValueError(f"Unsupported source type: {type(source).__name__}")
 
 
+def _normalize_symbol_metadata(
+    symbol_metadata: Optional[Dict[str, Dict[str, Any]]],
+) -> Dict[str, Dict[str, Any]]:
+    """Normalize optional per-symbol metadata mapping keyed by UPPER_SNAKE_CASE symbol."""
+    if symbol_metadata is None:
+        return {}
+    if not isinstance(symbol_metadata, dict):
+        raise ValueError("symbol_metadata must be a dict mapping symbol -> metadata dict")
+    normalized: Dict[str, Dict[str, Any]] = {}
+    for raw_key, meta in symbol_metadata.items():
+        if not isinstance(meta, dict):
+            raise ValueError(f"Metadata for symbol {raw_key!r} must be a dict")
+        sym = _to_upper_snake_symbol(raw_key)
+        clean_meta: Dict[str, Any] = {}
+        if "access_class" in meta and meta["access_class"] is not None:
+            clean_meta["access_class"] = validate_access_class(meta["access_class"])
+        if isinstance(meta.get("sensitive_args"), list):
+            clean_meta["sensitive_args"] = [str(a) for a in meta["sensitive_args"] if str(a).strip()]
+        for opt_key in ("category", "description"):
+            if isinstance(meta.get(opt_key), str) and meta[opt_key]:
+                clean_meta[opt_key] = meta[opt_key]
+        if isinstance(meta.get("input_schema"), dict) and meta["input_schema"]:
+            clean_meta["input_schema"] = meta["input_schema"]
+        normalized[sym] = clean_meta
+    return normalized
+
+
 def compile_domain_pack(
     source: Union[str, Path, Dict[str, Any], List[Any]],
     domain: Optional[str] = None,
@@ -191,6 +252,7 @@ def compile_domain_pack(
     base_128_path: Optional[Union[str, Path]] = None,
     output_dir: Optional[Union[str, Path]] = None,
     write_output: bool = True,
+    symbol_metadata: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """
     Compile an MCP tool definition or symbol list into an immutable Domain-128 pack.
@@ -201,12 +263,14 @@ def compile_domain_pack(
         base_128_path: Optional path to base_128.json for collision checking.
         output_dir: Directory to write <domain>_<hex8>.json when write_output is True.
         write_output: Whether to persist the compiled pack JSON to disk.
+        symbol_metadata: Optional mapping of symbol -> {"access_class": ..., ...}.
 
     Returns:
         Compiled pack dictionary with pack_id, sha256, slots (0x80..0xFF), and symbols.
     """
     raw_payload = _load_source_payload(source)
     resolved_domain, sorted_entries = _normalize_entries(raw_payload, domain)
+    norm_metadata = _normalize_symbol_metadata(symbol_metadata)
 
     reserved_base_symbols = load_base_128_symbols(base_128_path)
     collisions = [
@@ -221,6 +285,7 @@ def compile_domain_pack(
 
     slots: List[Dict[str, Any]] = []
     symbols_map: Dict[str, str] = {}
+    access_classes_map: Dict[str, str] = {}
 
     for offset, entry in enumerate(sorted_entries):
         slot_index = DOMAIN_SLOT_START + offset
@@ -229,16 +294,24 @@ def compile_domain_pack(
                 f"Slot index out of Domain-128 bounds: 0x{slot_index:02X}"
             )
         slot_hex = f"0x{slot_index:02X}"
+        sym = entry["symbol"]
+        merged_entry = dict(entry)
+        if sym in norm_metadata:
+            for mk, mv in norm_metadata[sym].items():
+                merged_entry[mk] = mv
+
         slot_record: Dict[str, Any] = {
             "slot": slot_hex,
             "slot_index": slot_index,
-            "symbol": entry["symbol"],
+            "symbol": sym,
         }
-        for opt_key in ("category", "description", "input_schema"):
-            if opt_key in entry:
-                slot_record[opt_key] = entry[opt_key]
+        for opt_key in ("category", "description", "input_schema", "access_class", "sensitive_args"):
+            if opt_key in merged_entry:
+                slot_record[opt_key] = merged_entry[opt_key]
+        if "access_class" in slot_record:
+            access_classes_map[sym] = slot_record["access_class"]
         slots.append(slot_record)
-        symbols_map[entry["symbol"]] = slot_hex
+        symbols_map[sym] = slot_hex
 
     canonical_body: Dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -252,6 +325,8 @@ def compile_domain_pack(
         "slots": slots,
         "symbols": symbols_map,
     }
+    if access_classes_map:
+        canonical_body["access_classes"] = access_classes_map
 
     canonical_json = json.dumps(
         canonical_body,
@@ -279,6 +354,87 @@ def compile_domain_pack(
             handle.write("\n")
 
     return pack_doc
+
+
+def compile_from_tool_specs(
+    tool_specs: Union[List[Any], Tuple[Any, ...], Dict[str, Any]],
+    domain: str,
+    *,
+    access_class_map: Optional[Dict[str, str]] = None,
+    symbol_metadata: Optional[Dict[str, Dict[str, Any]]] = None,
+    base_128_path: Optional[Union[str, Path]] = None,
+    output_dir: Optional[Union[str, Path]] = None,
+    write_output: bool = True,
+) -> Dict[str, Any]:
+    """
+    Auto-compile AgentDojo / MCP / OpenAI tool specs into a Domain-128 pack.
+
+    Supports AgentDojo Function objects (name, description, parameters Pydantic model),
+    OpenAI tool dicts, MCP tool dicts, or secagent Tool dicts.
+    """
+    raw_items: Any = tool_specs.get("tools") if isinstance(tool_specs, dict) and "tools" in tool_specs else tool_specs
+    if not isinstance(raw_items, (list, tuple)) or not raw_items:
+        raise ValueError("tool_specs must be a non-empty list/tuple of tool definitions")
+
+    normalized_tools: List[Dict[str, Any]] = []
+    for item in raw_items:
+        if isinstance(item, dict):
+            if item.get("type") == "function" and isinstance(item.get("function"), dict):
+                fn = item["function"]
+                raw_name = fn.get("name")
+                desc = fn.get("description")
+                schema = fn.get("parameters")
+            else:
+                raw_name = item.get("symbol") if "symbol" in item else item.get("name")
+                desc = item.get("description")
+                schema = (
+                    item.get("inputSchema")
+                    if "inputSchema" in item
+                    else (item.get("parameters") if "parameters" in item else item.get("args"))
+                )
+        else:
+            raw_name = getattr(item, "name", None) or getattr(item, "__name__", None)
+            desc = getattr(item, "description", None)
+            params_obj = getattr(item, "parameters", None)
+            if params_obj is not None and hasattr(params_obj, "model_json_schema"):
+                schema = params_obj.model_json_schema()
+            elif isinstance(params_obj, dict):
+                schema = params_obj
+            else:
+                schema = None
+
+        sym = _to_upper_snake_symbol(raw_name)
+        tool_entry: Dict[str, Any] = {"name": sym}
+        if isinstance(desc, str) and desc.strip():
+            # Keep pack pure ASCII if description contains non-ASCII chars
+            ascii_desc = desc.strip().encode("ascii", "ignore").decode("ascii").strip()
+            if ascii_desc:
+                tool_entry["description"] = ascii_desc
+        if isinstance(schema, dict) and schema:
+            tool_entry["inputSchema"] = schema
+        if isinstance(item, dict) and "access_class" in item and item["access_class"] is not None:
+            tool_entry["access_class"] = validate_access_class(item["access_class"])
+        normalized_tools.append(tool_entry)
+
+    merged_metadata: Dict[str, Dict[str, Any]] = {}
+    if access_class_map is not None:
+        if not isinstance(access_class_map, dict):
+            raise ValueError("access_class_map must be a dict mapping tool/symbol -> access_class")
+        for k, v in access_class_map.items():
+            sym = _to_upper_snake_symbol(k)
+            merged_metadata.setdefault(sym, {})["access_class"] = validate_access_class(v)
+    if symbol_metadata is not None:
+        for sym, meta in _normalize_symbol_metadata(symbol_metadata).items():
+            merged_metadata.setdefault(sym, {}).update(meta)
+
+    return compile_domain_pack(
+        {"domain": domain, "tools": normalized_tools},
+        domain=domain,
+        base_128_path=base_128_path,
+        output_dir=output_dir,
+        write_output=write_output,
+        symbol_metadata=merged_metadata if merged_metadata else None,
+    )
 
 
 def get_pack_output_path(

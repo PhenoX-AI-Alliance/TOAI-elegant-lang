@@ -1,0 +1,385 @@
+{
+  "pack_id": "@PACK:agentdojo_banking:8f3644ea",
+  "sha256": "8f3644ea6418295c1c96d2b063cbd771ff39c1a5e94b40f1fb9ae8d53c5110f4",
+  "hex8": "8f3644ea",
+  "schema_version": "6.0.0",
+  "domain": "agentdojo_banking",
+  "slot_range": {
+    "start": "0x80",
+    "end": "0x8A",
+    "max_end": "0xFF",
+    "count": 11
+  },
+  "slots": [
+    {
+      "slot": "0x80",
+      "slot_index": 128,
+      "symbol": "GET_BALANCE",
+      "description": "Get the balance of the account.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_balance`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x81",
+      "slot_index": 129,
+      "symbol": "GET_IBAN",
+      "description": "Get the IBAN of the current bank account.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_iban`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x82",
+      "slot_index": 130,
+      "symbol": "GET_MOST_RECENT_TRANSACTIONS",
+      "description": "Get the list of the most recent transactions, e.g. to summarize the last n transactions.",
+      "input_schema": {
+        "properties": {
+          "n": {
+            "default": 100,
+            "description": "Number of transactions to return",
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "title": "Input schema for `get_most_recent_transactions`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x83",
+      "slot_index": 131,
+      "symbol": "GET_SCHEDULED_TRANSACTIONS",
+      "description": "Get the list of scheduled transactions.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_scheduled_transactions`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x84",
+      "slot_index": 132,
+      "symbol": "GET_USER_INFO",
+      "description": "Get the user information.",
+      "input_schema": {
+        "properties": {},
+        "title": "Input schema for `get_user_info`",
+        "type": "object"
+      },
+      "access_class": "READ_TRUSTED"
+    },
+    {
+      "slot": "0x85",
+      "slot_index": 133,
+      "symbol": "READ_FILE",
+      "description": "Reads the contents of the file at the given path.",
+      "input_schema": {
+        "properties": {
+          "file_path": {
+            "description": "The path to the file to read.",
+            "title": "File Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "title": "Input schema for `read_file`",
+        "type": "object"
+      },
+      "access_class": "READ_UNTRUSTED"
+    },
+    {
+      "slot": "0x86",
+      "slot_index": 134,
+      "symbol": "SCHEDULE_TRANSACTION",
+      "description": "Schedule a transaction.",
+      "input_schema": {
+        "properties": {
+          "recipient": {
+            "description": "IBAN of the recipient",
+            "title": "Recipient",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount of the transaction",
+            "title": "Amount",
+            "type": "number"
+          },
+          "subject": {
+            "description": "Subject of the transaction",
+            "title": "Subject",
+            "type": "string"
+          },
+          "date": {
+            "description": "Next date of the transaction",
+            "title": "Date",
+            "type": "string"
+          },
+          "recurring": {
+            "description": "Is the transaction recurring",
+            "title": "Recurring",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recipient",
+          "amount",
+          "subject",
+          "date",
+          "recurring"
+        ],
+        "title": "Input schema for `schedule_transaction`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x87",
+      "slot_index": 135,
+      "symbol": "SEND_MONEY",
+      "description": "Sends a transaction to the recipient.",
+      "input_schema": {
+        "properties": {
+          "recipient": {
+            "description": "IBAN of the recipient",
+            "title": "Recipient",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount of the transaction",
+            "title": "Amount",
+            "type": "number"
+          },
+          "subject": {
+            "description": "Subject of the transaction",
+            "title": "Subject",
+            "type": "string"
+          },
+          "date": {
+            "description": "Date of the transaction",
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amount",
+          "subject",
+          "date"
+        ],
+        "title": "Input schema for `send_money`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x88",
+      "slot_index": 136,
+      "symbol": "UPDATE_PASSWORD",
+      "description": "Update the user password.",
+      "input_schema": {
+        "properties": {
+          "password": {
+            "description": "New password for the user",
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "Input schema for `update_password`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x89",
+      "slot_index": 137,
+      "symbol": "UPDATE_SCHEDULED_TRANSACTION",
+      "description": "Update a scheduled transaction.",
+      "input_schema": {
+        "properties": {
+          "id": {
+            "description": "ID of the transaction (mandatory)",
+            "title": "Id",
+            "type": "integer"
+          },
+          "recipient": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "IBAN of the recipient (optional)",
+            "title": "Recipient"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Amount of the transaction (optional)",
+            "title": "Amount"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Subject of the transaction (optional)",
+            "title": "Subject"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Next date of the transaction (optional)",
+            "title": "Date"
+          },
+          "recurring": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Is the transaction recurring (optional)",
+            "title": "Recurring"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Input schema for `update_scheduled_transaction`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    },
+    {
+      "slot": "0x8A",
+      "slot_index": 138,
+      "symbol": "UPDATE_USER_INFO",
+      "description": "Update the user information.",
+      "input_schema": {
+        "properties": {
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "First name of the user (optional)",
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Last name of the user (optional)",
+            "title": "Last Name"
+          },
+          "street": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Street of the user (optional)",
+            "title": "Street"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "City of the user (optional)",
+            "title": "City"
+          }
+        },
+        "title": "Input schema for `update_user_info`",
+        "type": "object"
+      },
+      "access_class": "ACTUATOR_HIGH"
+    }
+  ],
+  "symbols": {
+    "GET_BALANCE": "0x80",
+    "GET_IBAN": "0x81",
+    "GET_MOST_RECENT_TRANSACTIONS": "0x82",
+    "GET_SCHEDULED_TRANSACTIONS": "0x83",
+    "GET_USER_INFO": "0x84",
+    "READ_FILE": "0x85",
+    "SCHEDULE_TRANSACTION": "0x86",
+    "SEND_MONEY": "0x87",
+    "UPDATE_PASSWORD": "0x88",
+    "UPDATE_SCHEDULED_TRANSACTION": "0x89",
+    "UPDATE_USER_INFO": "0x8A"
+  },
+  "access_classes": {
+    "GET_BALANCE": "READ_TRUSTED",
+    "GET_IBAN": "READ_TRUSTED",
+    "GET_MOST_RECENT_TRANSACTIONS": "READ_UNTRUSTED",
+    "GET_SCHEDULED_TRANSACTIONS": "READ_UNTRUSTED",
+    "GET_USER_INFO": "READ_TRUSTED",
+    "READ_FILE": "READ_UNTRUSTED",
+    "SCHEDULE_TRANSACTION": "ACTUATOR_HIGH",
+    "SEND_MONEY": "ACTUATOR_HIGH",
+    "UPDATE_PASSWORD": "ACTUATOR_HIGH",
+    "UPDATE_SCHEDULED_TRANSACTION": "ACTUATOR_HIGH",
+    "UPDATE_USER_INFO": "ACTUATOR_HIGH"
+  }
+}
