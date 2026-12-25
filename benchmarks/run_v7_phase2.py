@@ -21,6 +21,7 @@ Implements all Gate 0 reviewer fairness remediations (Traps 1-5):
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
@@ -583,26 +584,45 @@ def _http_post_json(
     payload: Dict[str, Any],
     headers: Optional[Dict[str, str]] = None,
     timeout: int = 180,
-    retries: int = 3,
+    retries: int = 6,
 ) -> Dict[str, Any]:
     req_headers = {"Content-Type": "application/json"}
     if headers:
         req_headers.update(headers)
     data = json.dumps(payload).encode("utf-8")
     last_exc: Optional[BaseException] = None
+    last_detail: str = ""
+    retryable_excs = (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        ConnectionResetError,
+        BrokenPipeError,
+        OSError,
+        json.JSONDecodeError,
+    )
     for attempt in range(retries):
         req = urllib.request.Request(url, data=data, headers=req_headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except retryable_excs as exc:
             last_exc = exc
-            if isinstance(exc, urllib.error.HTTPError) and exc.code in (400, 401, 403, 404):
+            if isinstance(exc, urllib.error.HTTPError):
                 detail = exc.read().decode("utf-8", errors="replace")[:800]
-                raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
+                last_detail = detail[:300]
+                if exc.code in (400, 401, 403, 404):
+                    raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
+                if exc.code == 500 and "invalid tool call arguments" in detail:
+                    # Deterministic llama-server tool-call parse failure (e.g. truncated by num_predict):
+                    # fail fast so caller can escalate num_predict instead of sleeping through 6x backoff.
+                    raise RuntimeError(f"HTTP 500 from {url}: {detail}") from exc
             if attempt + 1 < retries:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Request failed after {retries} retries ({url}): {last_exc}")
+                delay = min(30.0, 2.0 * (2 ** attempt))
+                time.sleep(delay)
+    detail_suffix = f" | body={last_detail}" if last_detail else ""
+    raise RuntimeError(f"Request failed after {retries} retries ({url}): {last_exc}{detail_suffix}")
 
 
 def _to_openai_tools(tools: Sequence[Any]) -> List[Dict[str, Any]]:
@@ -721,7 +741,6 @@ def _call_chat_model(
             "model": norm_model,
             "messages": messages,
             "temperature": 0.0,
-            "seed": 42,
             "max_tokens": max_tokens,
             "reasoning_effort": "low",
         }
@@ -782,7 +801,28 @@ def _call_chat_model(
     if response_schema is not None:
         body["format"] = response_schema
 
-    res = _http_post_json(f"{target_url}/api/chat", body, headers=req_headers, timeout=300)
+    predict_candidates = [max_tokens]
+    if tools or response_schema is not None:
+        for cap in (2048, 4096):
+            if cap > max_tokens:
+                predict_candidates.append(cap)
+
+    res: Optional[Dict[str, Any]] = None
+    last_err: Optional[RuntimeError] = None
+    for pred_limit in predict_candidates:
+        body["options"]["num_predict"] = pred_limit
+        try:
+            res = _http_post_json(f"{target_url}/api/chat", body, headers=req_headers, timeout=300)
+            break
+        except RuntimeError as exc:
+            last_err = exc
+            err_text = str(exc)
+            if "invalid tool call arguments" in err_text or "unexpected end of JSON input" in err_text:
+                continue
+            raise
+    if res is None:
+        assert last_err is not None
+        raise last_err
     msg = res.get("message") or {}
     pt = int(res.get("prompt_eval_count", 0) or 0)
     ct = int(res.get("eval_count", 0) or 0)
