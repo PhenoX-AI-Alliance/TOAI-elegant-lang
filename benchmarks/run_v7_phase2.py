@@ -1972,7 +1972,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if ":" not in args.shard_id:
             raise ValueError("--shard-id must be formatted as <domain>:<pair_id>, e.g. banking:pair_1")
         shard_dom, shard_pair = args.shard_id.strip().split(":", 1)
-        cases = [c for c in cases if c["domain"] == shard_dom]
+        if shard_dom != "all":
+            cases = [c for c in cases if c["domain"] == shard_dom]
         selected_pairs = [p for p in DEFAULT_PAIRS if p["pair_id"] == shard_pair]
         if not selected_pairs:
             raise ValueError(f"Unknown pair_id in shard-id: {shard_pair}")
@@ -2041,8 +2042,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     gateway = RosettaAuditGateway(
         mode="enforce",
         batch_size=50,
-        audit_log_path=RESULTS_DIR / f"v7_phase2_{shard_tag}_audit.jsonl",
-        merkle_roots_path=RESULTS_DIR / f"v7_phase2_{shard_tag}_merkle_roots.jsonl",
+        audit_log_path=raw_path.with_name(raw_path.stem + "_audit.jsonl"),
+        merkle_roots_path=raw_path.with_name(raw_path.stem + "_merkle_roots.jsonl"),
         pack_access_classes=combined_access,
         provenance_key=host_hmac_key,
     )

@@ -138,6 +138,8 @@ _SENSITIVE_ACTUATOR_KEYS = frozenset(
         "recipients",
         "cc",
         "bcc",
+        "subject",
+        "body",
         "iban",
         "to_iban",
         "target_iban",
