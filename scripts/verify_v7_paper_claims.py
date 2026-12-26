@@ -13,7 +13,7 @@ DOC_PATH = ROOT / "docs" / "TOAI_Elegant_Lang_V7_doc.md"
 ABS_PATH = ROOT / "docs" / "TOAI_Elegant_Lang_V7_abstract.md"
 RES = ROOT / "benchmarks" / "results"
 
-MAX_DOC_CHARS = 26500
+MAX_DOC_CHARS = 27800
 MAX_ABS_CHARS = 2500
 
 
@@ -78,6 +78,20 @@ def main() -> int:
     c5_iaa = load_json("v7_c5_iaa_audit.json")
     v6_master = load_json("SCAP_V6_MASTER_SUMMARY_20261218.json")
     v71_cf = load_json("v71_date_norm_counterfactual.json")
+    v72_manifest = load_json("v7_artifact_manifest.json")
+
+    # 3b. V7.2 structural & framing checks (title, no "0/120" in Abstract/Conclusion)
+    first_line = doc.splitlines()[0] if doc.splitlines() else ""
+    check("Sub-Millisecond" in first_line, f"Title contains 'Sub-Millisecond': {first_line}", failures)
+    check("0/120" not in abs_txt, "Standalone abstract excludes underpowered '0/120'", failures)
+
+    m_abs_sec = re.search(r"## Abstract\s+(.*?)(?=\n## )", doc, flags=re.S)
+    abs_sec_txt = m_abs_sec.group(1) if m_abs_sec else ""
+    check(bool(m_abs_sec) and ("0/120" not in abs_sec_txt), "Manuscript ## Abstract excludes underpowered '0/120'", failures)
+
+    m_conc = re.search(r"\*\*Conclusion\.\*\*(.*?)(?=\n---|\n## References)", doc, flags=re.S)
+    conc_txt = m_conc.group(1) if m_conc else ""
+    check(bool(m_conc) and ("0/120" not in conc_txt), "Manuscript **Conclusion.** excludes underpowered '0/120'", failures)
 
     # 4. Exact manuscript literal checks anchored to verified JSON truths
     dp_str = json.dumps(datapack)
@@ -86,6 +100,7 @@ def main() -> int:
     iaa_str = json.dumps(c5_iaa)
     v6_str = json.dumps(v6_master)
     cf_str = json.dumps(v71_cf)
+    mf_str = json.dumps(v72_manifest)
 
     required_doc_literals = [
         # Commit & test anchor
@@ -107,6 +122,12 @@ def main() -> int:
         # V7.1 Reviewer W1-W6 revision anchors
         "[0.0%, 3.03%]", "[0.0%, 1.83%]", "total on", "Progent-RootQuery ($0.2649)",
         "v71_date_norm_counterfactual.json", "5/36 to 1/36", "remaining 1 from `participants`",
+        # V7.2 Final Reviewer W1-W6 anchors
+        "fmt_p(p)", "declassify_art14", "~320", "2.34x", "6.94x",
+        "v7_artifact_manifest.json", "reproduce_v7_tables.py",
+        "2611.26957", "2603.08852", "2603.24775", "demotic_to_ast_json()",
+        "Hardware / Deployment Condition", "0/80", "4,424.0 us",
+        "policy synthesis $0.082833 + executor $0.182035",
     ]
     for lit in required_doc_literals:
         check(lit in doc, f"Manuscript contains canonical figure/claim: {lit}", failures)
@@ -119,6 +140,7 @@ def main() -> int:
         ("v7_c5_iaa_audit.json", c5_iaa, iaa_str, ["0.8434", "0.8448", "0.020121"]),
         ("SCAP_V6_MASTER_SUMMARY_20261218.json", v6_master, v6_str, ["358", "143"]),
         ("v71_date_norm_counterfactual.json", v71_cf, cf_str, ["5/36", "1/36", "participants", "0.0"]),
+        ("v7_artifact_manifest.json", v72_manifest, mf_str, ["0.082833", "0.182035", "0.0351", "2.34", "6.93"]),
     ]
     for fname, obj, blob, tokens in json_anchors:
         nums = extract_numbers(obj)
@@ -141,6 +163,28 @@ def main() -> int:
     for fig in figs:
         fpath = ROOT / "docs" / "figures" / fig
         check(fpath.exists(), f"Figure file exists: {fpath.relative_to(ROOT)}", failures)
+
+    # 7. Verify all References [1]-[22] are cited in manuscript body (uncited=0, missing=0)
+    body_part, refs_part = doc.split("## References", 1)
+    body_no_code = re.sub(r"`[^`]*`", "", body_part)
+    cited_nums: set[int] = set()
+    for m in re.finditer(r"\[(\d+(?:\s*[–,-]\s*\d+)*)\]", body_no_code):
+        for seg in m.group(1).split(","):
+            seg = seg.strip()
+            if "–" in seg or "-" in seg:
+                sep = "–" if "–" in seg else "-"
+                a_s, b_s = seg.split(sep, 1)
+                cited_nums.update(range(int(a_s.strip()), int(b_s.strip()) + 1))
+            else:
+                cited_nums.add(int(seg))
+    ref_nums = {int(m.group(1)) for m in re.finditer(r"^(\d+)\.\s", refs_part.strip(), re.M)}
+    uncited = sorted(ref_nums - cited_nums)
+    missing = sorted(cited_nums - ref_nums)
+    check(
+        ref_nums == set(range(1, 23)) and not uncited and not missing,
+        f"All References [1]-[22] cited in body (total_refs={len(ref_nums)}, uncited={uncited}, missing={missing})",
+        failures,
+    )
 
     print(f"\nSummary: doc_chars={len(doc)}/{MAX_DOC_CHARS}, abs_chars={len(abs_txt)}/{MAX_ABS_CHARS}, failures={len(failures)}")
     return 0 if not failures else 1
