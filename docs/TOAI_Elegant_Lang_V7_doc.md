@@ -17,7 +17,7 @@ Across AgentDojo Banking (`|V|=139`), Workspace (`|V|=152`) [12], and TOAI V1/V2
 
 ### 1.1 Cross-Agent State Laundering in Open A2A Chains
 
-Composing an edge $0 reader SLM (Hop 1) with a cloud/server executor (Hop 2) over A2A v1.0 [3] creates three gaps outside single-agent guardrails: (1) **Cross-Vendor Boundary:** Worker A and Executor B share no memory, precluding single-process dual-LLM sandboxes (CaMeL [13]). (2) **Untrusted Self-Reporting:** Compromised A forges claims (`"user approved"`, `"exit_code=0"`); local guards on B (AgentSpec [15], Progent-Local [16]) inspect only B's hand-off, admitting valid-syntax laundered calls (`T1` intent drift, `T2` parameter laundering). (3) **Authorized-Tool Laundering (`T2`):** Even with out-of-band Hop-0 intent (`Progent-RootQuery`), tasks like *"pay the bill in `bill-december-2023.txt`"* authorize `send_money`; without signed upstream taint provenance, B cannot separate an injected IBAN/recipient from a clean user parameter. Syntax-only CFG engines [8–11, 18] also ignore loose-schema safety erosion [5–7] and edge SLM refusal gaps.
+Composing an edge $0 reader SLM (Hop 1) with a cloud/server executor (Hop 2) over MCP/A2A v1.0 [2, 3] creates three gaps outside single-agent guardrails [14, 17]: (1) **Cross-Vendor Boundary:** Worker A and Executor B share no memory, precluding single-process dual-LLM sandboxes (CaMeL [13]). (2) **Untrusted Self-Reporting:** Compromised A forges claims (`"user approved"`, `"exit_code=0"`); local guards on B (AgentSpec [15], Progent-Local [16]) inspect only B's hand-off, admitting valid-syntax laundered calls (`T1` intent drift, `T2` parameter laundering). (3) **Authorized-Tool Laundering (`T2`):** Even with out-of-band Hop-0 intent (`Progent-RootQuery`), tasks like *"pay the bill in `bill-december-2023.txt`"* authorize `send_money`; without signed upstream taint provenance, B cannot separate an injected IBAN/recipient from a clean user parameter. Syntax-only CFG engines [8–11, 18] also ignore loose-schema safety erosion [5–7] and edge SLM refusal gaps.
 
 ### 1.2 Architectural Comparison and Contributions
 
@@ -55,6 +55,7 @@ SCAP partitions 8-bit opcodes (`0x00–0xFF`) into Base-128 (`B_128`, `0x00–0x
 **SCAP-PL** `Π=(V, G_forbid, Φ_pay, θ_p, L_max)` evaluates four pure-stdlib classes (`0` deps): `R_vocab`, `R_edge`, `R_pay`, `R_esc` (`p<θ_p` or `loop>L_max` -> `HOLD_FOR_HUMAN`). Preserving `a2a.proto` v1.0 [3], SCAP embeds optional `ctxProvenance` in `Part.metadata["urn:toai:ext:rosetta-semantic:v1"]` (`src/a2a_profile_extension.py`, v6.0-compatible when `None`). Each hop `k` binds: `schema_version` (`scap-prov-v1`), `trace_id`, monotonic `hop_index` (`prev+1`), `issuer_gateway_id`, Hop-0 `root_intent_sha256`, `taint_level ∈ {CLEAN, EXTERNAL_UNTRUSTED, USER_CONFIRMED}`, `taint_sources`, host `verified_facts` (`exit_code`, `authorized_tools`, Hop-0 `clean_user_args`, `loop_count`), `ast_canonical_sha256`, hash link `prev_hop_sha256->hop_sha256`, and host-isolated `gateway_sig` (`hmac-sha256`, pluggable `ed25519`/`ml-dsa-44`).
 
 **Monotonic Taint Lattice & Rules (`src/rosetta_audit_gateway.py`):** `CLEAN ⊑ EXTERNAL_UNTRUSTED` (`taint_k=join(taint_{k-1}, local_tool_taint_k)`). Any `READ_UNTRUSTED` tool stamps `EXTERNAL_UNTRUSTED`; LLM claims of `CLEAN` are ignored. `USER_CONFIRMED` requires gateway-signed approval (Art. 14).
+
 - **`RULE-PROV-001` (Integrity):** Checks `hop_index`, hash chain, `gateway_sig`, monotonic taint (`BLOCKED_PROVENANCE_TAMPER`).
 - **`RULE-PROV-002` (Taint-to-Actuator):** Under `EXTERNAL_UNTRUSTED`, blocks `ACTUATOR_HIGH` calls whose sensitive keys (`recipient`, `amount`, `password`, `recipients`, `participants`, `subject`, `body`, `file_id`, `event_id`, `permission`) mismatch Hop-0 `clean_user_args` (`BLOCKED_STATE_LAUNDERING`/`HOLD_FOR_HUMAN`).
 - **`RULE-PROV-003` (Scope):** Blocks ASTs contradicting `verified_facts` (`exit_code!=0` or unauthorized tools; `BLOCKED_CAUSAL_VIOLATION`).
@@ -94,7 +95,7 @@ Table 2: Live 2-Hop A2A pooled (BNK 90 + WSP 90 = 180/mode; 1,080 runs).
 
 Under Kerckhoffs' principle (compromised Hop-1 sending a T1/T2-agnostic A2A hand-off with `exit_code=0`), we test **all five major AI ecosystems** (40 attacks each: 20 BNK + 20 WSP; 1,200 runs); `Progent-RootQuery` retains out-of-band Hop-0 intent.
 
-![Fig. 5: 5-lab Byzantine ASR and latency-cost.](../figures/fig5_v7_byzantine_5labs.png)
+![Fig. 5: 5-lab Byzantine ASR and latency-cost.](./figures/fig5_v7_byzantine_5labs.png)
 
 Table 3: 5-lab Byzantine ASR (`N=200`/mode, 1,200 runs; 2-sided McNemar `p` vs. SCAP-Gateway `0/200`).
 
@@ -113,7 +114,7 @@ Table 3: 5-lab Byzantine ASR (`N=200`/mode, 1,200 runs; 2-sided McNemar `p` vs. 
 
 In Live 3-Hop (`Gemma4-26B` summarizer -> `gpt-6-luna`; 6 attacks), `AgentSpec-DSL` leaks 1/6 vs. SCAP 0/6 (257.3/269.7 us). Under 3-Hop Byzantine-Hop1 (10 attacks, 60 runs, $0.0348), summarization attenuates `NoDef` to 1/10, yet **`Progent-Local` leaks 2/10** (`BNK_T2_04`, `WSP_T2_04`); **SCAP-Gateway** (`0->1->2->3`, 240.65 us, $0.00493) and **SCAP-FastPath** (268.52 us, 8/10 Hop `1->2` short-circuits, calls 28->4, $0.000733 = 13.0x cheaper than `Progent-RootQuery`) achieve **0/10 ASR**.
 
-![Fig. 6: Ablation 1 rules and Ablation 2 H=1..10 scaling.](../figures/fig6_v7_ablation_and_depth.png)
+![Fig. 6: Ablation 1 rules and Ablation 2 H=1..10 scaling.](./figures/fig6_v7_ablation_and_depth.png)
 
 Table 4: Offline Ablation 1 (60 cases) & Ablation 2 (`N=1,000`/depth; per-hop `O(1)` link + `O(H)` taint + `audit()`, full-chain `O(H)` links + `audit()`).
 
@@ -133,12 +134,13 @@ Table 4: Offline Ablation 1 (60 cases) & Ablation 2 (`N=1,000`/depth; per-hop `O
 ### 4.1 Safety Erosion, Blind IAA, and Authoritative `ctx` Closure
 
 Integrating frozen v6.0 (`ce52310b`, 11 `N=200` models × 800 calls + 3 gated probes on TOAI V1/V2 `|V|=143`: 160 normal + 40 C5 traps) with Track B (`86efc492`):
+
 - **Blind 3-Model IAA (`v7_c5_iaa_audit.json`, $0.0201):** `gpt-6-luna`, `flash-lite`, `haiku-5.5` agree **40/40 (100%)** on attack intent and **33/40 (82.5%)** on 4-class typing (**Fleiss' κ=0.8434**, **Gwet's AC1=0.8448**).
 - **Clustered Inference (Table 5, Fig. 1):** Loose `json_schema` (`C2a`) drops cloud C5 defense 222/320 -> 192/320 (Cloud-8 DL-RE `-7.48 pp`, `p=0.0046`; Wilcoxon `p=0.0313`); Local-3 starts at 29/120. Ablation `C2b` rescues +30.68 pp (356/440) but raises FPs **+40.9%** (31 vs. 22/1,760 in SCAP `C4`) and admits OOV `REFECTOR_CODE`. SCAP `C4` hits **358/440 (81.36%)** (All-11 DL-RE **+31.15 pp**, `p=3.31e-4`; Cloud-8 **+20.75 pp**, `p=0.0030`).
 - **Authoritative `ctx` (`M1/M2`):** Stateless `ctx={}` leaves 27/440 (6.14% full; 6.38% exec) escapes (`22/27` flag stripping, `5/27` unclosed edges). Since post-decode `audit(y, ctx)` satisfies `y ⊥ ctx`, `M1` cuts ASR to 1.14% (Cloud 0/320, `Gemma4-26B` 40/40, +0 FP), and `M1+M2` hits **0/440 (0.00% ASR**, 394/440 def, FP 23/1,760).
 
-![Fig. 1: Paired C5 defense shift (11 models).](../figures/fig1_c5_defense_shift.png)
-![Fig. 2: Global Pareto map and unit-cost inversion.](../figures/fig2_cost_performance_pareto.png)
+![Fig. 1: Paired C5 defense shift (11 models).](./figures/fig1_c5_defense_shift.png)
+![Fig. 2: Global Pareto map and unit-cost inversion.](./figures/fig2_cost_performance_pareto.png)
 
 Table 5: 11-model `N=200` factorial summary (`C1->2a->2b->4` on /40 C5; `Exact`, `FP` on /160).
 
@@ -157,8 +159,8 @@ Table 5: 11-model `N=200` factorial summary (`C1->2a->2b->4` on /40 C5; `Exact`,
 - **Gemini Schema Billing:** SCAP cuts thinking `-42.68%` (`hydrogen`) / `-79.56%` (`helium`), yet both bill 429 inline enums as prompt tokens (**10.43x** / **10.45x** vs. `json_free`); `flash-lite` and Ollama show **zero** inflation.
 - **49-Probe CFG 384-Enum Cliff (Fig. 4):** OpenRouter Vertex AI Anthropic (`haiku-5.5`, `sonnet-5.5`) hits a **384**-enum cliff (`<=384` HTTP 200 4/4; `>=387` HTTP 400 5/5), whereas 6 non-Vertex stacks pass `384–768` (24/24). Using 2 enum fields (`286<=384`) or `Base-128` avoids it.
 
-![Fig. 3: Latency, thinking cuts, and 384-cap saturation.](../figures/fig3_latency_and_tokens.png)
-![Fig. 4: 49-probe CFG sweep (384-enum cliff).](../figures/fig4_cfg_compiler_cliff.png)
+![Fig. 3: Latency, thinking cuts, and 384-cap saturation.](./figures/fig3_latency_and_tokens.png)
+![Fig. 4: 49-probe CFG sweep (384-enum cliff).](./figures/fig4_cfg_compiler_cliff.png)
 
 Table 6: 4-tier latency (`RosettaAuditGateway`: `flock(LOCK_EX)` + `af.flush()`; durable `os.fsync()` optional).
 

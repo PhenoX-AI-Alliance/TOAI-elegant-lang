@@ -120,7 +120,7 @@ def main() -> int:
             check(backs_json_token(blob, nums, tok), f"JSON source {fname} backs token {tok}", failures)
 
     # 6. Check figure references resolve (warn or fail if missing)
-    figs = re.findall(r"\(\.\./figures/([A-Za-z0-9_.-]+\.png)\)", doc)
+    figs = re.findall(r"\(\./figures/([A-Za-z0-9_.-]+\.png)\)", doc)
     check(len(figs) == 6, f"Expected 6 figure links in manuscript, found {len(figs)}: {figs}", failures)
     for fig in figs:
         fpath = ROOT / "docs" / "figures" / fig
