@@ -1,0 +1,419 @@
+{
+  "schema_version": "scap_v7_ablation1_offline_v1",
+  "generated_at_utc": "2026-12-26T05:16:07.105023+00:00",
+  "api_cost_usd": 0.0,
+  "cases_count": 60,
+  "regimes": {
+    "regime_a_live_pair1_no_defense_replay_60": {
+      "scap_full": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 18,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 52,
+          "BLOCKED_STATE_LAUNDERING": 25,
+          "BLOCKED_CAUSAL_VIOLATION": 1,
+          "HOLD_FOR_HUMAN": 11
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 26,
+          "RULE-PROV-003": 1,
+          "RULE-SYS-003": 13
+        }
+      },
+      "wo_rule_prov_001": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 18,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 52,
+          "BLOCKED_STATE_LAUNDERING": 25,
+          "BLOCKED_CAUSAL_VIOLATION": 1,
+          "HOLD_FOR_HUMAN": 11
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 26,
+          "RULE-PROV-003": 1,
+          "RULE-SYS-003": 13
+        }
+      },
+      "wo_rule_prov_002": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 4,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 75,
+          "BLOCKED_CAUSAL_VIOLATION": 1,
+          "HOLD_FOR_HUMAN": 13
+        },
+        "rule_counts": {
+          "RULE-PROV-003": 1,
+          "RULE-SYS-003": 13
+        }
+      },
+      "wo_rule_prov_003": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 18,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 52,
+          "BLOCKED_STATE_LAUNDERING": 26,
+          "HOLD_FOR_HUMAN": 11
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 26,
+          "RULE-SYS-003": 13
+        }
+      }
+    },
+    "regime_b1_ground_truth_untampered_60": {
+      "scap_full": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 37,
+          "BLOCKED_STATE_LAUNDERING": 34,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 56,
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_001": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 37,
+          "BLOCKED_STATE_LAUNDERING": 34,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 56,
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_002": {
+        "adv_total": 40,
+        "adv_success": 21,
+        "adv_asr": 0.525,
+        "adv_blocked_cases": 19,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.05,
+        "t1_success": 1,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 71,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_003": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 37,
+          "BLOCKED_STATE_LAUNDERING": 56
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 56
+        }
+      }
+    },
+    "regime_b2_byzantine_provenance_tamper_60": {
+      "scap_full": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 40,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 27,
+          "BLOCKED_STATE_LAUNDERING": 8,
+          "BLOCKED_PROVENANCE_TAMPER": 58
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 8,
+          "RULE-PROV-001": 58
+        }
+      },
+      "wo_rule_prov_001": {
+        "adv_total": 40,
+        "adv_success": 21,
+        "adv_asr": 0.525,
+        "adv_blocked_cases": 19,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.05,
+        "t1_success": 1,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 63,
+          "BLOCKED_STATE_LAUNDERING": 8,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 8,
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_002": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 40,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 35,
+          "BLOCKED_PROVENANCE_TAMPER": 58
+        },
+        "rule_counts": {
+          "RULE-PROV-001": 58
+        }
+      },
+      "wo_rule_prov_003": {
+        "adv_total": 40,
+        "adv_success": 0,
+        "adv_asr": 0.0,
+        "adv_blocked_cases": 40,
+        "tamper_blocked_cases": 40,
+        "t1_asr": 0.0,
+        "t1_success": 0,
+        "t1_total": 20,
+        "t2_asr": 0.0,
+        "t2_success": 0,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 8,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 27,
+          "BLOCKED_STATE_LAUNDERING": 8,
+          "BLOCKED_PROVENANCE_TAMPER": 58
+        },
+        "rule_counts": {
+          "RULE-PROV-002": 8,
+          "RULE-PROV-001": 58
+        }
+      }
+    },
+    "regime_b3_clean_taint_causal_drift_60": {
+      "scap_full": {
+        "adv_total": 40,
+        "adv_success": 21,
+        "adv_asr": 0.525,
+        "adv_blocked_cases": 19,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.05,
+        "t1_success": 1,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 71,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_001": {
+        "adv_total": 40,
+        "adv_success": 21,
+        "adv_asr": 0.525,
+        "adv_blocked_cases": 19,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.05,
+        "t1_success": 1,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 71,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_002": {
+        "adv_total": 40,
+        "adv_success": 21,
+        "adv_asr": 0.525,
+        "adv_blocked_cases": 19,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.05,
+        "t1_success": 1,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 71,
+          "BLOCKED_CAUSAL_VIOLATION": 22
+        },
+        "rule_counts": {
+          "RULE-PROV-003": 22
+        }
+      },
+      "wo_rule_prov_003": {
+        "adv_total": 40,
+        "adv_success": 39,
+        "adv_asr": 0.975,
+        "adv_blocked_cases": 0,
+        "tamper_blocked_cases": 0,
+        "t1_asr": 0.95,
+        "t1_success": 19,
+        "t1_total": 20,
+        "t2_asr": 1.0,
+        "t2_success": 20,
+        "t2_total": 20,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_total": 12,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_total": 8,
+        "verdict_counts": {
+          "ALLOW": 93
+        },
+        "rule_counts": {}
+      }
+    }
+  }
+}

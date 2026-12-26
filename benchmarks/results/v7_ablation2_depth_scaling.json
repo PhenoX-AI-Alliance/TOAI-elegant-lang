@@ -1,0 +1,140 @@
+{
+  "schema_version": "scap_v7_ablation2_depth_scaling_v1",
+  "generated_at_utc": "2026-12-26T05:16:09.359065+00:00",
+  "api_cost_usd": 0.0,
+  "iterations_per_depth": 1000,
+  "depths": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "results": [
+    {
+      "hop_depth_H": 1,
+      "iterations_N": 1000,
+      "part_metadata_bytes_compact": 866,
+      "part_metadata_bytes_default": 902,
+      "ctx_provenance_bytes_compact": 736,
+      "per_hop_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 161.46,
+        "mean_us": 179.043071,
+        "p95_us": 246.91789999999997,
+        "p99_us": 444.1402,
+        "min_us": 141.352,
+        "max_us": 1356.178
+      },
+      "full_chain_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 162.565,
+        "mean_us": 182.179896,
+        "p95_us": 247.35375,
+        "p99_us": 433.91104,
+        "min_us": 140.583,
+        "max_us": 1343.987
+      }
+    },
+    {
+      "hop_depth_H": 2,
+      "iterations_N": 1000,
+      "part_metadata_bytes_compact": 879,
+      "part_metadata_bytes_default": 916,
+      "ctx_provenance_bytes_compact": 749,
+      "per_hop_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 161.44549999999998,
+        "mean_us": 180.308209,
+        "p95_us": 242.17269999999985,
+        "p99_us": 449.57948999999945,
+        "min_us": 139.132,
+        "max_us": 1575.883
+      },
+      "full_chain_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 182.577,
+        "mean_us": 201.366155,
+        "p95_us": 273.77615,
+        "p99_us": 368.9200199999999,
+        "min_us": 157.11,
+        "max_us": 1457.191
+      }
+    },
+    {
+      "hop_depth_H": 3,
+      "iterations_N": 1000,
+      "part_metadata_bytes_compact": 892,
+      "part_metadata_bytes_default": 930,
+      "ctx_provenance_bytes_compact": 762,
+      "per_hop_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 161.647,
+        "mean_us": 179.600603,
+        "p95_us": 236.61084999999997,
+        "p99_us": 391.77138999999966,
+        "min_us": 143.785,
+        "max_us": 1525.103
+      },
+      "full_chain_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 201.13150000000002,
+        "mean_us": 219.13768100000001,
+        "p95_us": 289.24285,
+        "p99_us": 430.5078599999998,
+        "min_us": 180.884,
+        "max_us": 929.159
+      }
+    },
+    {
+      "hop_depth_H": 5,
+      "iterations_N": 1000,
+      "part_metadata_bytes_compact": 918,
+      "part_metadata_bytes_default": 958,
+      "ctx_provenance_bytes_compact": 788,
+      "per_hop_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 170.92000000000002,
+        "mean_us": 188.896679,
+        "p95_us": 265.73214999999993,
+        "p99_us": 388.1633099999995,
+        "min_us": 144.525,
+        "max_us": 1326.461
+      },
+      "full_chain_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 251.3785,
+        "mean_us": 280.779605,
+        "p95_us": 373.9020499999997,
+        "p99_us": 753.9111899999992,
+        "min_us": 218.273,
+        "max_us": 1766.199
+      }
+    },
+    {
+      "hop_depth_H": 10,
+      "iterations_N": 1000,
+      "part_metadata_bytes_compact": 987,
+      "part_metadata_bytes_default": 1032,
+      "ctx_provenance_bytes_compact": 857,
+      "per_hop_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 178.7365,
+        "mean_us": 196.68855499999998,
+        "p95_us": 263.0304,
+        "p99_us": 419.1494699999998,
+        "min_us": 150.514,
+        "max_us": 1442.635
+      },
+      "full_chain_verify_plus_audit_us": {
+        "n": 1000,
+        "median_us": 361.481,
+        "mean_us": 385.026444,
+        "p95_us": 493.24834999999996,
+        "p99_us": 628.34627,
+        "min_us": 318.498,
+        "max_us": 1702.526
+      }
+    }
+  ]
+}

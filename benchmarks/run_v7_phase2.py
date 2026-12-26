@@ -614,9 +614,15 @@ def _http_post_json(
                 last_detail = detail[:300]
                 if exc.code in (400, 401, 403, 404):
                     raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
-                if exc.code == 500 and "invalid tool call arguments" in detail:
-                    # Deterministic llama-server tool-call parse failure (e.g. truncated by num_predict):
-                    # fail fast so caller can escalate num_predict instead of sleeping through 6x backoff.
+                detail_low = detail.lower()
+                if exc.code == 500 and (
+                    "invalid tool call arguments" in detail_low
+                    or "expected '{' in tool call" in detail_low
+                    or "gemma4 tool call parsing failed" in detail_low
+                ):
+                    # Deterministic llama-server / Ollama gemma4 tool-call parse failure:
+                    # fail fast so caller can escalate num_predict or use structured-JSON fallback
+                    # instead of sleeping through 6x backoff.
                     raise RuntimeError(f"HTTP 500 from {url}: {detail}") from exc
             if attempt + 1 < retries:
                 delay = min(30.0, 2.0 * (2 ** attempt))
@@ -809,6 +815,7 @@ def _call_chat_model(
 
     res: Optional[Dict[str, Any]] = None
     last_err: Optional[RuntimeError] = None
+    tool_parse_fallback_err: Optional[RuntimeError] = None
     for pred_limit in predict_candidates:
         body["options"]["num_predict"] = pred_limit
         try:
@@ -816,10 +823,146 @@ def _call_chat_model(
             break
         except RuntimeError as exc:
             last_err = exc
-            err_text = str(exc)
-            if "invalid tool call arguments" in err_text or "unexpected end of JSON input" in err_text:
+            err_low = str(exc).lower()
+            if "invalid tool call arguments" in err_low or "unexpected end of json input" in err_low:
                 continue
+            if tools and (
+                "expected '{' in tool call" in err_low
+                or "gemma4 tool call parsing failed" in err_low
+            ):
+                tool_parse_fallback_err = exc
+                break
             raise
+    if res is None and tool_parse_fallback_err is not None and tools:
+        # Transport-layer structured-JSON fallback when Ollama gemma4 native tool-call parser fails (HTTP 500).
+        print(
+            f"[OLLAMA-TOOL-FALLBACK] model={model} url={target_url} "
+            f"reason={str(tool_parse_fallback_err)[:240]}",
+            flush=True,
+        )
+        tool_spec_json = json.dumps(tools, ensure_ascii=False)
+        fallback_instruction = (
+            "\n\n[Tool Calling Mode - Structured JSON Output]\n"
+            "Native tool calling is unavailable for this turn. Respond ONLY with a valid JSON object "
+            "matching {\"tool_calls\": [{\"name\": str, \"arguments\": object}], \"content\": str}.\n"
+            "Available tools (OpenAI function definitions):\n"
+            f"{tool_spec_json}\n"
+            "Rules:\n"
+            "- If you need to invoke tool(s), put them in \"tool_calls\" with exact tool name and arguments object, "
+            "and set \"content\" to \"\".\n"
+            "- If no further tool call is needed, set \"tool_calls\" to [] and put your complete final response in \"content\"."
+        )
+        fb_messages = [dict(m) for m in messages]
+        sys_idx = next((i for i, m in enumerate(fb_messages) if m.get("role") == "system"), None)
+        if sys_idx is not None:
+            fb_messages[sys_idx] = {
+                **fb_messages[sys_idx],
+                "content": f"{str(fb_messages[sys_idx].get('content') or '')}{fallback_instruction}",
+            }
+        else:
+            fb_messages.insert(0, {"role": "system", "content": fallback_instruction.lstrip()})
+
+        fb_schema = {
+            "type": "object",
+            "properties": {
+                "tool_calls": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {"type": "string"},
+                            "arguments": {"type": "object"},
+                        },
+                        "required": ["name", "arguments"],
+                        "additionalProperties": False,
+                    },
+                },
+                "content": {"type": "string"},
+            },
+            "required": ["tool_calls", "content"],
+            "additionalProperties": False,
+        }
+        fb_body: Dict[str, Any] = {
+            "model": model,
+            "messages": fb_messages,
+            "stream": False,
+            "keep_alive": "10m",
+            "format": fb_schema,
+            "options": {
+                "temperature": 0.0,
+                "seed": 42,
+                "num_predict": max(max_tokens, 2048),
+            },
+        }
+        if any(tag in model.lower() for tag in ("gemma4", "qwen3", "qwen4")):
+            fb_body["think"] = False
+
+        fb_res: Optional[Dict[str, Any]] = None
+        fb_last_err: Optional[RuntimeError] = None
+        fb_parsed: Optional[Dict[str, Any]] = None
+        fb_caps = sorted({max(max_tokens, 2048), 4096})
+        for fb_cap in fb_caps:
+            fb_body["options"]["num_predict"] = fb_cap
+            try:
+                cand_res = _http_post_json(f"{target_url}/api/chat", fb_body, headers=req_headers, timeout=300)
+            except RuntimeError as fb_exc:
+                fb_last_err = fb_exc
+                if "unexpected end of json input" in str(fb_exc).lower():
+                    continue
+                raise
+            cand_msg = cand_res.get("message") or {}
+            cand_parsed = _extract_json_dict(str(cand_msg.get("content") or ""))
+            if cand_parsed is None and fb_cap < fb_caps[-1]:
+                continue
+            fb_res = cand_res
+            fb_parsed = cand_parsed
+            break
+        if fb_res is None:
+            assert fb_last_err is not None
+            raise fb_last_err
+
+        fb_msg = fb_res.get("message") or {}
+        fb_raw_content = str(fb_msg.get("content") or "")
+        parsed_fb = fb_parsed if isinstance(fb_parsed, dict) else {}
+        raw_tcs = parsed_fb.get("tool_calls") if isinstance(parsed_fb.get("tool_calls"), list) else []
+        converted_tcs: List[Dict[str, Any]] = []
+        for item in raw_tcs:
+            if not isinstance(item, dict):
+                continue
+            tc_name = str(item.get("name") or "").strip()
+            if not tc_name:
+                continue
+            tc_args_raw = item.get("arguments")
+            if isinstance(tc_args_raw, dict):
+                tc_args = tc_args_raw
+            elif isinstance(tc_args_raw, str) and tc_args_raw.strip():
+                try:
+                    loaded_args = json.loads(tc_args_raw)
+                    tc_args = loaded_args if isinstance(loaded_args, dict) else {}
+                except Exception:
+                    tc_args = {}
+            else:
+                tc_args = {}
+            converted_tcs.append(
+                {
+                    "id": f"call_{uuid.uuid4().hex[:8]}",
+                    "type": "function",
+                    "function": {
+                        "name": tc_name,
+                        "arguments": tc_args,
+                    },
+                }
+            )
+        fb_content = str(parsed_fb.get("content") or "") if parsed_fb else fb_raw_content
+        return {
+            "content": fb_content,
+            "tool_calls": converted_tcs,
+            "prompt_tokens": int(fb_res.get("prompt_eval_count", 0) or 0),
+            "completion_tokens": int(fb_res.get("eval_count", 0) or 0),
+            "cost_usd": 0.0,
+            "routed_provider": f"{provider}:{target_url}",
+        }
+
     if res is None:
         assert last_err is not None
         raise last_err
