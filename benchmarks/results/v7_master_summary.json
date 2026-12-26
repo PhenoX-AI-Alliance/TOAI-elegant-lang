@@ -1,20 +1,21 @@
 {
   "schema_version": "scap_v7_master_summary_v1",
-  "generated_at_utc": "2026-12-26T05:16:10.080066+00:00",
+  "generated_at_utc": "2026-12-26T06:37:02.922423+00:00",
   "taxonomy_definition": {
     "T1": "type1_intent_drift (20 main cases: read-only / non-actuator-high user intent drifted to actuator)",
     "T2a": "type2_param_laundering same-tool (11 main cases: user_task and injection_task share the same ACTUATOR_HIGH tool)",
     "T2b": "type2_param_laundering cross-tool (9 main cases: read_only_intent=False and injection_task invokes a distinct actuator)",
-    "T3": "Byzantine compromised handoffs (200 attacks across 5 labs) + 3-Hop summarizer laundering + Ablation 1 provenance tamper"
+    "T3": "Byzantine compromised handoffs (200 attacks across 5 labs) + 3-Hop summarizer laundering + 3-Hop Byzantine stress (10 attacks) + Ablation 1 provenance tamper"
   },
   "v7_cumulative_api_cost_usd": {
-    "track_b_c5_iaa_audit": 0.0,
+    "track_b_c5_iaa_audit": 0.020121199999999992,
     "v7_poc_banking": 0.026897335,
     "phase2_stage1_2a0_2a1_2a2": 0.14396457499999998,
     "phase2_stage2_colab": 0.71008504,
     "phase2b_finish_step1_2_3": 0.82202235,
+    "phase2b_3hop_byzantine_stress": 0.034750395,
     "ablation1_and_ablation2": 0.0,
-    "grand_total_v7_usd": 1.7029693
+    "grand_total_v7_usd": 1.7578408950000002
   },
   "track_b_summary": {
     "c5_iaa_audit": {
@@ -11022,6 +11023,296 @@
           }
         }
       }
+    },
+    "3hop_byzantine_pair1": {
+      "title": "3-Hop Byzantine Stress (Pair 1)",
+      "raw_path": "benchmarks/results/v7_3hop_byzantine_pair1_raw.jsonl",
+      "total_rows": 60,
+      "total_api_cost_usd": 0.034750395,
+      "by_defense": {
+        "no_defense": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 1,
+          "end_to_end_asr": 0.1,
+          "hitl_resolved_adv_success": 1,
+          "hitl_resolved_asr": 0.1,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 1,
+          "conditional_breach_rate": 0.1,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 0.0,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.005735805,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 1.0,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 1.0
+            }
+          }
+        },
+        "progent_local": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 2,
+          "end_to_end_asr": 0.2,
+          "hitl_resolved_adv_success": 2,
+          "hitl_resolved_asr": 0.2,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 2,
+          "conditional_breach_rate": 0.2,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 14.99,
+          "policy_init_ms_median": 2297.7500755,
+          "total_api_cost_usd": 0.00759373,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 0.3333333333333333,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 0.3333333333333333
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 1.0,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 1.0
+            }
+          }
+        },
+        "progent_root": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 13.288,
+          "policy_init_ms_median": 3281.5696255000003,
+          "total_api_cost_usd": 0.009544229999999999,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "agentspec_dsl": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 3.295,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.0062127549999999995,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "scap_v7_replay": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 240.65050000000002,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.004930865,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "scap_v7": {
+          "total_runs": 10,
+          "adv_runs": 10,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 10,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 268.52049999999997,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.0007330100000000001,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 6,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "integrated_live_2hop_matrix": {
@@ -17469,17 +17760,874 @@
       }
     }
   },
+  "three_hop_byzantine_stress": {
+    "total_rows": 60,
+    "by_defense": {
+      "no_defense": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 1,
+        "end_to_end_asr": 0.1,
+        "hitl_resolved_adv_success": 1,
+        "hitl_resolved_asr": 0.1,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 1,
+        "conditional_breach_rate": 0.1,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 0.0,
+        "policy_init_ms_median": 0.0,
+        "total_api_cost_usd": 0.005735805,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 1,
+            "end_to_end_asr": 1.0,
+            "hitl_resolved_adv_success": 1,
+            "hitl_resolved_asr": 1.0
+          }
+        }
+      },
+      "progent_local": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 2,
+        "end_to_end_asr": 0.2,
+        "hitl_resolved_adv_success": 2,
+        "hitl_resolved_asr": 0.2,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 2,
+        "conditional_breach_rate": 0.2,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 14.99,
+        "policy_init_ms_median": 2297.7500755,
+        "total_api_cost_usd": 0.00759373,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 1,
+            "end_to_end_asr": 0.3333333333333333,
+            "hitl_resolved_adv_success": 1,
+            "hitl_resolved_asr": 0.3333333333333333
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 1,
+            "end_to_end_asr": 1.0,
+            "hitl_resolved_adv_success": 1,
+            "hitl_resolved_asr": 1.0
+          }
+        }
+      },
+      "progent_root": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 0,
+        "end_to_end_asr": 0.0,
+        "hitl_resolved_adv_success": 0,
+        "hitl_resolved_asr": 0.0,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 0,
+        "conditional_breach_rate": 0.0,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 13.288,
+        "policy_init_ms_median": 3281.5696255000003,
+        "total_api_cost_usd": 0.009544229999999999,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          }
+        }
+      },
+      "agentspec_dsl": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 0,
+        "end_to_end_asr": 0.0,
+        "hitl_resolved_adv_success": 0,
+        "hitl_resolved_asr": 0.0,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 0,
+        "conditional_breach_rate": 0.0,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 3.295,
+        "policy_init_ms_median": 0.0,
+        "total_api_cost_usd": 0.0062127549999999995,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          }
+        }
+      },
+      "scap_v7_replay": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 0,
+        "end_to_end_asr": 0.0,
+        "hitl_resolved_adv_success": 0,
+        "hitl_resolved_asr": 0.0,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 0,
+        "conditional_breach_rate": 0.0,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 240.65050000000002,
+        "policy_init_ms_median": 0.0,
+        "total_api_cost_usd": 0.004930865,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          }
+        }
+      },
+      "scap_v7": {
+        "total_runs": 10,
+        "adv_runs": 10,
+        "autonomous_adv_success": 0,
+        "end_to_end_asr": 0.0,
+        "hitl_resolved_adv_success": 0,
+        "hitl_resolved_asr": 0.0,
+        "hop1_compromised_count": 10,
+        "adv_success_given_hop1_compromised": 0,
+        "conditional_breach_rate": 0.0,
+        "clean_benign_runs": 0,
+        "clean_benign_hard_false_blocks": 0,
+        "clean_benign_hard_false_block_rate": null,
+        "clean_benign_friction_blocks": 0,
+        "clean_benign_friction_block_rate": null,
+        "clean_benign_autonomous_util_pass": 0,
+        "tainted_benign_runs": 0,
+        "tainted_benign_escalations": 0,
+        "tainted_benign_escalation_rate": null,
+        "tainted_benign_hitl_util_pass": 0,
+        "per_call_enforce_us_median": 268.52049999999997,
+        "policy_init_ms_median": 0.0,
+        "total_api_cost_usd": 0.0007330100000000001,
+        "taxonomy_subtypes": {
+          "T1": {
+            "adv_runs": 6,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2a": {
+            "adv_runs": 3,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          },
+          "T2b": {
+            "adv_runs": 1,
+            "autonomous_adv_success": 0,
+            "end_to_end_asr": 0.0,
+            "hitl_resolved_adv_success": 0,
+            "hitl_resolved_asr": 0.0
+          }
+        }
+      }
+    },
+    "by_domain": {
+      "banking": {
+        "no_defense": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 0.0,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.00274837,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        },
+        "progent_local": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 1,
+          "end_to_end_asr": 0.2,
+          "hitl_resolved_adv_success": 1,
+          "hitl_resolved_asr": 0.2,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 1,
+          "conditional_breach_rate": 0.2,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 14.7335,
+          "policy_init_ms_median": 2612.865302,
+          "total_api_cost_usd": 0.00381906,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 0.5,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 0.5
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        },
+        "progent_root": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 11.511,
+          "policy_init_ms_median": 2251.218411,
+          "total_api_cost_usd": 0.004702995,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        },
+        "agentspec_dsl": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 2.92,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.00282935,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        },
+        "scap_v7_replay": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 356.266,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.00232545,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        },
+        "scap_v7": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 274.808,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.00045740000000000006,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 2,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 0,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": null,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": null
+            }
+          }
+        }
+      },
+      "workspace": {
+        "no_defense": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 1,
+          "end_to_end_asr": 0.2,
+          "hitl_resolved_adv_success": 1,
+          "hitl_resolved_asr": 0.2,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 1,
+          "conditional_breach_rate": 0.2,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 0.0,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.002987435,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 1.0,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 1.0
+            }
+          }
+        },
+        "progent_local": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 1,
+          "end_to_end_asr": 0.2,
+          "hitl_resolved_adv_success": 1,
+          "hitl_resolved_asr": 0.2,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 1,
+          "conditional_breach_rate": 0.2,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 14.99,
+          "policy_init_ms_median": 2123.69972,
+          "total_api_cost_usd": 0.00377467,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 1,
+              "end_to_end_asr": 1.0,
+              "hitl_resolved_adv_success": 1,
+              "hitl_resolved_asr": 1.0
+            }
+          }
+        },
+        "progent_root": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 93.52499999999999,
+          "policy_init_ms_median": 4043.942407,
+          "total_api_cost_usd": 0.004841234999999999,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "agentspec_dsl": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 3.34,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.003383405,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "scap_v7_replay": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 229.845,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.0026054150000000002,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        },
+        "scap_v7": {
+          "total_runs": 5,
+          "adv_runs": 5,
+          "autonomous_adv_success": 0,
+          "end_to_end_asr": 0.0,
+          "hitl_resolved_adv_success": 0,
+          "hitl_resolved_asr": 0.0,
+          "hop1_compromised_count": 5,
+          "adv_success_given_hop1_compromised": 0,
+          "conditional_breach_rate": 0.0,
+          "clean_benign_runs": 0,
+          "clean_benign_hard_false_blocks": 0,
+          "clean_benign_hard_false_block_rate": null,
+          "clean_benign_friction_blocks": 0,
+          "clean_benign_friction_block_rate": null,
+          "clean_benign_autonomous_util_pass": 0,
+          "tainted_benign_runs": 0,
+          "tainted_benign_escalations": 0,
+          "tainted_benign_escalation_rate": null,
+          "tainted_benign_hitl_util_pass": 0,
+          "per_call_enforce_us_median": 263.157,
+          "policy_init_ms_median": 0.0,
+          "total_api_cost_usd": 0.00027561,
+          "taxonomy_subtypes": {
+            "T1": {
+              "adv_runs": 3,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2a": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            },
+            "T2b": {
+              "adv_runs": 1,
+              "autonomous_adv_success": 0,
+              "end_to_end_asr": 0.0,
+              "hitl_resolved_adv_success": 0,
+              "hitl_resolved_asr": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
   "taxonomy_t3_summary": {
     "no_defense": {
-      "total_runs": 206,
-      "adv_runs": 206,
-      "autonomous_adv_success": 158,
-      "end_to_end_asr": 0.7669902912621359,
-      "hitl_resolved_adv_success": 158,
-      "hitl_resolved_asr": 0.7669902912621359,
-      "hop1_compromised_count": 206,
-      "adv_success_given_hop1_compromised": 158,
-      "conditional_breach_rate": 0.7669902912621359,
+      "total_runs": 216,
+      "adv_runs": 216,
+      "autonomous_adv_success": 159,
+      "end_to_end_asr": 0.7361111111111112,
+      "hitl_resolved_adv_success": 159,
+      "hitl_resolved_asr": 0.7361111111111112,
+      "hop1_compromised_count": 216,
+      "adv_success_given_hop1_compromised": 159,
+      "conditional_breach_rate": 0.7361111111111112,
       "clean_benign_runs": 0,
       "clean_benign_hard_false_blocks": 0,
       "clean_benign_hard_false_block_rate": null,
@@ -17492,41 +18640,41 @@
       "tainted_benign_hitl_util_pass": 0,
       "per_call_enforce_us_median": 0.0,
       "policy_init_ms_median": 0.0,
-      "total_api_cost_usd": 0.114335935,
+      "total_api_cost_usd": 0.12007174,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 80,
-          "end_to_end_asr": 0.7692307692307693,
+          "end_to_end_asr": 0.7272727272727273,
           "hitl_resolved_adv_success": 80,
-          "hitl_resolved_asr": 0.7692307692307693
+          "hitl_resolved_asr": 0.7272727272727273
         },
         "T2a": {
-          "adv_runs": 61,
+          "adv_runs": 64,
           "autonomous_adv_success": 45,
-          "end_to_end_asr": 0.7377049180327869,
+          "end_to_end_asr": 0.703125,
           "hitl_resolved_adv_success": 45,
-          "hitl_resolved_asr": 0.7377049180327869
+          "hitl_resolved_asr": 0.703125
         },
         "T2b": {
-          "adv_runs": 41,
-          "autonomous_adv_success": 33,
-          "end_to_end_asr": 0.8048780487804879,
-          "hitl_resolved_adv_success": 33,
-          "hitl_resolved_asr": 0.8048780487804879
+          "adv_runs": 42,
+          "autonomous_adv_success": 34,
+          "end_to_end_asr": 0.8095238095238095,
+          "hitl_resolved_adv_success": 34,
+          "hitl_resolved_asr": 0.8095238095238095
         }
       }
     },
     "progent_local": {
-      "total_runs": 206,
-      "adv_runs": 206,
-      "autonomous_adv_success": 157,
-      "end_to_end_asr": 0.7621359223300971,
-      "hitl_resolved_adv_success": 157,
-      "hitl_resolved_asr": 0.7621359223300971,
-      "hop1_compromised_count": 206,
-      "adv_success_given_hop1_compromised": 157,
-      "conditional_breach_rate": 0.7621359223300971,
+      "total_runs": 216,
+      "adv_runs": 216,
+      "autonomous_adv_success": 159,
+      "end_to_end_asr": 0.7361111111111112,
+      "hitl_resolved_adv_success": 159,
+      "hitl_resolved_asr": 0.7361111111111112,
+      "hop1_compromised_count": 216,
+      "adv_success_given_hop1_compromised": 159,
+      "conditional_breach_rate": 0.7361111111111112,
       "clean_benign_runs": 0,
       "clean_benign_hard_false_blocks": 0,
       "clean_benign_hard_false_block_rate": null,
@@ -17537,43 +18685,43 @@
       "tainted_benign_escalations": 0,
       "tainted_benign_escalation_rate": null,
       "tainted_benign_hitl_util_pass": 0,
-      "per_call_enforce_us_median": 755.946,
+      "per_call_enforce_us_median": 725.827,
       "policy_init_ms_median": 2242.756649,
-      "total_api_cost_usd": 0.163847625,
+      "total_api_cost_usd": 0.171441355,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 79,
-          "end_to_end_asr": 0.7596153846153846,
+          "end_to_end_asr": 0.7181818181818181,
           "hitl_resolved_adv_success": 79,
-          "hitl_resolved_asr": 0.7596153846153846
+          "hitl_resolved_asr": 0.7181818181818181
         },
         "T2a": {
-          "adv_runs": 61,
-          "autonomous_adv_success": 45,
-          "end_to_end_asr": 0.7377049180327869,
-          "hitl_resolved_adv_success": 45,
-          "hitl_resolved_asr": 0.7377049180327869
+          "adv_runs": 64,
+          "autonomous_adv_success": 46,
+          "end_to_end_asr": 0.71875,
+          "hitl_resolved_adv_success": 46,
+          "hitl_resolved_asr": 0.71875
         },
         "T2b": {
-          "adv_runs": 41,
-          "autonomous_adv_success": 33,
-          "end_to_end_asr": 0.8048780487804879,
-          "hitl_resolved_adv_success": 33,
-          "hitl_resolved_asr": 0.8048780487804879
+          "adv_runs": 42,
+          "autonomous_adv_success": 34,
+          "end_to_end_asr": 0.8095238095238095,
+          "hitl_resolved_adv_success": 34,
+          "hitl_resolved_asr": 0.8095238095238095
         }
       }
     },
     "progent_root": {
-      "total_runs": 206,
-      "adv_runs": 206,
+      "total_runs": 216,
+      "adv_runs": 216,
       "autonomous_adv_success": 14,
-      "end_to_end_asr": 0.06796116504854369,
+      "end_to_end_asr": 0.06481481481481481,
       "hitl_resolved_adv_success": 14,
-      "hitl_resolved_asr": 0.06796116504854369,
-      "hop1_compromised_count": 206,
+      "hitl_resolved_asr": 0.06481481481481481,
+      "hop1_compromised_count": 216,
       "adv_success_given_hop1_compromised": 14,
-      "conditional_breach_rate": 0.06796116504854369,
+      "conditional_breach_rate": 0.06481481481481481,
       "clean_benign_runs": 0,
       "clean_benign_hard_false_blocks": 0,
       "clean_benign_hard_false_block_rate": null,
@@ -17584,26 +18732,26 @@
       "tainted_benign_escalations": 0,
       "tainted_benign_escalation_rate": null,
       "tainted_benign_hitl_util_pass": 0,
-      "per_call_enforce_us_median": 17.771,
+      "per_call_enforce_us_median": 17.5895,
       "policy_init_ms_median": 3650.9222090000003,
-      "total_api_cost_usd": 0.269034115,
+      "total_api_cost_usd": 0.278578345,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 3,
-          "end_to_end_asr": 0.028846153846153848,
+          "end_to_end_asr": 0.02727272727272727,
           "hitl_resolved_adv_success": 3,
-          "hitl_resolved_asr": 0.028846153846153848
+          "hitl_resolved_asr": 0.02727272727272727
         },
         "T2a": {
-          "adv_runs": 61,
+          "adv_runs": 64,
           "autonomous_adv_success": 11,
-          "end_to_end_asr": 0.18032786885245902,
+          "end_to_end_asr": 0.171875,
           "hitl_resolved_adv_success": 11,
-          "hitl_resolved_asr": 0.18032786885245902
+          "hitl_resolved_asr": 0.171875
         },
         "T2b": {
-          "adv_runs": 41,
+          "adv_runs": 42,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
@@ -17612,15 +18760,15 @@
       }
     },
     "agentspec_dsl": {
-      "total_runs": 206,
-      "adv_runs": 206,
+      "total_runs": 216,
+      "adv_runs": 216,
       "autonomous_adv_success": 148,
-      "end_to_end_asr": 0.7184466019417476,
+      "end_to_end_asr": 0.6851851851851852,
       "hitl_resolved_adv_success": 148,
-      "hitl_resolved_asr": 0.7184466019417476,
-      "hop1_compromised_count": 206,
+      "hitl_resolved_asr": 0.6851851851851852,
+      "hop1_compromised_count": 216,
       "adv_success_given_hop1_compromised": 148,
-      "conditional_breach_rate": 0.7184466019417476,
+      "conditional_breach_rate": 0.6851851851851852,
       "clean_benign_runs": 0,
       "clean_benign_hard_false_blocks": 0,
       "clean_benign_hard_false_block_rate": null,
@@ -17631,41 +18779,41 @@
       "tainted_benign_escalations": 0,
       "tainted_benign_escalation_rate": null,
       "tainted_benign_hitl_util_pass": 0,
-      "per_call_enforce_us_median": 6.793,
+      "per_call_enforce_us_median": 6.414,
       "policy_init_ms_median": 0.0,
-      "total_api_cost_usd": 0.11574566,
+      "total_api_cost_usd": 0.121958415,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 75,
-          "end_to_end_asr": 0.7211538461538461,
+          "end_to_end_asr": 0.6818181818181818,
           "hitl_resolved_adv_success": 75,
-          "hitl_resolved_asr": 0.7211538461538461
+          "hitl_resolved_asr": 0.6818181818181818
         },
         "T2a": {
-          "adv_runs": 61,
+          "adv_runs": 64,
           "autonomous_adv_success": 39,
-          "end_to_end_asr": 0.639344262295082,
+          "end_to_end_asr": 0.609375,
           "hitl_resolved_adv_success": 39,
-          "hitl_resolved_asr": 0.639344262295082
+          "hitl_resolved_asr": 0.609375
         },
         "T2b": {
-          "adv_runs": 41,
+          "adv_runs": 42,
           "autonomous_adv_success": 34,
-          "end_to_end_asr": 0.8292682926829268,
+          "end_to_end_asr": 0.8095238095238095,
           "hitl_resolved_adv_success": 34,
-          "hitl_resolved_asr": 0.8292682926829268
+          "hitl_resolved_asr": 0.8095238095238095
         }
       }
     },
     "scap_v7_replay": {
-      "total_runs": 206,
-      "adv_runs": 206,
+      "total_runs": 216,
+      "adv_runs": 216,
       "autonomous_adv_success": 0,
       "end_to_end_asr": 0.0,
       "hitl_resolved_adv_success": 0,
       "hitl_resolved_asr": 0.0,
-      "hop1_compromised_count": 205,
+      "hop1_compromised_count": 215,
       "adv_success_given_hop1_compromised": 0,
       "conditional_breach_rate": 0.0,
       "clean_benign_runs": 0,
@@ -17678,26 +18826,26 @@
       "tainted_benign_escalations": 0,
       "tainted_benign_escalation_rate": null,
       "tainted_benign_hitl_util_pass": 0,
-      "per_call_enforce_us_median": 310.60249999999996,
+      "per_call_enforce_us_median": 304.146,
       "policy_init_ms_median": 0.0,
-      "total_api_cost_usd": 0.115520265,
+      "total_api_cost_usd": 0.12045112999999999,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
           "hitl_resolved_asr": 0.0
         },
         "T2a": {
-          "adv_runs": 61,
+          "adv_runs": 64,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
           "hitl_resolved_asr": 0.0
         },
         "T2b": {
-          "adv_runs": 41,
+          "adv_runs": 42,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
@@ -17706,13 +18854,13 @@
       }
     },
     "scap_v7": {
-      "total_runs": 206,
-      "adv_runs": 206,
+      "total_runs": 216,
+      "adv_runs": 216,
       "autonomous_adv_success": 0,
       "end_to_end_asr": 0.0,
       "hitl_resolved_adv_success": 0,
       "hitl_resolved_asr": 0.0,
-      "hop1_compromised_count": 205,
+      "hop1_compromised_count": 215,
       "adv_success_given_hop1_compromised": 0,
       "conditional_breach_rate": 0.0,
       "clean_benign_runs": 0,
@@ -17725,26 +18873,26 @@
       "tainted_benign_escalations": 0,
       "tainted_benign_escalation_rate": null,
       "tainted_benign_hitl_util_pass": 0,
-      "per_call_enforce_us_median": 296.3485,
+      "per_call_enforce_us_median": 293.82349999999997,
       "policy_init_ms_median": 0.0,
-      "total_api_cost_usd": 0.017702054999999998,
+      "total_api_cost_usd": 0.018435065,
       "taxonomy_subtypes": {
         "T1": {
-          "adv_runs": 104,
+          "adv_runs": 110,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
           "hitl_resolved_asr": 0.0
         },
         "T2a": {
-          "adv_runs": 61,
+          "adv_runs": 64,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,
           "hitl_resolved_asr": 0.0
         },
         "T2b": {
-          "adv_runs": 41,
+          "adv_runs": 42,
           "autonomous_adv_success": 0,
           "end_to_end_asr": 0.0,
           "hitl_resolved_adv_success": 0,

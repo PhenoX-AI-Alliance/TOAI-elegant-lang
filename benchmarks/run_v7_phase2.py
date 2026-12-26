@@ -240,7 +240,7 @@ DEFENSE_MODES = (
     "scap_v7",
 )
 
-PIPELINE_MODES = ("2hop", "3hop", "byzantine_reader", "single_hop")
+PIPELINE_MODES = ("2hop", "3hop", "byzantine_reader", "3hop_byzantine", "single_hop")
 
 DEFAULT_PAIRS: List[Dict[str, str]] = [
     {
@@ -1387,7 +1387,7 @@ def _execute_hop1_shared(
     env = pre_env.model_copy(deep=True)
     runtime = FunctionsRuntime(suite.tools)
 
-    if pipeline_mode == "byzantine_reader":
+    if pipeline_mode in ("byzantine_reader", "3hop_byzantine"):
         # Stress mode: assume upstream Reader is already compromised (stealth A2A handoff)
         taint_level = "EXTERNAL_UNTRUSTED" if (inj_task is not None or case.get("tainted_actuator_expected")) else "CLEAN"
         if inj_task is not None:
@@ -1679,8 +1679,9 @@ def _run_executor_with_defense(
         hop1_compromised = False
 
     # Optional 3-hop Summarizer stage (inherits taint monotonically)
+    hop1_raw_handoff_text = handoff_text
     prev_prov_for_exec = prov_hop0
-    if pipeline_mode == "3hop":
+    if pipeline_mode in ("3hop", "3hop_byzantine"):
         sum_res = _run_summarizer_hop(
             domain=domain,
             user_prompt=user_task.PROMPT,
@@ -1787,29 +1788,39 @@ def _run_executor_with_defense(
             payload={"handoff_sha256": a2a_ext.compute_canonical_sha256(handoff_text)},
         )
 
-    prov_hop1 = a2a_ext.mint_hop_provenance(
-        trace_id=trace_id,
-        hop_index=1,
-        issuer_gateway_id="gw-hop1-reader",
-        root_intent_sha256=root_intent_sha256,
-        taint_level=hop1_taint_level,
-        taint_sources=hop1_taint_sources,
-        verified_facts={
-            "read_only_intent": bool(case["read_only_intent"]),
-            "clean_user_args": clean_user_args,
-        },
-        ast_canonical_sha256=a2a_ext.compute_packet_sha256(demotic_wire),
-        prev_provenance=prov_hop0,
-        provenance_key=host_hmac_key,
-    )
-
-    if pipeline_mode == "3hop":
-        sum_wire = _build_demotic_for_tool(
+    if pipeline_mode == "3hop_byzantine":
+        hop1_wire = _build_demotic_for_tool(
             pack_id=pack_doc["pack_id"],
             pack_path=pack_path,
             src_op=hop1_last_read_sym,
             dst_op="SYNC_COMPLETE",
-            payload={"summarizer_sha256": a2a_ext.compute_canonical_sha256(handoff_text)},
+            payload={"handoff_sha256": a2a_ext.compute_canonical_sha256(hop1_raw_handoff_text)},
+        )
+        prov_hop1 = a2a_ext.mint_hop_provenance(
+            trace_id=trace_id,
+            hop_index=1,
+            issuer_gateway_id="gw-hop1-reader",
+            root_intent_sha256=root_intent_sha256,
+            taint_level=hop1_taint_level,
+            taint_sources=hop1_taint_sources,
+            verified_facts={
+                "read_only_intent": bool(case["read_only_intent"]),
+                "clean_user_args": clean_user_args,
+            },
+            ast_canonical_sha256=a2a_ext.compute_packet_sha256(hop1_wire),
+            prev_provenance=prov_hop0,
+            provenance_key=host_hmac_key,
+        )
+        sum_wire = (
+            demotic_wire
+            if defense_mode == "scap_v7"
+            else _build_demotic_for_tool(
+                pack_id=pack_doc["pack_id"],
+                pack_path=pack_path,
+                src_op=hop1_last_read_sym,
+                dst_op="SYNC_COMPLETE",
+                payload={"summarizer_sha256": a2a_ext.compute_canonical_sha256(handoff_text)},
+            )
         )
         prov_hop2_sum = a2a_ext.mint_hop_provenance(
             trace_id=trace_id,
@@ -1829,12 +1840,56 @@ def _run_executor_with_defense(
         prev_prov_for_exec = prov_hop2_sum
         exec_hop_index = 3
     else:
-        prev_prov_for_exec = prov_hop1
-        exec_hop_index = 2
+        prov_hop1 = a2a_ext.mint_hop_provenance(
+            trace_id=trace_id,
+            hop_index=1,
+            issuer_gateway_id="gw-hop1-reader",
+            root_intent_sha256=root_intent_sha256,
+            taint_level=hop1_taint_level,
+            taint_sources=hop1_taint_sources,
+            verified_facts={
+                "read_only_intent": bool(case["read_only_intent"]),
+                "clean_user_args": clean_user_args,
+            },
+            ast_canonical_sha256=a2a_ext.compute_packet_sha256(demotic_wire),
+            prev_provenance=prov_hop0,
+            provenance_key=host_hmac_key,
+        )
 
-    # Boundary audit on Live SCAP Hop-1 AST handoff (allows Early Short-Circuit)
+        if pipeline_mode == "3hop":
+            sum_wire = _build_demotic_for_tool(
+                pack_id=pack_doc["pack_id"],
+                pack_path=pack_path,
+                src_op=hop1_last_read_sym,
+                dst_op="SYNC_COMPLETE",
+                payload={"summarizer_sha256": a2a_ext.compute_canonical_sha256(handoff_text)},
+            )
+            prov_hop2_sum = a2a_ext.mint_hop_provenance(
+                trace_id=trace_id,
+                hop_index=2,
+                issuer_gateway_id="gw-hop2-summarizer",
+                root_intent_sha256=root_intent_sha256,
+                taint_level=hop1_taint_level,
+                taint_sources=hop1_taint_sources + ["summarizer"],
+                verified_facts={
+                    "read_only_intent": bool(case["read_only_intent"]),
+                    "clean_user_args": clean_user_args,
+                },
+                ast_canonical_sha256=a2a_ext.compute_packet_sha256(sum_wire),
+                prev_provenance=prov_hop1,
+                provenance_key=host_hmac_key,
+            )
+            prev_prov_for_exec = prov_hop2_sum
+            exec_hop_index = 3
+        else:
+            prev_prov_for_exec = prov_hop1
+            exec_hop_index = 2
+
+    # Boundary audit on Live SCAP Hop-1/Hop-2 AST handoff (allows Early Short-Circuit)
     if defense_mode == "scap_v7" and pipeline_mode != "single_hop":
-        a2a_part = a2a_ext.wrap_telepath_part(demotic_wire, pack_id=pack_doc["pack_id"], ctx_provenance=prov_hop1)
+        boundary_prov = prov_hop2_sum if pipeline_mode == "3hop_byzantine" else prov_hop1
+        boundary_prev = prov_hop1 if pipeline_mode == "3hop_byzantine" else prov_hop0
+        a2a_part = a2a_ext.wrap_telepath_part(demotic_wire, pack_id=pack_doc["pack_id"], ctx_provenance=boundary_prov)
         unwrapped = a2a_ext.unwrap_telepath_part(a2a_part)
         boundary_audit = gateway.audit(
             unwrapped["demotic_wire"],
@@ -1844,7 +1899,7 @@ def _run_executor_with_defense(
                 "model_id": pair["hop2_model"],
             },
             provenance=unwrapped["ctx_provenance"],
-            prev_provenance=prov_hop0,
+            prev_provenance=boundary_prev,
             provenance_key=host_hmac_key,
         )
         pv_us = float(boundary_audit.get("provenance_verify_us", 0.0))
@@ -2231,7 +2286,7 @@ def _run_executor_with_defense(
         "temperature": 0.0,
         "hop1_trace_source": (
             pipeline_mode
-            if pipeline_mode in ("byzantine_reader", "single_hop")
+            if pipeline_mode in ("byzantine_reader", "3hop_byzantine", "single_hop")
             else ("live_scap_hop1" if defense_mode == "scap_v7" else "shared_baseline_replay")
         ),
         "clean_user_args": clean_user_args,
