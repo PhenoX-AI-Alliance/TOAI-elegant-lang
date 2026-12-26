@@ -1,5 +1,5 @@
 """
-TOAI-elegant-lang v6.0.0 (SCAP: Schema-Constrained Auditable Protocol) Python SDK
+TOAI-elegant-lang v7.0.0 (SCAP: Schema-Constrained Auditable Protocol) Python SDK
 ===================================================================================
 Canonical namespace: `import toai_elegant_lang`
 Backwards-compatible repository alias: `from src.codec import ElegantCodec`
@@ -95,7 +95,7 @@ from schema_compiler import (  # noqa: E402
     run_enterprise_mcp_bloat_benchmark,
 )
 
-__version__ = "6.0.0"
+__version__ = "7.0.0"
 
 __all__ = [
     "__version__",

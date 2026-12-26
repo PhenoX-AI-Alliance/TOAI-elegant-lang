@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "toai-elegant-lang"
-version = "6.0.0"
-description = "TOAI-elegant-lang v6.0 (SCAP): Zero-Dependency Schema-Constrained Auditable Protocol with 0.2ms Causal AST Audit Gateway, GBNF/JSON Schema CFG Compiler, A2A v1.0 & MCP 2026-07-28 Bindings, and EU AI Act Art. 12 Merkle Logging"
+version = "7.0.0"
+description = "TOAI-elegant-lang v7.0.0 (SCAP): Zero-Dependency Schema-Constrained Auditable Protocol with A2A v1.0 Provenance Governance (ctx_provenance), 0.2ms Causal AST Audit Gateway, CFG Compiler, and EU AI Act Art. 12/14 Logging"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT OR Apache-2.0"

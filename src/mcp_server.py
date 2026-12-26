@@ -42,7 +42,7 @@ DEFAULT_CACHE_TTL_MS = 86400000
 DEFAULT_CACHE_SCOPE = "global"
 SERVER_INFO = {
     "name": "toai-elegant-lang",
-    "version": "6.0.0",
+    "version": "7.0.0",
 }
 
 codec = ElegantCodec()
@@ -433,7 +433,7 @@ def handle_read_resource(uri: str) -> Dict[str, Any]:
     codec.load_lexicon()
     if uri == "telepath://lexicon/core":
         payload = {
-            "version": "6.0.0",
+            "version": "7.0.0",
             "fingerprint": codec.get_lexicon_fingerprint(),
             "count": len(codec.definitions),
             "lexicon": codec.definitions,
@@ -449,7 +449,7 @@ def handle_read_resource(uri: str) -> Dict[str, Any]:
         }
     if uri == "telepath://lexicon/macros":
         payload = {
-            "version": "6.0.0",
+            "version": "7.0.0",
             "active_count": len(codec.macros),
             "archived_count": len(codec.archived_macros),
             "macros": codec.macros,

@@ -1,12 +1,22 @@
-# TOAI-elegant-lang Technical Whitepaper v6.0.0 (SCAP)
+# TOAI-elegant-lang Technical Whitepaper v7.0.0 (SCAP)
 
 > Language: [English](./WHITEPAPER.md) | [Japanese](./WHITEPAPER.ja.md)
 > Overview & Quick Start: [README.md](./README.md) | [README.ja.md](./README.ja.md)
-> Official Paper (aiXiv Rev 9, Rating 6): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | A2A v1.0 Profile Spec: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
+> Official Paper (aiXiv v1.9 / SCAP v7.2, extending v6.0): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [TOAI_Elegant_Lang_V7_doc.pdf](./docs/TOAI_Elegant_Lang_V7_doc.pdf) | A2A v1.0 Profile Spec: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 
-> Protocol: TOAI-elegant-lang v6.0.0 — SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
+> Protocol: TOAI-elegant-lang v7.0.0 — SCAP (extending v6.0.0 Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
 > Authors: Koji Toriyama (PhenoX) & PhenoX AI Alliance / Hinotori Autonomous Guild
-> Frozen Evaluation Baseline: Git commit `ce52310b` (2026-12-18) | Release Date: `2026-12-19` | License: `MIT OR Apache-2.0`
+> Release Baseline: Git commit `3eb0a9d5` (`2026-12-26`, extending v6.0 baseline `ce52310b`) | Release Date: `2026-12-26` | License: `MIT OR Apache-2.0`
+
+---
+
+## Part 0: v7.0.0 SCAP Multi-Hop Provenance Governance (`aixiv.261224.000003` v1.9)
+
+Extending `v6.0.0`, TOAI-elegant-lang v7.0.0 (`3eb0a9d5`) introduces cross-agent `ctx_provenance` taint chains inside A2A v1.0 `Part.metadata`, Theorem 1 bijection verification across 10,000 Hypothesis cases (`0` failures), and `RULE-PROV-001..003` enforcement:
+
+- Five-Ecosystem Byzantine-Reader Stress (`N=200` attacks, 1,200 runs): `SCAP-Gateway` and `SCAP-FastPath` hold `0/200` (`0.0%` ASR) vs. `Progent-RootQuery` `7.0%` (`14/200`, `p=1.22e-4`), `AgentSpec-DSL` `73.5%`, `Progent-Local` `78.5%`, and `No-Defense` `79.0%`, reducing API cost `16.2x` total (`2.34x` matched Hop-2 in Gateway + `6.94x` via FastPath short-circuiting).
+- Live 2-Hop Clean HFB & Latency: `0/36` HFB (`0.0%` vs `9/36` Progent-Local, `p=0.00391`); non-swap latency `276.3–361.48 us` (`4,424.0 us` under 8GB iGPU dual-model swap stress).
+- Reproducible Artifacts: [benchmarks/results/v7_artifact_manifest.json](./benchmarks/results/v7_artifact_manifest.json) | [TOAI_Elegant_Lang_V7_doc.md](./docs/TOAI_Elegant_Lang_V7_doc.md) | [TOAI_Elegant_Lang_V7_doc.pdf](./docs/TOAI_Elegant_Lang_V7_doc.pdf).
 
 ---
 

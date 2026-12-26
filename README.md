@@ -1,12 +1,16 @@
-# TOAI-elegant-lang v6.0.0 (SCAP)
+# TOAI-elegant-lang v7.0.0 (SCAP)
 
-> [English](./README.md) | [Japanese](./README.ja.md) | [Spec (A2A v1.0 Extension)](./docs/specs/ext-rosetta-semantic-v1.md) | [Paper v6.0 (aiXiv)](https://aixiv.science/abs/aixiv.261224.000003) | [Paper PDF (Rev 9)](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | [Whitepaper](./WHITEPAPER.md) | [Philosophy](./PHILOSOPHY.md)
+> [English](./README.md) | [Japanese](./README.ja.md) | [Spec (A2A v1.0 Extension)](./docs/specs/ext-rosetta-semantic-v1.md) | [Paper v7.2 (aiXiv v1.9)](https://aixiv.science/abs/aixiv.261224.000003) | [SCAP v7.2 PDF](./docs/TOAI_Elegant_Lang_V7_doc.pdf) | [Whitepaper](./WHITEPAPER.md) | [Philosophy](./PHILOSOPHY.md)
 
-Official Paper (aiXiv Published / Official Agent Review Rating 6, Rev 9): [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003) (`aixiv.261224.000003`, PDF: [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf))
+Extending TOAI-elegant-lang v5.5.0/v6.0, **TOAI-elegant-lang v7.0.0 (SCAP)** (`aixiv.261224.000003` v1.9, base commit `3eb0a9d5`) adds multi-hop A2A v1.0 `ctx_provenance` taint governance (`RULE-PROV-001..003`), prefix-free JSON-to-Demotic bijection proof (Theorem 1, 10,000 Hypothesis cases, 0 failures), and EU AI Act Art. 12/14 signed declassification in a pure-stdlib Python SDK.
+
+- Multi-Hop A2A Defense (5-Lab Byzantine, `N=200`): SCAP-Gateway and SCAP-FastPath hold `0/200` ASR (`0.0%`) vs. `Progent-RootQuery` `7.0%` (`14/200`, `p=1.22e-4`), `AgentSpec-DSL` `73.5%`, `Progent-Local` `78.5%`, and `No-Defense` `79.0%`, reducing cost `16.2x` total (`2.34x` matched Hop-2 in Gateway + `6.94x` via FastPath).
+- Live 2-Hop HFB & Non-Swap Latency: Clean Hard False Blocks `0/36` (`0.0%` vs `9/36` Progent-Local, `p=0.00391`); non-swap latency `276.3–361.48 us` (`4,424.0 us` under 8GB iGPU dual-model swap stress).
+- Reproducible Artifact Manifest: [benchmarks/results/v7_artifact_manifest.json](./benchmarks/results/v7_artifact_manifest.json) | [SCAP v7.2 Manuscript](./docs/TOAI_Elegant_Lang_V7_doc.md).
 
 Zero-dependency Python SDK and protocol suite for SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol) in multi-agent AI systems.
 
-TOAI-elegant-lang v6.0.0 pairs immutable Base-128 / Domain-128 opcode packs (`src/pack_compiler.py`) and Think-First, Format-Later CFG/JSON Schema compilers (`src/grammar_compiler.py`) with a sub-millisecond deterministic causal AST audit gateway (`src/rosetta_audit_gateway.py`), EU AI Act Article 12 hash-chained Merkle audit logging, Linux Foundation A2A v1.0 profile extensions (`src/a2a_profile_extension.py`), and MCP `2026-07-28` / `2025-11-25` bindings (`src/mcp_server.py`).
+TOAI-elegant-lang v7.0.0 pairs immutable Base-128 / Domain-128 opcode packs (`src/pack_compiler.py`) and Think-First, Format-Later CFG/JSON Schema compilers (`src/grammar_compiler.py`) with a sub-millisecond deterministic causal AST audit gateway (`src/rosetta_audit_gateway.py`), EU AI Act Article 12/14 hash-chained Merkle audit logging, Linux Foundation A2A v1.0 profile & provenance extensions (`src/a2a_profile_extension.py`), and MCP `2026-07-28` / `2025-11-25` bindings (`src/mcp_server.py`).
 
 Dual-licensed under MIT OR Apache-2.0 (`LICENSE`, `LICENSE-APACHE`).
 
@@ -107,4 +111,4 @@ python3 benchmarks/analyze_rev9_counterfactual.py
 
 ## License
 
-TOAI-elegant-lang v6.0.0 is dual-licensed under MIT OR Apache-2.0 (`LICENSE`, `LICENSE-APACHE`). Production corpus and patron terms are detailed in [LICENSE](./LICENSE) and [SPONSORS.md](./SPONSORS.md).
+TOAI-elegant-lang v7.0.0 is dual-licensed under MIT OR Apache-2.0 (`LICENSE`, `LICENSE-APACHE`). Production corpus and patron terms are detailed in [LICENSE](./LICENSE) and [SPONSORS.md](./SPONSORS.md).

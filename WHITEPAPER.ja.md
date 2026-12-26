@@ -1,12 +1,22 @@
-# TOAI-elegant-lang 技術白書 v6.0.0 (SCAP)
+# TOAI-elegant-lang 技術白書 v7.0.0 (SCAP)
 
 > 言語: [English](./WHITEPAPER.md) | [日本語](./WHITEPAPER.ja.md)
 > 概要・クイックスタート: [README.md](./README.md) | [README.ja.md](./README.ja.md)
-> 公式論文 (aiXiv Rev 9, Rating 6): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | A2A v1.0 仕様書: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
+> 公式論文 (aiXiv v1.9 / SCAP v7.2, v6.0拡張): [aixiv.261224.000003](https://aixiv.science/abs/aixiv.261224.000003) | [TOAI_Elegant_Lang_V7_doc.pdf](./docs/TOAI_Elegant_Lang_V7_doc.pdf) | A2A v1.0 仕様書: [ext-rosetta-semantic-v1.md](./docs/specs/ext-rosetta-semantic-v1.md)
 
-> プロトコル: TOAI-elegant-lang v6.0.0 — SCAP (Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol)
+> プロトコル: TOAI-elegant-lang v7.0.0 — SCAP (v6.0.0 Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol 拡張)
 > 著者: 鳥山浩二 (PhenoX) ＆ PhenoX AI Alliance / 結社Hinotori
-> 凍結ベンチマーク基準: Git commit `ce52310b` (2026-12-18) | リリース日: `2026-12-19` | ライセンス: `MIT OR Apache-2.0`
+> リリース基準: Git commit `3eb0a9d5` (`2026-12-26`, v6.0基準 `ce52310b` 拡張) | リリース日: `2026-12-26` | ライセンス: `MIT OR Apache-2.0`
+
+---
+
+## 第0部: v7.0.0 SCAP マルチホップ来歴ガバナンス (`aixiv.261224.000003` v1.9)
+
+`v6.0.0` を拡張した TOAI-elegant-lang v7.0.0 (`3eb0a9d5`) は、A2A v1.0 `Part.metadata` 内のクロスエージェント `ctx_provenance` 汚染連鎖、Hypothesis 10,000件（失敗0件）で検証済みの Theorem 1 全単射、および `RULE-PROV-001..003` 強制ゲートを導入しました。
+
+- 5大AIエコシステム Byzantine-Reader 検証（`N=200` 攻撃, 1,200試行）: `SCAP-Gateway` および `SCAP-FastPath` は ASR `0/200`（`0.0%`）を達成し、`Progent-RootQuery` `7.0%`（`14/200`, `p=1.22e-4`）、`AgentSpec-DSL` `73.5%`、`Progent-Local` `78.5%`、`No-Defense` `79.0%` を完全防御しました。コストは合計 `16.2x` 削減（内訳: matched Hop-2 比較で Gateway `2.34x`、FastPath 短絡でさらに `6.94x` 削減）。
+- Live 2-Hop Clean HFB・レイテンシ: `0/36` HFB（`Progent-Local` `9/36` に対し `p=0.00391`）。非スワップ時レイテンシ `276`〜`361 us`（8GB iGPU スワップストレス時は `4,424.0 us` を開示）。
+- 再現アーティファクト: [benchmarks/results/v7_artifact_manifest.json](./benchmarks/results/v7_artifact_manifest.json) | [TOAI_Elegant_Lang_V7_doc.md](./docs/TOAI_Elegant_Lang_V7_doc.md) | [TOAI_Elegant_Lang_V7_doc.pdf](./docs/TOAI_Elegant_Lang_V7_doc.pdf)。
 
 ---
 

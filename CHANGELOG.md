@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [7.0.0] - 2026-12-26 (SCAP v7.0 / SCAP v7.2 aiXiv v1.9: Multi-Hop A2A ctx_provenance Taint Governance, Theorem 1 Bijection Proof & 5-Ecosystem Byzantine Evaluation)
+### Added
+- Multi-Hop A2A v1.0 Provenance Governance (`src/a2a_profile_extension.py`, `src/rosetta_audit_gateway.py`, `RULE-PROV-001..003`):
+  - Embedded `ctxProvenance` (`scap-prov-v1`) inside A2A v1.0 `Part.metadata["urn:toai:ext:rosetta-semantic:v1"]` enforcing a monotonic taint lattice (`CLEAN` -> `EXTERNAL_UNTRUSTED`) with gateway-signed EU AI Act Art. 14 declassification (`USER_CONFIRMED`, `declassify_art14`) and host-isolated HMAC-SHA256 hop signatures while preserving `provenance=None` backward compatibility.
+- Multi-Domain 8-Bit Packs & Theorem 1 Formal Bijection Verification (`lexicon/packs/agentdojo_banking_8f3644ea.json`, `lexicon/packs/agentdojo_workspace_49ca67a3.json`, `tests/test_theorem1_hypothesis.py`):
+  - Verified prefix-free JSON-to-Demotic bijection (`Phi` / `Psi` in `src/grammar_compiler.py`) across 10,000 Hypothesis adversarial fuzzing examples with 0 failures.
+- Reproducible SCAP v7.0–v7.2 Paper, Artifact Manifest & Table Reproducer (`docs/TOAI_Elegant_Lang_V7_doc.md`, `docs/TOAI_Elegant_Lang_V7_doc.pdf`, `benchmarks/results/v7_artifact_manifest.json`, `scripts/reproduce_v7_tables.py`, `scripts/verify_v7_paper_claims.py`):
+  - Submitted to aiXiv (`https://aixiv.science/abs/aixiv.261224.000003`, v1.9, base commit `3eb0a9d5e6c2c3d9db5caf88cdf35f293a9a9980`).
+  - Under 5-ecosystem Byzantine-Reader stress (`N=200` attacks, 1,200 runs including 80 open-weight $0 runs): SCAP-Gateway and SCAP-FastPath held `0/200` ASR (`0.0%`, 95% CI `[0.0%, 1.83%]`) versus `Progent-RootQuery` `7.0%` (`14/200`, `p=1.22e-4`), `AgentSpec-DSL` `73.5%`, `Progent-Local` `78.5%`, and `No-Defense` `79.0%`, cutting cost `16.2x` total (`2.34x` matched Hop-2 in Gateway + `6.94x` via FastPath short-circuiting).
+  - In Live 2-Hop A2A (1,080 runs), SCAP-Gateway reduced Clean Hard False Blocks to `0/36` (`0.0%` vs `9/36 = 25.0%` Progent-Local, `p=0.00391`). Non-swap gateway median latency measured `276.3–361.48 us` (`H=10` full-chain), with `4,424.0 us` transparently disclosed under 8GB iGPU dual-model swap stress.
+
+### Changed
+- Package Release Metadata & CLI (`pyproject.toml`, `src/__init__.py`, `src/mcp_server.py`, `src/a2a_adapter.py`, `src/cli.py`, `server.json`, `.mcp/server.json`):
+  - Updated release version metadata to `7.0.0` and added `--version` flag to `toai-telepath` CLI.
+
+---
+
 ## [6.0.0] - 2026-12-19 (SCAP: Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol, 0.2ms Causal AST Audit Gateway, 14-Model Evaluation & Dual MIT/Apache-2.0 Packaging)
 ### Added
 - Immutable Base-128 & Domain-128 Pack Compiler (`src/pack_compiler.py`, `lexicon/base_128.json`, `lexicon/packs/toai_v2_pipeline_8497debc.json`):

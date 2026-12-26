@@ -23,6 +23,11 @@ if str(SRC_DIR) not in sys.path:
 from codec import ElegantCodec
 from mcp_server import get_cacheable_system_header
 
+try:
+    from . import __version__ as _PKG_VERSION
+except ImportError:
+    from __init__ import __version__ as _PKG_VERSION
+
 
 def inspect_inscription(statement: str, lang: str = "ja") -> str:
     """任意の碑文（Demotic Wire または Sacred Verbose）を三書体ロゼッタ対訳＋ペイロードへ解読して整形出力する"""
@@ -154,8 +159,9 @@ def main():
 
     parser = argparse.ArgumentParser(
         prog="toai-telepath",
-        description="TOAI-elegant-lang (Project Telepath v5.5) CLI — Rosetta Decoder, BPE Codec & MCP Schema Diet Compiler"
+        description="TOAI-elegant-lang (SCAP v7.0.0) CLI — Rosetta Decoder, BPE Codec & MCP Schema Diet Compiler"
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {_PKG_VERSION}")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
     # 1. inspect

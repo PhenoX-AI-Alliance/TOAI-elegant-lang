@@ -1,12 +1,16 @@
-# TOAI-elegant-lang v6.0.0 (SCAP)
+# TOAI-elegant-lang v7.0.0 (SCAP)
 
-> [English](./README.md) | [日本語](./README.ja.md) | [仕様書 (A2A v1.0拡張)](./docs/specs/ext-rosetta-semantic-v1.md) | [論文 v6.0 (aiXiv)](https://aixiv.science/abs/aixiv.261224.000003) | [論文PDF (Rev 9)](./docs/publications/paper_v6_scap_aixiv_v9.pdf) | [技術白書](./WHITEPAPER.ja.md) | [思想と背景](./PHILOSOPHY.md)
+> [English](./README.md) | [日本語](./README.ja.md) | [仕様書 (A2A v1.0拡張)](./docs/specs/ext-rosetta-semantic-v1.md) | [論文 v7.2 (aiXiv v1.9)](https://aixiv.science/abs/aixiv.261224.000003) | [SCAP v7.2 PDF](./docs/TOAI_Elegant_Lang_V7_doc.pdf) | [技術白書](./WHITEPAPER.ja.md) | [思想と背景](./PHILOSOPHY.md)
 
-公式論文（aiXiv 公開確定 / Official Agent Review Rating 6, Rev 9）: [TOAI-elegant-lang v6.0 (SCAP): Co-Designing 8-Bit Constrained Grammars and 0.2ms Deterministic Causal AST Governance](https://aixiv.science/abs/aixiv.261224.000003)（`aixiv.261224.000003`, PDF: [paper_v6_scap_aixiv_v9.pdf](./docs/publications/paper_v6_scap_aixiv_v9.pdf)）
+TOAI-elegant-lang v5.5.0/v6.0 を拡張した **TOAI-elegant-lang v7.0.0 (SCAP)**（`aixiv.261224.000003` v1.9, ベースコミット `3eb0a9d5`）は、マルチホップ A2A v1.0 `ctx_provenance` 汚染追跡ガバナンス（`RULE-PROV-001..003`）、接頭辞自由 JSON-to-Demotic 全単射証明（Theorem 1, Hypothesis 10,000件 失敗0件）、および EU AI Act 第12/14条準拠の署名付き人間承認解除を標準ライブラリのみで提供します。
+
+- 5大AIエコシステム Byzantine-Reader 実証（`N=200`）: SCAP-Gateway / SCAP-FastPath は ASR `0/200`（`0.0%`）を達成し、`Progent-RootQuery` `7.0%`（`14/200`, `p=1.22e-4`）、`AgentSpec-DSL` `73.5%`、`Progent-Local` `78.5%`、`No-Defense` `79.0%` に対して完全防御を実現しました。総APIコストは合計 `16.2x` 削減（内訳: Hop-2 同条件比較の Gateway で `2.34x`、FastPath 短絡によりさらに `6.94x` 削減）。
+- Live 2-Hop HFB および実測レイテンシ: Clean Hard False Block は `0/36`（`Progent-Local` `9/36` に対し `p=0.00391`）。非スワップ時の監査レイテンシは `276`〜`361 us`（8GB iGPU デュアルモデル・スワップストレス時は `4,424.0 us` を開示）。
+- 再現アーティファクトマニフェスト: [benchmarks/results/v7_artifact_manifest.json](./benchmarks/results/v7_artifact_manifest.json) | [SCAP v7.2 論文本文](./docs/TOAI_Elegant_Lang_V7_doc.md)
 
 マルチエージェントAIシステム向け SCAP（Semantic-Causal & Audit Profile / Schema-Constrained Auditable Protocol）のゼロ依存 Python SDK およびプロトコル実装です。
 
-TOAI-elegant-lang v6.0.0 は、不変の Base-128 / Domain-128 シンボルパック（`src/pack_compiler.py`）および Think-First, Format-Later 型の CFG / JSON Schema コンパイラ（`src/grammar_compiler.py`）を、0.2ミリ秒の決定論的因果 AST 監査ゲートウェイ（`src/rosetta_audit_gateway.py`）、EU AI Act 第12条準拠のハッシュ連鎖 Merkle 監査ログ、Linux Foundation A2A v1.0 プロファイル拡張（`src/a2a_profile_extension.py`）、および MCP `2026-07-28` / `2025-11-25` バインディング（`src/mcp_server.py`）と統合しています。
+TOAI-elegant-lang v7.0.0 は、不変の Base-128 / Domain-128 シンボルパック（`src/pack_compiler.py`）および Think-First, Format-Later 型の CFG / JSON Schema コンパイラ（`src/grammar_compiler.py`）を、0.2ミリ秒の決定論的因果 AST 監査ゲートウェイ（`src/rosetta_audit_gateway.py`）、EU AI Act 第12/14条準拠のハッシュ連鎖 Merkle 監査ログ、Linux Foundation A2A v1.0 プロファイル・来歴拡張（`src/a2a_profile_extension.py`）、および MCP `2026-07-28` / `2025-11-25` バインディング（`src/mcp_server.py`）と統合しています。
 
 ライセンスは MIT OR Apache-2.0 デュアルライセンス（`LICENSE`, `LICENSE-APACHE`）です。
 
@@ -107,4 +111,4 @@ python3 benchmarks/analyze_rev9_counterfactual.py
 
 ## ライセンス
 
-TOAI-elegant-lang v6.0.0 は MIT OR Apache-2.0 のデュアルライセンス（`LICENSE`, `LICENSE-APACHE`）で提供されます。コーパス・商用パトロン条項の詳細は [LICENSE](./LICENSE) および [SPONSORS.md](./SPONSORS.md) を参照してください。
+TOAI-elegant-lang v7.0.0 は MIT OR Apache-2.0 のデュアルライセンス（`LICENSE`, `LICENSE-APACHE`）で提供されます。コーパス・商用パトロン条項の詳細は [LICENSE](./LICENSE) および [SPONSORS.md](./SPONSORS.md) を参照してください。
