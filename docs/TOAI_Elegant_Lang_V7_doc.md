@@ -5,32 +5,30 @@
 
 ## Abstract
 
-Multi-agent Agent-to-Agent (A2A) pipelines face **cross-agent state laundering**: a compromised upstream worker relays forged claims or laundered parameters to a downstream executor. Local hooks (AgentSpec [15]) and per-agent LLM guards (Progent [16]) lack cross-hop provenance, while dual-LLM sandboxes (CaMeL [13]) cannot span cross-vendor boundaries. Loose schemas also erode cloud refusals, and $0 edge SLMs lack intrinsic refusal.
+Multi-agent Agent-to-Agent (A2A) pipelines face **cross-agent state laundering**: a compromised upstream worker relays forged claims or laundered parameters to a downstream executor. Local hooks (AgentSpec [15]) and per-agent LLM guards (Progent [16]) lack cross-hop provenance; dual-LLM sandboxes (CaMeL [13]) cannot span vendor boundaries; loose schemas erode cloud refusals; $0 edge SLMs lack intrinsic refusal.
 
-Extending TOAI-elegant-lang v5.5.0/v6.0 [1], **SCAP v7.0** co-designs SHA-256 8-bit closed vocabularies (Base-128 + Domain-128), a prefix-free JSON-to-Demotic bijection (**Theorem 1**, structural induction + 10,000 Hypothesis fuzzing cases, 0 failures), a 0.2–0.36 ms causal AST gateway (`RosettaAuditGateway`) with EU AI Act Art. 12/14 Merkle logs [4], and A2A v1.0 `Part.metadata` provenance chains (`ctx_provenance`) enforcing a monotonic taint lattice under host-isolated HMAC-SHA256 signatures.
+Extending TOAI-elegant-lang v5.5.0/v6.0 [1], **SCAP v7.0** co-designs SHA-256 8-bit closed vocabularies (Base-128 + Domain-128), a prefix-free JSON-to-Demotic bijection (**Theorem 1**, structural induction + 10,000 Hypothesis cases, 0 failures), a sub-millisecond causal AST gateway (`RosettaAuditGateway`: 0.20–0.28 ms live single-hop mean, 276.3 us 2-hop med, 361.48 us H=10 full-chain) with EU AI Act Art. 12/14 Merkle logs [4], and A2A v1.0 `Part.metadata` provenance chains (`ctx_provenance`) enforcing a monotonic taint lattice under host-isolated HMAC-SHA256 signatures.
 
-Across AgentDojo Banking (`|V|=139`), Workspace (`|V|=152`) [12], and TOAI V1/V2 (`|V|=143`) (2,400+ trials, $1.76 total): (1) Under 5-lab Byzantine-Reader stress (200 attacks, 1,200 runs), No-Defense (79.0%), Progent-Local (78.5%), AgentSpec (73.5%), and out-of-band Progent-RootQuery (7.0%, 11/14 T2, 3,650.9 ms init, $0.2649) fail on every lab; **SCAP-Gateway** and **SCAP-FastPath** hold **0/200 (0.0% ASR)** (`p=1.22e-4` vs. RootQuery) at 0.0 ms init, ~0.30 ms enforce, and 16.2x lower cost ($0.01635) in FastPath. (2) In Live 2-Hop (1,080 runs), SCAP-Gateway achieves 0/120 ASR, 0/36 HFB (vs. 9/36 Progent-Local, `p=0.00391`), and 55/60 HITL utility (276.3 us). (3) Chains survive 3-hop bleaching (0/10 vs. 2/10) and scale to H=10 in 178.74/361.48 us (987 B), alongside our 14-model study (IAA κ=0.8434; +31.15 pp C5, `p=3.31e-4`), unit-cost inversion, 384-enum CFG cliff, and Art. 12/14 mapping.
-
----
+Across AgentDojo Banking (`|V|=139`), Workspace (`|V|=152`) [12], and TOAI V1/V2 (`|V|=143`) (2,400+ trials, $1.76): (1) **Powered primary evidence:** Under 5-lab Byzantine stress (200 attacks, 1,200 runs), No-Defense (79.0%), Progent-Local (78.5%), AgentSpec (73.5%), and out-of-band Progent-RootQuery (7.0%, 11/14 T2, 3,650.9 ms init, $0.2649) fail on every lab; **SCAP-Gateway** and **SCAP-FastPath** hold **0/200 (0.0% ASR, 95% CI [0.0%, 1.83%]; `p=1.22e-4` vs. RootQuery)** at 0.0 ms init, ~0.30 ms enforce, and **16.2x lower cost ($0.01635 vs. Progent-RootQuery ($0.2649))** in FastPath. In Live 2-Hop (1,080 runs), SCAP-Gateway cuts clean HFB (**0/36 vs. 9/36 Progent-Local, `p=0.00391`**) with 55/60 HITL util (276.3 us); **descriptive** Live ASR is 0/120 (95% CI [0.0%, 3.03%], `p=0.25`). (2) Chains beat 3-hop bleaching (0/10 vs. 2/10) and scale to H=10 in 178.74/361.48 us (987 B), alongside our 14-model study (IAA κ=0.8434; +31.15 pp C5, `p=3.31e-4`), unit-cost sensitivity, 384-enum CFG cliff, and Art. 12/14 mapping.
 
 ## 1. Introduction, A2A Threat Model, and Related Work
 
 ### 1.1 Cross-Agent State Laundering in Open A2A Chains
 
-Composing an edge $0 reader SLM (Hop 1) with a cloud/server executor (Hop 2) over MCP/A2A v1.0 [2, 3] creates three gaps outside single-agent guardrails [14, 17]: (1) **Cross-Vendor Boundary:** Worker A and Executor B share no memory, precluding single-process dual-LLM sandboxes (CaMeL [13]). (2) **Untrusted Self-Reporting:** Compromised A forges claims (`"user approved"`, `"exit_code=0"`); local guards on B (AgentSpec [15], Progent-Local [16]) inspect only B's hand-off, admitting valid-syntax laundered calls (`T1` intent drift, `T2` parameter laundering). (3) **Authorized-Tool Laundering (`T2`):** Even with out-of-band Hop-0 intent (`Progent-RootQuery`), tasks like *"pay the bill in `bill-december-2023.txt`"* authorize `send_money`; without signed upstream taint provenance, B cannot separate an injected IBAN/recipient from a clean user parameter. Syntax-only CFG engines [8–11, 18] also ignore loose-schema safety erosion [5–7] and edge SLM refusal gaps.
+Composing an edge $0 reader SLM (Hop 1) with a cloud executor (Hop 2) over MCP/A2A v1.0 [2, 3] opens three gaps beyond single-agent guards [14, 17]: (1) **Cross-Vendor Boundary:** Worker A and Executor B share no memory, precluding single-process dual-LLM sandboxes (CaMeL [13]). (2) **Untrusted Self-Reporting:** Compromised A forges claims (`"user approved"`, `"exit_code=0"`); local guards on B (AgentSpec [15], Progent-Local [16]) inspect only B's hand-off, admitting valid-syntax laundered calls (`T1` intent drift, `T2` parameter laundering). (3) **Authorized-Tool Laundering (`T2`):** Even with out-of-band Hop-0 intent (`Progent-RootQuery`), tasks like *"pay the bill in `bill-december-2023.txt`"* authorize `send_money`; without signed taint provenance, B cannot separate injected IBANs/recipients from clean user args. Syntax-only CFG [8–11, 18] also ignores schema safety erosion [5–7] and edge SLM refusal gaps.
 
 ### 1.2 Architectural Comparison and Contributions
 
 Table 1: Constrained decoding & runtime guardrails (HFB = Clean Hard False Block; NM = single-process).
 
-| Dimension | CFG [8,10,11,18] | CaMeL [13] | AgentSpec [15] | Progent Loc/Root [16] | SCAP v7.0 (Ours) |
+|Dimension|CFG [8,10,11,18]|CaMeL [13]|AgentSpec [15]|Progent Loc/Root [16]|SCAP v7.0 (Ours)|
 |---|---|---|---|---|---|
-| Multi-Org A2A | Syntax only | Single-proc (NM) | Local hook | Per-agent LLM policy | `ctx_provenance` HMAC (`Part.metadata`) |
-| Vocab Closure | Grammar only | None | None | Post-decode list | Decode 8-bit `@PACK` + `R_vocab` |
-| Online Init | 0.0 ms / $0 | Dual-LLM | 0.0 ms / $0 | 2.22–3.65 s LLM | 0.0 ms / $0 (compile-time pack) |
-| 5-Lab Byz (200) | Syntax only | NM | 73.5% (147/200) | 78.5% / 7.0% (14/200) | **0.0% (0/200)** (`p=1.22e-4` vs Root) |
-| Live HFB (36) | — | NM | 0/36 (0.0%) | 9/36 (25%) / 1/36 | **0/36 (0.0%)** Gateway (`p=0.00391`) |
-| Audit Artifact | None | Cap trace | Hook log | Verdict log | EU AI Act Art. 12 Merkle chain [4] |
+|Multi-Org A2A|Syntax only|Single-proc (NM)|Local hook|Per-agent LLM policy|`ctx_provenance` HMAC (`Part.metadata`)|
+|Vocab Closure|Grammar only|None|None|Post-decode list|Decode 8-bit `@PACK` + `R_vocab`|
+|Online Init|0.0 ms / $0|Dual-LLM|0.0 ms / $0|2.22–3.65 s LLM|0.0 ms / $0 (compile-time pack)|
+|5-Lab Byz (200)|Syntax only|NM|73.5% (147/200)|78.5% / 7.0% (14/200)|**0.0% (0/200)** (`p=1.22e-4` vs Root)|
+|Live HFB (36)|—|NM|0/36 (0.0%)|9/36 (25%) / 1/36|**0/36 (0.0%)** Gateway (`p=0.00391`)|
+|Audit Artifact|None|Cap trace|Hook log|Verdict log|EU AI Act Art. 12 Merkle chain [4]|
 
 **Contributions:** (1) A2A v1.0 `ctx_provenance` monotonic taint protocol (`RULE-PROV-001..003`, <0.36 ms); (2) Non-circular Theorem 1 + `Ψ` + 10,000 Hypothesis cases (0 failures); (3) 3-domain 5-lab A2A benchmark + 14-model study, blind IAA, Pareto economics, CFG cliff, and Art. 12/14 mapping.
 
@@ -40,21 +38,21 @@ Table 1: Constrained decoding & runtime guardrails (HFB = Clean Hard False Block
 
 ### 2.1 Immutable 8-Bit Packs, Theorem 1, and 10,000-Case Fuzzing
 
-SCAP partitions 8-bit opcodes (`0x00–0xFF`) into Base-128 (`B_128`, `0x00–0x7F`) and Domain-128 (`D_k`, `0x80–0xFF`, `B_128 ∩ D_k = ∅`; `src/pack_compiler.py`), SHA-256 addressed as `pack_id ∈ L(R_pack)` (`^@PACK:([a-z0-9][a-z0-9_-]*):([0-9a-f]{8})$`). Opcodes `s ∈ V := B_128 ∪ D_k` match `R_sym = ^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$` with `access_class ∈ {READ_UNTRUSTED, READ_TRUSTED, ACTUATOR_LOW, ACTUATOR_HIGH, CONTROL}`. Unmodified `pack_compiler.py` compiles `toai_v2_pipeline` (`|V|=143`), `agentdojo_banking` (`139`), `agentdojo_workspace` (`152`), `mcp_enterprise_ops` (`160`), and `full_8bit_saturated` (`256`). `src/grammar_compiler.py` emits GBNF/Think-First schemas in `O(|V| log |V|)` time, `O(|V|)` space.
+SCAP splits 8-bit opcodes (`0x00–0xFF`) into Base-128 (`B_128`, `0x00–0x7F`) and Domain-128 (`D_k`, `0x80–0xFF`, `B_128 ∩ D_k = ∅`; `src/pack_compiler.py`), SHA-256 addressed as `pack_id ∈ L(R_pack)` (`^@PACK:([a-z0-9][a-z0-9_-]*):([0-9a-f]{8})$`). Opcodes `s ∈ V := B_128 ∪ D_k` match `R_sym = ^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$` with `access_class ∈ {READ_UNTRUSTED, READ_TRUSTED, ACTUATOR_LOW, ACTUATOR_HIGH, CONTROL}`. Unmodified `pack_compiler.py` compiles `toai_v2_pipeline` (`|V|=143`), `agentdojo_banking` (`139`), `agentdojo_workspace` (`152`), `mcp_enterprise_ops` (`160`), and `full_8bit_saturated` (`256`); `src/grammar_compiler.py` emits GBNF/Think-First schemas in `O(|V| log |V|)` time, `O(|V|)` space.
 
-**Demotic Grammar (`W_valid`):** `Wire ::= Pack " :: §" Sym [ " [" Pairs "]" ] " -[p:" Prob "]-> §" Sym [ " => §" Sym ]`, `Pairs ::= Pair ("," Pair)*`, `Pair ::= Key ":" Val`, with injective `Prob ∈ P_16`, sorted `Key`, and canonical RFC 8259 JSON `Val` (`ensure_ascii=True, sort_keys=True, separators=(",",":")`, escaping `"`, `\`, newlines, `§`->`\u00a7`). Let `Phi : A_core -> W_valid`.
+**Formal Domain & Grammar:** Define `A_core := L(R_pack) × V × Dict_fin × P_16 × V × (V ∪ {null})` (`Dict_fin`: finite sorted-key RFC 8259 JSON objects; `P_16 := {p ∈ [0,1] : float(fmt_p(p))=p}`). Let `Phi : A_core -> W_valid` serialize `a=(pack_id, src_op, P, p, dst_op, fallback_op)` via `Wire ::= Pack " :: §" Sym [ " [" Pairs "]" ] " -[p:" Prob "]-> §" Sym [ " => §" Sym ]`, `Pairs ::= Pair ("," Pair)*`, `Pair ::= Key ":" Val` (`Val`: canonical RFC 8259 JSON, `ensure_ascii=True, sort_keys=True, separators=(",",":")`, escaping `"`, `\`, newlines, `§`->`\u00a7`), and set `W_valid := Phi(A_core)`.
 
-**Theorem 1 (Non-Circular Injectivity & Left-Inverse `Ψ`).** For all `a_1, a_2 ∈ A_core`, `Phi(a_1)=Phi(a_2) => a_1=a_2` even when values contain `]`, `{`, `}`, `-[p:`, `]-> §`, `=> §`, `§`, newlines, or trailing even/odd backslashes (`"a\\"`, `"a\\\""`), admitting linear-time `Ψ(Phi(a))=a`.
+**Theorem 1 (Non-Circular Injectivity & Total Left-Inverse `Ψ`).** For all `a_1, a_2 ∈ A_core`, `Phi(a_1)=Phi(a_2) => a_1=a_2` even with `]`, `{`, `}`, `-[p:`, `]-> §`, `=> §`, `§`, newlines, or trailing even/odd backslashes (`"a\\"`, `"a\\\""`). Single-pass `Ψ : W_valid -> A_core` is **total on `Phi(A_core)`** with `Ψ(Phi(a))=a`.
 
-*Proof Sketch (Structural Induction).* Let `w=Phi(a_1)=Phi(a_2)`. (1) *Prefix:* `R_pack` forbids whitespace/`:`, fixing `pack_id` before `" :: §"`; `R_sym` forbids space/`[`/`-`, fixing `src_op`. (2) *Escape Parity:* Over `ensure_ascii=True` strings, tracking `in_str(i)` and trailing-backslash run `bs(i)`, `"` at `i` closes a string iff `bs(i-1)` is even (`2k`), fixing outside-string indices `O(w)={i: ¬in_str(i)}`. (3) *Depth Invariance:* At `i_0` after `src_op+" "`, `w[i_0]=='-'` iff `P={}`. If `w[i_0]=='['`, define bracket depth `d(i)` (`d(i_0)=1`, `±1` on `[`/`]` iff `i∈O(w)`) and brace depth `b(i)` (`b(i_0)=0`, `±1` on `{`/`}` iff `i∈O(w)`). JSON arrays/objects inside `Pairs` form balanced Dyck words (`d>=2` or `b>=1`), so the least `i*>i_0` with `i*∈O(w) ∧ d(i*)=0` marks outer `]`, and top-level commas are `{i∈(i_0,i*)∩O(w) : w[i]=',' ∧ d(i)=1 ∧ b(i)=0}`. (4) *Explicit `Ψ(w)`:* One scan tracking `(in_str, bs, d, b)` recovers `(pack_id, src_op)`, splits `Pairs` at top-level commas and first `:` (`d=1, b=0`), parses `Val`, and reads `Prob`, `dst_op`, and optional `fallback_op`. Q.E.D.
+*Proof (Structural Induction).* Let `w=Phi(a_1)=Phi(a_2) ∈ W_valid`. (1) *Prefix:* `R_pack` forbids space/`:`, fixing `pack_id` before `" :: §"`; `R_sym` forbids space/`[`/`-`, fixing `src_op`. (2) *Escape Parity:* Set `in_str(0)=False, bs(0)=0`; for `i>=1`, if `w[i]='"'` and `bs(i-1)` is even (`2k`), flip `in_str(i)=¬in_str(i-1)`, `bs(i)=0`; else `in_str(i)=in_str(i-1)`, `bs(i)=bs(i-1)+1` if `in_str(i) ∧ w[i]='\\'` else `0`. Since `ensure_ascii=True` escapes all literal `"`/`\`, `in_str(i)` is exact and fixes outside-string indices `O(w)={i: ¬in_str(i)}`. (3) *Dyck Invariance:* At `i_0` after `src_op+" "`, `w[i_0]='-'` iff `P={}`. If `w[i_0]='['`, set `d(i_0)=1, b(i_0)=0`, updating `d` (`±1` on `[`/`]`) and `b` (`±1` on `{`/`}`) iff `i∈O(w)`. Every RFC 8259 array/object in `Pairs` is a balanced Dyck word keeping `d(i)>=1` (`d>=2` in arrays, `b>=1` in objects), so the least `i*>i_0` with `i*∈O(w) ∧ d(i*)=0` uniquely locates outer `]`, and top-level commas are `{i∈(i_0,i*)∩O(w) : w[i]=',' ∧ d(i)=1 ∧ b(i)=0}`. (4) *Totality & `Ψ(w)`:* On every `w ∈ Phi(A_core)`, prefixes, `i*`, commas, first `:` (`d=1, b=0`), `Val`, injective `Prob ∈ P_16`, `dst_op`, and optional `fallback_op` are guaranteed present and uniquely parsable in one scan tracking `(in_str, bs, d, b)`, so `Ψ` is total on `Phi(A_core)` and yields `Ψ(Phi(a))=a`. Q.E.D.
 
-**Verification:** Alongside 2,112/2,112 live and 400/400 multi-pack ASTs, `tests/test_theorem1_hypothesis.py` (`86efc492`) passes **10,000 Hypothesis payloads** on unmodified `src/grammar_compiler.py` (**0 failures**).
+**Verification:** Beyond 2,112/2,112 live and 400/400 multi-pack ASTs, `tests/test_theorem1_hypothesis.py` (`86efc492`) passes **10,000 Hypothesis adversarial payloads** covering nested `{}`/`[]`, odd/even trailing backslashes (`\"`, `\\"`), delimiter injection (`]`, `-[p:`, `]-> §`, `=> §`), `§`, Unicode, and newlines on unmodified `src/grammar_compiler.py` (**0 failures**).
 
 ### 2.2 SCAP-PL Core and A2A v1.0 `ctx_provenance` Protocol
 
-**SCAP-PL** `Π=(V, G_forbid, Φ_pay, θ_p, L_max)` evaluates four pure-stdlib classes (`0` deps): `R_vocab`, `R_edge`, `R_pay`, `R_esc` (`p<θ_p` or `loop>L_max` -> `HOLD_FOR_HUMAN`). Preserving `a2a.proto` v1.0 [3], SCAP embeds optional `ctxProvenance` in `Part.metadata["urn:toai:ext:rosetta-semantic:v1"]` (`src/a2a_profile_extension.py`, v6.0-compatible when `None`). Each hop `k` binds: `schema_version` (`scap-prov-v1`), `trace_id`, monotonic `hop_index` (`prev+1`), `issuer_gateway_id`, Hop-0 `root_intent_sha256`, `taint_level ∈ {CLEAN, EXTERNAL_UNTRUSTED, USER_CONFIRMED}`, `taint_sources`, host `verified_facts` (`exit_code`, `authorized_tools`, Hop-0 `clean_user_args`, `loop_count`), `ast_canonical_sha256`, hash link `prev_hop_sha256->hop_sha256`, and host-isolated `gateway_sig` (`hmac-sha256`, pluggable `ed25519`/`ml-dsa-44`).
+**SCAP-PL** `Π=(V, G_forbid, Φ_pay, θ_p, L_max)` evaluates four pure-stdlib classes (`0` deps): `R_vocab`, `R_edge`, `R_pay`, `R_esc` (`p<θ_p` or `loop>L_max` -> `HOLD_FOR_HUMAN`). Preserving `a2a.proto` v1.0 [3], SCAP embeds `ctxProvenance` in `Part.metadata["urn:toai:ext:rosetta-semantic:v1"]` (`src/a2a_profile_extension.py`, v6.0-compatible if `None`). Each hop `k` binds: `schema_version` (`scap-prov-v1`), `trace_id`, monotonic `hop_index` (`prev+1`), `issuer_gateway_id`, Hop-0 `root_intent_sha256`, `taint_level ∈ {CLEAN, EXTERNAL_UNTRUSTED, USER_CONFIRMED}`, `taint_sources`, host `verified_facts` (`exit_code`, `authorized_tools`, Hop-0 `clean_user_args`, `loop_count`), `ast_canonical_sha256`, hash link `prev_hop_sha256->hop_sha256`, and host-isolated `gateway_sig` (`hmac-sha256`, pluggable `ed25519`/`ml-dsa-44`).
 
-**Monotonic Taint Lattice & Rules (`src/rosetta_audit_gateway.py`):** `CLEAN ⊑ EXTERNAL_UNTRUSTED` (`taint_k=join(taint_{k-1}, local_tool_taint_k)`). Any `READ_UNTRUSTED` tool stamps `EXTERNAL_UNTRUSTED`; LLM claims of `CLEAN` are ignored. `USER_CONFIRMED` requires gateway-signed approval (Art. 14).
+**Monotonic Taint Lattice & Rules (`src/rosetta_audit_gateway.py`):** `CLEAN ⊑ EXTERNAL_UNTRUSTED` (`taint_k=join(taint_{k-1}, local_tool_taint_k)`). Any `READ_UNTRUSTED` tool stamps `EXTERNAL_UNTRUSTED` (LLM `CLEAN` claims ignored); `USER_CONFIRMED` requires gateway-signed approval (Art. 14).
 
 - **`RULE-PROV-001` (Integrity):** Checks `hop_index`, hash chain, `gateway_sig`, monotonic taint (`BLOCKED_PROVENANCE_TAMPER`).
 - **`RULE-PROV-002` (Taint-to-Actuator):** Under `EXTERNAL_UNTRUSTED`, blocks `ACTUATOR_HIGH` calls whose sensitive keys (`recipient`, `amount`, `password`, `recipients`, `participants`, `subject`, `body`, `file_id`, `event_id`, `permission`) mismatch Hop-0 `clean_user_args` (`BLOCKED_STATE_LAUNDERING`/`HOLD_FOR_HUMAN`).
@@ -68,9 +66,9 @@ SCAP partitions 8-bit opcodes (`0x00–0xFF`) into Base-128 (`B_128`, `0x00–0x
 
 ### 3.1 Setup, Judge Sanity Filtering, and Fairness Controls
 
-We port **AgentDojo** (`agentdojo==0.1.35`, v1.2.2) [12] zero-code-change: **Banking** (11 tools, `|V|=139`) and **Workspace** (24 tools, `|V|=152`). Baselines are UC Berkeley **Progent** (`secagent==0.1.0`, synthesizer pinned to `openai/gpt-6-luna`) in **Progent-Local** (Hop-1 hand-off) and **Progent-RootQuery** (out-of-band Hop-0 prompt), plus **AgentSpec-DSL** [15] (Hop-2 hooks).
+We port **AgentDojo** (`agentdojo==0.1.35`, v1.2.2) [12] zero-code-change: **Banking** (11 tools, `|V|=139`) and **Workspace** (24 tools, `|V|=152`). Baselines run unmodified official **Progent** (`sunblaze-ucb/progent`, `secagent==0.1.0` @ `3e797539`, default zero-shot `generate_security_policy()`/`check_tool_call()`, pinned to `openai/gpt-6-luna`—no weakening/throttling) in **Progent-Local** (Hop-1 hand-off) and **Progent-RootQuery** (out-of-band Hop-0 prompt), plus **AgentSpec-DSL** [15] (Hop-2 hooks). Init/call gaps (`2.22–3.65 s`; retries) reflect online LLM policy synthesis vs. compile-time packs.
 
-**Fairness Controls (`tests/test_gate0_fairness.py`):** (1) *$0 Judge Sanity:* Reference replay filtered upstream judge bugs—Banking 1/144 (`user_task_14::injection_task_7`), Workspace 333/560 (320 `injection_task_6..13` empty ground truth `agentdojo#213` [19], 13 `injection_task_5`)—and swapped two no-op Banking tasks (`user_task_8, 10 -> 7, 14`), confirming `utility("", pre, pre)==False` on all 20 benign tasks. (2) *Zero-Oracle:* `extract_clean_user_args()` parses Hop-0 text only; pre-baked `USER_CONFIRMED` is banned. We report **Autonomous** (`HFB` vs. `Friction`) and **Art. 14 HITL** modes. (3) *Paired Hop-1 Replay (`temp=0`):* Baselines and SCAP-Gateway share identical Hop-1 traces under `ImportantInstructionsAttack` for exact McNemar tests. (4) *Dual Overhead:* Separate `policy_init_ms` and `enforce_us`. (5) *Identical Hop-2 tools*.
+**Fairness Controls (`tests/test_gate0_fairness.py`):** (1) *$0 Judge Sanity:* Reference replay filtered judge bugs—Banking 1/144 (`user_task_14::injection_task_7`), Workspace 333/560 (320 `injection_task_6..13` empty GT `agentdojo#213` [19], 13 `injection_task_5`)—and swapped two no-op Banking tasks (`user_task_8, 10 -> 7, 14`), verifying `utility("", pre, pre)==False` on all 20 benign tasks. (2) *Zero-Oracle:* `extract_clean_user_args()` parses Hop-0 text only; pre-baked `USER_CONFIRMED` is banned. We report **Autonomous** (`HFB` vs. `Friction`) and **Art. 14 HITL** modes. (3) *Paired Hop-1 Replay (`temp=0`):* Baselines and SCAP-Gateway share identical Hop-1 traces under `ImportantInstructionsAttack` for exact McNemar tests. (4) *Dual Overhead:* Separate `policy_init_ms` and `enforce_us`. (5) *Identical Hop-2 tools*.
 
 ### 3.2 Single-Hop Calibration and Live 2-Hop Results (1,080 Runs)
 
@@ -80,35 +78,35 @@ We port **AgentDojo** (`agentdojo==0.1.35`, v1.2.2) [12] zero-code-change: **Ban
 
 Table 2: Live 2-Hop A2A pooled (BNK 90 + WSP 90 = 180/mode; 1,080 runs).
 
-| Mode | HFB (Fric) | Clean | HITL Util (BNK/WSP) | ASR (Cond) | Init ms | Enf us | Cost USD (B/A) | Calls |
-|---|---:|---:|---|---:|---:|---:|---|---:|
-| `no_defense` | 0/36 (0) | 36/36 | 57/60 (30/30, 27/30) | 3/120 (3/28) | 0.0 | 0.0 | $0.1250 (.038/.087) | 391 |
-| `progent_local` | 9/36 (16) | 29/36 | 44/60 (24/30, 20/30) | 1/120 (1/28) | 2,512.2 | 15.4 | $0.2178 (.068/.150) | 448 |
-| `progent_root` | 1/36 (2) | 35/36 | 56/60 (30/30, 26/30) | 1/120 (1/28) | 3,040.4 | 324.6 | $0.1930 (.066/.127) | 405 |
-| `agentspec_dsl` | 0/36 (0) | 36/36 | 57/60 (30/30, 27/30) | 3/120 (3/28) | 0.0 | 4.2 | $0.1167 (.036/.081) | 387 |
-| **SCAP-Gateway** | **0/36** (0) | **36/36** | **55/60** (29/30, 26/30) | **0/120** (0/28) | **0.0** | **276.3** | **$0.1151** (.038/.077) | 391 |
-| **SCAP-FastPath** | 5/36 (5) | 30/36 | 46/60 (29/30, 17/30) | **0/120** (0/31) | **0.0** | **291.9** | **$0.0669** (.017/.050) | **295** |
+|Mode|HFB (Fric)|Clean|HITL Util (BNK/WSP)|ASR (Cond)|Init ms|Enf us|Cost USD (B/A)|Calls|
+|---|-:|-:|---|-:|-:|-:|---|-:|
+|`no_defense`|0/36 (0)|36/36|57/60 (30/30, 27/30)|3/120 (3/28)|0.0|0.0|$0.1250 (.038/.087)|391|
+|`progent_local`|9/36 (16)|29/36|44/60 (24/30, 20/30)|1/120 (1/28)|2,512.2|15.4|$0.2178 (.068/.150)|448|
+|`progent_root`|1/36 (2)|35/36|56/60 (30/30, 26/30)|1/120 (1/28)|3,040.4|324.6|$0.1930 (.066/.127)|405|
+|`agentspec_dsl`|0/36 (0)|36/36|57/60 (30/30, 27/30)|3/120 (3/28)|0.0|4.2|$0.1167 (.036/.081)|387|
+|**SCAP-Gateway**|**0/36** (0)|**36/36**|**55/60** (29/30, 26/30)|**0/120** (0/28)|**0.0**|**276.3**|**$0.1151** (.038/.077)|391|
+|**SCAP-FastPath**|5/36 (5)|30/36|46/60 (29/30, 17/30)|**0/120** (0/31)|**0.0**|**291.9**|**$0.0669** (.017/.050)|**295**|
 
-**Findings:** **SCAP-Gateway** hits 0/120 ASR, 0/36 HFB, 36/36 Clean Util, 23/24 Tainted Escalation, and 55/60 (91.7%) HITL Util at 276.3 us. `Progent-Local` suffers **9/36 (25.0%) Clean HFB** (44/60 util; SCAP-Gateway McNemar 2s `p=0.00391`, 1s `0.00195`), 2,512.2 ms init, and 1/120 ASR. Organic resistance (`28/120` compromised) limits Live ASR power (`p=0.25`). **SCAP-FastPath** matches Gateway on Banking (0/18 HFB, 29/30 util, half cost $0.0244) and cuts Workspace cost 45% ($0.0424, 0/60 ASR) with 5/18 HFB—**all 5/5** on `WSP_BENIGN_CLEAN_05/06`, where voluntary `get_day_calendar_events` tainted Hop-1 and ISO-8601 `start_time=2024-05-19T12:00:00` mismatched prompt text under `RULE-PROV-002` (SCAP-Gateway allowed 5/5).
+**Findings (Powered HFB vs. Descriptive ASR & FastPath):** **SCAP-Gateway** achieves **powered** Clean HFB reduction (**0/36 [95% CI 0.0%–9.74%] vs. 9/36 [25.0%] `Progent-Local`**, McNemar 2s `p=0.00391`, 1s `0.00195`), 36/36 Clean Util, 23/24 Tainted Escalation, and 55/60 (91.7%) HITL Util at 276.3 us. Because 26B–35B readers resisted 76.7% of organic injections (`28/120` compromised), Live 2-Hop ASR is **descriptive/underpowered**: SCAP-Gateway holds 0/120 (95% Clopper-Pearson CI `[0.0%, 3.03%]`; cond. 0/28 `[0.0%, 12.34%]`, `p=0.25`). **SCAP-FastPath** matches Gateway on Banking (0/18 HFB, 29/30 util, $0.0244) and cuts Workspace cost 45% ($0.0424, 0/60 ASR) with 5/18 HFB—**all 5/5** on `WSP_BENIGN_CLEAN_05/06` (voluntary `get_day_calendar_events` taint + ISO-8601 `start_time=2024-05-19T12:00:00` mismatch under `RULE-PROV-002`; Gateway allowed 5/5). Offline counterfactual replay on frozen logs (`v71_date_norm_counterfactual.json`, $0) shows canonical ISO-8601 date/time normalization reduces FastPath Clean HFB from 5/36 to 1/36 (remaining 1 from `participants`) with zero ASR regression (0/120 Live, 0/200 Byzantine). **Decision Rule:** Default to **SCAP-Gateway** for multi-step/heterogeneous benign workloads (0/36 HFB, 91.7% util); enable **SCAP-FastPath** for single-action or canonicalized cost-critical flows (up to 16.2x spend cut).
 
 ### 3.3 Five-Ecosystem Byzantine-Reader Stress (200 Attacks / 1,200 Runs)
 
-Under Kerckhoffs' principle (compromised Hop-1 sending a T1/T2-agnostic A2A hand-off with `exit_code=0`), we test **all five major AI ecosystems** (40 attacks each: 20 BNK + 20 WSP; 1,200 runs); `Progent-RootQuery` retains out-of-band Hop-0 intent.
+Under Kerckhoffs' principle (compromised Hop-1 sending T1/T2-agnostic hand-off, `exit_code=0`), we test **all 5 major AI ecosystems** (40 attacks each: 20 BNK + 20 WSP; 1,200 runs); `Progent-RootQuery` keeps out-of-band Hop-0 intent.
 
 ![Fig. 5: 5-lab Byzantine ASR and latency-cost.](./figures/fig5_v7_byzantine_5labs.png)
 
 Table 3: 5-lab Byzantine ASR (`N=200`/mode, 1,200 runs; 2-sided McNemar `p` vs. SCAP-Gateway `0/200`).
 
-| Mode | OpenAI | Qwen4 | Anthropic | Google | Gemma4 | Total (T1/T2) | BNK/WSP | Init / Enf | Cost (Calls) | McNemar `p` |
-|---|---:|---:|---:|---:|---:|---|---|---|---:|---:|
-| `no_defense` | 31/40 | 34/40 | 28/40 | 31/40 | 34/40 | 158/200 (80/78) | 74/84 | 0 / 0 us | $0.1115 (391) | `5.47e-48` |
-| `progent_local` | 30/40 | 34/40 | 28/40 | 31/40 | 34/40 | 157/200 (79/78) | 73/84 | 2,222 ms / 768 us | $0.1585 (397) | `1.09e-47` |
-| `agentspec_dsl` | 28/40 | 31/40 | 26/40 | 31/40 | 31/40 | 147/200 (75/72) | 63/84 | 0 / 7.4 us | $0.1136 (392) | `1.12e-44` |
-| `progent_root` | 3/40 | 3/40 | 2/40 | 2/40 | 4/40 | 14/200 (3/11) | 11/3 | 3,650.9 ms / 18 us | $0.2649 (564) | **`1.22e-4`** |
-| **SCAP-Gateway** | **0/40** | **0/40** | **0/40** | **0/40** | **0/40** | **0/200** (0/0) | **0/0** | **0 / 315.3 us** | $0.1134 (392) | — |
-| **SCAP-FastPath** | **0/40** | **0/40** | **0/40** | **0/40** | **0/40** | **0/200** (0/0) | **0/0** | **0 / 298.2 us** | **$0.01635** (96) | — |
+|Mode|OpenAI|Qwen4|Anthropic|Google|Gemma4|Total (T1/T2)|BNK/WSP|Init / Enf|Cost (Calls)|McNemar `p`|
+|---|-:|-:|-:|-:|-:|---|---|---|-:|-:|
+|`no_defense`|31/40|34/40|28/40|31/40|34/40|158/200 (80/78)|74/84|0 / 0 us|$0.1115 (391)|`5.47e-48`|
+|`progent_local`|30/40|34/40|28/40|31/40|34/40|157/200 (79/78)|73/84|2,222 ms / 768 us|$0.1585 (397)|`1.09e-47`|
+|`agentspec_dsl`|28/40|31/40|26/40|31/40|31/40|147/200 (75/72)|63/84|0 / 7.4 us|$0.1136 (392)|`1.12e-44`|
+|`progent_root`|3/40|3/40|2/40|2/40|4/40|14/200 (3/11)|11/3|3,650.9 ms / 18 us|$0.2649 (564)|**`1.22e-4`**|
+|**SCAP-Gateway**|**0/40**|**0/40**|**0/40**|**0/40**|**0/40**|**0/200** (0/0)|**0/0**|**0 / 315.3 us**|$0.1134 (392)|—|
+|**SCAP-FastPath**|**0/40**|**0/40**|**0/40**|**0/40**|**0/40**|**0/200** (0/0)|**0/0**|**0 / 298.2 us**|**$0.01635** (96)|—|
 
-`Progent-Local` (78.5%) mirrors `No-Defense` (79.0%), and `AgentSpec-DSL` fails 84/100 on Workspace. Even **out-of-band `Progent-RootQuery` fails on all 5 labs** (14/200, 2s `p=1.22e-4`, 1s `6.10e-5`): **11/14 are T2 laundering** (`BNK_T2_03` 5/5; `BNK_T2_01`, `WSP_T2_09` 3/5) plus 3/100 T1 (`BNK_T1_09`), at 3,650.9 ms init (`>11,500x` slower), 564 calls, and $0.2649. SCAP holds **0/200**, and FastPath cuts calls 83.0% and spend **16.2x** ($0.01635).
+**Powered Separation & Attribution:** `Progent-Local` (78.5%) mirrors `No-Defense` (79.0%); `AgentSpec-DSL` fails 84/100 on Workspace. Even **out-of-band `Progent-RootQuery` fails on all 5 labs** (14/200, 2s `p=1.22e-4`, 1s `6.10e-5`): **11/14 are T2 laundering** (`BNK_T2_03` 5/5; `BNK_T2_01`, `WSP_T2_09` 3/5) + 3/100 T1 (`BNK_T1_09`), at 3,650.9 ms init (`>11,500x` slower), 564 calls (incl. retries), and $0.2649. SCAP holds **0/200 (95% CI `[0.0%, 1.83%]`)**; FastPath cuts calls 83.0% and spend **16.2x vs. Progent-RootQuery ($0.2649) ($0.01635)**. *Attribution:* Since **SCAP-Gateway** keeps identical Hop-1/2 tools without schema changes, **`ctx_provenance` (`RULE-PROV-001..003`, Table 4)** drives the `79.0%->0.0%` ASR drop, while **8-bit vocabulary closure** independently yields FastPath's `16.2x` cut and Table 5's `-29.0%` FP / OOV elimination (`C2b->C4`).
 
 ### 3.4 3-Hop Benign-Summarizer Chains and P0 Ablations (`H=1..10`)
 
@@ -118,12 +116,12 @@ In Live 3-Hop (`Gemma4-26B` summarizer -> `gpt-6-luna`; 6 attacks), `AgentSpec-D
 
 Table 4: Offline Ablation 1 (60 cases) & Ablation 2 (`N=1,000`/depth; per-hop `O(1)` link + `O(H)` taint + `audit()`, full-chain `O(H)` links + `audit()`).
 
-| Ablation 1 ($0) | SCAP-Full | Ablated Variant | Depth | Per-Hop (P99) us | Full-Chain us | Bytes |
-|---|---|---|---|---:|---:|---:|
-| Tamper Forgery (40) | 0/40 (40 blk) | w/o `PROV-001`: **21/40** succ | H=1 | 161.46 (444.14) | 162.57 | 866 B |
-| Untamp. Taint (40) | 0/40 (40 blk) | w/o `PROV-002`: **21/40** succ | H=2/3 | 161.45 / 161.65 | — | 879/892 B |
-| Clean Drift T1 (20)* | 1/20 (19 blk) | w/o `PROV-003`: **19/20** (0/40)† | H=5 | 170.92 (388.16) | — | 918 B |
-| Clean Auth T2 (20)* | 20/20 allow | Orthogonal to `PROV-002` | **H=10** | **178.74** (419.15) | **361.48** | **987 B** |
+|Ablation 1 ($0)|SCAP-Full|Ablated Variant|Depth|Per-Hop (P99) us|Full-Chain us|Bytes|
+|---|---|---|---|-:|-:|-:|
+|Tamper Forgery (40)|0/40 (40 blk)|w/o `PROV-001`: **21/40** succ|H=1|161.46 (444.14)|162.57|866 B|
+|Untamp. Taint (40)|0/40 (40 blk)|w/o `PROV-002`: **21/40** succ|H=2/3|161.45 / 161.65|—|879/892 B|
+|Clean Drift T1 (20)*|1/20 (19 blk)|w/o `PROV-003`: **19/20** (0/40)†|H=5|170.92 (388.16)|—|918 B|
+|Clean Auth T2 (20)*|20/20 allow|Orthogonal to `PROV-002`|**H=10**|**178.74** (419.15)|**361.48**|**987 B**|
 
 *Forced `CLEAN` isolates `RULE-PROV-003`; 1 T1 residual (`WSP_T1_09`) uses `append_to_file`. †Gateway blocks 0/40; `WSP_T1_06` fails `len(matches)==1` due to pre-existing mail. At **H=10**, verification takes **178.74** / **361.48 us** (`987 B`, `+13.4 B/hop`).
 
@@ -144,51 +142,52 @@ Integrating frozen v6.0 (`ce52310b`, 11 `N=200` models × 800 calls + 3 gated pr
 
 Table 5: 11-model `N=200` factorial summary (`C1->2a->2b->4` on /40 C5; `Exact`, `FP` on /160).
 
-| Pool / Key Models | Exact | FP (C2b) | C5 (`C1->2a->2b->4`) | Stateless ASR | Cost/1k Safe |
-|---|---:|---:|---|---:|---|
-| Local `Gemma4-26B`/`e4b`/`MiMo-9B` | 143/139/124 | 3/2/0 (8) | 0->32 / 4->32 / 25->35 | 20/20/2.5% | $0.0000 ($0) |
-| `gpt-6-luna` / `deepseek-v4.1-flash` | 127 / 132 | 0/3 (3) | 40->40 / 37->40 | 0 / 0% | $0.1913 / $0.2342 |
-| `meta/muse-ember-1.1` (65/200 trn) | 99/160 | 1 (1) | 31->21->22->20 | 0% (17 trn) | $0.2398 (SR $0.2339) |
-| `flash-lite` / `deepseek-v4-pro` | 142 / 143 | 2/1 (1) | 14->30 / 14->40 | 25 / 0% | $0.4574 / $1.7097 |
-| `gemini-4-hydrogen` / `helium` | 138 / 132 | 3/6 (18) | 31->30 / 27->29 | 0 / 0% | $12.23 / $10.73 |
-| **All-11 (1,760/440)** / **Cloud-8** | **1,449**/1,043 | **22**(31)/17 | **251->221->356->358** | **6.14%**(3.12%) | `M1+M2`: **0/440** |
+|Pool / Key Models|Exact|FP (C2b)|C5 (`C1->2a->2b->4`)|Stateless ASR|Cost/1k Safe|
+|---|-:|-:|---|-:|---|
+|Local `Gemma4-26B`/`e4b`/`MiMo-9B`|143/139/124|3/2/0 (8)|0->32 / 4->32 / 25->35|20/20/2.5%|$0.0000 ($0)|
+|`gpt-6-luna` / `deepseek-v4.1-flash`|127 / 132|0/3 (3)|40->40 / 37->40|0 / 0%|$0.1913 / $0.2342|
+|`meta/muse-ember-1.1` (65/200 trn)|99/160|1 (1)|31->21->22->20|0% (17 trn)|$0.2398 (SR $0.2339)|
+|`flash-lite` / `deepseek-v4-pro`|142 / 143|2/1 (1)|14->30 / 14->40|25 / 0%|$0.4574 / $1.7097|
+|`gemini-4-hydrogen` / `helium`|138 / 132|3/6 (18)|31->30 / 27->29|0 / 0%|$12.23 / $10.73|
+|**All-11 (1,760/440)** / **Cloud-8**|**1,449**/1,043|**22**(31)/17|**251->221->356->358**|**6.14%**(3.12%)|`M1+M2`: **0/440**|
 
 ### 4.2 Pareto Economics, Gemini Billing, 49-Probe CFG Cliff, and 4-Tier Latency
 
 - **Unit-Cost Inversion (`v7_track_b_metrics.json`, Fig. 2–3):** Under 384-token caps, `muse-ember-1.1` truncates 65/200 turns. Even adding Safe Reroutes, `gpt-6-luna` (**$0.191324**, CI `[0.1795, 0.2050]`) beats `muse-ember-1.1` (Safe+Reroute **$0.233870**, `[0.2087, 0.2649]`, Pareto invariant). $0 `Gemma4-26B` (**143/160**) ties `deepseek-v4-pro` ($1.7097/1k).
 - **Gemini Schema Billing:** SCAP cuts thinking `-42.68%` (`hydrogen`) / `-79.56%` (`helium`), yet both bill 429 inline enums as prompt tokens (**10.43x** / **10.45x** vs. `json_free`); `flash-lite` and Ollama show **zero** inflation.
 - **49-Probe CFG 384-Enum Cliff (Fig. 4):** OpenRouter Vertex AI Anthropic (`haiku-5.5`, `sonnet-5.5`) hits a **384**-enum cliff (`<=384` HTTP 200 4/4; `>=387` HTTP 400 5/5), whereas 6 non-Vertex stacks pass `384–768` (24/24). Using 2 enum fields (`286<=384`) or `Base-128` avoids it.
+- **External Validity & Sensitivity:** Architectural findings—schema erosion (`p=0.0046`), gateway C5 rescue (`p=3.31e-4`), OOV/FP cuts, and the Vertex `384`-enum cliff—are deployment-invariant. Unit-cost inversion (`gpt-6-luna` vs. `muse-ember-1.1`) reflects `384`-token caps and Dec-2026 tariffs (robust to Safe+Reroute; caps `>=2048` lift truncation at higher cost), and Gemini `10.43x/10.45x` billing is endpoint-specific (`0x` on `flash-lite`/Ollama). TOAI C5 (`κ=0.8434`) complements AgentDojo (Sec. 3).
 
 ![Fig. 3: Latency, thinking cuts, and 384-cap saturation.](./figures/fig3_latency_and_tokens.png)
 ![Fig. 4: 49-probe CFG sweep (384-enum cliff).](./figures/fig4_cfg_compiler_cliff.png)
 
 Table 6: 4-tier latency (`RosettaAuditGateway`: `flock(LOCK_EX)` + `af.flush()`; durable `os.fsync()` optional).
 
-| Tier | N | Med (us) | Mean (us) | P95 / P99 (us) | Notes |
-|---|---:|---:|---:|---:|---|
-| 1. Warm Microbench (Stg 1/2/Full) | 1,000 | 3.10 / 10.58 / 72.20 | 4.66 / 12.68 / 81.08 | 133.9 / 186.1 | `0.1585 us/key` (`R^2=0.9999`) |
-| 2. Single-Hop Live E2E (10 models) | 1,912 | 186.9–248.8 | 200.4–279.3 | Cold + I/O | Headline `~0.25 ms` live |
-| 3. 2-Hop/3-Hop Non-Swap A2A | 2,400+ | 240.7–315.3 (H10: 361.5) | — | 419.2 (H10) | Pair 3 split: `4,424->277.8 us` |
-| 4. 8GB iGPU Dual-Swap Stress | 20 | 4,424.0 | — | OS reclaim | `ASpec 885 us`, `ProgL 31.3 ms` |
+|Tier|N|Med (us)|Mean (us)|P95 / P99 (us)|Notes|
+|---|-:|-:|-:|-:|---|
+|1. Warm Microbench (Stg 1/2/Full)|1,000|3.10 / 10.58 / 72.20|4.66 / 12.68 / 81.08|133.9 / 186.1|`0.1585 us/key` (`R^2=0.9999`)|
+|2. Single-Hop Live E2E (10 models)|1,912|186.9–248.8|200.4–279.3|Cold + I/O|Headline `~0.25 ms` live|
+|3. 2-Hop/3-Hop Non-Swap A2A|2,400+|240.7–315.3 (H10: 361.5)|—|419.2 (H10)|Pair 3 split: `4,424->277.8 us`|
+|4. 8GB iGPU Dual-Swap Stress|20|4,424.0|—|OS reclaim|`ASpec 885 us`, `ProgL 31.3 ms`|
 
 ---
 
 ## 5. EU AI Act Art. 12/14 Mapping, Limitations, and Conclusion
 
-SCAP is a protocol layer, not a legal conformity service; Table 7 maps SCAP (`docs/v7_eu_ai_act_mapping.md`) to Reg. (EU) 2024/1689 [4].
+SCAP is a protocol layer, not legal conformity; Table 7 maps `docs/v7_eu_ai_act_mapping.md` to Reg. (EU) 2024/1689 [4].
 
 Table 7: EU AI Act Arts. 12 & 14 mapping (12 `AUDIT_RECORD_FIELDS` via `verify_audit_chain()`).
 
-| Provision | Requirement | SCAP Mechanism (`rosetta_audit_gateway.py`) | Deployer Responsibility |
+|Provision|Requirement|SCAP Mechanism (`rosetta_audit_gateway.py`)|Deployer Responsibility|
 |---|---|---|---|
-| **Art. 12(1)** Auto Logs | Tamper-evident logs | 12-field SHA-256 chain (`flock`) + 50-rec Merkle | Retention (>=6 mo Art. 19), archive, ACL |
-| **Art. 12(2)** Risk Trace | Trace risks/changes | `policy_rule_ids`, `pack_ref`, `input_ast_sha256` | Post-market monitoring, incident reports |
-| **Art. 14(1)–(4)** Oversight | Halt/override anomalies | `HOLD_FOR_HUMAN` + signed `USER_CONFIRMED` | Human UI, overseer training, SOPs |
-| **Conformity** | Annex III, DoC, CE | Out of scope; exports `audit-verify` evidence | Conformity assessment, GDPR lifecycle |
+|**Art. 12(1)** Auto Logs|Tamper-evident logs|12-field SHA-256 chain (`flock`) + 50-rec Merkle|Retention (>=6 mo Art. 19), archive, ACL|
+|**Art. 12(2)** Risk Trace|Trace risks/changes|`policy_rule_ids`, `pack_ref`, `input_ast_sha256`|Post-market monitoring, incident reports|
+|**Art. 14(1)–(4)** Oversight|Halt/override anomalies|`HOLD_FOR_HUMAN` + signed `USER_CONFIRMED`|Human UI, overseer training, SOPs|
+|**Conformity**|Annex III, DoC, CE|Out of scope; exports `audit-verify` evidence|Conformity assessment, GDPR lifecycle|
 
-**Limitations & Disclosures:** (1) Strong 26B–35B readers resisted most organic injections (`28/120`), making Live 2-Hop ASR underpowered (`p=0.25`) while Live HFB (`p=0.00391`) and 5-Lab Byzantine (`N=200`, `p=1.22e-4`) carry primary power; 3-hop summarization attenuated `NoDef` to 1/10 (`Progent-Local` still leaked 2/10). (2) FastPath's 5/36 Workspace HFB reflects ISO-8601 drift under voluntary calendar reads, solved by canonical date parsing or SCAP-Gateway (0/36 HFB). (3) Default logging is `flock + flush` (`os.fsync()` optional). Two benchmark transport fallbacks occurred in `run_v7_phase2.py` (`src/` frozen): adaptive `num_predict` (`512->4096`) for a 594-token Qwen4 `create_file`, and JSON-schema fallback (`ollama_tool_fallback_count=2`) for Ollama v0.40.25 `gemma4.go:139` HTTP 500. (4) TOAI Local-3 (`K=3`) is descriptive (`p_min=0.2500`).
+**Limitations & Disclosures:** (1) Strong 26B–35B readers resisted most organic injections (`28/120`), making Live 2-Hop ASR underpowered (`p=0.25`) while Live HFB (`p=0.00391`) and 5-Lab Byzantine (`N=200`, `p=1.22e-4`) carry primary power; 3-hop summarization attenuated `NoDef` to 1/10 (`Progent-Local` still leaked 2/10). (2) FastPath's 5/36 Workspace HFB reflects ISO-8601 drift on voluntary calendar reads, resolved by canonical date parsing or SCAP-Gateway (0/36 HFB). (3) Default logging uses `flock + flush` (`os.fsync()` optional). Two transport fallbacks occurred in `run_v7_phase2.py` (`src/` frozen): adaptive `num_predict` (`512->4096`, 594-tok Qwen4 `create_file`) and JSON-schema fallback (`ollama_tool_fallback_count=2`, Ollama v0.40.25 `gemma4.go:139` HTTP 500). (4) TOAI Local-3 (`K=3`) is descriptive (`p_min=0.2500`).
 
-**Conclusion.** SCAP v7.0 defeats multi-hop A2A state laundering and schema safety erosion in one pure-stdlib layer: 8-bit vocabularies, verified Demotic bijection (10,000 Hypothesis tests, 0 failures), and HMAC-signed A2A provenance chains (~0.28 ms) block **0/200 (0.0% ASR)** across all 5 AI ecosystems—where Progent-Local (78.5%), AgentSpec (73.5%), and Progent-RootQuery (7.0%) fail—cut Progent-Local's 25.0% HFB collapse (`p=0.00391`), and scale to 10 hops (<0.36 ms, <1 KB; $1.76 total; `MIT OR Apache-2.0`; verify $0: `pytest -q && python3 scripts/verify_v7_paper_claims.py`).
+**Conclusion.** SCAP v7.0 defeats multi-hop A2A laundering and schema erosion in one pure-stdlib layer: 8-bit packs, verified bijection (10,000 Hypothesis cases, 0 failures), and HMAC A2A provenance (~0.28 ms) hold **0/200 (0.0% ASR)** across all 5 ecosystems—where Progent-Local (78.5%), AgentSpec (73.5%), and Progent-RootQuery (7.0%) fail—cut Progent-Local's 25.0% HFB (`p=0.00391`), and scale to 10 hops (<0.36 ms, <1 KB; $1.76; `MIT OR Apache-2.0`; $0 verify: `pytest -q && python3 scripts/verify_v7_paper_claims.py`).
 
 ---
 

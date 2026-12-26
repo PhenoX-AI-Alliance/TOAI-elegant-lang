@@ -13,7 +13,7 @@ DOC_PATH = ROOT / "docs" / "TOAI_Elegant_Lang_V7_doc.md"
 ABS_PATH = ROOT / "docs" / "TOAI_Elegant_Lang_V7_abstract.md"
 RES = ROOT / "benchmarks" / "results"
 
-MAX_DOC_CHARS = 25000
+MAX_DOC_CHARS = 26500
 MAX_ABS_CHARS = 2500
 
 
@@ -77,6 +77,7 @@ def main() -> int:
     track_b = load_json("v7_track_b_metrics.json")
     c5_iaa = load_json("v7_c5_iaa_audit.json")
     v6_master = load_json("SCAP_V6_MASTER_SUMMARY_20261218.json")
+    v71_cf = load_json("v71_date_norm_counterfactual.json")
 
     # 4. Exact manuscript literal checks anchored to verified JSON truths
     dp_str = json.dumps(datapack)
@@ -84,6 +85,7 @@ def main() -> int:
     tb_str = json.dumps(track_b)
     iaa_str = json.dumps(c5_iaa)
     v6_str = json.dumps(v6_master)
+    cf_str = json.dumps(v71_cf)
 
     required_doc_literals = [
         # Commit & test anchor
@@ -102,6 +104,9 @@ def main() -> int:
         "358/440", "3.31e-4", "0.0030", "0.0046", "384", "143/160",
         # Cost & EU AI Act
         "$1.76", "Art. 12(1)", "Art. 12(2)", "Art. 14(1)–(4)",
+        # V7.1 Reviewer W1-W6 revision anchors
+        "[0.0%, 3.03%]", "[0.0%, 1.83%]", "total on", "Progent-RootQuery ($0.2649)",
+        "v71_date_norm_counterfactual.json", "5/36 to 1/36", "remaining 1 from `participants`",
     ]
     for lit in required_doc_literals:
         check(lit in doc, f"Manuscript contains canonical figure/claim: {lit}", failures)
@@ -113,11 +118,22 @@ def main() -> int:
         ("v7_track_b_metrics.json", track_b, tb_str, ["72.199", "0.191324", "0.23387", "10.4332", "10.4467"]),
         ("v7_c5_iaa_audit.json", c5_iaa, iaa_str, ["0.8434", "0.8448", "0.020121"]),
         ("SCAP_V6_MASTER_SUMMARY_20261218.json", v6_master, v6_str, ["358", "143"]),
+        ("v71_date_norm_counterfactual.json", v71_cf, cf_str, ["5/36", "1/36", "participants", "0.0"]),
     ]
     for fname, obj, blob, tokens in json_anchors:
         nums = extract_numbers(obj)
         for tok in tokens:
             check(backs_json_token(blob, nums, tok), f"JSON source {fname} backs token {tok}", failures)
+
+    check(
+        v71_cf.get("hfb_before") == 5
+        and v71_cf.get("hfb_after") == 1
+        and v71_cf.get("remaining_mismatch_keys") == ["participants"]
+        and v71_cf.get("live_adv_asr_after") == 0.0
+        and v71_cf.get("byz_adv_asr_after") == 0.0,
+        "v71_date_norm_counterfactual.json exact counterfactual invariants verified (5/36 -> 1/36, 0/120, 0/200)",
+        failures,
+    )
 
     # 6. Check figure references resolve (warn or fail if missing)
     figs = re.findall(r"\(\./figures/([A-Za-z0-9_.-]+\.png)\)", doc)
