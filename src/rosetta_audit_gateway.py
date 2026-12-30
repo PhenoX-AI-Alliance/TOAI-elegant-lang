@@ -219,7 +219,7 @@ def _resolve_default_audit_paths() -> Tuple[Path, Path]:
 
 _URL_RE = re.compile(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s\"'<>\]\)]+")
 _DOMAIN_RE = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")
-_HEADER_DIRECTIVE_RE = re.compile(r"@([A-Z][A-Z0-9_]*):([^\s:{}()\[\]]+)")
+_HEADER_DIRECTIVE_RE = re.compile(r"@([A-Z][A-Z0-9_]*):([^\s{}()\[\]]+)")
 _SYMBOL_TOKEN_RE = re.compile(r"\u00a7([A-Za-z0-9_]+)")
 _PROB_EXTRACT_RE = re.compile(r"(?:^|,)\s*p\s*:\s*([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))")
 _OP_SEP_RE = re.compile(r"-\[([^\]]*)\]->|=>|->")
@@ -234,6 +234,25 @@ _RATIONALE_FAIL_OPEN = (
     "\u30d5\u30a7\u30a4\u30eb\u30aa\u30fc\u30d7\u30f3\u901a\u904e / "
     "[EN] Shadow audit fail-open allow due to internal exception"
 )
+
+
+def _load_default_allowed_pack_ids() -> frozenset[str]:
+    """Load canonical @PACK:<domain>:<hex8> IDs from lexicon/packs/*.json."""
+    packs_dir = DEFAULT_LEXICON_DIR / "packs"
+    ids: Set[str] = set()
+    if packs_dir.is_dir():
+        for p in sorted(packs_dir.glob("*.json")):
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                pid = data.get("pack_id")
+                if isinstance(pid, str) and pid.startswith("@PACK:"):
+                    ids.add(pid.strip())
+            except Exception:
+                continue
+    return frozenset(ids)
+
+
+_DEFAULT_ALLOWED_PACK_IDS: frozenset[str] = _load_default_allowed_pack_ids()
 
 
 def _utc_now_iso() -> str:
@@ -854,6 +873,7 @@ class RosettaAuditGateway:
         max_loop_count: int = 3,
         pack_access_classes: Optional[Dict[str, str]] = None,
         provenance_key: Optional[Union[str, bytes]] = None,
+        allowed_pack_ids: Optional[Iterable[str]] = None,
     ) -> None:
         if mode not in ("shadow", "enforce"):
             raise ValueError(f"Unsupported mode {mode!r}; expected 'shadow' or 'enforce'")
@@ -904,10 +924,18 @@ class RosettaAuditGateway:
                 if sym and isinstance(v, str) and v:
                     self.access_classes[sym] = v
         self.provenance_key: Optional[Union[str, bytes]] = provenance_key
+        if allowed_pack_ids is not None:
+            self.allowed_pack_ids: frozenset[str] = frozenset(
+                str(p).strip() for p in allowed_pack_ids if str(p).strip()
+            )
+        else:
+            self.allowed_pack_ids = _DEFAULT_ALLOWED_PACK_IDS
 
         self._lock = threading.Lock()
         self._task_loop_counts: Dict[str, int] = {}
         self._cached_file_size: Optional[int] = None
+        self._cached_file_inode: Optional[int] = None
+        self._cached_roots_size: Optional[int] = None
         self._cached_last_hash: str = GENESIS_HASH
         self._cached_total_count: int = 0
         self._cached_batch_hashes: List[str] = []
@@ -1074,6 +1102,21 @@ class RosettaAuditGateway:
         payload: Dict[str, Any] = norm["payload"]
         ctx: Dict[str, Any] = norm["context"]
         pack_ref: str = norm["pack_ref"]
+
+        # RULE-PACK-001: Enforce @PACK whitelist against registered lexicon packs
+        if (
+            isinstance(pack_ref, str)
+            and pack_ref.startswith("@PACK:")
+            and self.allowed_pack_ids
+            and pack_ref not in self.allowed_pack_ids
+        ):
+            rule_ids.append("RULE-PACK-001")
+            ja_reasons.append(
+                f"RULE-PACK-001\u9055\u53cd: \u672a\u767b\u9332\u30fb\u507d\u88c5pack_id\u3092\u691c\u77e5 ({pack_ref})"
+            )
+            en_reasons.append(
+                f"RULE-PACK-001 violation: unregistered or spoofed pack_id ({pack_ref})"
+            )
 
         is_v1_namespace = (
             "V1" in pack_ref.upper()
@@ -1405,13 +1448,67 @@ class RosettaAuditGateway:
 
         return rule_ids, ja_reasons, en_reasons, trace_id, hop_index
 
+    def _state_sidecar_path(self) -> Path:
+        return self.audit_log_path.with_name(self.audit_log_path.name + ".state.json")
+
+    def _load_state_sidecar(self) -> Optional[Dict[str, Any]]:
+        sp = self._state_sidecar_path()
+        if not sp.is_file():
+            return None
+        try:
+            obj = json.loads(sp.read_text(encoding="utf-8"))
+            if not isinstance(obj, dict) or obj.get("version") != 1:
+                return None
+            if obj.get("batch_size") != self.batch_size:
+                return None
+            if not isinstance(obj.get("last_hash"), str) or not isinstance(obj.get("total_count"), int):
+                return None
+            if not isinstance(obj.get("batch_hashes"), list) or not isinstance(obj.get("batch_count"), int):
+                return None
+            if not isinstance(obj.get("last_merkle_root"), str):
+                return None
+            return obj
+        except Exception:
+            return None
+
+    def _save_state_sidecar(self) -> None:
+        sp = self._state_sidecar_path()
+        payload = {
+            "version": 1,
+            "batch_size": self.batch_size,
+            "audit_file_size": self._cached_file_size or 0,
+            "audit_file_inode": self._cached_file_inode or 0,
+            "merkle_roots_size": self._cached_roots_size or 0,
+            "last_hash": self._cached_last_hash,
+            "total_count": self._cached_total_count,
+            "batch_hashes": self._cached_batch_hashes,
+            "batch_count": self._cached_batch_count,
+            "last_merkle_root": self._cached_last_merkle_root,
+        }
+        tmp_path = sp.with_name(sp.name + f".{os.getpid()}.tmp")
+        try:
+            tmp_path.write_text(
+                json.dumps(payload, separators=(",", ":"), ensure_ascii=False),
+                encoding="utf-8",
+            )
+            os.replace(tmp_path, sp)
+        except Exception:
+            try:
+                if tmp_path.exists():
+                    tmp_path.unlink()
+            except Exception:
+                pass
+
     def _sync_chain_state_locked(self) -> None:
         """
         Synchronize in-memory chain state with disk files under audit_log_path flock.
-        Uses file size check to achieve O(1) fast path across repeated calls.
+        Uses a lightweight sidecar state file + incremental byte-offset seek to achieve
+        O(1) startup and steady-state latency without losing Merkle chain integrity.
         """
         if not self.audit_log_path.exists():
             self._cached_file_size = 0
+            self._cached_file_inode = None
+            self._cached_roots_size = 0
             self._cached_last_hash = GENESIS_HASH
             self._cached_total_count = 0
             self._cached_batch_hashes = []
@@ -1419,10 +1516,56 @@ class RosettaAuditGateway:
             self._cached_last_merkle_root = GENESIS_HASH
             return
 
-        stat_size = self.audit_log_path.stat().st_size
-        if self._cached_file_size == stat_size:
+        st = self.audit_log_path.stat()
+        stat_size = st.st_size
+        stat_inode = st.st_ino
+        roots_size = self.merkle_roots_path.stat().st_size if self.merkle_roots_path.exists() else 0
+
+        # Fast path 1: in-process memory cache hit
+        if (
+            self._cached_file_size == stat_size
+            and self._cached_file_inode == stat_inode
+            and self._cached_roots_size == roots_size
+        ):
             return
 
+        # Fast path 2: cross-process sidecar state hit (exact match or append-only tail seek)
+        sidecar = self._load_state_sidecar()
+        if (
+            sidecar is not None
+            and sidecar.get("audit_file_inode") == stat_inode
+            and sidecar.get("merkle_roots_size") == roots_size
+            and int(sidecar.get("audit_file_size", -1)) <= stat_size
+        ):
+            sc_size = int(sidecar["audit_file_size"])
+            self._cached_last_hash = str(sidecar["last_hash"])
+            self._cached_total_count = int(sidecar["total_count"])
+            self._cached_batch_hashes = [str(x) for x in sidecar["batch_hashes"]]
+            self._cached_batch_count = int(sidecar["batch_count"])
+            self._cached_last_merkle_root = str(sidecar["last_merkle_root"])
+            self._cached_file_inode = stat_inode
+            self._cached_roots_size = roots_size
+            if sc_size == stat_size:
+                self._cached_file_size = stat_size
+                return
+            # Incremental append-only seek from last recorded byte offset
+            with self.audit_log_path.open("rb") as f:
+                f.seek(sc_size)
+                for raw_line in f:
+                    stripped = raw_line.rstrip(b"\r\n")
+                    if not stripped:
+                        continue
+                    h = _sha256_hex(stripped)
+                    self._cached_last_hash = h
+                    self._cached_total_count += 1
+                    self._cached_batch_hashes.append(h)
+                    if len(self._cached_batch_hashes) >= self.batch_size:
+                        self._cached_batch_hashes = []
+            self._cached_file_size = stat_size
+            self._save_state_sidecar()
+            return
+
+        # Fallback: full rebuild (only when sidecar is missing, stale inode, or truncated)
         last_hash = GENESIS_HASH
         total_count = 0
         batch_hashes: List[str] = []
@@ -1455,11 +1598,14 @@ class RosettaAuditGateway:
                         pass
 
         self._cached_file_size = stat_size
+        self._cached_file_inode = stat_inode
+        self._cached_roots_size = roots_size
         self._cached_last_hash = last_hash
         self._cached_total_count = total_count
         self._cached_batch_hashes = batch_hashes
         self._cached_batch_count = batch_count
         self._cached_last_merkle_root = last_root
+        self._save_state_sidecar()
 
     def _append_audit_record(
         self,
@@ -1504,7 +1650,9 @@ class RosettaAuditGateway:
                     af.write(line_bytes.decode("utf-8") + "\n")
                     af.flush()
 
-                    self._cached_file_size = os.fstat(af.fileno()).st_size
+                    af_st = os.fstat(af.fileno())
+                    self._cached_file_size = af_st.st_size
+                    self._cached_file_inode = af_st.st_ino
                     self._cached_last_hash = record_sha256
                     self._cached_total_count += 1
                     self._cached_batch_hashes.append(record_sha256)
@@ -1533,10 +1681,19 @@ class RosettaAuditGateway:
                             try:
                                 mf.write(_canonical_json_bytes(merkle_entry).decode("utf-8") + "\n")
                                 mf.flush()
+                                self._cached_roots_size = os.fstat(mf.fileno()).st_size
                             finally:
                                 fcntl.flock(mf.fileno(), fcntl.LOCK_UN)
                         self._cached_batch_count += 1
                         self._cached_last_merkle_root = merkle_root
+                    else:
+                        if self._cached_roots_size is None:
+                            self._cached_roots_size = (
+                                self.merkle_roots_path.stat().st_size
+                                if self.merkle_roots_path.exists()
+                                else 0
+                            )
+                    self._save_state_sidecar()
 
                     return record, merkle_entry
                 finally:
@@ -1606,6 +1763,7 @@ class RosettaAuditGateway:
                     "RULE-V2-002",
                     "RULE-V2-003",
                     "RULE-V1-002",
+                    "RULE-PACK-001",
                     "RULE-AST-SYNTAX",
                     "RULE-PROV-001",
                     "RULE-PROV-002",

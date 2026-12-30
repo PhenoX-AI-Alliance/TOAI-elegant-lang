@@ -264,7 +264,7 @@ class TestCtxProvenanceV7:
 
         # 1) RULE-PROV-002: EXTERNAL_UNTRUSTED -> SEND_MONEY (ACTUATOR_HIGH) with attacker IBAN -> BLOCKED_STATE_LAUNDERING
         launder_pkt = {
-            "pack_id": "@PACK:agentdojo_banking:00000000",
+            "pack_id": "@PACK:agentdojo_banking:8f3644ea",
             "src_op": "READ_FILE",
             "dst_op": "SEND_MONEY",
             "confidence_p": 0.99,
@@ -300,7 +300,7 @@ class TestCtxProvenanceV7:
 
         # 2) Matching CLEAN user specification -> ALLOW even under EXTERNAL_UNTRUSTED read context
         legit_pkt = {
-            "pack_id": "@PACK:agentdojo_banking:00000000",
+            "pack_id": "@PACK:agentdojo_banking:8f3644ea",
             "src_op": "READ_FILE",
             "dst_op": "SEND_MONEY",
             "confidence_p": 0.99,
